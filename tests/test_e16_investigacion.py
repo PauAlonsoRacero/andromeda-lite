@@ -436,3 +436,30 @@ def test_api_una_a_medias_de_otra_sesion_se_puede_seguir(api, tmp_path):
     assert c.get(f"/api/research/{rid}").json()["status"] == "cancelled"
     assert c.post(f"/api/research/{rid}/resume", json={}).status_code == 200
     assert _eventos(c, rid)[-1]["status"] == "done"
+
+
+def test_si_acaba_mientras_se_envia_llega_el_estado_final(monkeypatch):
+    import asyncio
+    from app.routes import research as rr
+    rid, estado = "cd" * 6, {"status": "running"}
+    monkeypatch.setattr(rr, "_view", lambda _rid: dict(estado))
+    monkeypatch.setitem(rr._RUNS, rid, object())
+
+    def acaba():
+        estado["status"] = "done"
+        rr._RUNS.pop(rid, None)
+        rr._notify(rid)
+
+    async def leer(antes):
+        estado["status"] = "running"
+        rr._RUNS[rid] = object()
+        it = (await rr.events(rid)).body_iterator
+        if antes:                                                                # entre abrir la conexión y el primer envío
+            acaba()
+        out = [await anext(it)]
+        if not antes:                                                            # con el primer envío a medias
+            acaba()
+        return out + [x async for x in it]
+    for antes in (True, False):
+        out = asyncio.run(asyncio.wait_for(leer(antes), 5))
+        assert json.loads(out[-1][6:])["status"] == "done", antes
