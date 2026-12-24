@@ -183,10 +183,10 @@ You need [Ollama](https://ollama.com/download) and a model. `ollama pull qwen3.5
 </details>
 
 <details>
-<summary><b>Windows</b></summary>
+<summary><b>Windows (beta)</b></summary>
 
 1. Download the `.exe` from the [latest release](https://github.com/PauAlonsoRacero/andromeda-lite/releases) and check it against `SHA256SUMS` with `Get-FileHash`.
-2. Run it. It sets up Ollama for you.
+2. Install Ollama if you don't have it, then run the file. The installer does not include Ollama.
 3. The installer isn't signed yet, so SmartScreen will warn you. Choose **More info**, then **Run anyway**.
 
 </details>
@@ -253,6 +253,7 @@ Found a vulnerability? Report it privately: [SECURITY.md](SECURITY.md).
 - 1.2 has been tested on Linux and Chromium. The macOS and Windows windows, and command isolation on those systems, have not been fully tested. The install steps are not yet verified on a clean machine.
 - Automated tests use a simulated model. Results depend on the model you install.
 - Web research, local voices and files opened in the real Office apps need more testing.
+- The Windows installer is a beta: part of the automated tests still fail there. Windows offers only partial isolation, so the agent does not run commands on it unless you turn that on yourself.
 - The integrated terminal is not available on Windows. The VS Code extension is a preview, available as source only.
 - The Catalan interface is machine-translated.
 

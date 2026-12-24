@@ -257,11 +257,25 @@ jobs:
             dist/signing-macos.txt
 
   # ── Publicar Release con los binarios ───────────────────────────────────────
-  publish:
-    name: Publish Release
-    needs: [test, build-windows, build-macos]
+  # Si la release ya se creó a mano con sus archivos (gh release create), no se tocan ni sus archivos ni sus notas.
+  ya-publicada:
+    name: Ver si la release ya existe
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
+    outputs:
+      existe: ${{ steps.ver.outputs.existe }}
+    steps:
+      - id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "existe=si"; else echo "existe=no"; fi >> "$GITHUB_OUTPUT"
+
+  publish:
+    name: Publish Release
+    needs: [test, build-windows, build-macos, ya-publicada]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/') && needs.ya-publicada.outputs.existe == 'no'
     permissions:
       contents: write
     steps:

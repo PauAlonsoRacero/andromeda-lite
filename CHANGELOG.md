@@ -16,7 +16,7 @@
 
 **A new engine.** The backend is now organised in layers, every action goes through one permission gate, and long results stay on disk so the context stays small. Memory search is about ten times faster than in 1.1.
 
-The installers are not signed yet. What has not been tested is in the README, under *Known limits*.
+The installers are not signed yet, and the one for Windows is a beta. What has not been tested is in the README, under *Known limits*.
 
 ## [1.1.0] — 2026-09-26
 
