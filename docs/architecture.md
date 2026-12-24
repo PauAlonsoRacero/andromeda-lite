@@ -37,7 +37,8 @@ Backend packages in `backend/app` depend on each other in one direction only. `s
 2. The prompt is built with a stable beginning, so the model can reuse its cache, and a token budget for each part.
 3. The model answers or proposes a tool call.
 4. The permission layer allows it, denies it or asks you.
-5. The result returns to the model as untrusted data, with a size limit, and the loop continues.
+5. After a command, Andromeda checks whether it left files that other programs run on their own, such as git hooks. It switches them off and asks you.
+6. The result returns to the model as untrusted data, with a size limit, and the loop continues.
 
 Diagrams: [request](flows/1-peticion-respuesta.md), [permissions](flows/2-permisos.md), [context](flows/3-contexto.md) and [routing](flows/4-enrutado.md) (Spanish).
 

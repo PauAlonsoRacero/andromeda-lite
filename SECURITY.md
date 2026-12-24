@@ -31,7 +31,7 @@ The local API listens on `127.0.0.1`, rejects clients from other machines and ne
 ## Limits to know about
 
 - **Data is not encrypted on disk.** The optional login protects the API, not the SQLite files. Use your system's disk encryption.
-- **Code runs on your machine.** Command isolation depends on the system and is not a virtual machine. See the [threat model](docs/arquitectura/README.md) (Spanish).
+- **Code runs on your machine.** Command isolation depends on the system and is not a virtual machine. On Windows it is only partial, so the agent does not run commands there unless you turn that on. See the [threat model](docs/arquitectura/README.md) (Spanish).
 - **Generated content is untrusted.** HTML, SVG and converted documents are shown in a sandbox with an opaque origin and, by default, without scripts.
 - **Installers are not signed or notarised yet** ([details](docs/FIRMA.md), Spanish).
 

@@ -175,10 +175,10 @@ Necesitas [Ollama](https://ollama.com/download) y un modelo. `ollama pull qwen3.
 </details>
 
 <details>
-<summary><b>Windows</b></summary>
+<summary><b>Windows (beta)</b></summary>
 
 1. Descarga el `.exe` de la [última versión](https://github.com/PauAlonsoRacero/andromeda-lite/releases) y compáralo con `SHA256SUMS` usando `Get-FileHash`.
-2. Ejecútalo. Instala Ollama por ti.
+2. Instala Ollama si no lo tienes y ejecuta el archivo. El instalador no incluye Ollama.
 3. El instalador aún no está firmado, así que SmartScreen te avisará. Elige **Más información** y luego **Ejecutar de todas formas**.
 
 </details>
@@ -245,6 +245,7 @@ Andromeda elige uno de tus modelos instalados para cada mensaje: uno pequeño pa
 - La 1.2 se ha probado en Linux y Chromium. Faltan pruebas a fondo de las ventanas de macOS y Windows, y del aislamiento de comandos en esos sistemas. Los pasos de instalación aún no se han verificado en una máquina limpia.
 - Las pruebas automáticas usan un modelo simulado. Los resultados dependen del modelo que instales.
 - La investigación en la web, las voces locales y los archivos abiertos en las apps reales de Office necesitan más pruebas.
+- El instalador de Windows es una beta: parte de las pruebas automáticas aún falla ahí. Windows solo ofrece un aislamiento parcial, así que el agente no ejecuta comandos en él salvo que lo actives tú.
 - La terminal integrada no está disponible en Windows. La extensión de VS Code es una vista previa y solo está como código fuente.
 - La interfaz en catalán es una traducción automática.
 
