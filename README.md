@@ -246,7 +246,7 @@ Found a vulnerability? Report it privately: [SECURITY.md](SECURITY.md).
 - Automated tests use a simulated model. Results depend on the model you install.
 - Web research, local voices and files opened in the real Office apps need more testing.
 - The CI badge covers Linux and Windows, not macOS. The macOS checks run in [CI macOS](https://github.com/PauAlonsoRacero/andromeda-lite/actions/workflows/ci-macos.yml): GitHub often has no Mac free to run them, and on its slower Macs some tests still run out of time.
-- The Windows installer is a beta: part of the automated tests still fail there. Windows offers only partial isolation, so the agent does not run commands on it unless you turn that on yourself.
+- The Windows installer is a beta: the automated tests pass there, but it has had little use on real computers. Windows offers only partial isolation, so the agent does not run commands on it unless you turn that on yourself.
 - The integrated terminal is not available on Windows. The VS Code extension is a preview, available as source only.
 - The Catalan interface is machine-translated.
 
