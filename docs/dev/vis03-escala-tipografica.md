@@ -15,8 +15,8 @@ Generado por `scripts/design/type_scale.py` (no editar a mano).
 
 | Propiedad | Usos con token | Literales restantes | Literales que coinciden con la escala | Fuera de escala (valor: usos) |
 |---|---|---|---|---|
-| font-size | 982 | 292 | 0 | 13px: 95, 12px: 62, 14px: 44, 11px: 28, 17px: 10, 10px: 9, 16px: 8, 22px: 7, 20px: 7, 26px: 7, 9px: 3, 28px: 2 |
-| line-height | 37 | 91 | 0 | 1.5: 34, 1.55: 22, 1: 9, 1.4: 5, 1.3: 5, 1.15: 5, 1.65: 3, 1.35: 3, 1.2: 2, 20px: 1, 12px: 1, 1.7: 1 |
+| font-size | 983 | 292 | 0 | 13px: 95, 12px: 62, 14px: 44, 11px: 28, 17px: 10, 10px: 9, 16px: 8, 22px: 7, 20px: 7, 26px: 7, 9px: 3, 28px: 2 |
+| line-height | 38 | 91 | 0 | 1.5: 34, 1.55: 22, 1: 9, 1.4: 5, 1.3: 5, 1.15: 5, 1.65: 3, 1.35: 3, 1.2: 2, 20px: 1, 12px: 1, 1.7: 1 |
 | font-weight | 340 | 23 | 0 | 550: 16, 800: 3, 450: 3, 620: 1 |
 
 Los literales **fuera de escala** son reglas de 1.0/1.1: pasarlos al token más cercano cambiaría su aspecto, y VIS-03 lo prohíbe. Quedan registrados aquí. El código nuevo usa tokens y la regla de abajo impide añadir más.

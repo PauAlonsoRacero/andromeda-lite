@@ -241,6 +241,7 @@ def launch_env(base_env: dict, *, has_nvidia: bool) -> dict:
     (`ANDROMEDA_OLLAMA_KV_CACHE_TYPE=q8_0`): cuantizarla ahorra memoria con poca pérdida según la FAQ de Ollama, pero es una
     decisión del usuario y requiere Flash Attention."""
     env = dict(base_env)
+    env.setdefault("OLLAMA_KV_CACHE_DISK_SIZE", "0")      # sin rastro de las conversaciones MLX en disco (core/ollama_disk.py)
     if has_nvidia:
         env.setdefault("OLLAMA_FLASH_ATTENTION", "1")
     kv = (base_env.get("ANDROMEDA_OLLAMA_KV_CACHE_TYPE") or "").strip()

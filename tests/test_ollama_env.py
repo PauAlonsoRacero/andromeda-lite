@@ -3,7 +3,8 @@ from app.core.inference_tuning import launch_env, server_env_steps
 
 
 def test_flash_attention_solo_con_nvidia_y_no_pisa_al_usuario():
-    assert launch_env({}, has_nvidia=False) == {}
+    assert launch_env({}, has_nvidia=False) == {"OLLAMA_KV_CACHE_DISK_SIZE": "0"}
+    assert launch_env({"OLLAMA_KV_CACHE_DISK_SIZE": "20GiB"}, has_nvidia=False)["OLLAMA_KV_CACHE_DISK_SIZE"] == "20GiB"
     assert launch_env({}, has_nvidia=True)["OLLAMA_FLASH_ATTENTION"] == "1"
     assert launch_env({"OLLAMA_FLASH_ATTENTION": "0"}, has_nvidia=True)["OLLAMA_FLASH_ATTENTION"] == "0"
 
