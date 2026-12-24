@@ -1143,6 +1143,10 @@
   "frontend/src/components/Toaster.jsx": {
    "estado": "sin_revisar"
   },
+  "frontend/src/components/TooLongNotice.jsx": {
+   "estado": "cubierta",
+   "prueba": "tests/test_e2e_texto_largo.py::test_texto_mas_largo_que_la_ventana"
+  },
   "frontend/src/components/TopBar.jsx": {
    "estado": "sin_revisar"
   },

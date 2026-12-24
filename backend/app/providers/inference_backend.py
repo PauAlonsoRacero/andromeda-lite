@@ -120,6 +120,8 @@ class OllamaBackend:
 
     def build_chat_body(self, messages: list[dict], opts: dict) -> dict:
         from app.providers.load_profile import PROFILES
+        from app.providers.system_merge import merge_system
+        messages = merge_system(messages)
         options, ka = PROFILES.apply(self.model, self.options, self.keep_alive, dynamic=bool(self.think_level))          # 9.8.3: mismo perfil en cada petición
         from app.providers import gen_limits
 

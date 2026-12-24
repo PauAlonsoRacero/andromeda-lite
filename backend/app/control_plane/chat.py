@@ -321,22 +321,18 @@ async def process_request(
             f"Tier: T{runtime_policy.hardware_tier}"
         )
 
-        from app.context.turn_budget import window as context_window
+        from app.context.turn_budget import aviso_exceso, exceso, turn_windows
 
         base_url = getattr(settings, "ollama_base_url", "") or ""
         level = locals().get("_turn_level")
-        context_budgets = {
-            name: await context_window(base_url, name, level, hardware)
-            for name in dict.fromkeys(spec.model_name for spec in selected_specialists if spec.model_name)
-        }
-        if context_budgets:
-            smallest = min(context_budgets.values(), key=lambda item: item["num_ctx"])
-            parts.meta.update(num_ctx=smallest["num_ctx"], model=smallest["model"])
+        context_budgets = await turn_windows(base_url, selected_specialists, level, hardware, parts)
         await pb.add_history(
             parts, request.conversation_history, request.context_window,
             ollama_url=base_url, model=getattr(registry, "orchestrator_model", "") or "",
         )
         effective_prompt = parts.render()
+        if largo := exceso(context_budgets, effective_prompt, parts.message):
+            return _error_response(request_id, trace_id, aviso_exceso(largo), error_kind="too_long")
 
         # ── PASO 7: Ejecutar especialistas ────────────────────────────────────
         exec_config = {

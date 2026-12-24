@@ -1745,6 +1745,9 @@ export default {
     'err.model_title': 'No hay ningún modelo disponible',
     'err.model_body': 'Descarga al menos un modelo desde la sección Modelos (p. ej. llama3.2:3b) y vuelve a intentarlo.',
     'err.model_cta': 'Ir a Modelos',
+    'err.long_title': "El texto es demasiado largo para este modelo",
+    'err.long_body': "Ocupa unos {n} tokens y caben unos {max}. Pártelo en {parts} mensajes de hasta {chars} caracteres, o elige un modelo con más contexto.",
+    'err.long_cta': "Editar y partir el texto",
     'err.retry': 'Reintentar',
 
     'chat.sys_down': 'Sistema no disponible. Verifica que Ollama esté corriendo.',

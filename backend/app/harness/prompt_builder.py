@@ -76,6 +76,12 @@ class PromptParts:
         except Exception:                                   # noqa: BLE001
             return "classic"
 
+    def _usados(self, modelo: str) -> dict[str, int]:
+        from app.core.budget import estimate
+        return {"sistema": estimate(self.notice + self.style, modelo), "skill": estimate(self.skill, modelo),
+                "memoria": estimate(self.memory, modelo), "rag": estimate(self.documents, modelo),
+                "web": estimate(self.web, modelo), "historial": estimate(self.history, modelo)}
+
     def _fit_memory(self, cb) -> None:
         """PERF-2/MEM: si la memoria no cabe en su tope, se rehace la lista de recuerdos con ese presupuesto (entran primero
         los más PERTINENTES y se muestran por fecha). Antes el recorte genérico por párrafos tiraba el bloque de recuerdos
@@ -86,9 +92,7 @@ class PromptParts:
             return
         from app.core.budget import estimate
         modelo = self.meta.get("model", "")
-        usados = {"sistema": estimate(self.notice + self.style, modelo), "skill": estimate(self.skill, modelo),
-                  "memoria": estimate(self.memory, modelo), "rag": estimate(self.documents, modelo),
-                  "web": estimate(self.web, modelo), "historial": estimate(self.history, modelo)}
+        usados = self._usados(modelo)
         exceso = usados["memoria"] - cb.caps(usados)["memoria"]
         bloque, rehacer = reb
         if exceso <= 0 or not bloque or bloque not in self.memory:
@@ -434,8 +438,9 @@ def add_folder_access_hint(parts: PromptParts, prompt: str) -> None:
 
 async def add_history(parts: PromptParts, history: list[dict], context_window: int,
                       ollama_url: str = "", model: str = "") -> None:
-    """Añade la conversación previa, compactándola si no cabe.
+    """Añade la conversación previa: los turnos recientes enteros, con su código, y un resumen de lo que no quepa.
 
+    El resumen es local (sin otra llamada al modelo): se rehace en cada mensaje y no puede hacer esperar.
     La compactación solo existía en el camino no-streaming, así que en el modo
     normal las conversaciones largas se truncaban sin más y se perdía lo
     hablado al principio.
@@ -451,26 +456,8 @@ async def add_history(parts: PromptParts, history: list[dict], context_window: i
         history = history[:-1]
         if not history:
             return
-    try:
-        from app.context.compaction import compact_history
-        budget_chars = int(parts.meta.get("num_ctx") or 0) * 2
-        presupuesto = max(400, context_window * 220)
-        if budget_chars:
-            presupuesto = min(presupuesto, budget_chars)
-        history, info = await compact_history(history, presupuesto,
-                                              ollama_url=ollama_url, model=model)
-        if info.get("compacted"):
-            parts.meta["context_compacted"] = True
-    except Exception as exc:                              # noqa: BLE001
-        logger.debug(f"Compactación no disponible: {exc}")
-        history = history[-context_window:]
-
-    lineas = "\n".join(
-        f"{'Usuario' if m.get('role') == 'user' else 'Asistente'}: "
-        f"{_resumir_turno(m.get('content') or '')[:600]}"
-        for m in history[-context_window:]
-    )
-    parts.history = f"HISTORIAL:\n{lineas}"
+    from app.harness.chat_history import fit_history
+    fit_history(parts, history, context_window, _resumir_turno)
 
 
 # Palabras que sugieren que el usuario habla de sus archivos. Sin este filtro

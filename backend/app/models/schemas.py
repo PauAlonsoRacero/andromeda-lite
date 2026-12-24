@@ -251,10 +251,10 @@ class ChatRequest(BaseModel):
         ),
     )
     context_window: int = Field(
-        default=8,
+        default=50,
         ge=1,
         le=50,
-        description="Número máximo de mensajes anteriores a incluir como contexto",
+        description="Tope de mensajes anteriores; cuántos entran enteros lo decide la ventana del modelo",
     )
     # ── Memoria semántica ───────────────────────────────────────────────────
     use_memory: bool = Field(
@@ -334,7 +334,7 @@ class ChatResponse(BaseModel):
         default=None, description="Mapa especialista→modelo realmente usado")
     error_kind: str | None = Field(
         default=None,
-        description="Tipo de error para que la UI lo muestre bien: 'ollama_offline', 'model_missing' o None",
+        description="Tipo de error para que la UI lo muestre bien: 'ollama_offline', 'model_missing', 'too_long' o None",
     )
 
 

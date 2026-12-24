@@ -20,6 +20,8 @@ from urllib.parse import urlparse
 
 import httpx
 
+from app.providers.system_merge import merge_system
+
 
 class BackendError(Exception):
     """Fallo del backend (conexión, HTTP, protocolo). `kind`: connect | http | protocol | timeout."""
@@ -159,7 +161,7 @@ class OllamaAdapter(_Base):
 
     def build_body(self, messages, model, *, tools=None, schema=None, logprobs_top=None, stream=False, max_tokens=None, num_ctx=None,
                    think=None, **_ignored) -> dict:
-        body: dict = {"model": model, "messages": messages, "stream": bool(stream), "keep_alive": "5m"}
+        body: dict = {"model": model, "messages": merge_system(messages), "stream": bool(stream), "keep_alive": "5m"}
         opts: dict = {"temperature": 0}
         if max_tokens:
             opts["num_predict"] = int(max_tokens)
@@ -299,7 +301,7 @@ class OpenAICompatAdapter(_Base):
 
     def build_body(self, messages, model, *, tools=None, schema=None, logprobs_top=None, stream=False, max_tokens=None, think=None,
                    **_ignored) -> dict:
-        body: dict = {"model": model, "messages": messages, "stream": bool(stream), "temperature": 0}
+        body: dict = {"model": model, "messages": merge_system(messages), "stream": bool(stream), "temperature": 0}
         if max_tokens:
             body["max_tokens"] = int(max_tokens)
         if tools:

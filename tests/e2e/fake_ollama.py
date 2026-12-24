@@ -11,6 +11,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -30,6 +31,23 @@ def _call(name, args):
 
 
 DELETED: set = set()
+
+
+_CAPA = re.compile(r"\s*\[Instrucciones de Andromeda\]\n(.*?)\n\[/Instrucciones de Andromeda\]\s*", re.S)
+
+
+def _separa(msgs):
+    """Las capas que la app mete junto al mensaje de usuario, otra vez como mensajes de sistema: los guiones miran lo que escribió la persona."""
+    out = []
+    for m in msgs:
+        t = m.get("content")
+        if m.get("role") == "user" and isinstance(t, str) and _CAPA.search(t):
+            out += [{"role": "system", "content": c} for c in _CAPA.findall(t)]
+            if resto := _CAPA.sub("", t):
+                out.append({**m, "content": resto})
+        else:
+            out.append(m)
+    return out
 
 
 class H(BaseHTTPRequestHandler):
@@ -104,7 +122,9 @@ class H(BaseHTTPRequestHandler):
         if self.path.startswith("/api/generate") and str(body.get("model", "")).startswith("x/img"):
             return self._send({"image": PNG, "done": True})
         if self.path.startswith("/api/chat"):
-            msgs = body.get("messages", [])
+            if len(sys_ := [m for m in body.get("messages", []) if m.get("role") == "system"]) > 1 or (sys_ and body["messages"][0] is not sys_[0]):
+                return self._send({"error": "System message must be at the beginning."}, 500)     # como la plantilla de Qwen 3.5
+            msgs = body["messages"] = _separa(body.get("messages", []))
             sistema = str(msgs[0].get("content", "")) if msgs and msgs[0].get("role") == "system" else ""
             if "tools" not in body and "two hosts" in sistema:                           # /api/overview (diálogo)
                 return self._send({"message": {"role": "assistant", "content": '[{"s":"A","t":"Hoy hablamos de plantas."},{"s":"B","t":"¿Y qué hacen con la luz?"},{"s":"A","t":"La convierten en energía."}]'}, "done": True})

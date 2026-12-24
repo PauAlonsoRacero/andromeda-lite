@@ -4,17 +4,20 @@ import { stepTarget } from './agentRun.js'
 
 export const HIST_MAX = 20, MSG_MAX = 8000, TOTAL_MAX = 40000, WORK_MAX = 40
 
+/** Chat: viajan enteros y el backend decide cuántos entran según la ventana del modelo. */
+export const CHAT_LIMITS = { max: 50, msg: 100000, total: 400000 }
+
 /** Mensajes anteriores [{role, content}], del más antiguo al más nuevo; si no caben todos se quitan los más viejos. */
-export function codeHistory(messages, prompt = '', compacted = null) {
+export function codeHistory(messages, prompt = '', compacted = null, { max = HIST_MAX, msg = MSG_MAX, total: tope = TOTAL_MAX } = {}) {
   const ok = (messages || []).filter(m => m && !m.streaming && !m.error && m.content && m.role)
   const cut = compacted ? ok.findIndex(m => m.id === compacted.lastId) : -1
-  if (cut >= 0) return [...compacted.messages, ...codeHistory(ok.slice(cut + 1), prompt)]          // /compact: el resumen sustituye a lo anterior
+  if (cut >= 0) return [...compacted.messages, ...codeHistory(ok.slice(cut + 1), prompt, null, { max, msg, total: tope })]          // /compact: el resumen sustituye a lo anterior
   if (ok.length && ok.at(-1).role === 'user' && ok.at(-1).content === prompt) ok.pop()
   const out = []
   let total = 0
-  for (const m of ok.slice(-HIST_MAX).reverse()) {
-    const content = String(m.content).slice(0, MSG_MAX)
-    if (total + content.length > TOTAL_MAX) break
+  for (const m of ok.slice(-max).reverse()) {
+    const content = String(m.content).slice(0, msg)
+    if (total + content.length > tope) break
     total += content.length
     out.unshift({ role: m.role, content })
   }

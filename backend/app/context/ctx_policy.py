@@ -63,16 +63,19 @@ def _forzado() -> int | None:
 
 def choose(model: str, level: str | None, memory_gb: float, *, model_max_ctx: int | None = None, fit_ctx: int | None = None,
            thinking: bool = False) -> dict:
-    """→ {num_ctx, base, objetivo, techo, motivo}. `base` = lo de siempre (por memoria). Sin efectos secundarios."""
+    """→ {num_ctx, base, objetivo, techo, limite, motivo}. `base` = lo de siempre (por memoria); `limite` = hasta dónde puede
+    crecer la ventana si un mensaje no cabe. Sin efectos secundarios."""
     forzado = _forzado()
     base = context_window(memory_gb)
     techos = [x for x in (model_max_ctx, fit_ctx) if isinstance(x, int) and not isinstance(x, bool) and x > 0]
     techo = min(techos) if techos else None
     if forzado:
-        return {"num_ctx": min([forzado, *techos]), "base": base, "objetivo": forzado, "techo": techo, "motivo": "ANDROMEDA_NUM_CTX"}
+        ctx = min([forzado, *techos])
+        return {"num_ctx": ctx, "base": base, "objetivo": forzado, "techo": techo, "limite": ctx, "motivo": "ANDROMEDA_NUM_CTX"}
     if not activo() or level not in LEVELS:
         ctx = min([base, *techos])
         return {"num_ctx": ctx, "base": base, "objetivo": base, "techo": techo,
+                "limite": max(ctx, min([TECHO_ABSOLUTO, *techos])) if fit_ctx and fit_ctx > 0 else ctx,
                 "motivo": "por memoria" if level in LEVELS else "sin nivel de potencia: por memoria"}
     if fit_ctx and fit_ctx > 0:
         limite = min([TECHO_ABSOLUTO, *techos])
@@ -87,4 +90,4 @@ def choose(model: str, level: str | None, memory_gb: float, *, model_max_ctx: in
     ctx = min(limite, objetivo)
     if ctx >= PASO:
         ctx = (ctx // PASO) * PASO
-    return {"num_ctx": ctx, "base": base, "objetivo": objetivo, "techo": techo, "motivo": motivo}
+    return {"num_ctx": ctx, "base": base, "objetivo": objetivo, "techo": techo, "limite": limite, "motivo": motivo}

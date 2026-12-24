@@ -1745,6 +1745,9 @@ export default {
     'err.model_title': '没有可用模型',
     'err.model_body': '请在「模型」中至少下载一个模型（例如 llama3.2:3b）后重试。',
     'err.model_cta': '前往模型',
+    'err.long_title': "文本对该模型来说太长",
+    'err.long_body': "约占 {n} 个 token，而最多约可容纳 {max} 个。请拆成 {parts} 条消息，每条不超过 {chars} 个字符，或选择上下文更大的模型。",
+    'err.long_cta': "编辑并拆分文本",
     'err.retry': '重试',
 
     'chat.sys_down': '系统不可用。请确认 Ollama 正在运行。',

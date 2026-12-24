@@ -1745,6 +1745,9 @@ export default {
     'err.model_title': 'Kein Modell verfügbar',
     'err.model_body': 'Lade mindestens ein Modell im Bereich Modelle herunter (z. B. llama3.2:3b) und versuche es erneut.',
     'err.model_cta': 'Zu Modellen',
+    'err.long_title': "Der Text ist zu lang für dieses Modell",
+    'err.long_body': "Er braucht etwa {n} Tokens, es passen etwa {max}. Teile ihn in {parts} Nachrichten mit bis zu {chars} Zeichen auf oder wähle ein Modell mit mehr Kontext.",
+    'err.long_cta': "Text bearbeiten und aufteilen",
     'err.retry': 'Erneut versuchen',
 
     'chat.sys_down': 'System nicht verfügbar. Stelle sicher, dass Ollama läuft.',

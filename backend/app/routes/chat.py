@@ -756,21 +756,20 @@ async def chat(request: Request):
             # Esto SOLO existía en el camino no-streaming: en streaming (el modo
             # normal) las conversaciones largas se truncaban sin resumir y se
             # perdía lo hablado al principio.
-            from app.context.turn_budget import window as context_window
+            from app.context.turn_budget import chunk_exceso, exceso, turn_windows
 
             base_url = getattr(settings, "ollama_base_url", "") or ""
-            context_budgets = {
-                name: await context_window(base_url, name, _chosen_level, hardware)
-                for name in dict.fromkeys(spec.model_name for spec in selected if spec.model_name)
-            }
-            if context_budgets:
-                smallest = min(context_budgets.values(), key=lambda item: item["num_ctx"])
-                _parts.meta.update(num_ctx=smallest["num_ctx"], model=smallest["model"])
+            context_budgets = await turn_windows(base_url, selected, _chosen_level, hardware, _parts)
             await pb.add_history(
                 _parts, chat_request.conversation_history, chat_request.context_window,
                 ollama_url=base_url, model=getattr(registry, "orchestrator_model", "") or "",
             )
             effective_prompt = _parts.render()
+            if _largo := exceso(context_budgets, effective_prompt, _parts.message):
+                yield f"data: {json.dumps(chunk_exceso(_largo, run_id))}\n\n"
+                outcome.state = "error"
+                yield "data: [DONE]\n\n"
+                return
 
             # Iniciar run MLOps
             request_id = run_id

@@ -140,7 +140,8 @@ async def _run(job: dict, request: Request, body: dict, headers: dict) -> None:
                     if chunk.get("is_final"):
                         final_visto = True
                         if meta.get("error"):
-                            _fail(job, {"message": chunk.get("content") or "error"},
+                            _fail(job, {"message": chunk.get("content") or "error",
+                                        **{k: meta[k] for k in ("error_kind", "too_long") if meta.get(k)}},
                                   code="internal", message=str(chunk.get("content") or "error")[:300])
                         job["meta"] = meta
                         if meta.get("token_cascade"):

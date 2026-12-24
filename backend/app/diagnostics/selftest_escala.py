@@ -134,7 +134,7 @@ async def _historial(x: Ctx) -> dict:
     except (OSError, TypeError):                                   # app empaquetada (PyInstaller): no hay .py que leer
         raise Skip("la app empaquetada no incluye el código fuente: este paso solo se evalúa ejecutando desde el código") from None
     fijo_mensajes = "[:600]" in fuente
-    por_mensajes = isinstance(campo.default, int)
+    por_mensajes = "fit_history" not in fuente
     notas = []
     if por_mensajes:
         notas.append(f"`context_window` es un número de mensajes (por defecto {campo.default}) y no depende de num_ctx")

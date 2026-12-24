@@ -53,7 +53,7 @@ import { refreshSession, toggleSidePanel } from '../stores/sidepanel.js'
 import { agentMode, setAgentMode, runAgent, orphanJob, cancelAgent, codeCfg, setCodeCfg, agentRun, clearFinishedAgent } from '../stores/agent.js'
 import { threadRows, revealThread } from '../stores/codeThreads.js'
 import { stateKey as threadStateKey } from '../services/threads.js'
-import { codeHistory, sessionWork, toCompact, compactOf, saveCompact } from '../services/codeSession.js'
+import { CHAT_LIMITS, codeHistory, sessionWork, toCompact, compactOf, saveCompact } from '../services/codeSession.js'
 import { codeCatalog, codeSlashOf, runCodeCommand } from '../services/codeCommands.js'
 import { openCodePane } from '../stores/codePane.js'
 import { folders } from '../stores/codeFolders.js'
@@ -644,10 +644,7 @@ export default function Chat(props) {
       const model = selectedAgent || (await loadModels(), ollamaModels()[0])   // recién abierta: espera la lista
       if (!selectedAgent) { if (!isRequestLive(reqId)) return; agentContext.power = selectedBoost || boostLevel(model) || undefined }
       if (!model) { failMessage(reqId, `${t('ag.no_model')}`); return }
-      const hist = props.codeView ? codeHistory(histSnap, prompt, privateChat ? null : compactOf(sendConv)) : histSnap
-        .filter(m => !m.streaming && !m.error && m.content && m.role)
-        .filter((m, i, arr) => !(i === arr.length - 1 && m.role === 'user' && m.content === prompt))
-        .slice(-8).map(m => ({ role: m.role, content: (m.content || '').slice(0, 2000) }))
+      const hist = props.codeView ? codeHistory(histSnap, prompt, privateChat ? null : compactOf(sendConv)) : codeHistory(histSnap, prompt)
       const planMode = props.codeView && code.permission === 'plan'
       setCancelFor(sendConv, () => cancelAgent(sendConv || 'agent'))
       runAgent({ messages: [...hist, { role: 'user', content: fullPrompt }], model, requestContext: agentContext,
@@ -685,13 +682,9 @@ export default function Chat(props) {
       // El mensaje actual ya se añadió al chat (addUserMessage) y va aparte
       // como `prompt`: si se incluye aquí, el modelo lo recibe dos veces.
       conversation_id: sendConv || undefined,
-      conversation_history: histSnap
-        // Sin mensajes de error: entraban como respuestas del asistente y el
-        // modelo acababa hablando de "un problema con la respuesta anterior".
-        .filter(m => !m.streaming && !m.error && m.content && m.role)
-        .filter((m, i, arr) => !(i === arr.length - 1 && m.role === 'user' && m.content === prompt))
-        .slice(-8)
-        .map(m => ({ role: m.role, content: (m.content || '').slice(0, 500) })),
+      // Sin mensajes de error: entraban como respuestas del asistente y el
+      // modelo acababa hablando de "un problema con la respuesta anterior".
+      conversation_history: codeHistory(histSnap, prompt, null, CHAT_LIMITS),
       onToken: (token, specId, stage, info) => appendToken(token, specId, stage, reqId, info),
       onThinking: (piece) => appendThinking(piece, reqId),
       onPlaceholder: (phrase, level, phase) => showPlaceholder(phrase, level, reqId, phase),
@@ -710,7 +703,7 @@ export default function Chat(props) {
       onError(err) {
         if (!isRequestLive(reqId)) return
         setActivity(sendConv, null)
-        failMessage(reqId, `${err?.message || t('js.conn_error')}`)
+        failMessage(reqId, `${err?.message || t('js.conn_error')}`, err?.error_kind ? { error_kind: err.error_kind, too_long: err.too_long } : null)
         setCancelFor(sendConv, null)
       },
     })

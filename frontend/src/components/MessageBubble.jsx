@@ -32,6 +32,7 @@ import { ttsAvailable } from '../services/voice.js'
 import { startOverview } from '../stores/overview.js'
 import { branchInfo } from '../services/branches.js'
 import { emit } from '../stores/events.js'
+import TooLongNotice from './TooLongNotice.jsx'
 import CodeSandbox from './CodeSandbox.jsx'
 import { renderMarkdown, setTableLabels } from '../services/markdown.js'
 import MdHtml from './MdHtml.jsx'
@@ -566,7 +567,8 @@ export default function MessageBubble(props) {
             <ChatSteps steps={meta().chat_steps} meta={meta()} showPhases />
           </Show>
           {/* Banner de error accionable (Ollama caído / sin modelo) */}
-          <Show when={meta()?.error_kind}>
+          <TooLongNotice meta={meta()} editable={props.message.id === lastMsgId() && canRedoLast()} />
+          <Show when={meta()?.error_kind && meta().error_kind !== 'too_long'}>
             {(() => {
               const kind = meta().error_kind
               const isOffline = kind === 'ollama_offline'

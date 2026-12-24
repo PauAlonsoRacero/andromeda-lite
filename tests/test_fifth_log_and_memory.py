@@ -133,7 +133,8 @@ def test_web_results_ask_for_links():
 
 
 def test_error_messages_are_not_sent_as_history():
-    assert "!m.error" in (SRC / "components/Chat.jsx").read_text(encoding="utf-8")
+    assert "conversation_history: codeHistory(histSnap" in (SRC / "components/Chat.jsx").read_text(encoding="utf-8")
+    assert "!m.error" in (SRC / "services/codeSession.js").read_text(encoding="utf-8")
 
 
 # ── "Sin especialistas activos" con 10 modelos instalados ─────────────────
