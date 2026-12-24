@@ -71,7 +71,7 @@ def test_modelo_mostrado_siempre_instalado_y_sin_embeddings():
     mp = rd("components/ModelsPanel.jsx")
     assert "embed" in mp and "setSelectedModel" in mp
     ch = rd("components/Chat.jsx")
-    assert "forceModel" in ch and re.search(r"embed|rerank", ch)
+    assert "forceModel" in ch and "fetchChatModels()" in ch and re.search(r"embed.*rerank", rd("services/chatModels.js"))
     assert "installed" in rd("components/ChatSettings.jsx")
 
 

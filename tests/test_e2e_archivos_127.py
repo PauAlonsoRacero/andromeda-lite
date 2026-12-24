@@ -32,7 +32,8 @@ def _permiso(p, valor="accept_edits"):
 def _permite_hasta_acabar(p):
     """Los documentos piden permiso también con «Aceptar ediciones»."""
     from playwright.sync_api import expect
-    fin = p.locator(".msg-ai").last.get_by_text(re.compile("Trabajó durante|Worked for"))
+    # Si tarda menos de 1 s, la cabecera dice «Terminado · n pasos» en vez de «Trabajó durante…» (AgentSteps.jsx).
+    fin = p.locator(".msg-ai").last.locator(".ag-head").filter(has_text=re.compile("Trabajó durante|Worked for|Terminado|Done")).first
     boton = p.locator(".apc-host button").filter(has_text=re.compile(r"^(Allow once|Permitir una vez|Permitir|Allow)"))
     for _ in range(60):
         if fin.count():

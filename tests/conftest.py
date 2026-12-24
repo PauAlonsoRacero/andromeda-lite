@@ -329,6 +329,35 @@ def _registro_como_estaba():
 
 
 @pytest.fixture(autouse=True)
+def _equipo_neutro():
+    """Batería y carga reales del equipo quedan en objetos únicos del proceso: sin esto, una app de prueba abierta antes en un portátil
+    sin enchufar pausaba el trabajo de fondo de las pruebas siguientes."""
+    from app.core.power_policy import POLICY
+    from app.hardware.sysmon import SAMPLER
+    POLICY.configure(None)
+    POLICY.set_power("unknown")
+    POLICY._suspended, POLICY._resumed_at, POLICY._suspended_at = False, None, None
+    SAMPLER.ring.clear()
+    yield
+
+
+@pytest.fixture(autouse=True)
+def _red_como_estaba():
+    """La política de red es única en el proceso: una prueba que deja puesto «Sin red» hacía fallar a otras según el orden."""
+    from app.security.netpolicy import policy
+    claves = ("_forced_offline", "_allow", "_block_private", "_block_metadata")
+    antes, estaba = {k: getattr(policy, k) for k in claves if hasattr(policy, k)}, policy.offline()
+    yield
+    for k in claves:
+        if k in antes:
+            setattr(policy, k, antes[k])
+        elif hasattr(policy, k):
+            delattr(policy, k)
+    if policy.offline() and not estaba:                    # lo apagó en los ajustes de una app de prueba que ya no existe
+        policy.configure(None)
+
+
+@pytest.fixture(autouse=True)
 def _buscadores_sin_pausa():
     """Un test que simule «HTTP 202» no debe dejar a un buscador en pausa para los siguientes."""
     try:

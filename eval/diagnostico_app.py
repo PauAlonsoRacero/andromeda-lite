@@ -173,7 +173,7 @@ def diagnosticar(*, url: str | None = None, token: str | None = None, reps: int 
     else:
         rss0 = _rss_mb()
         if cliente is None:
-            tmp = tempfile.TemporaryDirectory(prefix="andromeda-diag-")
+            tmp = tempfile.TemporaryDirectory(prefix="andromeda-diag-", ignore_cleanup_errors=True)   # hilos de la app pueden seguir escribiendo
             cliente = _cliente_en_proceso(Path(tmp.name))
         app, c, tiempos = cliente
         inf["arranque_en_proceso"] = {**tiempos, "rss_antes_mb": rss0, "rss_despues_mb": _rss_mb()}

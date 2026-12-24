@@ -11,7 +11,7 @@ def test_studio19(tmp_path):
     from harness import stack
     from playwright.sync_api import sync_playwright,expect
     with stack(tmp_path,fake_ollama=True) as (port,ws), sync_playwright() as pw:
-        browser=pw.chromium.launch()
+        browser=pw.chromium.launch(args=["--disable-3d-apis"])
         p=browser.new_page(viewport=dict(width=1350,height=860),locale='es-ES')
         p.set_default_timeout(5000)
         errors=[]

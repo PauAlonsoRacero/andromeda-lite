@@ -59,10 +59,20 @@ jobs:
           npm ci
           npm run build
 
+      # El aislamiento de comandos en Linux usa bubblewrap, y Ubuntu limita los espacios de nombres sin privilegios que necesita.
+      - name: Aislamiento de Linux (bubblewrap)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q bubblewrap
+          if [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0; fi
+          bwrap --ro-bind / / --unshare-all true
+
       - name: Backend deps (versiones fijadas) + tests
         run: |
           python -m pip install --upgrade pip
-          pip install --require-hashes -r backend/locks/${{ matrix.lock }}.txt
+          python -m pip install --require-hashes -r backend/locks/${{ matrix.lock }}.txt
           pytest tests/ -q
 
       - name: Frontend (tests)
@@ -104,7 +114,7 @@ jobs:
       - name: Backend deps + PyInstaller
         run: |
           python -m pip install --upgrade pip
-          pip install --require-hashes -r backend/locks/desktop-windows.txt
+          python -m pip install --require-hashes -r backend/locks/desktop-windows.txt
 
       - name: PyInstaller (.exe)
         run: pyinstaller build_desktop.spec --noconfirm --clean
@@ -187,7 +197,10 @@ jobs:
       - name: Backend deps + PyInstaller
         run: |
           python -m pip install --upgrade pip
-          pip install --require-hashes -r backend/locks/desktop-macos.txt
+          # onnxruntime va en un archivo aparte en macOS (ver backend/locks/overrides-macos.txt); el lock ya trae todo lo demás.
+          python -m pip install --no-deps --require-hashes -r backend/locks/desktop-macos.txt
+          python -m pip install --no-deps --require-hashes -r packaging/onnxruntime-macos.txt
+          python -m pip check
 
       - name: PyInstaller (.app)
         run: pyinstaller build_desktop.spec --noconfirm --clean
@@ -298,7 +311,7 @@ jobs:
       - name: SBOM (CycloneDX)
         shell: bash
         run: |
-          pip install --require-hashes -r backend/locks/sbom-linux.txt
+          python -m pip install --require-hashes -r backend/locks/sbom-linux.txt
           for p in windows macos; do
             cyclonedx-py requirements backend/locks/desktop-$p.txt --of JSON --output-reproducible -o release-files/andromeda-sbom-python-$p.cdx.json
           done
@@ -331,14 +344,14 @@ jobs:
             printf '\n> **SHA256SUMS no está firmado.** Los hashes comprueban la descarga, no quién la publicó.\n' >> release-notes.md
             exit 0
           fi
-          pip install --require-hashes -r backend/locks/dev-linux.txt
+          python -m pip install --require-hashes -r backend/locks/dev-linux.txt
           python scripts/sign_release.py sign release-files/SHA256SUMS
 
       # REL-04: verificación automática de lo que se publica (hashes, estado, SBOM y, si hay firma, que verifica con la clave de la app).
       - name: Verificar los artefactos antes de publicar
         shell: bash
         run: |
-          pip install --require-hashes -r backend/locks/dev-linux.txt
+          python -m pip install --require-hashes -r backend/locks/dev-linux.txt
           python scripts/release_artifacts.py verify release-files
 
       # REL-02: la puerta de lanzamiento. Sin exenciones silenciosas: solo docs/releases/waivers.json para esta versión y con motivo.
@@ -353,7 +366,7 @@ jobs:
         shell: bash
         run: |
           # bandit viene de backend/locks/dev-linux.txt (instalado con --require-hashes en el paso anterior)
-          pip install --require-hashes -r backend/locks/dev-linux.txt
+          python -m pip install --require-hashes -r backend/locks/dev-linux.txt
           mkdir -p evidence && cp artifacts/evidence-*/tests-*.json evidence/
           python scripts/release_gate.py --tag "${GITHUB_REF_NAME}" --sha "${GITHUB_SHA}" --evidence-dir evidence \
             --release-dir release-files --report release-gate-report.json --notes-out gate-notes.md
