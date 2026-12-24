@@ -15,13 +15,7 @@
   "forgelab",
   "superficies"
  ],
- "pending": [
-  {
-   "from": "app.skills.drafts",
-   "to": "app.control_plane.tool_registry",
-   "reason": "skills/drafts.py valida nombres contra el catálogo completo; se inyectará el catálogo cuando se una el arreglo de la CI, que toca ese archivo"
-  }
- ],
+ "pending": [],
  "engines": {
   "cimientos": [
    "cli_session",
