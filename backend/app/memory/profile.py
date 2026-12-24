@@ -175,6 +175,12 @@ class MemoryProfile:
                 raise
             logger.warning(f"No se pudo guardar el perfil de memoria: {exc}")
 
+    @staticmethod
+    def _soltar_copias() -> None:
+        """Las conversaciones abiertas releen la memoria en su siguiente turno."""
+        from app.memory.frozen import frozen_memory
+        frozen_memory().clear()
+
     # ── Operaciones ────────────────────────────────────────────────────────────
     def upsert_fact(self, topic: str, sentence: str, origin: str | None = None) -> None:
         """Inserta o REEMPLAZA el hecho de un topic. Garantiza no acumular
@@ -228,6 +234,8 @@ class MemoryProfile:
                     data["facts"][k] = v
                     data.setdefault("meta", {})[k] = ahora
             self._write(data, strict=True)
+        if quitar:
+            self._soltar_copias()
 
     def delete_fact(self, topic: str) -> bool:
         with _lock:
@@ -236,6 +244,7 @@ class MemoryProfile:
                 del data["facts"][topic]
                 data.get("meta", {}).pop(topic, None)
                 self._write(data)
+                self._soltar_copias()
                 return True
         return False
 
@@ -243,9 +252,12 @@ class MemoryProfile:
         """El usuario edita el bloque entero a mano. Su texto manda."""
         with _lock:
             data = self._read()
+            antes = data.get("manual") or ""
             data["manual"] = (text or "").strip()
             data["manual_ts"] = time.time()
             self._write(data)
+        if antes and antes not in data["manual"]:
+            self._soltar_copias()
 
     # ── núcleo fijado (memoria por capas, opt-in) ────────────────────────────────
     MAX_CORE = 8
@@ -283,6 +295,7 @@ class MemoryProfile:
     def clear(self) -> None:
         with _lock:
             self._write({"facts": {}, "manual": "", "updated_at": None})
+        self._soltar_copias()
 
     def clear_facts(self) -> int:
         """Borra lo aprendido de las conversaciones. Devuelve cuántos datos.
@@ -296,6 +309,7 @@ class MemoryProfile:
             data["facts"] = {}
             data["meta"] = {}
             self._write(data)
+        self._soltar_copias()
         return n
 
     def forget_matching(self, texto: str) -> list[str]:
@@ -329,6 +343,8 @@ class MemoryProfile:
                         data["facts"].pop(k)
             if eliminadas:
                 self._write(data)
+        if eliminadas:
+            self._soltar_copias()
         return eliminadas
 
     # ── Lectura / render ────────────────────────────────────────────────────────

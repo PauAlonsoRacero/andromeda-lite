@@ -276,6 +276,13 @@ def test_menu_uses_a_reactive_signal():
     assert "checkDiagnostics" in app
 
 
+def test_el_menu_publicado_no_lleva_el_panel():
+    from pathlib import Path
+    sidebar = (Path(__file__).resolve().parent.parent / "frontend/src/components/Sidebar.jsx").read_text(encoding="utf-8")
+    assert "import.meta.env.DEV && diagAvailable() ? [NAV_DIAG] : []" in sidebar
+    assert sidebar.count("NAV_DIAG") == 2
+
+
 def test_registro_se_puede_apagar(tmp_path, monkeypatch):
     """El registro puede apagarse sin tocar código."""
     from app.observability import diagnostics as diag

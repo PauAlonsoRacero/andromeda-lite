@@ -130,7 +130,7 @@ export default function Sidebar(props) {
   const ARTIFACTS_ITEM = () => (artifactsEnabled() ? [{ id: 'artifacts', labelKey: 'nav.artifacts', icon: IconArtifacts, action: () => go('artifacts') }] : [])
   const CUSTOMIZE_ITEM = { id: 'customize', labelKey: 'nav.customize', icon: IconCustomize, action: () => go('customize') }
   const NAV_ANALYTICS = { id: 'analytics', labelKey: 'nav.analytics', icon: IconAnalytics, action: () => go('analytics') }
-  // La consulta local funciona también sin la consola avanzada.
+  // Herramienta de desarrollo: fuera del menú en la app publicada (en Configuración → General sigue el diagnóstico local).
   const NAV_DIAG = { id: 'diagnostics', labelKey: 'nav.diagnostics', icon: IconAnalytics, action: () => go('diagnostics') }
   const NAV_SETTINGS  = { id: 'settings',  labelKey: 'nav.settings',  icon: IconSettings, action: () => props.openSettings?.() }
   const NAV_ADVANCED = [
@@ -140,7 +140,7 @@ export default function Sidebar(props) {
   // Lab IA y Estadísticas/MLOps son Pro y requieren modo avanzado.
   const EXTRA = () => [
     ...(analyticsAvailable() ? [NAV_ANALYTICS] : []),
-    diagAvailable() ? NAV_DIAG : { ...NAV_DIAG, labelKey: 'dg.basic' },
+    ...(import.meta.env.DEV && diagAvailable() ? [NAV_DIAG] : []),
     ...((isPro() && advancedMode()) ? NAV_ADVANCED : []),
     NAV_SETTINGS,
   ]
