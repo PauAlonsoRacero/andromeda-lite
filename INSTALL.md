@@ -1,8 +1,8 @@
 # Andromeda Lite — Installation
 
 > **Just want to use it?** Grab the installer for your OS from the
-> [Releases page](../../releases) — it sets up everything (Ollama included on
-> Windows). This document is for running from source or Docker.
+> [Releases page](../../releases) and install [Ollama](https://ollama.com/download),
+> which is not included. The Windows installer is a beta. This document is for running from source or Docker.
 
 Two ways to run Andromeda Lite: **Docker** (recommended, everything in containers) or **from source** (for development). In both cases, Ollama runs on your host machine.
 

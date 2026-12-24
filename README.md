@@ -13,21 +13,13 @@ Chat, a coding agent and seven environments for real files, on local models. Ope
 ![Python](https://img.shields.io/badge/python-3.13%2B-3776AB)
 ![Platforms](https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
 
-[Install](#install) · [What's new in 1.2](#whats-new-in-12) · [Numbers](#12-in-numbers) · [User guide](docs/guia/en/README.md) · [Changelog](CHANGELOG.md)
+[Install](#install) · [What's new in 1.2](#whats-new-in-12) · [Numbers](#12-in-numbers) · [User guide](docs/guia/en/README.md) · [Docs](docs/README.md) · [Changelog](CHANGELOG.md)
 
 [English](README.md) · [Español](README.es.md)
 
 </div>
 
-<!-- VIDEO SLOT.
-     On github.com: edit this file, drag the .mp4 into the editor (100 MB at most, 10 MB on a free plan) and GitHub inserts
-     a link to the uploaded video. Put that link alone on its own line, in place of the <p> below.
-     On YouTube: replace the <p> with
-     [![Watch Andromeda 1.2](docs/media/video-cover.png)](https://youtu.be/VIDEO_ID)
-     and change "Video coming soon" in docs/media/generar_graficos_readme.py. -->
-<p align="center">
-  <img src="docs/media/video-cover.png" alt="Introducing Andromeda 1.2. Video coming soon." width="880">
-</p>
+https://github.com/user-attachments/assets/803cca6e-5188-4b74-bee8-f908bc7378f9
 
 > **Status: <!-- version:series -->1.2.x<!-- /version --> beta.** Installers are not signed yet, and most testing so far is on Linux. The [known limits](#known-limits) say what has not been tried.
 
@@ -270,7 +262,7 @@ andromeda test fast                                           # only the tests y
 andromeda test full                                           # everything, browser included
 ```
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. For bugs and questions, open an [issue](https://github.com/PauAlonsoRacero/andromeda-lite/issues).
+The [documentation index](docs/README.md) lists every guide, and [docs/architecture.md](docs/architecture.md) is the short tour of the code. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and follow the [code of conduct](CODE_OF_CONDUCT.md). For bugs and questions, open an [issue](https://github.com/PauAlonsoRacero/andromeda-lite/issues).
 
 ## License
 

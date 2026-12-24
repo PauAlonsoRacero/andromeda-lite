@@ -1,13 +1,18 @@
 ---
-name: Hallazgo
-about: Ficha obligatoria de una conclusión (maestro §10.3)
+name: Technical finding
+about: For contributors. A conclusion about the code, with its evidence
+title: "[Finding] "
+labels: documentation
 ---
-- ID:
-- Tipo: observación / hipótesis / hallazgo / decisión
-- Enunciado:
-- Evidencia (ruta:línea, versión):
-- Condiciones y reproducción:
-- Resultado esperado / observado:
-- Severidad (justificada):
-- Mitigación · prompt asociado · test:
-- Estado:
+
+**Finding**
+One sentence. Say whether it is an observation, a hypothesis or a decision.
+
+**Evidence**
+File and line, version, and how to reproduce it.
+
+**Expected and observed result**
+
+**Severity, and why**
+
+**Proposed fix and regression test**
