@@ -12,6 +12,7 @@ import base64
 import json
 import os
 import re
+import socketserver
 import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -219,5 +220,13 @@ class H(BaseHTTPRequestHandler):
         return self._send({})
 
 
+class Servidor(ThreadingHTTPServer):
+    """HTTPServer busca el nombre de la máquina antes de escuchar, y en algunos equipos eso tarda mucho. Aquí no hace falta."""
+
+    def server_bind(self):
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = "127.0.0.1", self.server_address[1]
+
+
 if __name__ == "__main__":
-    ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1]) if len(sys.argv) > 1 else 11999), H).serve_forever()
+    Servidor(("127.0.0.1", int(sys.argv[1]) if len(sys.argv) > 1 else 11999), H).serve_forever()

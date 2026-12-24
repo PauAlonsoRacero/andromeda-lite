@@ -79,7 +79,9 @@ def test_espera_al_puerto_declarado(tmp_path, monkeypatch):
     port = s.getsockname()[1]
     s.close()
     reg, ctx = _reg(), _ctx(tmp_path)
-    cmd = f"{PY} -m http.server {port} --bind 127.0.0.1"
+    # un servidor mínimo: `http.server` busca antes el nombre de la máquina, y en algunos equipos tarda más que la espera
+    (tmp_path / "servidor.py").write_text(f"import socket, time\ns = socket.create_server(('127.0.0.1', {port}))\ntime.sleep(60)\n")
+    cmd = f"{PY} servidor.py"
     out = str(_call(reg, "run_command", {"command": cmd, "background": True, "port": port}, ctx))
     assert f"escuchando en http://127.0.0.1:{port}" in out
 

@@ -82,8 +82,8 @@ def test_la_ruta_del_agente_cambia_de_modelo_y_avisa(monkeypatch, tmp_path):
     async def caps(base, model):
         return SimpleNamespace(tool_mode="structured", tools=False)
     monkeypatch.setattr(ag, "model_capabilities", caps)
-    from app.routes import models as rm
-    monkeypatch.setattr(rm, "_memoria_para_modelos", lambda hw=None: (32.0, "ram"))
+    from app.providers import hardware_limits as hl
+    monkeypatch.setattr(hl, "memory_for_models", lambda hw=None: (32.0, "ram"))          # que no dependa de la memoria del equipo
     from app.core import model_class as mc
     monkeypatch.setattr(mc, "classify", lambda m, c=None, **kw: {"class": "solo_chat", "model": m} if m == "legacy:8b"
                         else {"class": "adaptado", "model": m, "tools_status": "native_verified", "declared_tools": True})
