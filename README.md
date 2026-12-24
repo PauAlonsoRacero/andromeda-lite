@@ -13,7 +13,7 @@ Chat, a coding agent and seven environments for real files, on local models. Ope
 ![Python](https://img.shields.io/badge/python-3.13%2B-3776AB)
 ![Platforms](https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
 
-[Install](#install) · [What's new in 1.2](#whats-new-in-12) · [Numbers](#12-in-numbers) · [User guide](docs/guia/en/README.md) · [Changelog](CHANGELOG.md)
+[Install](#install) · [What's new in 1.2](#whats-new-in-12) · [Numbers](#12-in-numbers) · [User guide](docs/guia/en/README.md) · [Docs](docs/README.md) · [Changelog](CHANGELOG.md)
 
 [English](README.md) · [Español](README.es.md)
 
@@ -268,7 +268,7 @@ andromeda test fast                                           # only the tests y
 andromeda test full                                           # everything, browser included
 ```
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. For bugs and questions, open an [issue](https://github.com/PauAlonsoRacero/andromeda-lite/issues).
+The [documentation index](docs/README.md) lists every guide, and [docs/architecture.md](docs/architecture.md) is the short tour of the code. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and follow the [code of conduct](CODE_OF_CONDUCT.md). For bugs and questions, open an [issue](https://github.com/PauAlonsoRacero/andromeda-lite/issues).
 
 ## License
 

@@ -268,7 +268,7 @@ andromeda test fast                                           # solo las pruebas
 andromeda test full                                           # todo, navegador incluido
 ```
 
-Lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir una pull request. Para errores y preguntas, abre una [incidencia](https://github.com/PauAlonsoRacero/andromeda-lite/issues).
+El [índice de la documentación](docs/README.md) reúne todas las guías, y [docs/architecture.md](docs/architecture.md) es el recorrido corto por el código (en inglés). Lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir una pull request y sigue el [código de conducta](CODE_OF_CONDUCT.md). Para errores y preguntas, abre una [incidencia](https://github.com/PauAlonsoRacero/andromeda-lite/issues).
 
 ## Licencia
 
