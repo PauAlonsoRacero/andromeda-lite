@@ -108,7 +108,12 @@ with sync_playwright() as p:
 
     # ── Páginas ──
     for tab, espera in (("Biblioteca", ".art-create-ic"), ("Analíticas", ".an-card"), ("Diagnóstico", ".st-card"), ("Mods", ".cust-card"), ("Proyectos", ".pj-card")):
-        ir(tab)
+        if tab == "Diagnóstico":                      # no está en el menú lateral: se abre desde Ajustes → General
+            pg.keyboard.press("ControlOrMeta+,")
+            pg.locator(".cfg-nav [data-section=general]").click()
+            pg.locator("[data-open-diagnostics]").click()
+        else:
+            ir(tab)
         pg.locator(espera).first.wait_for()
         anota(tab)
     assert len(cajas) == 1, "hay más de un estilo de caja:\n" + "\n".join(f"{k}  ← {sorted(v)}" for k, v in cajas.items())
