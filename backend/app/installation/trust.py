@@ -11,6 +11,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from app.platform_support.fastyaml import safe_load
+
 _OWN = ("local", "andromeda")
 
 
@@ -33,8 +35,7 @@ def _json(p: Path) -> dict:
 
 def _plugin_origin(p: Path) -> str:
     try:
-        import yaml
-        d = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        d = safe_load(p.read_text(encoding="utf-8")) or {}
         return str(d.get("origin") or "")
     except Exception:                                              # noqa: BLE001
         return ""

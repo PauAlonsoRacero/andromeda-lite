@@ -5,6 +5,7 @@ en 12/16 GB; el 70 % de la memoria unificada de Apple Silicon es una suposición
 """
 from __future__ import annotations
 
+from app.platform_support.fastyaml import safe_load
 from app.platform_support.paths import bundle_config
 import platform
 from dataclasses import dataclass, field
@@ -16,9 +17,8 @@ MARGIN_FIXED_GB = 0.5
 
 
 def load_table(path: Path | str | None = None) -> dict:
-    import yaml
     p = Path(path) if path else bundle_config() / "models_default.yaml"
-    return yaml.safe_load(p.read_text(encoding="utf-8"))
+    return safe_load(p.read_text(encoding="utf-8"))
 
 
 @dataclass

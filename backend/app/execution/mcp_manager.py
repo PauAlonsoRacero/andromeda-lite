@@ -13,6 +13,7 @@ Servidores incluidos por defecto:
   database    — consultas a SQLite/PostgreSQL
 """
 
+from app.platform_support.fastyaml import safe_load
 from app.platform_support import paths as _paths
 import asyncio
 import time
@@ -20,7 +21,6 @@ import logging
 import os
 from pathlib import Path
 
-import yaml
 
 from app.mcp.protocol import MCPStdioClient, MCPTool, MCPResult, sort_tools
 
@@ -654,8 +654,7 @@ class MCPManager:
 
     async def shutdown(self):
         """Desconecta todos los servidores."""
-        tasks = [c.disconnect() for c in self._clients.values()]
-        await asyncio.gather(*tasks, return_exceptions=True)
+        await asyncio.gather(*(c.disconnect() for c in self._clients.values()), return_exceptions=True)
 
     def _load_config(self) -> dict:
         path = Path(self._config_path)
@@ -663,9 +662,9 @@ class MCPManager:
             logger.warning("config/mcp_servers.yaml no encontrado — MCP deshabilitado")
             return {"servers": {}}
         try:
-            with path.open("r", encoding="utf-8") as f:
-                from app.mcp import state as _state
-                return _state.apply(yaml.safe_load(f) or {"servers": {}})
+            with path.open(encoding="utf-8") as f:
+                from app.mcp.state import apply
+                return apply(safe_load(f) or {"servers": {}})
         except Exception as exc:
             logger.error(f"Error leyendo mcp_servers.yaml: {exc}")
             return {"servers": {}}

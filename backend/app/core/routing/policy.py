@@ -7,6 +7,7 @@ from pathlib import Path
 
 import yaml
 
+from app.platform_support.fastyaml import safe_load
 from app.platform_support.paths import bundle_config
 
 RAIZ = bundle_config().parent
@@ -22,7 +23,7 @@ def _yaml_cached(p: Path):
     firma = (st.st_mtime_ns, st.st_size)
     hit = _YAML_CACHE.get(str(p))
     if hit is None or hit[0] != firma:
-        hit = (firma, yaml.safe_load(Path(p).read_text(encoding="utf-8")) or {})
+        hit = (firma, safe_load(Path(p).read_text(encoding="utf-8")) or {})
         _YAML_CACHE[str(p)] = hit
     return copy.deepcopy(hit[1])
 

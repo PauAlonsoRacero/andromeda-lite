@@ -20,8 +20,8 @@ La política 'max2' es especialmente útil cuando:
 import logging
 from pathlib import Path
 
-import yaml
 
+from app.platform_support.fastyaml import safe_load
 from app.hardware.detector import HardwareDetector
 from app.models.schemas import (
     ChatRequest,
@@ -103,7 +103,7 @@ class PolicyEngine:
             return _FALLBACK_POLICIES
         try:
             with path.open("r", encoding="utf-8") as f:
-                data = yaml.safe_load(f)
+                data = safe_load(f)
             policies = {}
             try:
                 from app.providers import unified_memory

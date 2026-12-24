@@ -11,6 +11,7 @@ La segunda señal con embeddings (`nomic-embed-text`) del prompt NO está implem
 """
 from __future__ import annotations
 
+from app.platform_support.fastyaml import safe_load
 from app.platform_support.paths import bundle_config
 import re
 from functools import lru_cache
@@ -42,8 +43,7 @@ ROUTING_PATH = bundle_config() / "tool_routing.yaml"
 def _load(path: str) -> dict:
     cfg = dict(_DEFAULTS)
     try:
-        import yaml
-        data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+        data = safe_load(Path(path).read_text(encoding="utf-8")) or {}
         if isinstance(data, dict):
             for k, v in data.items():
                 if k in _DEFAULTS and isinstance(v, type(_DEFAULTS[k])):

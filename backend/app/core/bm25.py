@@ -16,7 +16,10 @@ B = 0.75
 
 def fold(text: str) -> str:
     """Minúsculas y sin acentos (NFKD sin marcas combinantes): «Canción» → «cancion»."""
-    t = unicodedata.normalize("NFKD", text or "")
+    text = text or ""
+    if text.isascii():                                   # sin acentos que quitar: el recorrido letra a letra no aporta nada
+        return text.lower()
+    t = unicodedata.normalize("NFKD", text)
     return "".join(c for c in t if not unicodedata.combining(c)).lower()
 
 

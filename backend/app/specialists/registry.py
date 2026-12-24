@@ -11,6 +11,7 @@ Prioridad de configuración:
   profiles.py (defaults) → specialists.yaml (usuario) → runtime API
 """
 
+from app.platform_support.fastyaml import safe_load
 from app.platform_support import paths as _paths
 import logging
 from pathlib import Path
@@ -101,7 +102,7 @@ class SpecialistRegistry:
 
         try:
             with path.open("r", encoding="utf-8") as f:
-                data = yaml.safe_load(f) or {}
+                data = safe_load(f) or {}
 
             for entry in data.get("specialists", []):
                 spec_id = entry.get("id")

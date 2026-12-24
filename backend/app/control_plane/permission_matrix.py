@@ -34,12 +34,13 @@ def calcular(reg=None) -> list[dict]:
     with tempfile.TemporaryDirectory() as d:
         raiz = Path(d)
         (raiz / "nota.txt").write_text("x", encoding="utf-8")
+        zona = Workspace(root=raiz, versions=False)              # la misma para todas: solo se decide, no se escribe nada
         for nombre in sorted(reg.names() if hasattr(reg, "names") else reg._tools):     # noqa: SLF001
             tool = reg.get(nombre)
             fila = {"tool": nombre, "category": tool.category, "risk": riesgo_declarado(tool),
                     "read_only": bool(tool.read_only), "external": bool(tool.external)}
             for modo in MODOS:
-                eng = PermissionEngine(reg, Workspace(root=raiz), mode=modo)
+                eng = PermissionEngine(reg, zona, mode=modo)
                 try:
                     fila[modo] = eng.decide(nombre, dict(ARGS_NEUTROS)).action
                 except Exception as exc:                   # noqa: BLE001 — el motor no debe lanzar: se documenta
