@@ -270,3 +270,11 @@ def test_rutas_http_proponer_aprobar_rechazar(cliente):
     assert cl.post("/api/skill-learning/proposals/nope/reject").json()["error_key"] == "err.learn_not_found"
     v = cl.get("/api/skill-learning").json()
     assert v["trials"][0]["skill_id"] == "informe-mensual" and v["trials"][0]["recommendation"] == "keep"
+
+
+def test_herramienta_con_biblioteca_opcional_sigue_siendo_conocida(monkeypatch):
+    """Sin python-pptx o duckdb la herramienta no se registra, pero la skill que la nombra no es errónea (falló en GitHub)."""
+    from app.agent import data_sql, presentations
+    monkeypatch.setattr(presentations, "available", lambda: False)
+    monkeypatch.setattr(data_sql, "available", lambda: False)
+    assert {"create_presentation", "query_data"} <= drafts.known_tool_names()

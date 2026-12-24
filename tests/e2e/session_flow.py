@@ -12,7 +12,7 @@ PROJ.mkdir(parents=True, exist_ok=True)
 KEY = "sk-ABCDEFGHIJKLMNOPQRSTUV123456"
 
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = p.chromium.launch(args=["--disable-3d-apis"])      # sin GPU, el fondo animado (WebGL por software) deja la interfaz a 2-8 fps: se prueba con el fondo fijo
     pg = b.new_context(viewport={"width": 1400, "height": 900}).new_page()
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))

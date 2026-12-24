@@ -81,8 +81,9 @@ def test_incremental_polling(tmp_path, monkeypatch):
         r1 = c.get("/api/diagnostics/events").json()
         diag.log("test", "segundo")
         r2 = c.get("/api/diagnostics/events", params={"since": r1["last_seq"]}).json()
-        assert len(r2["events"]) == 1
-        assert r2["events"][0]["event"] == "segundo"
+        # El muestreo de recursos puede anotar algo entre medias: se miran solo los eventos de la prueba.
+        assert [e["event"] for e in r2["events"] if e["category"] == "test"] == ["segundo"]
+        assert all(e["seq"] > r1["last_seq"] for e in r2["events"])
         c.put("/api/diagnostics", json={"enabled": False})
 
 

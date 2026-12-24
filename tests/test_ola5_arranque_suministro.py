@@ -36,7 +36,7 @@ def test_release_yml_minimo_privilegio_y_sin_instalaciones_sueltas():
     y = (RAIZ / ".github/workflows/release.yml").read_text(encoding="utf-8")
     assert re.search(r"^permissions:\n  contents: read\n", y, re.M), "falta permissions a nivel de workflow"
     assert "pip install bandit" not in y and 'pip install "cyclonedx-bom' not in y
-    pips = [ln.strip() for ln in y.splitlines() if ln.strip().startswith("pip install") and "--upgrade pip" not in ln]
+    pips = [ln.strip() for ln in y.splitlines() if ln.strip().removeprefix("python -m ").startswith("pip install") and "--upgrade pip" not in ln]
     assert pips and all("--require-hashes" in ln for ln in pips), pips
     assert "11d5960a326750d5838078e36cf38b85af677262" not in y, "un único SHA de checkout"
     pub = y[y.index("  publish:"):]
