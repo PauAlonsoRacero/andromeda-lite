@@ -377,7 +377,7 @@ def test_deriva_de_calidad_genera_alertas(tmp_path):
     assert ("slo", "satisfaction") in kinds and ("drift", "satisfaction") in kinds
 
 
-def test_informe_de_auditoria_integro_y_sin_partes_inventadas(tmp_path):
+def test_informe_de_auditoria_integro_y_sin_partes_inventadas(tmp_path, monkeypatch):
     from app.mlops import report
     from app.mlops.ab_testing import ABTesting
     from app.mlops.feedback import FeedbackStore
@@ -393,6 +393,7 @@ def test_informe_de_auditoria_integro_y_sin_partes_inventadas(tmp_path):
     assert "quality" in rep["missing"] and "evaluations" in rep["missing"]
     md = report.to_markdown(rep)
     assert rep["sha256"] in md and "| m |" in md
+    monkeypatch.setattr("app.mlops.registry._now", lambda: "2030-01-01T00:00:00Z")    # generado más tarde
     rep2 = report.build(st)
     assert rep2["sha256"] == rep["sha256"]                                           # determinista: se puede verificar
 
