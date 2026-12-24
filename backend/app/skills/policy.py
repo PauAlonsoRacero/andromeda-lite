@@ -24,7 +24,7 @@ from __future__ import annotations
 from app.security.skill_network import _host_match, NetworkDenied as NetworkDenied, check_url as check_url, host_allowed as host_allowed, use_scope as use_scope
 
 import re
-import shlex
+from app.platform_support import cmdline
 import subprocess
 
 INVOCATIONS = ("user", "model", "both")
@@ -230,7 +230,7 @@ MAX_DYN_OUT = 2000
 
 def _approved(cmd: str) -> tuple[str, ...] | None:
     try:
-        argv = tuple(shlex.split(cmd))
+        argv = tuple(cmdline.split(cmd))
     except ValueError:
         return None
     return argv if argv in CONTEXT_COMMANDS else None

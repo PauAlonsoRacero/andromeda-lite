@@ -150,11 +150,11 @@ def _toca_git_interno(rutas: list[str]) -> bool:
 
 
 def _cmd_key(command) -> str:
-    """SA2-07: identidad de un comando para «permitir en esta sesión»: sus argumentos reales. Plegar espacios del texto hacía que
+    """SA2-07: identidad de un comando para «permitir en esta sesión»: sus argumentos. Plegar espacios del texto hacía que
     aprobar `rm "a b"` cubriera `rm "a  b"` (otro archivo); el argv distingue y sigue ignorando espacios entre argumentos."""
-    import shlex
+    from app.platform_support.cmdline import split
     try:
-        return json.dumps(shlex.split(str(command), posix=(os.name != "nt")), ensure_ascii=False)
+        return json.dumps(split(str(command)), ensure_ascii=False)
     except ValueError:
         return str(command)
 
