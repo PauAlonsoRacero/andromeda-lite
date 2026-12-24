@@ -18,7 +18,7 @@ MAN = json.loads((RAIZ / "tests/manifests/riesgo_herramientas.json").read_text(e
 
 def test_documento_y_manifiesto_al_dia():
     r = subprocess.run([sys.executable, str(RAIZ / "scripts/permission_matrix.py"), "--check"], capture_output=True, text=True, encoding="utf-8",
-                       env={"PATH": "/usr/bin:/bin", "ANDROMEDA_ENVIRONMENT": "test", "HOME": str(RAIZ), "SYSTEMROOT": os.environ.get("SYSTEMROOT", "")}, timeout=120)
+                       env={"PATH": "/usr/bin:/bin", "ANDROMEDA_ENVIRONMENT": "test", "HOME": str(RAIZ), "USERPROFILE": str(RAIZ), "SYSTEMROOT": os.environ.get("SYSTEMROOT", "")}, timeout=120)
     assert r.returncode == 0, r.stdout + r.stderr
 
 

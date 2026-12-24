@@ -358,8 +358,9 @@ def _red_como_estaba():
     """La política de red es única en el proceso: una prueba que deja puesto «Sin red» hacía fallar a otras según el orden."""
     from app.security.netpolicy import policy
     claves = ("_forced_offline", "_allow", "_block_private", "_block_metadata")
-    antes, estaba = {k: getattr(policy, k) for k in claves if hasattr(policy, k)}, policy.offline()
+    antes, estaba, so = {k: getattr(policy, k) for k in claves if hasattr(policy, k)}, policy.offline(), os.name
     yield
+    os.name = so                                           # una prueba que simula otro sistema aún no lo ha devuelto y pathlib fallaría
     for k in claves:
         if k in antes:
             setattr(policy, k, antes[k])
