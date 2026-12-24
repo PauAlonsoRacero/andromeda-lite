@@ -27,7 +27,8 @@ def build(state) -> dict:
             rep[nombre] = v
 
     reg = getattr(state, "model_registry", None)
-    parte("registry", lambda: reg.audit_report() if reg else None)
+    # sin su propia fecha: el hash de este informe solo cambia si cambia el contenido
+    parte("registry", lambda: {k: v for k, v in reg.audit_report().items() if k != "generated_at"} if reg else None)
     ab = getattr(state, "ab_testing", None)
     parte("ab_experiments", lambda: {e["id"]: ab.results(e["id"]) for e in ab.list()} if ab else None)
     fb = getattr(state, "feedback_store", None)
