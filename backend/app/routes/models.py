@@ -10,6 +10,7 @@ Endpoints:
   GET  /api/models/ollama    → modelos disponibles en Ollama ahora mismo
 """
 
+from app.platform_support.fastyaml import safe_load
 from app.core.background import spawn
 import logging
 import time
@@ -215,7 +216,7 @@ def _save_to_yaml(specialist_id: str, model_name: str, active: bool, config_path
         return
 
     with path.open("r", encoding="utf-8") as f:
-        data = yaml.safe_load(f) or {}
+        data = safe_load(f) or {}
 
     specialists = data.get("specialists", [])
     updated = False

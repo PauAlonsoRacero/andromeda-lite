@@ -10,6 +10,7 @@ from app.agent import isolated_ws
 from app.artifacts import tools
 from app.artifacts.kinds.slides import from_outline
 from app.artifacts.store import ArtifactStore
+from app.execution.tools import ToolRegistry
 
 
 @pytest.mark.parametrize(
@@ -275,12 +276,14 @@ def test_revision_must_be_explicit_and_consistent():
 
 def test_flat_draft_only_replaces_an_existing_allowed_tool():
     extra = dict(slide_count=3, slide_ideas=2, artifact_kind="slides", artifact_scope="x")
+    registry = ToolRegistry()
+    tools.register_artifact_tools(registry)
+    patch_tool, read_tool = registry.get("artifact_patch"), registry.get("artifact_read")
     patch = {"function": {"name": "artifact_patch", "parameters": {}}}
-    read = {"function": {"name": "artifact_read"}}
-    assert tools.draft_schemas([read], extra) == [read]
+    assert read_tool.shape is None
     for key in extra:
-        assert tools.draft_schemas([patch], dict(extra, **{key: None})) == [patch]
-    fn = tools.draft_schemas([patch], extra)[0]["function"]
+        assert patch_tool.shape(patch, dict(extra, **{key: None})) is patch
+    fn = patch_tool.shape(patch, extra)["function"]
     assert patch["function"]["parameters"] == {}
     fields = set(fn["parameters"]["required"])
     assert fields == {"id", "base_revision", "cover", "title_1", "title_2",

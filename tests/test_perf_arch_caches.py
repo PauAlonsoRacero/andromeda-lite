@@ -19,7 +19,7 @@ def test_cli_profile_se_parsea_una_vez_y_ve_los_cambios(tmp_path, monkeypatch):
     def contar(s):
         n["k"] += 1
         return real(s)
-    monkeypatch.setattr(cli_policy.yaml, "safe_load", contar)
+    monkeypatch.setattr(cli_policy, "safe_load", contar)
     _perfil(tmp_path / "foo.yaml")
     for _ in range(5):
         assert cli_policy.load_profile("foo", tmp_path)["binary"] == "foo"

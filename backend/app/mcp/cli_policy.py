@@ -6,13 +6,13 @@ implementada: sin ella `decide()` devuelve «disabled» y la herramienta no se o
 """
 from __future__ import annotations
 
+from app.platform_support.fastyaml import safe_load
 from app.platform_support.paths import bundle_config
 import copy
 import fnmatch
 import shlex
 from pathlib import Path
 
-import yaml
 
 PROFILES_DIR = bundle_config() / "cli_profiles"
 _SHELL_META = set(";|&`$<>()\n\\")
@@ -32,7 +32,7 @@ def load_profile(name: str, base: Path | None = None) -> dict | None:
         hit = _CACHE.get(str(p))
         if hit is not None and hit[0] == firma:
             return copy.deepcopy(hit[1])
-        d = yaml.safe_load(p.read_text(encoding="utf-8"))
+        d = safe_load(p.read_text(encoding="utf-8"))
         d = d if isinstance(d, dict) and d.get("binary") else None
         _CACHE[str(p)] = (firma, d)
         return copy.deepcopy(d)

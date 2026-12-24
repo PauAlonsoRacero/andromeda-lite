@@ -7,14 +7,14 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 
+from app.platform_support.language import detect_lang
+
 _VOID = {"meta", "link", "img", "br", "hr", "input", "source", "area", "base", "col", "embed", "param", "track", "wbr"}
 _SKIP_SRC = re.compile(r"^(https?:|//|data:|#|mailto:|tel:|javascript:)", re.I)
 
 
 def web_language(prompt: str, fallback: str) -> str:
     """Idioma del contenido solicitado, independiente de la interfaz de escritorio."""
-    from app.context.meter import detect_lang
-
     languages = {"inglés": "en", "english": "en", "español": "es", "spanish": "es",
                  "catalán": "ca", "francés": "fr", "alemán": "de", "chino": "zh"}
     explicit = re.search(r"\b(?:en|in) (inglés|english|español|spanish|catalán|francés|alemán|chino)\b", prompt, re.I)

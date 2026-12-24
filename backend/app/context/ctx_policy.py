@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from app.platform_support.fastyaml import safe_load
 from app.platform_support.paths import bundle_config
 import os
 from pathlib import Path
@@ -32,8 +33,7 @@ def por_potencia(path: Path | None = None) -> dict[str, int]:
     if _cache.get("k") != (str(p), mt):
         tabla = dict(DEFAULT_POR_POTENCIA)
         try:
-            import yaml
-            d = (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("por_potencia") or {}
+            d = (safe_load(p.read_text(encoding="utf-8")) or {}).get("por_potencia") or {}
             for k in LEVELS:
                 v = d.get(k)
                 if isinstance(v, int) and 2048 <= v <= TECHO_ABSOLUTO:

@@ -167,12 +167,12 @@ def test_chat_auxiliar_y_precarga_no_fuerzan_recargas(monkeypatch):
 
 def _contar_yaml(monkeypatch, modulo):
     n = [0]
-    real = modulo.yaml.safe_load
+    real = modulo.safe_load
 
     def contado(*a, **k):
         n[0] += 1
         return real(*a, **k)
-    monkeypatch.setattr(modulo.yaml, "safe_load", contado)
+    monkeypatch.setattr(modulo, "safe_load", contado)
     return n
 
 

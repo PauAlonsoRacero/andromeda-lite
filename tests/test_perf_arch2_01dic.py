@@ -8,6 +8,7 @@ import app.core.volume_probe as vp
 from app import plugins as pl
 from app.context import meter
 from app.core import version_store as vs
+from app.platform_support import language
 from app.memory.store import SemanticMemoryStore
 from app.skills.loader import SkillRegistry
 
@@ -18,24 +19,24 @@ REPO = Path(__file__).resolve().parents[1]
 def test_detect_lang_memoizada_igual_que_directa():
     textos = ["", "hola, ¿qué tal? el perro de la casa", "the quick brown fox jumps over the lazy dog", "a" * 5000,
               "el la los las que de un una por para con es en " * 200]
-    meter._LANG_CACHE.clear()
+    language._LANG_CACHE.clear()
     for t in textos * 2:
-        assert meter.detect_lang(t) == meter._detect_lang(t)
+        assert meter.detect_lang(t) == language._detect_lang(t)
 
 
 def test_detect_lang_cache_acotada_y_sin_textos_enormes():
-    meter._LANG_CACHE.clear()
-    meter.detect_lang("x" * (meter._LANG_CACHE_MAX_LEN + 1))
-    assert not meter._LANG_CACHE                                    # un prompt enorme no se retiene
-    for i in range(meter._LANG_CACHE_MAX + 10):
+    language._LANG_CACHE.clear()
+    meter.detect_lang("x" * (language._LANG_CACHE_MAX_LEN + 1))
+    assert all(isinstance(k, tuple) and len(repr(k)) < 60 for k in language._LANG_CACHE)      # un prompt enorme no se retiene: solo su huella
+    for i in range(language._LANG_CACHE_MAX + 10):
         meter.detect_lang(f"mensaje {i}")
-    assert len(meter._LANG_CACHE) <= meter._LANG_CACHE_MAX
+    assert len(language._LANG_CACHE) <= language._LANG_CACHE_MAX
 
 
 def test_estimate_no_cambia():
     m = meter.ContextMeter.__new__(meter.ContextMeter)
     m._ratios, m._model_ratios = {}, {}
-    assert m.estimate("hola " * 100) == m.estimate("hola " * 100, lang=meter._detect_lang("hola " * 100))
+    assert m.estimate("hola " * 100) == m.estimate("hola " * 100, lang=language._detect_lang("hola " * 100))
 
 
 # ── registro de skills: una construcción, mismo catálogo ────────────────────────────────────────────────────────────

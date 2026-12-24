@@ -11,6 +11,7 @@ GET  /api/mcp/servers         → configuración de servidores
 PUT  /api/mcp/servers/{id}    → habilitar/deshabilitar un servidor
 """
 
+from app.platform_support.fastyaml import safe_load
 from app.platform_support.paths import bundle_config
 import logging
 from fastapi import APIRouter, Request
@@ -277,13 +278,12 @@ def _mcp_config_path(request: Request):
 
 def _keys_in_use(request: Request, excluding: str) -> set[str]:
     """Claves que necesita algún OTRO conector (catálogo o importado): esas no se borran al desinstalar uno."""
-    import yaml
     from app.mcp import imported
     usadas: set[str] = set()
     path = _mcp_config_path(request)
     try:
         with path.open("r", encoding="utf-8") as f:
-            data = yaml.safe_load(f) or {}
+            data = safe_load(f) or {}
         for sid, cfg in (data.get("servers") or {}).items():
             if sid != excluding:
                 usadas |= set(cfg.get("requires_key") or [])
@@ -306,7 +306,6 @@ async def list_servers(request: Request) -> JSONResponse:
     Lista TODOS los servidores configurados en mcp_servers.yaml,
     con su estado enabled y si están conectados.
     """
-    import yaml
     from pathlib import Path
 
     from app.security import secrets_store
@@ -318,7 +317,7 @@ async def list_servers(request: Request) -> JSONResponse:
     if path and path.exists():
         try:
             with path.open("r", encoding="utf-8") as f:
-                data = __import__('app.mcp.state', fromlist=['apply']).apply(yaml.safe_load(f) or {})
+                data = __import__('app.mcp.state', fromlist=['apply']).apply(safe_load(f) or {})
             connected = {}
             if manager:
                 summary = manager.get_tools_summary()
@@ -372,7 +371,6 @@ async def toggle_server(server_id: str, request: Request) -> JSONResponse:
     Activa o desactiva un servidor MCP en el YAML.
     Body: {"enabled": true/false}
     """
-    import yaml
     from pathlib import Path
 
     body = await request.json()
@@ -407,7 +405,7 @@ async def toggle_server(server_id: str, request: Request) -> JSONResponse:
 
     try:
         with path.open("r", encoding="utf-8") as f:
-            data = __import__('app.mcp.state', fromlist=['apply']).apply(yaml.safe_load(f) or {})
+            data = __import__('app.mcp.state', fromlist=['apply']).apply(safe_load(f) or {})
         if server_id not in (data.get("servers", {}) or {}):
             return JSONResponse(status_code=404, content={
                 "error": True, "message": f"Servidor '{server_id}' no existe"

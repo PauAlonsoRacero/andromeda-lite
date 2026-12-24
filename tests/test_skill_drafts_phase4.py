@@ -1,4 +1,6 @@
 """Fase 4.4: skills desde una conversación (solo con aprobación y validación mecánica) y skills sugeridas (nunca se activan solas)."""
+from pathlib import Path
+
 import pytest
 
 from app.skills import drafts
@@ -146,3 +148,23 @@ def test_dismiss_and_never_suggest(tmp_path):
     pr.dismiss("excel-informes", never=True)
     assert not [x for x in drafts.suggest(_skills(), q, blocked=pr.blocked("c2")) if x["id"] == "excel-informes"]
     assert drafts.SuggestPrefs(tmp_path / "p.json").blocked("c9") == {"excel-informes"}                              # persiste
+
+
+def test_la_lista_de_herramientas_coincide_con_el_registro(monkeypatch):
+    """`drafts.TOOL_NAMES` se escribe a mano para no cargar el agente al validar una skill: aquí se comprueba que no se queda atrás."""
+    from app.agent import data_sql, presentations
+    from app.agent.cli_tool import register_cli_tool
+    from app.control_plane.tool_registry import build_registry
+    monkeypatch.setattr(presentations, "available", lambda: True)
+    monkeypatch.setattr(data_sql, "available", lambda: True)
+    reg = build_registry(run_command=True, web=True, documents=True, memory=True, memory_write=True)
+    register_cli_tool(reg, force=True)
+    assert drafts.TOOL_NAMES == set(reg.names("act")) | set(reg.names("plan")), "actualiza TOOL_NAMES en skills/drafts.py"
+
+
+def test_validar_una_skill_no_carga_el_agente():
+    import subprocess
+    import sys
+    codigo = "import sys; from app.skills import drafts; drafts.known_tool_names(); print('app.control_plane.tool_registry' in sys.modules)"
+    r = subprocess.run([sys.executable, "-c", codigo], cwd=Path(__file__).resolve().parents[1] / "backend", capture_output=True, text=True, timeout=60)
+    assert r.stdout.strip() == "False", r.stderr

@@ -546,11 +546,18 @@ def script_comprobar_interfaz() -> str:
 
 def run_backend():
     try:
+        import gc
         import uvicorn
-        from app import create_app
+        gc.disable()                      # cargar módulos no deja basura
+        try:
+            from app import create_app
+            backend = create_app()
+        finally:
+            gc.enable()
+        gc.freeze()                       # el arranque dura siempre: no se repasa
         # log_config=None: evita que uvicorn reconfigure logging hacia streams
         # de consola que no existen en modo ventana
-        config = uvicorn.Config(create_app(), host="127.0.0.1", port=PORT,
+        config = uvicorn.Config(backend, host="127.0.0.1", port=PORT,
                                 log_level="warning", log_config=None)
         uvicorn.Server(config).run(sockets=[_backend_socket])
     except (Exception, SystemExit):

@@ -5,3 +5,10 @@ herramienta, duración y resultado en `data/traces.db` (SQLite en tu volumen). E
 no hay exportador (OTLP, Jaeger, Sentry…) ni envío a ningún servidor. Para desactivarla: `ANDROMEDA_TELEMETRY_ENABLED=false`.
 La única petición saliente que hace la app por sí sola es la comprobación opcional de versión nueva (lectura a GitHub,
 sin datos tuyos).
+
+## Pasos guardados de un turno del agente
+
+Mientras el agente trabaja, cada paso terminado se guarda en `<datos>/turn_log/` para poder reanudarlo si la app se cierra.
+Se quitan los secretos y las imágenes, el archivo solo lo puede leer tu usuario y no sale de tu equipo. Se borra al terminar,
+cancelar o fallar el turno y al borrar la conversación; lo que quede caduca a los 7 días o al pasar de 100 MB. No se escribe en
+incógnito ni con `write_transcripts=false`. Para desactivarlo: `ANDROMEDA_TURN_LOG=0`.

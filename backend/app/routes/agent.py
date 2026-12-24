@@ -795,7 +795,9 @@ async def start_job_body(request: Request, body: dict, resume_id: str | None = N
     if _guia and _pl.tail_enabled():                # guía «craft» en cola: el historial anterior queda idéntico turno a turno (prefijo KV estable)
         capas, msgs = _pl.place_guidance(capas, msgs, _guia)
     capas, msgs = _pl.place_turn_layers(capas, msgs, _del_turno)
-    msgs = [*capas, *msgs]
+    from app.data import local_data as _ld, turn_log as _tl      # si sigue una tarea cortada, vuelve con lo que ya había hecho
+    msgs = await asyncio.to_thread(_tl.open_turn, _data_dir(), conv, _job_id, body["messages"], capas, msgs, extra=ctx.extra, engine=engine,
+                                   turn_layers=_del_turno, root=ws.root, resume_id=resume_id, private=incog or not _ld.settings(_data_dir())["write_transcripts"])
 
     summaries = None if incog else _summary_store()
 
@@ -915,14 +917,6 @@ async def start_job_body(request: Request, body: dict, resume_id: str | None = N
                          gramatica_args=bool(_tp.get("gramatica_args")), handoff=handoff_,
                          **_rap.loop_kwargs(getattr(request.app.state, "run_store", None), getattr(job, "id", "") or "", bool(resume_id), incog))
 
-    async def _unload(base_url, name):
-        try:
-            import httpx
-            async with httpx.AsyncClient(timeout=10.0, trust_env=False) as c:
-                await c.post(base_url.rstrip("/") + "/api/generate", json={"model": name, "keep_alive": 0})
-        except Exception:                                           # noqa: BLE001 — descargar es best effort
-            pass
-
     def _handoff(job):
         """NEW-109: relevo capaz→eficiente opcional (None sin `andromeda_handoff_model`). Solo el primer bucle; nunca tras escalar."""
         try:
@@ -939,6 +933,7 @@ async def start_job_body(request: Request, body: dict, resume_id: str | None = N
         except Exception:                                           # noqa: BLE001 — sin relevo, la tarea sigue igual
             return None
 
+    from app.providers import single_model as _sm
     async def _run_loop(job):
         job.events.append({"type": "phase", "phase": "understanding"})          # 16-dic: progreso en vivo desde el primer instante
         job.events.append(_intent.as_event())
@@ -949,7 +944,7 @@ async def start_job_body(request: Request, body: dict, resume_id: str | None = N
             loop.focus_embedder = hub.warm_local(base) if hasattr(hub, "warm_local") else None
         if _aviso_solo_chat is not None:
             job.events.append(dict(_aviso_solo_chat))
-        await _auto_model.announce(request, job, _auto_cambio, lambda m: _unload(base, m))   # cambio explicable: solo metadatos
+        await _auto_model.announce(request, job, _auto_cambio, lambda m: _sm.unload(base, m))   # cambio explicable: solo metadatos
         if ctx.extra.get("capability_route"):                        # r2: decisión de capacidades en la traza (solo metadatos)
             job.events.append({"type": "capability_route", **ctx.extra["capability_route"]})
         if _poda_info is not None:                                   # HARNESS-RONDA2: la poda queda visible en la traza
@@ -989,9 +984,8 @@ async def start_job_body(request: Request, body: dict, resume_id: str | None = N
                 job.events.append({"type": "phase_summary", **loop.phase_router.summary()})
             if getattr(loop, "promoted_model", None) == loop.model and loop.model != model:
                 # Return to normal automatic selection on the next turn. No second inference to warm the old model.
-                from app.providers.single_model import generation_busy
-                if not generation_busy(base,loop.model):
-                    await _unload(base,loop.model)
+                if not _sm.generation_busy(base,loop.model):
+                    await _sm.unload(base,loop.model)
         from app.context import escalation
         if escalation.auto_enabled() and not getattr(loop,"step_promote",None) and not getattr(getattr(loop,"mailbox",None),"applied",None):                               # 15.8b: UN reintento con el siguiente escalón, solo si nada cambió
             _reg0 = getattr(request.app.state, "registry", None)
@@ -1000,7 +994,7 @@ async def start_job_body(request: Request, body: dict, resume_id: str | None = N
             if _nx and escalation.can_retry(mutated=loop.mutated, incognito=incog, already=False) and not job.cancel.is_set():
                 job.events.append({"type": "escalation_auto", **_nx})
                 request.app.state.model_switch = {k: _nx.get(k) for k in ("from_model", "to_model", "reason")}   # MOD-04: lo explica el estado único
-                await _unload(base, model)                          # Lite: un solo modelo residente
+                await _sm.unload(base, model)                          # Lite: un solo modelo residente
                 # MEJORAS-R5: el modelo del escalón siguiente puede no declarar «tools»: nunca se le mandan nativas
                 try:
                     _caps_nx = await model_capabilities(base, _nx["to_model"])

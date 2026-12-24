@@ -19,6 +19,7 @@ política no se opone y el resto del pipeline decide.
 """
 from __future__ import annotations
 
+from app.platform_support.fastyaml import safe_load
 from app.platform_support import paths as _paths
 import fnmatch
 import ipaddress
@@ -27,7 +28,6 @@ from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlparse
 
-import yaml
 
 ACCIONES = ("allow", "ask", "deny")
 _WRITE = {"write_file", "edit_file", "apply_patch", "append_file", "create_document", "edit_document", "create_presentation", "move", "copy"}
@@ -200,7 +200,7 @@ class DeclPolicy:
 
 def load_file(path: Path) -> DeclPolicy | None:
     try:
-        return DeclPolicy.from_dict(yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}, str(path))
+        return DeclPolicy.from_dict(safe_load(Path(path).read_text(encoding="utf-8")) or {}, str(path))
     except FileNotFoundError:
         return None
 
