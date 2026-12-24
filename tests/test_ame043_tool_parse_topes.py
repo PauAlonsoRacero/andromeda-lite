@@ -15,6 +15,8 @@ def test_profundidad_extrema_no_revienta():
     assert parse_structured(hondo).tool_calls == []
     assert rescue_calls("```json\n" + hondo + "\n```", {"x"}) == []
     assert not parse_json(hondo).ok
+    normal = "[" * 400 + '"' + "[" * 2000 + '"' + "]" * 400              # los corchetes de un texto no cuentan
+    assert parse_json(normal).ok
 
 
 def test_tope_de_tamano_y_de_intentos():

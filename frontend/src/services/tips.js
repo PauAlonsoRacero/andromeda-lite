@@ -1,6 +1,8 @@
 import { followAnchor } from './floating.js'
 
 // Un único tooltip para controles de icono y etiquetas truncadas.
+const menuOpen = el => el.hasAttribute('aria-haspopup') && el.getAttribute('aria-expanded')==='true'
+
 export function installTips() {
   let anchor, tip, title, timer, stop, last=-Infinity
   function hide() {
@@ -21,7 +23,7 @@ export function installTips() {
     if(e.pointerType==='touch'||!(e.target instanceof Element))return
     if(tip?.contains(e.target)||anchor?.contains(e.target)){ if(tip) clearTimeout(timer);return }
     const el=e.target.closest('button[title],button[aria-label],.lib-name,.pj-card-name')
-    if(!el || el.disabled || el.closest('[role=menu],.choice-pop,.turns13'))return
+    if(!el || el.disabled || menuOpen(el) || el.closest('[role=menu],.choice-pop,.turns13'))return
     const text=el.innerText.trim()
     const label=el.title || el.getAttribute('aria-label') || text
     if(!label || (text && el.scrollWidth<=el.clientWidth+1))return
@@ -31,7 +33,7 @@ export function installTips() {
     if(title)el.removeAttribute('title')
     const warm=performance.now()-last<300
     timer=setTimeout(()=>{
-      if(!el.isConnected||!el.getClientRects().length){hide();return}
+      if(!el.isConnected||!el.getClientRects().length||menuOpen(el)){hide();return}
       tip=document.createElement('div')
       tip.id='and-tooltip'
       tip.role='tooltip'
