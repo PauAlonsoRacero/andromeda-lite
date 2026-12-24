@@ -3,9 +3,9 @@
 # Docker y PyInstaller sale de los locks con hashes de backend/locks/ (scripts/regen_locks.sh). F63/F65.
 # Escritorio (pywebview, pyinstaller): requirements-desktop.txt · Desarrollo y CI: requirements-dev.txt ·
 # Licencias de Andromeda Cloud (pyjwt): requirements-extras.txt (opcional).
-fastapi~=0.149
-uvicorn[standard]~=0.54        # uvloop y httptools aceleran fuera de Windows: no quitar sin medir (F65)
-httpx~=0.28
+fastapi~=0.168
+uvicorn[standard]~=0.58        # uvloop y httptools aceleran fuera de Windows: no quitar sin medir (F65)
+httpx~=0.29
 
 pydantic~=2.14
 pydantic-settings~=2.16
@@ -19,12 +19,12 @@ cryptography~=50.0            # copias cifradas, verificación de actualizacione
 
 python-docx~=1.2
 openpyxl~=3.1
-reportlab~=5.0
+reportlab~=5.1
 pypdf~=7.4                     # BSD-3. NO PyMuPDF: AGPL
 pdfplumber~=0.11               # tablas de PDF a petición (MIT)
-pypdfium2~=5.14                # PDF escaneado → imágenes para el modelo de visión
-trafilatura~=2.3               # texto principal de páginas web para fetch_url
+pypdfium2~=5.15                # PDF escaneado → imágenes para el modelo de visión
+trafilatura~=2.4               # texto principal de páginas web para fetch_url
 
 keyring~=25.7                  # F46: llavero del sistema; con respaldo a archivo
-python-multipart~=0.0.32       # subida de archivos / form-data
-lxml-html-clean~=0.4.7          # CVE-2026-141555 (transitiva de trafilatura/python-docx); suelo de seguridad
+python-multipart~=0.0.37       # subida de archivos / form-data
+lxml-html-clean~=0.4.8          # CVE-2026-141555 (transitiva de trafilatura/python-docx); suelo de seguridad
