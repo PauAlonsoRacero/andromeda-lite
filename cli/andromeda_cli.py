@@ -2371,7 +2371,7 @@ def acp_resolve_path(cwd: str, ref: str) -> str | None:
 
 class AcpAgent:
     """`harness=True` (NEW-59, lo que usa `andromeda acp` salvo `--chat`): el prompt va al MISMO agente que la app
-    (/api/agent/jobs, modo «ask»), sus aprobaciones se preguntan al editor y /apply y /run consultan antes la política del
+    (/api/agent/jobs, modo «ask»), sus aprobaciones se preguntan al editor y /apply y /run consultan la política del
     harness (/api/agent/acp/check). El ámbito es la carpeta registrada en Andromeda que coincide con el `cwd` del editor; si no
     hay ninguna, el espacio de trabajo de Andromeda. `harness=False`: modo antiguo, solo chat."""
 
