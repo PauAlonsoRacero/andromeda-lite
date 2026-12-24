@@ -6,7 +6,7 @@ función solo avisaba o ignoraba. Veredictos: `allow` | `confirm` (pide confirma
 from __future__ import annotations
 
 import re
-import shlex
+from app.platform_support import cmdline
 
 _CONFIRM = [
     (re.compile(r"\brm\s+(-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)\b"), "borrado recursivo"),
@@ -27,7 +27,7 @@ def classify_command(command: str) -> dict:
     reasons_block: list[str] = []
     reasons: list[str] = []
     try:
-        argv = shlex.split(command)
+        argv = cmdline.split(command)
     except ValueError:
         argv = command.split()
     if argv:

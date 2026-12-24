@@ -30,7 +30,7 @@ def esperar(ag):
 
 def abrir(ag):
     ag.handle({"jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {"protocolVersion": 1}})
-    ag.handle({"jsonrpc": "2.0", "id": 1, "method": "session/new", "params": {"cwd": "/tmp", "mcpServers": []}})
+    ag.handle({"jsonrpc": "2.0", "id": 1, "method": "session/new", "params": {"cwd": os.path.abspath("/tmp"), "mcpServers": []}})
 
 
 def test_initialize_sin_capacidades_de_mas():
@@ -46,7 +46,7 @@ def test_session_new_exige_cwd_absoluto():
     ag, out = agente(None)
     ag.handle({"jsonrpc": "2.0", "id": 1, "method": "session/new", "params": {"cwd": "relativo"}})
     assert lineas(out)[0]["error"]["code"] == -32602
-    ag.handle({"jsonrpc": "2.0", "id": 2, "method": "session/new", "params": {"cwd": "/x"}})
+    ag.handle({"jsonrpc": "2.0", "id": 2, "method": "session/new", "params": {"cwd": os.path.abspath("/x")}})
     assert lineas(out)[1]["result"]["sessionId"].startswith("sess_")
 
 

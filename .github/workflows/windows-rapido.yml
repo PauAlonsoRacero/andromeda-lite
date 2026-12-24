@@ -37,4 +37,4 @@ jobs:
         env:
           ANDROMEDA_ENVIRONMENT: test
           PYTHONPATH: backend
-          PYTHONUTF8: "0"
+          PYTHONUTF8: "1"

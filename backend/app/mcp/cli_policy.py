@@ -9,7 +9,7 @@ from __future__ import annotations
 from app.platform_support.paths import bundle_config
 import copy
 import fnmatch
-import shlex
+from app.platform_support import cmdline
 from pathlib import Path
 
 import yaml
@@ -45,7 +45,7 @@ def parse_argv(command: str) -> list[str] | None:
     if any(c in _SHELL_META for c in command):
         return None
     try:
-        return shlex.split(command)
+        return cmdline.split(command)
     except ValueError:
         return None
 

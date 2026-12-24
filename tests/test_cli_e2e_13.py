@@ -58,7 +58,7 @@ def test_acp_contra_backend_real(tmp_path, monkeypatch):
     monkeypatch.setenv("ANDROMEDA_SESSION_TOKEN", TOKEN)
     with harness.stack(tmp_path, fake_ollama=True) as (port, _ws):
         msgs = ('{"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":1}}\n'
-                '{"jsonrpc":"2.0","id":1,"method":"session/new","params":{"cwd":"/tmp","mcpServers":[]}}\n')
+                '{"jsonrpc":"2.0","id":1,"method":"session/new","params":{"cwd":"/tmp","mcpServers":[]}}\n').replace('"/tmp"', json.dumps(os.path.abspath("/tmp")))
         # el id de sesión es aleatorio: se hace en dos pasos con un proceso que lee de un pipe
         env = {**os.environ, "ANDROMEDA_DATA_DIR": str(tmp_path / "data"), "HOME": str(tmp_path),
                "ANDROMEDA_URL": f"http://127.0.0.1:{port}", "ANDROMEDA_TOKEN": TOKEN}

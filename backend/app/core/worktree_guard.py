@@ -12,9 +12,10 @@ Se detecta el worktree leyendo `.git` (archivo `gitdir: …/worktrees/<n>`), sin
 from __future__ import annotations
 
 import os
-import shlex
 from dataclasses import dataclass
 from pathlib import Path
+
+from app.platform_support import cmdline
 
 _GIT_ENV = ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY")
 _OPS = {"&&", "||", ";", "|", "&", ";;", "(", ")"}
@@ -98,9 +99,7 @@ class WorktreeGuard:
         if not isinstance(command, str) or not command.strip():
             return None
         try:
-            lx = shlex.shlex(command, posix=True, punctuation_chars=";&|()")
-            lx.whitespace_split = True
-            toks = list(lx)
+            toks = cmdline.split(command, punct=";&|()")
         except ValueError:
             return "no se puede verificar la orden (comillas sin cerrar) dentro de una sesión aislada: reescríbela más simple. " + self._hint()
         cur = _real(cwd or self.session)
