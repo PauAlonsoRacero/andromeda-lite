@@ -157,7 +157,7 @@ def test_run_pide_permiso_usa_el_terminal_y_guarda_la_salida():
     t = ed.tools()
     assert t.index("session/request_permission") < t.index("terminal/create") < t.index("terminal/output") < t.index("terminal/release")
     crea = next(p for m, p in ed.calls if m == "terminal/create")
-    assert crea["command"] == "pytest" and crea["args"] == ["-q", "mi carpeta"] and crea["cwd"] == CWD
+    assert crea["command"] == "pytest" and crea["args"] == ["-q", "mi carpeta"] and crea["cwd"] == "/proj"
     assert "código 0" in texto(ed) and "3 passed" in ag.sessions[sid]["history"][-1]["content"]
 
 

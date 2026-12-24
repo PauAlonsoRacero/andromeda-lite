@@ -35,7 +35,7 @@ def _decl(prop: str):
 
 
 def css_files():
-    return sorted(STYLES.glob("*.css"))
+    return sorted(STYLES.glob("*.css"), key=lambda f: f.name)      # mismo orden en Windows, que no distingue mayúsculas
 
 
 def inventory() -> dict:

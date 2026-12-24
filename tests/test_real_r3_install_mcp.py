@@ -28,7 +28,7 @@ def test_install_real(tmp_path):
 
 def test_mcp_real(tmp_path):
     p, cases = _run("mcp_real", tmp_path)
-    assert p.returncode == 0, p.stdout[-500:] + p.stderr[-500:]
+    assert p.returncode == 0, [c for c in cases if c["ok"] is False] or p.stderr[-500:]
     assert len(cases) >= 15
     assert [c["case_id"] for c in cases if c["ok"] is False] == []
     ids = " ".join(c["case_id"] for c in cases)

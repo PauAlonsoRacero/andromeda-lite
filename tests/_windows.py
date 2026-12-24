@@ -51,6 +51,7 @@ SOLO_POSIX = {
     "test_hf123_skills.py": {"test_cli_ablate_mide_y_graba_el_sello": "/dev/stdin"},
     "test_fd_version_store.py": {"test_muchas_carpetas_no_agotan_descriptores": "/dev/fd"},
     "test_p75_diagnostico.py": {"test_permisos_insuficientes_y_disco": "/proc"},
+    "test_real_r3_install_mcp.py": {"test_install_real": "SIGKILL y carpetas sin permiso de escritura"},
     "test_real_r3_artifacts_real.py": {"test_artifacts_real_fake_quick": "módulo resource"},
     "test_security_f22_f23_f36_f40.py": {"test_descarga_escapa_comillas_y_usa_rfc5987": "comillas en el nombre de un archivo"},
     "test_c3_equipo.py": {"test_signature_skips_intact_files_and_detects_same_size_edits": "ctime: en Windows siempre se compara el contenido"},

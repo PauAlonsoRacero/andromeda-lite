@@ -255,7 +255,7 @@ class LearningRepo:
             self.base.mkdir(parents=True, exist_ok=True)
             _EMPTY_TEMPLATE.mkdir(exist_ok=True)
             try:
-                git.run(self.base, ["clone", "-q", "--no-hardlinks", f"--template={_EMPTY_TEMPLATE}", "--no-recurse-submodules",
+                git.run(self.base, ["-c", "core.autocrlf=false", "clone", "-q", "--no-hardlinks", f"--template={_EMPTY_TEMPLATE}", "--no-recurse-submodules",
                                     "--branch", MAIN, "--single-branch", "--", str(sp.resolve()), str(self.repo)], timeout=120)
             except git.GitError as exc:
                 raise LearningError("learn_git", 409, str(exc)) from exc
