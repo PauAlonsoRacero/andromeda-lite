@@ -37,10 +37,11 @@ _TOOLISH = re.compile(r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)+$")             # snake_ca
 
 
 def known_tool_names() -> set[str]:
-    """Herramientas integradas reales (con todas las familias activadas)."""
+    """Herramientas integradas reales (con todas las familias activadas). Incluye las que solo se registran si está su biblioteca:
+    una skill que las nombra es válida aunque en este equipo falte (python-pptx, duckdb)."""
     from app.control_plane.tool_registry import build_registry
     reg = build_registry(run_command=True, web=True, documents=True, memory=True, memory_write=True)
-    return set(reg.names("act")) | set(reg.names("plan"))
+    return set(reg.names("act")) | set(reg.names("plan")) | {"create_presentation", "query_data"}
 
 
 def validate_draft(name: str, description: str, body: str, tools: set[str] | None = None) -> list[str]:

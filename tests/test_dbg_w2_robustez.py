@@ -114,12 +114,14 @@ def test_dbg037_pty_con_descriptor_mayor_de_1024_no_revienta(tmp_path):
     import resource
     from app.code import pty as P
     blando, duro = resource.getrlimit(resource.RLIMIT_NOFILE)
-    objetivo = 1300 if duro == resource.RLIM_INFINITY else min(1300, duro)
+    objetivo = 4096 if duro == resource.RLIM_INFINITY else min(4096, duro)
     if objetivo < 1200:
         pytest.skip("RLIMIT_NOFILE demasiado bajo")
     resource.setrlimit(resource.RLIMIT_NOFILE, (max(blando, objetivo), duro))
-    relleno = [os.open(os.devnull, os.O_RDONLY) for _ in range(1100)]
+    relleno = []
     try:
+        while not relleno or relleno[-1] < 1100:          # hasta pasar de 1024, haya los que haya abiertos; dentro del try para cerrarlos siempre
+            relleno.append(os.open(os.devnull, os.O_RDONLY))
         b = P.PosixBackend(["/bin/sh", "-c", "echo hola; sleep 0.2"], tmp_path, {"PATH": "/usr/bin:/bin"}, 80, 24)
         try:
             assert b.fd >= 1024, b.fd

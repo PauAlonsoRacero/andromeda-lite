@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 PORT, OUT = sys.argv[1], pathlib.Path(sys.argv[3])
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = p.chromium.launch(args=["--disable-3d-apis"])      # sin GPU, el fondo animado (WebGL por software) deja la interfaz a 2-8 fps: se prueba con el fondo fijo
     pg = b.new_page(viewport={"width": 1400, "height": 860})
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -19,7 +19,10 @@ with sync_playwright() as p:
     # 1) por defecto no se manda estilo propio ("normal")
     pg.locator("textarea").fill("hola")
     pg.keyboard.press("Enter")
-    pg.wait_for_timeout(1500)
+    for _ in range(150):                                 # en un equipo cargado la petición tarda más de 1,5 s
+        if any(cuerpos):
+            break
+        pg.wait_for_timeout(100)
     primero = json.loads(next(c for c in cuerpos if c))
     assert primero.get("response_style") == "normal", primero.get("response_style")
     # «Mejorar prompt»: con un modelo simulado que no devuelve texto, avisa en vez de romper ni enviar nada

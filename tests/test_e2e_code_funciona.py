@@ -70,6 +70,25 @@ def test_editar_ejecutar_y_recordar(tmp_path):
 
 
 @pytest.mark.e2e
+def test_enviar_antes_de_que_llegue_la_lista_de_modelos(tmp_path):
+    """Recién abierta, la app contestaba «No hay ningún modelo instalado» si se enviaba antes de tener la lista."""
+    from playwright.sync_api import expect
+    with code(tmp_path) as (p, _root):
+        espera, abierta = [], []
+        p.route("**/api/models/ollama*", lambda r: r.continue_() if abierta else espera.append(r))       # la lista no llega hasta después de enviar
+        p.reload()
+        entrar(p)
+        pide(p, "Mira el estado", {"name": "run_command", "args": {"command": "git status --short"}})
+        expect(p.locator(".msg-ai")).to_have_count(1)
+        p.wait_for_timeout(500)
+        abierta.append(1)
+        for r in espera:
+            r.continue_()
+        p.get_by_test_id("approval-once").click()
+        expect(p.locator(".code-main")).to_contain_text("Terminado del todo.")
+
+
+@pytest.mark.e2e
 def test_detener_con_esc_y_seguir(tmp_path):
     from playwright.sync_api import expect
     with code(tmp_path) as (p, _root):

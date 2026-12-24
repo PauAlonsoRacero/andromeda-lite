@@ -55,7 +55,7 @@ def bootstrap_ci(xs, stat=mean, iters: int = 2000, seed: int = 0, alpha: float =
         return (xs[0], xs[0])
     rng = random.Random(seed)
     n = len(xs)
-    vals = sorted(stat([xs[rng.randrange(n)] for _ in range(n)]) for _ in range(iters))
+    vals = sorted(stat(rng.choices(xs, k=n)) for _ in range(iters))
     lo = vals[int((alpha / 2) * (iters - 1))]
     hi = vals[int((1 - alpha / 2) * (iters - 1))]
     return (lo, hi)

@@ -8,8 +8,11 @@ echo "▸ 1/4  Frontend"
 cd frontend && npm install && npm run build && cd ..
 
 echo "▸ 2/4  Dependencias backend + PyInstaller"
-python3 -m pip install --require-hashes -r backend/locks/desktop-macos.txt --break-system-packages 2>/dev/null \
-  || python3 -m pip install --require-hashes -r backend/locks/desktop-macos.txt
+# --no-deps: el lock está completo salvo onnxruntime, que en macOS va aparte (backend/locks/overrides-macos.txt).
+for lock in backend/locks/desktop-macos.txt packaging/onnxruntime-macos.txt; do
+  python3 -m pip install --no-deps --require-hashes -r "$lock" --break-system-packages 2>/dev/null \
+    || python3 -m pip install --no-deps --require-hashes -r "$lock"
+done
 
 echo "▸ 3/4  Empaquetado (.app)"
 pyinstaller build_desktop.spec --noconfirm
