@@ -123,6 +123,10 @@ def test_api_ficha_y_modo_por_defecto_del_trabajo(tmp_path, monkeypatch):
         assert r["status"] == "done" and r["profile"]["recommended_mode"] == "structured"
         j = c.post("/api/agent/jobs", json={"model": "m", "messages": [{"role": "user", "content": "hola"}]}).json()
         assert j["tool_mode"] == "structured" and "nativo" in j["tool_mode_reason"]                 # decide la ficha
+        for _ in range(100):                                    # la carpeta es de la primera tarea hasta que acaba (409 err.folder_busy)
+            if c.get(f"/api/agent/jobs/{j['job_id']}").json()["status"] not in ("running", "waiting_approval"):
+                break
+            time.sleep(0.05)
         j2 = c.post("/api/agent/jobs", json={"model": "m", "tool_mode": "text",
                                              "messages": [{"role": "user", "content": "hola"}]}).json()
         assert j2["tool_mode"] == "text"                                                            # lo explícito manda

@@ -82,7 +82,7 @@ def approval_args_hash(tool: str, args) -> str:
 
 
 def approval_effect_key(run_id: str, approval_id: str, tool: str, args) -> str:
-    """AND-103: clave de idempotencia del efecto de una acción aprobada; la MISMA tras reiniciar y reanudar (ToolEffectJournal /
+    """AND-103: clave de idempotencia del efecto de una acción aprobada; la MISMA tras reiniciar y reanudar (effect_journal /
     servicio externo deduplican por ella, de modo que una aprobación se ejecuta una sola vez)."""
     return idempotency_key(run_id, f"approval:{approval_id}", approval_args_hash(tool, args))
 
@@ -449,8 +449,8 @@ class TaskRepository:
             else:
                 rows = self._db.execute("SELECT idem_key FROM effects WHERE state IN ('unknown','intent') ORDER BY ts")
             keys = [r[0] for r in rows]
-        return [e for e in (self.effect(k) for k in keys) if e and (e["state"] == "unknown" or self.get(e["task_id"])["status"]
-                                                                     not in ACTIVE)]
+            alive = {r[0] for r in self._db.execute("SELECT id FROM tasks WHERE status IN ('claimed','running')")}
+        return [e for e in (self.effect(k) for k in keys) if e and (e["state"] == "unknown" or e["task_id"] not in alive)]
 
     def reconcile_effect(self, idem_key: str, outcome: str, result_ref: str | None = None) -> str:
         """Tras comprobar en el servicio (p. ej. por la idempotency key): confirmed | not_applied."""
@@ -596,93 +596,3 @@ class TaskRepository:
             lim, spent = json.loads(r[0]), self._spent(self._db, run_id)
             n_open = self._db.execute("SELECT COUNT(*) FROM run_charges WHERE run_id=? AND state='open'", (run_id,)).fetchone()[0]
         return {"limits": lim, "spent": spent, "remaining": {k: lim[k] - spent.get(k, 0) for k in lim}, "open_reservations": n_open}
-
-
-REPLAY_SUFFIX = "#replay"      # marca en `effects_done` de una repetición ya consumida (la anota note_effect)
-
-
-class ToolEffectJournal:
-    """AND-07 (alcance mínimo): operation_key + ledger para las herramientas CON EFECTO del bucle del agente.
-
-    `operation_key` = idempotency_key(run_id, "<herramienta>#<ocurrencia>", digest(argumentos)): estable entre intentos y reinicios del
-    mismo run. La ocurrencia solo sube cuando la operación se CONFIRMA, así que repetir tras `unknown`/`failed` reutiliza la misma
-    clave (y `unknown` bloquea: hay que reconciliar con `reconcile`). Sin `run_id` no hay identidad estable: no se usa.
-    Solo guarda huellas y el estado; nunca argumentos ni resultados."""
-
-    OWNER = "agent-loop"
-
-    def __init__(self, repo: TaskRepository, run_id: str, seed_replays=None) -> None:
-        import uuid
-        self.repo, self.run_id, self._nonce = repo, run_id, uuid.uuid4().hex[:8]
-        self._occ: dict[tuple[str, str], int] = {}
-        self._n = 0
-        # `_occ` vive en memoria; lo que sobrevive a un reinicio son las repeticiones ya «consumidas» (ver `replayed`), que el
-        # llamador persiste en el RunStore (`note_effect`) y devuelve aquí como [{"tool","fp"}]: (herramienta, huella[:12]) → nº.
-        self._seed: dict[tuple[str, str], int] = {}
-        for d in seed_replays or []:
-            if isinstance(d, dict) and str(d.get("tool", "")).endswith(REPLAY_SUFFIX):
-                k = (str(d["tool"])[:-len(REPLAY_SUFFIX)], str(d.get("fp", ""))[:12])
-                self._seed[k] = self._seed.get(k, 0) + 1
-        self.on_replay = None                  # callback opcional (name, args) cuando un `skip` consume una repetición
-
-    def _orphans_cancel(self) -> None:
-        """Tareas `pending` de este run que dejó un `begin` interrumpido (murió entre `add_task` y `start`): se cancelan."""
-        try:
-            with self.repo._lock:
-                ids = [r[0] for r in self.repo._db.execute(
-                    "SELECT id FROM tasks WHERE run_id=? AND status='pending' AND id LIKE ?", (self.run_id, f"{self.run_id}:%"))]
-            for i in ids:
-                try:
-                    self.repo.cancel(i)
-                except TaskError:
-                    pass
-        except Exception:                                 # noqa: BLE001 — limpieza oportunista: nunca rompe la herramienta
-            pass
-
-    def begin(self, name: str, args) -> tuple[str, dict]:
-        """('execute', h) | ('skip', h). Lanza EffectUncertain si una ejecución previa de ESTA operación quedó sin resultado."""
-        dig = input_digest(args)
-        occ = self._occ.get((name, dig), 0)
-        if (name, dig) not in self._occ:
-            occ = self._seed.get((name, dig[:12]), 0)         # repeticiones ya consumidas antes de un reinicio
-        self._n += 1
-        tid = f"{self.run_id}:{self._nonce}:{self._n}"
-        self._orphans_cancel()
-        self.repo.add_task(tid, self.run_id, step_id=f"{name}#{occ}", input_digest=dig)
-        claim = self.repo.claim(self.OWNER, run_id=self.run_id, ttl=3600.0, task_id=tid)
-        if claim is None:
-            try:
-                self.repo.cancel(tid)
-            except TaskError:
-                pass
-            raise TaskError("no se pudo reclamar el paso del ledger")
-        self.repo.start(tid, self.OWNER, claim.fence)
-        h = {"task_id": tid, "fence": claim.fence, "k": (name, dig)}
-        try:
-            r = self.repo.begin_effect(tid, self.OWNER, claim.fence, kind=name, idempotent=False)
-        except EffectUncertain:
-            h["idem_key"] = idempotency_key(self.run_id, f"{name}#{occ}", dig)
-            raise
-        h["idem_key"] = r["idem_key"]
-        if r["action"] == "skip":
-            self._occ[h["k"]] = occ + 1
-            if self.on_replay is not None:
-                try:
-                    self.on_replay(name, args)
-                except Exception:                          # noqa: BLE001
-                    pass
-            return "skip", h
-        return "execute", h
-
-    def confirm(self, h: dict, result: str = "") -> None:
-        self.repo.finish_effect(h["task_id"], self.OWNER, h["fence"], ok=True, result_ref=f"len={len(result or '')}")
-        self._occ[h["k"]] = self._occ.get(h["k"], 0) + 1
-
-    def fail(self, h: dict) -> None:
-        self.repo.finish_effect(h["task_id"], self.OWNER, h["fence"], ok=False)
-
-    def unknown(self, h: dict) -> None:
-        self.repo.mark_effect_unknown(h["task_id"], self.OWNER, h["fence"])
-
-    def reconcile(self, idem_key: str, outcome: str) -> str:
-        return self.repo.reconcile_effect(idem_key, outcome)

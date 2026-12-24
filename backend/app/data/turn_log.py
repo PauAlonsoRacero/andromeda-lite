@@ -238,7 +238,7 @@ class TurnLog:
         tools = [{"type": "tool", "name": e.get("name"), "ok": True,
                   "args": {k: str(e["args"][k])[:300] for k in _PATH_KEYS if e["args"].get(k)} if isinstance(e.get("args"), dict) else {}}
                  for e in loop.events if e.get("type") == "tool" and e.get("ok") and not e.get("cached")]
-        return _clean({"text": self.text, "covers": self.covers, "first": self.first, "whole": whole or bool(self.previous.get("whole")), "mode": loop.tool_mode,
+        return _clean({"run": self.run_id, "text": self.text, "covers": self.covers, "first": self.first, "whole": whole or bool(self.previous.get("whole")), "mode": loop.tool_mode,
                        "edited": bool(loop._edited), "touched": list(loop.touched)[-MAX_TOOLS:], "tools": self.known_tools(tools)[-MAX_TOOLS:],
                        "tainted": bool(extra.get("tainted") or getattr(engine, "tainted", False)),
                        "taint_reason": str(extra.get("taint_reason") or getattr(engine, "taint_reason", "")),
@@ -322,7 +322,8 @@ def known_tools(loop) -> list[dict]:
 async def save(loop, messages: list[dict]) -> None:
     if log := of(loop):
         await asyncio.to_thread(log.save, loop, messages)
-
+        if (journal := loop.ctx.extra.get("effect_journal")) is not None and not log._off:
+            await asyncio.to_thread(journal.seen)             # el resultado de esas acciones ya está en lo guardado
 
 async def saving(loop, messages: list[dict], work: Awaitable):
     """Espera a la ejecución. Terminada, cancelada o fallida, se borra lo guardado; cortada por un límite, se queda para continuar."""
@@ -366,6 +367,8 @@ def open_turn(data_dir: Path, conv: str, run_id: str, raw: list[dict], layers: l
             state, start, messages = old.state, old.start, old.messages
             covers = old.covers + (0 if resume_id else last - _last_user(raw, last))
             _same_limits(state, messages[start:], extra, engine)
+            if state.get("run"):
+                extra["effects_from"] = state["run"]            # el diario de acciones sigue la misma ejecución (agent/effect_journal.py)
             messages = [m for m in messages if id(m) not in ids]
             if not resume_id:
                 layers, first = _original_layers(state, layers, turn_layers), state.get("first") or []

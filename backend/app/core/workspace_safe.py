@@ -94,3 +94,22 @@ def _open_rb(p: Path):
     except BaseException:
         os.close(fd)
         raise
+
+
+def trash_name(rel: str, stamp: int) -> str:
+    """Nombre en la papelera: ruta relativa completa + hora en un nombre plano. N42-005: codificación INYECTIVA y versionada («.v2»):
+    '%'→'%25', '~'→'%7E' y solo después '/'→'~'. Así `a~b.txt` y `a/b.txt` no comparten nombre."""
+    return f"{stamp}.v2__" + rel.replace("%", "%25").replace("~", "%7E").replace("/", "~")
+
+
+def trash_original(trash_id: str, dest: str | None = None) -> str:
+    """Ruta que tenía un elemento de la papelera (la inversa de `trash_name`)."""
+    head, _, encoded = trash_id.partition("__") if "__" in trash_id else ("", "", trash_id)
+    if head.endswith(".v2"):
+        if re.search(r"%(?!25|7E)", encoded):
+            raise _err()("el nombre guardado en la papelera está dañado: indica un destino")
+        return encoded.replace("~", "/").replace("%7E", "~").replace("%25", "%")
+    if "~" in encoded and not dest:
+        # Formato antiguo: '~' valía por '/' y por un '~' literal. No se adivina: se pide el destino.
+        raise _err()("entrada antigua de la papelera con nombre ambiguo ('~'): indica el destino al restaurar")
+    return encoded.replace("~", "/")

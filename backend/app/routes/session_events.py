@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 
+from app.agent import effect_journal
 from app.platform_support import paths as _paths
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
@@ -46,7 +47,11 @@ def _runs(session_id: str, request: Request) -> list[dict]:
     from app.agent.resume import interrupted_runs
     jm = getattr(request.app.state, "agent_jobs", None)
     vivos = {j.id for j in getattr(jm, "_jobs", {}).values() if j.status in ("running", "waiting_approval")} if jm else set()
-    return [r for r in interrupted_runs(_log(request).events(session_id, limit=5000)) if r["run_id"] not in vivos]
+    runs = [r for r in interrupted_runs(_log(request).events(session_id, limit=5000)) if r["run_id"] not in vivos]
+    try:
+        return effect_journal.review(_paths.data_dir(), runs)          # lo que consta en el diario y lo que se ve en el disco
+    except Exception:                                                  # noqa: BLE001 — sin diario vale lo que dice el registro, que es más prudente
+        return runs
 
 
 @router.get("/{session_id}/interrupted")
@@ -55,13 +60,13 @@ async def interrupted(session_id: str, request: Request) -> JSONResponse:
     if len(session_id) > 128:
         raise HTTPException(422, "id de sesión demasiado largo")
     from app.agent.resume import unresolved_effects
-    return JSONResponse({"session_id": session_id, "runs": _runs(session_id, request),
+    return JSONResponse({"session_id": session_id, "runs": await asyncio.to_thread(_runs, session_id, request),
                          "unresolved": unresolved_effects(_log(request).events(session_id, limit=5000))})   # POST-HAR-02: efecto desconocido
 
 
 @router.post("/{session_id}/runs/{run_id}/discard")
 async def discard_run(session_id: str, run_id: str, request: Request) -> JSONResponse:
-    if not any(r["run_id"] == run_id for r in _runs(session_id, request)):
+    if not any(r["run_id"] == run_id for r in await asyncio.to_thread(_runs, session_id, request)):
         raise HTTPException(404, "esa ejecución no está interrumpida")
     log = _log(request)
     log.append(session_id, "state_change", {"state": "discarded"}, run_id=run_id)
@@ -72,12 +77,13 @@ async def discard_run(session_id: str, run_id: str, request: Request) -> JSONRes
 async def resume_run(session_id: str, run_id: str, request: Request) -> JSONResponse:
     """Devuelve el mensaje con el que continuar y marca la ejecución como reanudada. NO ejecuta nada: nunca repite una herramienta `unsafe`."""
     from app.agent.resume import resume_message
-    run = next((r for r in _runs(session_id, request) if r["run_id"] == run_id), None)
+    run = next((r for r in await asyncio.to_thread(_runs, session_id, request) if r["run_id"] == run_id), None)
     if run is None:
         raise HTTPException(404, "esa ejecución no está interrumpida")
     _log(request).append(session_id, "state_change", {"state": "resumed"}, run_id=run_id)
     from app.data import turn_log
     message = resume_message(run)
+    await asyncio.to_thread(effect_journal.offer, _paths.data_dir(), session_id, run_id, message)
     await asyncio.to_thread(turn_log.offer, _paths.data_dir(), session_id, run_id, message)      # con este mensaje se recupera el trabajo guardado
     return JSONResponse({"message": message, "blocked": [c["name"] for c in run["blocked"]]})
 

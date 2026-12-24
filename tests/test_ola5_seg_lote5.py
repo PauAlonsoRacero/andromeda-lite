@@ -8,7 +8,8 @@ import pytest
 
 from app.agent import sandbox
 from app.agent.loop_support import CancelFlag, cancellable
-from app.agent.mas_tasks import REPLAY_SUFFIX, TaskRepository, ToolEffectJournal
+from app.agent.effect_journal import REPLAY_SUFFIX, ToolEffectJournal
+from app.agent.mas_tasks import TaskRepository
 from app.core import update_verify as uv
 from app.mcp import elicitation
 

@@ -19,6 +19,7 @@ malicioso inyectado vía web) no pueda tocar nada fuera del workspace elegido.
 
 from __future__ import annotations
 
+from app.data import file_evidence
 from app.platform_support import paths as _paths
 from app.platform_support import text_encoding as _te
 import contextlib
@@ -209,7 +210,7 @@ def get_workspace_root() -> Path:
     return root.resolve()
 
 
-from app.core.workspace_safe import _WIN_RESERVED, _fd_realpath, _open_rb, nombre_nuevo_problem, safe_open_dir_nofollow, windows_name_problem  # noqa: E402,F401
+from app.core.workspace_safe import _WIN_RESERVED, _fd_realpath, _open_rb, nombre_nuevo_problem, safe_open_dir_nofollow, trash_name, trash_original, windows_name_problem  # noqa: E402,F401
 
 
 def _resolve_inside(root: Path, rel_path: str) -> Path:
@@ -625,6 +626,7 @@ class Workspace:
 
     def _versioned_write(self, p: Path, data: bytes, label: str = "write_file") -> None:
         from app.data.version_store import MAX_FILE_BYTES, VersionError
+        file_evidence.will_write(self.root, p, data)          # se anota antes de tocar el disco (effect_journal)
         grande = len(data) > MAX_FILE_BYTES or (p.is_file() and p.stat().st_size > MAX_FILE_BYTES)
         if self.versions is None or grande:
             if grande and self.versions is not None:
@@ -696,6 +698,7 @@ class Workspace:
             if pd.is_dir() or ps.is_dir():
                 raise WorkspaceError("no se sobrescriben carpetas")
         pd.parent.mkdir(parents=True, exist_ok=True)
+        file_evidence.will_move(self.root, ps, pd)
         if self.versions is not None and ps.is_file() and not ps.is_symlink():
             from app.data.version_store import VersionError
             try:
@@ -734,6 +737,7 @@ class Workspace:
                 raise WorkspaceError("el destino ya existe: no se mezclan carpetas")
             if pd == ps or ps in pd.parents:
                 raise WorkspaceError("no se puede copiar una carpeta dentro de sí misma")
+            file_evidence.will_copy_dir(self.root, pd)
             self._copy_tree_staged(ps, pd)
         else:
             if pd.is_dir():
@@ -816,23 +820,21 @@ class Workspace:
             raise WorkspaceError(f"no existe: {rel_path}")
 
         if permanent:
+            file_evidence.will_delete(self.root, p)
             if p.is_dir():
                 shutil.rmtree(p)
             else:
                 p.unlink()
             return {"deleted": rel_path, "permanent": True}
 
-        # Papelera: conserva la ruta relativa completa + timestamp en un nombre plano. N42-005: codificación INYECTIVA y
-        # versionada («.v2»): '%'→'%25', '~'→'%7E' y solo después '/'→'~'. Así `a~b.txt` y `a/b.txt` no comparten nombre.
         trash = self.root / _TRASH_DIRNAME
         trash.mkdir(parents=True, exist_ok=True)
         stamp = int(time.time() * 1000)
-        rel = str(p.relative_to(self.root)).replace("\\", "/")
-        safe_name = rel.replace("%", "%25").replace("~", "%7E").replace("/", "~")
-        target = trash / f"{stamp}.v2__{safe_name}"
+        target = trash / trash_name(self._rel(p), stamp)
         while target.exists():               # dos borrados en el mismo ms no se pisan
             stamp += 1
-            target = trash / f"{stamp}.v2__{safe_name}"
+            target = trash / trash_name(self._rel(p), stamp)
+        file_evidence.will_delete(self.root, p, target)
         shutil.move(str(p), str(target))
         return {"deleted": rel_path, "permanent": False,
                 "trash_id": target.name}
@@ -845,16 +847,7 @@ class Workspace:
         src = (self.root / _TRASH_DIRNAME / trash_id)
         if not src.exists():
             raise WorkspaceError("no existe en la papelera")
-        head, _, encoded = trash_id.partition("__") if "__" in trash_id else ("", "", trash_id)
-        if head.endswith(".v2"):
-            if re.search(r"%(?!25|7E)", encoded):
-                raise WorkspaceError("el nombre guardado en la papelera está dañado: indica un destino")
-            original = encoded.replace("~", "/").replace("%7E", "~").replace("%25", "%")
-        elif "~" in encoded and not dest:
-            # Formato antiguo: '~' valía por '/' y por un '~' literal. No se adivina: se pide el destino.
-            raise WorkspaceError("entrada antigua de la papelera con nombre ambiguo ('~'): indica el destino al restaurar")
-        else:
-            original = encoded.replace("~", "/")
+        original = trash_original(trash_id, dest)
         pd = _resolve_inside(self.root, dest or original)
         if pd.exists():                      # F95: nunca pisar lo creado después
             n = 1
