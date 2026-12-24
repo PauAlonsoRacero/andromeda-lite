@@ -145,7 +145,8 @@ def parse(source: str):
 def validate_html(source: str) -> list[str]:
     """Problemas (lista vacía = válida). Falla cerrado: un error de análisis también es un problema."""
     try:
-        root = parse(source)
+        # `<svg/a=b>` es `<svg a=b>` para el navegador; la libxml2 del lxml de Windows no ve ese atributo
+        root = parse(re.sub(r"(<[a-zA-Z][\w:-]*)/(?=[^>\s])", r"\1 ", source) if isinstance(source, str) else source)
     except PageError as exc:
         return [str(exc)]
     return sorted(set(_walk(root)))[:8]

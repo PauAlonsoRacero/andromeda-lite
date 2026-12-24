@@ -120,7 +120,7 @@ def ensure_data_dir(**kw) -> Path:
 def config_path(name: str, **kw) -> Path:
     """Ruta de un archivo o subcarpeta DENTRO de la carpeta de datos. Rechaza rutas absolutas y `..`."""
     rel = Path(name)
-    if rel.is_absolute() or ".." in rel.parts or not name.strip():
+    if rel.is_absolute() or rel.anchor or ".." in rel.parts or not name.strip():
         raise ValueError(f"ruta de configuración no válida: {name!r}")
     return data_dir(**kw) / rel
 
