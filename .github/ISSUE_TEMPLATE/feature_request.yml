@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an improvement
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that is hard or impossible today?
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+    validations: { required: true }
+  - type: markdown
+    attributes:
+      value: Several models in parallel, fine-tuning and team features belong to the Pro edition and are out of scope here.

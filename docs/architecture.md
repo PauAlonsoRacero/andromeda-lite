@@ -1,88 +1,60 @@
-# Andromeda — Arquitectura
+# Architecture
 
-## Diagrama de capas
+A short tour of the code. For the threat model and what has been tested on each system, see [architecture, threats and platforms](arquitectura/README.md) (Spanish).
 
-```
-┌──────────────────────────────────────────────────────────────────┐
-│                      ANDROMEDA PLATFORM v1.0                      │
-│                                                                    │
-│  ┌─────────────────┐  SSE/HTTP   ┌────────────────────────────┐  │
-│  │   SolidJS UI    │◄───────────►│  FastAPI + Uvicorn (ASGI)  │  │
-│  │   Port 5173     │             │  Port 8000                  │  │
-│  └─────────────────┘             └──────────────┬─────────────┘  │
-│                                                  │                 │
-│                             ┌────────────────────▼─────────────┐ │
-│                             │       ORCHESTRATOR CORE           │ │
-│                             │  Classifier → Policy Engine       │ │
-│                             │  Router → Executor → Merger       │ │
-│                             └──────────┬──────────┬────────────┘ │
-│                          ┌─────────────┘          └────────────┐ │
-│                     asyncio.gather()              asyncio.gather │ │
-│                    ┌──────┴──────┐             ┌───────┴──────┐  │
-│                    │   spec 1    │             │   spec 2     │  │
-│                    └──────┬──────┘             └───────┬──────┘  │
-│                           └──────────┬──────────────────┘        │
-│                                      │                            │
-│                         ┌────────────▼──────────────┐            │
-│                         │   Ollama :11434             │            │
-│                         │   GGUF · CUDA/Metal/ROCm   │            │
-│                         └───────────────────────────┘            │
-│                                                                    │
-│  ┌────────────────────────────────────────────────────────────┐  │
-│  │  OBSERVABILITY: OpenTelemetry → SQLite (data/traces.db)    │  │
-│  │  MLOPS:         MLOpsTracker → SQLite (data/mlops_runs.db) │  │
-│  └────────────────────────────────────────────────────────────┘  │
-└──────────────────────────────────────────────────────────────────┘
+## The pieces
+
+```mermaid
+flowchart LR
+    UI["Interface<br/>SolidJS in a native window"] -- "HTTP and SSE,<br/>session token" --> API["Backend<br/>FastAPI on 127.0.0.1"]
+    CLI["andromeda command"] --> API
+    API -- "local HTTP" --> OLL["Ollama<br/>separate process"]
+    API --> DB[("SQLite and files<br/>on your disk")]
+    API -- "with permission" --> CH["Child processes<br/>commands, MCP connectors"]
 ```
 
-## Módulos del backend
+- **Desktop:** `desktop.py` starts the backend on the first free port from 8771 to 8775 and opens the window.
+- **Server and Docker:** the backend listens on port 8000.
+- **Models:** Ollama runs them, one language model at a time.
 
-### `hardware/`
-- **`detector.py`**: Detecta CPU, RAM, VRAM, aceleración (CUDA/ROCm/Metal/CPU). Nunca lanza excepción.
-- **`policy.py`**: Traduce el hardware en comportamiento. `get_policy()` para la política base del tier. `derive_runtime_policy()` para la política dinámica de cada request.
+## Layers
 
-### `specialists/`
-- **`profiles.py`**: Los 6 especialistas hardcoded con sus system prompts. Fuente de verdad.
-- **`registry.py`**: Gestión del catálogo con 3 capas: profiles.py → specialists.yaml → runtime override.
+Backend packages in `backend/app` depend on each other in one direction only. `scripts/import_graph.py` checks it.
 
-### `core/`
-- **`classifier.py`**: LLM router (timeout 10s) + keywords fallback + fallback absoluto.
-- **`executor.py`**: `asyncio.gather()` para paralelismo real. Manejo de errores por especialista.
-- **`merger.py`**: 7 estrategias de fusión. Fallbacks internos para cada una.
-- **`router.py`**: Pipeline end-to-end. Coordina todos los componentes. El `finally` garantiza que el trace siempre se guarda.
+| Layer | Packages | Job |
+|---|---|---|
+| Routes | `routes` | The local API. No business logic |
+| Control plane | `control_plane` | Sessions, runs and decisions |
+| Harness | `harness` | The agent's loop and its turns |
+| Execution | `execution`, `environments`, `vision` | Tools, file generators and visual checks |
+| Providers and data | `providers`, `data` | Access to models, and local storage |
 
-### `observability/`
-- **`store.py`**: SQLite async con WAL mode. Rotación automática de traces antiguos.
-- **`tracer.py`**: Árbol de spans por request. `build_routing_reasoning()` para explicaciones legibles.
-- **`metrics.py`**: Ventana deslizante de 1000 peticiones. P50/P95/P99 calculados on-demand.
+`scripts/arch_guard.py` adds rules that CI enforces. For example, a route can't run a tool, and any module that runs one has to ask the permission layer first.
 
-### `mlops/`
-- **`tracker.py`**: Tracking de experimentos en SQLite. Model registry con métricas por modelo. MLflow como backend opcional cuando se instala.
+## From a message to an answer
 
-## Decisiones de diseño clave
+1. Signals such as length, images and difficulty decide which installed models can do the job, and which one is the best fit.
+2. The prompt is built with a stable beginning, so the model can reuse its cache, and a token budget for each part.
+3. The model answers or proposes a tool call.
+4. The permission layer allows it, denies it or asks you.
+5. After a command, Andromeda checks whether it left files that other programs run on their own, such as git hooks. It switches them off and asks you.
+6. The result returns to the model as untrusted data, with a size limit, and the loop continues.
 
-Ver los ADRs en `docs/adr/`:
+Diagrams: [request](flows/1-peticion-respuesta.md), [permissions](flows/2-permisos.md), [context](flows/3-contexto.md) and [routing](flows/4-enrutado.md) (Spanish).
 
-| Decisión | ADR |
+## Where things are
+
+| Path | Contents |
 |---|---|
-| FastAPI sobre Flask | ADR-001 |
-| SolidJS sobre React | ADR-002 |
-| asyncio.gather sobre ThreadPoolExecutor | ADR-003 |
-| Definición de los 4 tiers de hardware | ADR-004 |
+| `backend/app` | The backend |
+| `backend/prompts` | System prompts, versioned |
+| `frontend/src` | The interface |
+| `cli` | The `andromeda` command |
+| `config` | Model catalogue, policies, skills and plugins |
+| `tests`, `eval` | Automated tests, and evaluations of models and safety |
+| `packaging`, `deploy` | Installers, and Docker, Kubernetes and monitoring |
+| `vscode-extension` | Extension preview, source only |
 
-## Flujo de datos de un request
+## Decisions
 
-```
-POST /api/chat
-  │
-  ├─ Validación Pydantic (ChatRequest)
-  ├─ Iniciar span + MLOps run
-  ├─ get_eligible_specialists(tier)
-  ├─ derive_runtime_policy(hardware, vram_actual)
-  ├─ classify_prompt(LLM o keywords)
-  ├─ asyncio.gather([specialist_1, specialist_2])
-  │     └─ httpx.AsyncClient → POST ollama:11434/api/chat
-  ├─ merge_responses(strategy)
-  ├─ Construir ChatResponse
-  └─ finally: save(TraceRecord) + end_run(MLOps)
-```
+The reasons behind the main choices are in [docs/adr](adr), for example [FastAPI](adr/ADR-001-fastapi-vs-flask.md), [SolidJS](adr/ADR-002-solidjs-vs-react.md) and the [hardware tiers](adr/ADR-004-hardware-tiers.md) (Spanish).

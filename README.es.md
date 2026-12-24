@@ -19,15 +19,7 @@ Chat, un agente de programación y siete entornos para archivos de verdad, con m
 
 </div>
 
-<!-- HUECO PARA EL VÍDEO.
-     En github.com: edita este archivo, arrastra el .mp4 al editor (100 MB como máximo, 10 MB con el plan gratuito) y GitHub inserta
-     un enlace al vídeo subido. Deja ese enlace solo en su línea, en lugar del <p> de abajo.
-     En YouTube: cambia el <p> por
-     [![Ver Andromeda 1.2](docs/media/video-cover.png)](https://youtu.be/VIDEO_ID)
-     y cambia «Video coming soon» en docs/media/generar_graficos_readme.py. -->
-<p align="center">
-  <img src="docs/media/video-cover.png" alt="Presentamos Andromeda 1.2. Vídeo próximamente." width="880">
-</p>
+https://github.com/user-attachments/assets/803cca6e-5188-4b74-bee8-f908bc7378f9
 
 > **Estado: <!-- version:series -->1.2.x<!-- /version --> beta.** Los instaladores aún no están firmados y casi todas las pruebas se han hecho en Linux. Los [límites conocidos](#límites-conocidos) dicen qué falta por probar.
 
@@ -183,10 +175,10 @@ Necesitas [Ollama](https://ollama.com/download) y un modelo. `ollama pull qwen3.
 </details>
 
 <details>
-<summary><b>Windows</b></summary>
+<summary><b>Windows (beta)</b></summary>
 
 1. Descarga el `.exe` de la [última versión](https://github.com/PauAlonsoRacero/andromeda-lite/releases) y compáralo con `SHA256SUMS` usando `Get-FileHash`.
-2. Ejecútalo. Instala Ollama por ti.
+2. Instala Ollama si no lo tienes y ejecuta el archivo. El instalador no incluye Ollama.
 3. El instalador aún no está firmado, así que SmartScreen te avisará. Elige **Más información** y luego **Ejecutar de todas formas**.
 
 </details>
@@ -253,6 +245,7 @@ Andromeda elige uno de tus modelos instalados para cada mensaje: uno pequeño pa
 - La 1.2 se ha probado en Linux y Chromium. Faltan pruebas a fondo de las ventanas de macOS y Windows, y del aislamiento de comandos en esos sistemas. Los pasos de instalación aún no se han verificado en una máquina limpia.
 - Las pruebas automáticas usan un modelo simulado. Los resultados dependen del modelo que instales.
 - La investigación en la web, las voces locales y los archivos abiertos en las apps reales de Office necesitan más pruebas.
+- El instalador de Windows es una beta: parte de las pruebas automáticas aún falla ahí. Windows solo ofrece un aislamiento parcial, así que el agente no ejecuta comandos en él salvo que lo actives tú.
 - La terminal integrada no está disponible en Windows. La extensión de VS Code es una vista previa y solo está como código fuente.
 - La interfaz en catalán es una traducción automática.
 
@@ -268,7 +261,7 @@ andromeda test fast                                           # solo las pruebas
 andromeda test full                                           # todo, navegador incluido
 ```
 
-Lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir una pull request. Para errores y preguntas, abre una [incidencia](https://github.com/PauAlonsoRacero/andromeda-lite/issues).
+El [índice de la documentación](docs/README.md) reúne todas las guías, y [docs/architecture.md](docs/architecture.md) es el recorrido corto por el código (en inglés). Lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir una pull request y sigue el [código de conducta](CODE_OF_CONDUCT.md). Para errores y preguntas, abre una [incidencia](https://github.com/PauAlonsoRacero/andromeda-lite/issues).
 
 ## Licencia
 
