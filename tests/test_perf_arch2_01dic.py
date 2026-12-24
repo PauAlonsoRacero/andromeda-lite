@@ -27,7 +27,7 @@ def test_detect_lang_memoizada_igual_que_directa():
 def test_detect_lang_cache_acotada_y_sin_textos_enormes():
     language._LANG_CACHE.clear()
     meter.detect_lang("x" * (language._LANG_CACHE_MAX_LEN + 1))
-    assert not language._LANG_CACHE                                    # un prompt enorme no se retiene
+    assert all(isinstance(k, tuple) and len(repr(k)) < 60 for k in language._LANG_CACHE)      # un prompt enorme no se retiene: solo su huella
     for i in range(language._LANG_CACHE_MAX + 10):
         meter.detect_lang(f"mensaje {i}")
     assert len(language._LANG_CACHE) <= language._LANG_CACHE_MAX

@@ -106,7 +106,7 @@ BASELINE = frozenset("""providers/tool_capabilities.py browser/policy.py context
 core/model_pulls.py providers/ollama_compat.py core/setup_wizard.py providers/vision.py
 eventlog/otlp.py providers/ollama_http.py memory/embeddings.py
 memory/semantic_setup.py diagnostics/selftest_flow.py diagnostics/selftest_steps.py providers/ollama.py providers/openai_compat.py
-routes/adr.py routes/agent.py routes/alerts.py routes/chat.py routes/chat_jobs.py routes/context.py routes/diagnostics.py routes/health.py
+routes/adr.py routes/alerts.py routes/chat.py routes/chat_jobs.py routes/context.py routes/diagnostics.py routes/health.py
 routes/images.py routes/improve.py routes/lab.py routes/memory.py routes/metrics.py routes/mlops.py routes/models.py routes/multimodal.py
 routes/overview.py routes/status.py routes/storage.py routes/suggest.py routes/sysmon.py""".split())
 EXENTOS = {"core/netpolicy.py", "core/safe_fetch.py"}          # implementan la guardia

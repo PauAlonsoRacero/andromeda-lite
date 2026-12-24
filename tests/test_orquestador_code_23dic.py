@@ -351,3 +351,52 @@ def test_un_agente_importado_sigue_preguntando(ws, tmp_path):
     assert loop.engine.decide("subagent_run", {"name": "programador", "task": "x"}).action == "allow"
     assert loop.engine.decide("subagent_run", {"name": "de-plugin", "task": "x"}).action == "ask"
     assert loop.engine.decide("subagent_run", {"name": "editor", "task": "x"}).action == "ask"
+
+
+# ── 24-dic: comprobar lo corregido y no perder lo hecho ──────────────────────
+@pytest.mark.parametrize("arreglado", [True, False])
+def test_lo_que_estaba_roto_se_vuelve_a_comprobar_tras_corregirlo(ws, tmp_path, arreglado):
+    """«Corregido» no basta: si el archivo sigue sin poder leerse, el chat principal lo sabe."""
+    arreglo = [llama("edit_file", path="roto.py", old="def f(:", new="def f():")] if arreglado else []
+    m = Modelo({"mode": "agents", "tasks": [tarea("a", "programador", "crea roto.py")]},
+               programador=[llama("write_file", path="roto.py", content="def f(:\n    return 1\n"), "Creado.", "Creado, de verdad.", *arreglo, "Corregido.", "Corregido."], principal=["Fin."])
+    loop, _ = montar(ws, tmp_path, m, checkpoint=True)
+    corre(loop, "crea roto.py; déjalo listo")
+    informe = m.vistos[-1][1][-1]["content"]
+    assert "Corregido." in informe and ("Sigue sin corregir" in informe) is not arreglado
+
+
+def test_un_cierre_a_mitad_conserva_lo_que_ya_hicieron_los_agentes(ws, tmp_path):
+    from app.data import turn_log
+    guardado = []
+
+    class Con(Modelo):
+        async def __call__(self, messages, opts):
+            if self.quien(messages) == "programador":              # aquí podría morir el proceso
+                guardado.append(turn_log._read(turn_log.files_of(tmp_path / "d", "c")[0]))
+            return await super().__call__(messages, opts)
+    m = Con({"mode": "agents", "tasks": [tarea("a", "explorador", "mira calc.py"), tarea("b", "programador", "arréglalo", ["a"])]},
+            explorador=["La resta está en la línea 2."], programador=["Hecho."], principal=["Fin."])
+    loop, _ = montar(ws, tmp_path, m, run_id="r")
+    pedido = [{"role": "user", "content": "mira calc.py; arréglalo"}]
+    turn_log.open_turn(tmp_path / "d", "c", "r", pedido, [], pedido, extra=loop.ctx.extra)
+    asyncio.run(loop.run(pedido))
+    state, mensajes = guardado[0]
+    assert mensajes[0] == pedido[0] and "La resta está en la línea 2." in mensajes[-1]["content"]
+    assert turn_log.files_of(tmp_path / "d", "c") == []
+
+
+def test_al_continuar_no_se_vuelve_a_repartir(ws, tmp_path):
+    from app.data import turn_log
+    loop, _ = montar(ws, tmp_path, Modelo())
+    pedido = [{"role": "user", "content": "haz X"}]
+    extra: dict = {}
+    turn_log.open_turn(tmp_path / "d", "c", "r1", pedido, [], pedido, extra=extra)
+    log = extra["turn_log"]
+    loop.run_id = "r1"
+    log.save(loop, [*pedido, {"role": "assistant", "content": "medio hecho"}])
+    log.finish([{"type": "stopped", "resume": {"prompt": "sigue"}}])
+    raw = [*pedido, {"role": "assistant", "content": "corte"}, {"role": "user", "content": "sigue"}]
+    out = turn_log.open_turn(tmp_path / "d", "c", "r2", raw, [], raw, extra=loop.ctx.extra)
+    assert [m["content"] for m in out] == ["haz X", "medio hecho", "corte", "sigue"]
+    assert loop.ctx.extra["orchestrator"].enabled is False

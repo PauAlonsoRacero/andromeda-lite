@@ -5,13 +5,14 @@ Qué guarda Andromeda en disco por cada carpeta/proyecto (todo bajo la carpeta d
   · context_archive — transcripciones originales de tramos resumidos (CC-04), por conversación.
   · summaries       — resúmenes de compactación y su registro (summaries.db), por conversación.
   · rewind_queue    — cola de «rehacer» tras volver a un punto, por conversación.
+  · turn_log        — trabajo de una tarea cortada, para poder continuarla (data/turn_log.py), por conversación.
   · recipes         — aprobaciones de recetas run/verify de esa carpeta (recipe_approvals.json).
 Reglas: (1) la purga SOLO toca esas rutas, calculadas a partir de la carpeta y las conversaciones indicadas; nada fuera de la carpeta de
 datos ni de otro proyecto. (2) Dos pasos: `plan()` (solo lectura: qué, cuánto y por qué) y `purge(plan, confirm)` con la huella de
 lo mostrado; si lo que se borraría cambió, se rechaza. (3) Los archivos se sobrescriben con ceros (mejor esfuerzo) antes de borrarlos y
 las bases SQLite se compactan (VACUUM con secure_delete): no se queda texto legible en páginas libres. NO es borrado forense: en SSD,
 copias de seguridad, instantáneas del sistema o la papelera del sistema pueden conservar datos (se avisa en `caveats`).
-(4) `write_transcripts` (local_data.json): con false, Andromeda no escribe transcripciones nuevas (los archivos de CC-04).
+(4) `write_transcripts` (local_data.json): con false, Andromeda no escribe transcripciones nuevas (los archivos de CC-04 y turn_log).
 Sin red, sin secretos; el informe son nombres relativos y cifras, nunca contenido.
 """
 from __future__ import annotations
@@ -24,13 +25,14 @@ import shutil
 import sqlite3
 from pathlib import Path
 
+from app.data import turn_log
 from app.data.db import open_db, open_read_only
 
 SETTINGS = "local_data.json"
 _SAFE = re.compile(r"[^A-Za-z0-9_.-]")
 CAVEATS = ("no_forensic_delete", "backups_and_snapshots_not_touched")
 MAX_OVERWRITE = 64 * 1024 * 1024
-KINDS = ("versions", "context_archive", "summaries", "rewind_queue", "recipes")
+KINDS = ("versions", "context_archive", "summaries", "rewind_queue", "turn_log", "recipes")
 
 
 class LocalDataError(ValueError):
@@ -112,6 +114,10 @@ def inventory(data_dir: Path, root: Path, convs: list[str] | None = None) -> dic
             b, n = _size(d)
             items.append({"id": f"context_archive:{c}", "kind": "context_archive", "path": d.relative_to(dd).as_posix(), "bytes": b, "files": n,
                           "reason": "transcripciones originales de tramos resumidos de esta conversación"})
+        cortadas = turn_log.files_of(dd, c)
+        if cortadas:
+            items.append({"id": f"turn_log:{c}", "kind": "turn_log", "path": turn_log.DIR, "bytes": sum(_size(f)[0] for f in cortadas),
+                          "files": len(cortadas), "reason": "trabajo guardado de una tarea cortada (ya no se podrá continuar donde estaba)"})
     filas = _summ_rows(dd, convs)
     if filas:
         items.append({"id": "summaries", "kind": "summaries", "path": "summaries.db", "bytes": None, "files": filas,
@@ -209,6 +215,9 @@ def purge(data_dir: Path, root: Path, convs: list[str] | None, confirm: str, kin
             st = RewindQueueStore(dd)
             for c in convs or []:
                 st.delete(c)
+        elif k == "turn_log":
+            for f in turn_log.files_of(dd, it["id"].partition(":")[2]):
+                _wipe_file(f)
         elif k == "recipes":
             f = dd / "recipe_approvals.json"
             ap = json.loads(f.read_text(encoding="utf-8"))
