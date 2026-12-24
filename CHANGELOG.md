@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+**Layers that hold.** Every backend module now belongs to one engine, and an engine can only use the ones below it. The map is in `docs/dev/arch-engines.json`, `scripts/import_graph.py` checks it and the tests require it. Three dependencies that pointed the wrong way were fixed: language detection and cancellation moved down, and an artifact now prepares its own tool instead of the agent loop knowing about it. `docs/dev/adr-motores-y-duplicados.md` records which piece stays where there are two.
+
+**Faster turns and startup.** The plugin suggestion at the end of each turn remembers the catalog (never the message), configuration files are read with libyaml, and garbage collection waits until the backend has loaded. Same results, measured on Linux without a real model.
+
 ## [1.2.0] — 2026-12-24
 
 **Environments.** Seven editors that create and edit real files: documents, slides, spreadsheets, designs, whiteboards, data dashboards and web pages. Start from an outline, edit by asking or by hand, and undo any change. Existing Word, PowerPoint and Excel files can be changed too. *Only with my sources* cites every figure by page or cell, *Create from this* makes a two-voice audio summary, a calculator, a dashboard, flashcards or a quiz, and nine themes, a brand file or a `DESIGN.md` keep the look consistent.
