@@ -1,0 +1,52 @@
+name: Bug report
+description: Something isn't working
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time. Please remove private data from logs and screenshots. You can write in English or Spanish.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Andromeda version
+      placeholder: 1.2.0
+    validations: { required: true }
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [macOS, Windows, Linux]
+    validations: { required: true }
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you installed it
+      options: [Installer or app from Releases, From source, Docker]
+    validations: { required: true }
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: qwen3.5:4b
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Output of `andromeda doctor`, if you can get it.
+      render: text

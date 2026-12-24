@@ -1,6 +1,6 @@
 # Arquitectura, amenazas y plataformas
 
-Documento de referencia para quien audita o contribuye. Dice **qué hay, qué se protege y con qué prueba**; donde no hay prueba, lo dice. Es coherente con [SECURITY.md](../../SECURITY.md): ninguna garantía de aquí es mayor que la de allí. Detalle de módulos: [architecture.md](../architecture.md) (histórico, de la 1.0).
+Documento de referencia para quien audita o contribuye. Dice **qué hay, qué se protege y con qué prueba**; donde no hay prueba, lo dice. Es coherente con [SECURITY.md](../../SECURITY.md): ninguna garantía de aquí es mayor que la de allí. Resumen del código en inglés: [architecture.md](../architecture.md).
 
 ## 1. Procesos y datos
 
@@ -47,7 +47,7 @@ flowchart LR
 
 ## 3. Matriz de funciones por plataforma
 
-Fuente: [aislamiento-P72.md](../aislamiento-P72.md), [PRUEBA-MACOS.md](../PRUEBA-MACOS.md), [windows-wsl.md](../windows-wsl.md) y el estado de cada entrega. «Probado» significa **ejecutado con pruebas automáticas**; «Sin probar» significa que el código existe pero no se ha ejecutado en ese sistema.
+Fuente: [aislamiento-P72.md](../aislamiento-P72.md), [PRUEBA-MACOS.md](../PRUEBA-MACOS.md), [mcp-runtimes.md](../mcp-runtimes.md) y el estado de cada entrega. «Probado» significa **ejecutado con pruebas automáticas**; «Sin probar» significa que el código existe pero no se ha ejecutado en ese sistema.
 
 | Función | Linux | macOS | Windows |
 |---|---|---|---|

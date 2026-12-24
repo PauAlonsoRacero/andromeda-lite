@@ -1,14 +1,19 @@
-## Motivo
-- Incidencia o problema que resuelve:
+## Why
 
-## Qué cambia
+<!-- The problem this solves. Link the issue if there is one: Fixes #123 -->
+
+## What changes
+
 -
 
-## Tests
-- [ ] Test de regresión que falla sin el cambio
-- [ ] Suite completa, ruff, bandit (pegar resultados)
-- [ ] Qué no se pudo probar (macOS/WKWebView, Ollama real…)
+## How it was tested
 
-## Riesgos
+- [ ] A regression test that fails without the change
+- [ ] Backend tests, `ruff` and `bandit`
+- [ ] Frontend `lint`, `build` and `test`, if the interface changes
+- [ ] `CHANGELOG.md` updated, if users will notice
 
-## Cómo revertir
+Not tested (for example macOS, Windows or a real Ollama):
+
+## Risks and how to revert
+
