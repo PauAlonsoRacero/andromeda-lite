@@ -1,6 +1,8 @@
 """GET /api/session/{id}/events — registro de eventos de solo lectura (Fase 0.4)."""
 from __future__ import annotations
 
+import asyncio
+
 from app.platform_support import paths as _paths
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
@@ -74,7 +76,10 @@ async def resume_run(session_id: str, run_id: str, request: Request) -> JSONResp
     if run is None:
         raise HTTPException(404, "esa ejecución no está interrumpida")
     _log(request).append(session_id, "state_change", {"state": "resumed"}, run_id=run_id)
-    return JSONResponse({"message": resume_message(run), "blocked": [c["name"] for c in run["blocked"]]})
+    from app.data import turn_log
+    message = resume_message(run)
+    await asyncio.to_thread(turn_log.offer, _paths.data_dir(), session_id, run_id, message)      # con este mensaje se recupera el trabajo guardado
+    return JSONResponse({"message": message, "blocked": [c["name"] for c in run["blocked"]]})
 
 
 @router.post("/{session_id}/rewind")

@@ -18,6 +18,7 @@ from app.harness.engine import QUERY_ENGINE, QueryContext
 from app.agent import progress   # NOPROG (30-nov)
 from app.agent import result_check as _result_check   # TC-RES (1-dic)
 from app.agent.resume import replay_class
+from app.data import turn_log
 from app.execution.tools import STEP_INFO, ToolArgError, ToolContext, ToolError, ToolRegistry
 from app.providers.tool_parse import _THINK_ANY_RE, _THINK_RE, MAX_CALLS_PER_ROUND, _cargar_tolerante, _como_llamada, _primer_objeto, parse_structured, parse_structured_rescatando, rescue_calls, sin_think, strip_fence, textos_no_del_modelo
 
@@ -1418,7 +1419,7 @@ class AgentLoop:
                 raise
 
         query = QueryContext(surface, self.eventlog, self.session_id, self.run_id, self.incognito)
-        return await QUERY_ENGINE.complete(query, execute)
+        return await turn_log.saving(self, messages, QUERY_ENGINE.complete(query, execute))
 
     async def _run(self, messages: list[dict]) -> AgentResult:
         """HAR-A08: si la cancelación corta una llamada en curso (modelo o herramienta), la tarea termina como cancelada."""
@@ -1802,6 +1803,7 @@ class AgentLoop:
                 messages.append({"role": "user", "content": self._replan_message(motivo, nombre)})
             self._inject_scoped_rules(messages, calls)
             self._inject_nested_instructions(messages, calls)
+            await turn_log.save(self, messages)
         return self._stop("rounds", self.max_rounds)
 
     @staticmethod
@@ -2506,7 +2508,7 @@ class AgentLoop:
             return None
         try:
             from app.agent.claims import retry_instruction, unverified
-            malas = [c for c in unverified(text, self.events) if c.kind != "memory"]
+            malas = [c for c in unverified(text, turn_log.known_tools(self)) if c.kind != "memory"]
         except Exception:                                           # noqa: BLE001
             return None
         return retry_instruction(malas[0]) if malas else None
@@ -2537,7 +2539,7 @@ class AgentLoop:
             return
         try:
             from app.agent.claims import retry_instruction, unverified
-            for c in unverified(text, self.events):
+            for c in unverified(text, turn_log.known_tools(self)):
                 self._emit(type="claim_unverified", kind=c.kind, text=c.text, obj=c.obj, retry=retry_instruction(c))
         except Exception:                                           # noqa: BLE001 — un fallo del verificador no rompe el turno
             pass

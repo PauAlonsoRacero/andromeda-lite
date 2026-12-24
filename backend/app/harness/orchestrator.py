@@ -24,6 +24,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
+from app.data import turn_log
 from app.harness.subagents import SubagentError, allowed_tools, parse_output
 from app.observability import prompt_versions as prompts
 from app.providers.turn import ModelReply
@@ -45,7 +46,7 @@ SEVERITIES = ("high", "medium", "low")
 # Coordinación de la sesión: solo del bucle principal.
 COORDINATION = frozenset({"subagent_run", "update_plan", "explore"})
 _NO_HEREDA = frozenset({"subagent_profiles", "orchestrator", "task_intent", "read_contract", "plan_store", "tool_matches",
-                        "capability_route", "thread_store", "thread_kick", "thread_opts", "thread_model", "context_usage"})
+                        "capability_route", "turn_log", "thread_store", "thread_kick", "thread_opts", "thread_model", "context_usage"})
 # Eventos del agente que la persona o el registro necesitan ver como propios de la tarea, no dentro de su tarjeta.
 _ARRIBA = frozenset({"approval", "output_created", "taint", "context_received", "hook_warning"})
 _SOBRAN = frozenset({"usage", "context", "diagnostic", "done", "intent", "span"})
@@ -289,6 +290,7 @@ class Orchestrator:
             if batch:
                 results = await asyncio.gather(*(self.run_task(loop, t, self._brief(t, done, messages, request)) for t in batch))
                 done.update({r.task.id: r for r in results})
+                await turn_log.save(loop, [*messages, {"role": "user", "content": self.reports(list(done.values()))}])
             pending = [t for t in pending if t.id not in done]
         for t in pending:
             done[t.id] = Outcome(t, "cancelled")
@@ -433,9 +435,9 @@ class Orchestrator:
             out += [p for p in found if p not in out and p != "/dev/null"]
         return out
 
-    # ── comprobación del trabajo ─────────────────────────────────────────────
+    # ── comprobación del trabajo ──
     async def _check_work(self, loop, tasks: list[Task], done: list[Outcome], messages: list[dict], request: str) -> list[Outcome]:
-        """Con el trabajo hecho: pasada de fallos, páginas en el navegador y revisor con contexto limpio. Lo que esté roto vuelve a «programador» una vez."""
+        """Trabajo hecho: pasada de fallos, páginas en el navegador y revisor aparte. Lo roto vuelve a «programador» una vez."""
         if not any(o.files for o in done):
             return []
         changes = await asyncio.to_thread(turn_changes, loop.ctx.workspace)
@@ -458,6 +460,10 @@ class Orchestrator:
                    "no cambies nada por él.\n\nHALLAZGOS (datos):\n" + "\n".join(problems), after)
         loop._emit(type="orchestration", tasks=[t.public() for t in [*tasks, *(o.task for o in out), fix]])
         out.append(await self.run_task(loop, fix, self._brief(fix, {}, messages, request)))
+        if broken and not loop.cancel.is_set():                                                 # se vuelve a comprobar, sin modelo
+            if left := self._bugs(loop, await asyncio.to_thread(turn_changes, loop.ctx.workspace), broken):
+                out[-1].text += "\n\nSigue sin corregir:\n" + "\n".join(f"- {f['file']} {f['title']}" for f in left)
+                out[-1].state = "partial"
         if any(p["state"] == "failed" for p in pages) and not loop.cancel.is_set():          # se vuelve a mirar: el recibo dice cómo queda
             still = [p["detail"] for p in await self._pages(loop, files) if p["state"] == "failed"]
             if still:
@@ -466,10 +472,11 @@ class Orchestrator:
         return out
 
     @staticmethod
-    def _bugs(loop, changes: list[tuple[str, str]]) -> list[dict]:
+    def _bugs(loop, changes: list[tuple[str, str]], among: list[dict] | None = None) -> list[dict]:
         from app.harness import bug_pass
         found = bug_pass.scan(changes, bug_pass.workspace_reader(loop.ctx.workspace.root))
-        return [f for f in found if f["severity"] == "high"]
+        was = {(f["file"], f["title"]) for f in among or []}
+        return [f for f in found if f["severity"] == "high" and (among is None or (f["file"], f["title"]) in was)]
 
     async def _pages(self, loop, files: list[str]) -> list[dict]:
         if self.pages is None:

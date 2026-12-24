@@ -369,3 +369,13 @@ async def _ensure_locked(base: str, model: str | None, *, force: bool = False) -
     except Exception as exc:                                  # noqa: BLE001
         _note_failure("ensure", model, exc)
     return unloaded
+
+
+async def unload(base: str, name: str) -> None:
+    """Descarga un modelo de Ollama. Mejor esfuerzo: si falla, el turno sigue."""
+    try:
+        from app.security.netpolicy import guarded_client
+        async with guarded_client("model_unload", timeout=10.0, trust_env=False) as c:
+            await c.post(base.rstrip("/") + "/api/generate", json={"model": name, "keep_alive": 0})
+    except Exception:                                           # noqa: BLE001
+        log.debug("no se pudo descargar %s", name, exc_info=True)
