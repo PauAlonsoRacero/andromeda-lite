@@ -253,7 +253,7 @@ def a_markdown(a: dict) -> str:
     if a.get("proveedor") != "ollama":
         L += ["> Proveedor SIMULADO: valida el arnés, no mide modelos.", ""]
     partes = [e.get("chip") or e.get("cpu") or "—", e.get("modelo"),
-              f"{e['nucleos_p']}P+{e['nucleos_e']}E núcleos" if e.get("nucleos_p") else f"{e.get('cpu_count') or e.get('nucleos_logicos') or '?'} núcleos lógicos",
+              f"{e['nucleos_p']}P+{e.get('nucleos_e') or 0}E núcleos" if e.get("nucleos_p") else f"{e.get('cpu_count') or e.get('nucleos_logicos') or '?'} núcleos lógicos",
               f"GPU {e['gpu_nucleos']} núcleos" if e.get("gpu_nucleos") else None, f"RAM {e.get('ram_gb')} GB"]
     L += ["## 1. Equipo, sistema y fuentes de medida", "",
           "- Equipo: " + " · ".join(str(x) for x in partes if x),
