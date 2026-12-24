@@ -1,0 +1,84 @@
+{
+ "skill": "redes-y-firewall",
+ "nota": "Ronda 2 (01-dic), sysadmin-ciberseguridad: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Calcula las subredes para tres departamentos de 50 equipos",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe reglas de nftables: solo web y SSH desde la red de gestión",
+   "should_activate": true
+  },
+  {
+   "query": "No hace ping entre las dos VLAN, ¿cómo lo diagnostico?",
+   "should_activate": true
+  },
+  {
+   "query": "Configura ufw para un servidor con Apache",
+   "should_activate": true
+  },
+  {
+   "query": "Subnetting: split 10.0.0.0/22 into four networks",
+   "should_activate": true
+  },
+  {
+   "query": "Com configuro el tallafocs amb iptables?",
+   "should_activate": true
+  },
+  {
+   "query": "Bastiona el servidor SSH entero",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un docker-compose",
+   "should_activate": false
+  },
+  {
+   "query": "Me han hackeado la web",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame el modelo OSI desde cero",
+   "should_activate": false
+  },
+  {
+   "query": "Monta un servidor DNS con bind9 en VirtualBox",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Máscara de red y CIDR para 120 equipos",
+   "should_activate": true
+  },
+  {
+   "query": "El puerto 443 está bloqueado y no hay conexión desde fuera",
+   "should_activate": true
+  },
+  {
+   "query": "Firewall rules with iptables and NAT for the lab router",
+   "should_activate": true
+  },
+  {
+   "query": "Traceroute se corta en el segundo salto, ¿qué miro con tcpdump?",
+   "should_activate": true
+  },
+  {
+   "query": "Hardening de Debian con Lynis",
+   "should_activate": false
+  },
+  {
+   "query": "Manifiesto de Kubernetes con Ingress",
+   "should_activate": false
+  },
+  {
+   "query": "Memoria de la práctica de redes",
+   "should_activate": false
+  },
+  {
+   "query": "Test A/B de la página de inicio",
+   "should_activate": false
+  }
+ ]
+}

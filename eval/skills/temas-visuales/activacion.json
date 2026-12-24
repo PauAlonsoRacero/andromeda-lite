@@ -1,0 +1,84 @@
+{
+ "skill": "temas-visuales",
+ "nota": "Ronda 6 (15-dic), a partir de los zips de Pau: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Aplica un tema visual a esta presentación",
+   "should_activate": true
+  },
+  {
+   "query": "Cambia los colores y las fuentes del documento con un tema",
+   "should_activate": true
+  },
+  {
+   "query": "Dame varias paletas de colores para el informe",
+   "should_activate": true
+  },
+  {
+   "query": "Crea un tema personalizado con los colores de mi marca",
+   "should_activate": true
+  },
+  {
+   "query": "Apply a theme to this slide deck",
+   "should_activate": true
+  },
+  {
+   "query": "Qué combinación de colores le pongo a la presentación",
+   "should_activate": true
+  },
+  {
+   "query": "Haz una presentación sobre ventas",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa el contraste de la web según WCAG",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña el logo",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el PDF",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Theme with color palette and font pairing for my report",
+   "should_activate": true
+  },
+  {
+   "query": "Aplica el tema Huerta al documento",
+   "should_activate": true
+  },
+  {
+   "query": "Aplicar tema corporativo a las diapositivas",
+   "should_activate": true
+  },
+  {
+   "query": "Tema per a la presentació amb una paleta de colors",
+   "should_activate": true
+  },
+  {
+   "query": "Haz una hoja de cálculo",
+   "should_activate": false
+  },
+  {
+   "query": "Traduce este texto",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame la teoría del color",
+   "should_activate": false
+  },
+  {
+   "query": "Configura el firewall",
+   "should_activate": false
+  }
+ ]
+}

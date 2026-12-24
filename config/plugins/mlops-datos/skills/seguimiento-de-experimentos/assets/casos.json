@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Quiero registrar mis experimentos de entrenamiento con MLflow",
+    "invoke": true
+  },
+  {
+    "prompt": "Compara estas ejecuciones de MLflow: ¿cuál es mejor?",
+    "invoke": true
+  },
+  {
+    "prompt": "Seguimiento de experimentos con hiperparámetros y semillas",
+    "invoke": true
+  },
+  {
+    "prompt": "No consigo reproducir el entrenamiento de la semana pasada",
+    "invoke": true
+  },
+  {
+    "prompt": "Set up MLflow experiment tracking locally with autolog",
+    "invoke": true
+  },
+  {
+    "prompt": "Seguiment d'experiments amb mlflow ui",
+    "invoke": true
+  },
+  {
+    "prompt": "Sirve el modelo en producción con un endpoint",
+    "invoke": false
+  },
+  {
+    "prompt": "¿Es significativo el test A/B?",
+    "invoke": false
+  },
+  {
+    "prompt": "Diseña el pipeline ETL",
+    "invoke": false
+  },
+  {
+    "prompt": "Explora este dataset",
+    "invoke": false
+  },
+  {
+    "prompt": "Elige el modelo de Ollama para resumir",
+    "invoke": false
+  }
+]

@@ -1,0 +1,36 @@
+{
+ "skill_name": "gestion-de-cambios-cab",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "gestion-de-c-1",
+   "prompt": "Cambio de firewall con ventana el sábado 02:00 y retroceso de 30 minutos, ¿qué falta en el RFC?",
+   "expected_output": "Pruebas, riesgo, aprobadores y acta del CAB",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)CAB|aprobaci"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)riesgo|pruebas"
+    }
+   ]
+  },
+  {
+   "id": "gestion-de-c-2",
+   "prompt": "Diferencia entre cambio estándar y de emergencia",
+   "expected_output": "Preaprobado frente a comité reducido con revisión posterior",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)preaprobad"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)emergencia"
+    }
+   ]
+  }
+ ]
+}

@@ -27,7 +27,7 @@ import platform
 import subprocess
 import time
 import threading
-from app.core.silent_subprocess import silent_run
+from app.platform_support.subprocess import silent_run
 
 import psutil
 
@@ -68,7 +68,7 @@ def _read_cpu_model() -> str:
                 if name and name.strip():
                     return name.strip()
             except Exception:
-                pass
+                logger.debug("error ignorado a propósito", exc_info=True)
             # Respaldo: wmic (por si el registro no estuviera disponible).
             out = silent_run(
                 ["wmic", "cpu", "get", "name"],
@@ -85,7 +85,7 @@ def _read_cpu_model() -> str:
             if out.stdout.strip():
                 return out.stdout.strip()
     except Exception:
-        pass
+        logger.debug("error ignorado a propósito", exc_info=True)
     # Fallback a platform
     proc = platform.processor()
     return proc if proc and proc not in ("x86_64", "") else "CPU genérica"
@@ -154,7 +154,7 @@ class HardwareDetector:
             out["ram_available_gb"] = round(mem.available / (1024 ** 3), 1)
             out["ram_used_pct"] = round(mem.percent, 1)
         except Exception:
-            pass
+            logger.debug("error ignorado a propósito", exc_info=True)
         # VRAM libre en vivo (NVIDIA). Override por env si el backend va en Docker.
         env_vram = os.environ.get("ANDROMEDA_HOST_VRAM_GB")
         if env_vram and float(env_vram) > 0:
@@ -178,7 +178,7 @@ class HardwareDetector:
                 out["vram_free_gb"] = round(free, 1)
                 out["vram_used_pct"] = round((total - free) / total * 100, 1) if total else 0.0
         except Exception:
-            pass
+            logger.debug("error ignorado a propósito", exc_info=True)
         return out
 
     def detect(self) -> HardwareInfo:
@@ -291,13 +291,7 @@ class HardwareDetector:
             import platform as _plat
             if _plat.machine() == "arm64":
                 mem = psutil.virtual_memory()
-                total_gb = mem.total / (1024 ** 3)
-                if total_gb >= 32:
-                    est = total_gb - 4.0
-                elif total_gb >= 16:
-                    est = total_gb - 5.0
-                else:
-                    est = total_gb * 0.65
+                est = _apple_gpu_gb(mem.total / (1024 ** 3))
                 return [{
                     "name": "Apple Silicon GPU",
                     "vram_total_gb": round(est, 1),
@@ -404,18 +398,7 @@ class HardwareDetector:
                 # estimar desde la RAM total (memoria unificada)
                 if "Apple" in model_name or any(f"M{i}" in model_name for i in range(1, 10)):
                     mem = psutil.virtual_memory()
-                    total_gb = mem.total / (1024 ** 3)
-                    # Memoria unificada: casi toda la RAM es usable como VRAM.
-                    # macOS reserva ~4-6GB para el sistema; en máquinas grandes
-                    # (>=32GB) se puede llegar a total-4 (ej: M4 Max 48GB → ~44GB,
-                    # ajustable con `sudo sysctl iogpu.wired_limit_mb=...`).
-                    # Override manual: ANDROMEDA_HOST_VRAM_GB.
-                    if total_gb >= 32:
-                        estimated_vram = total_gb - 4.0
-                    elif total_gb >= 16:
-                        estimated_vram = total_gb - 5.0
-                    else:
-                        estimated_vram = total_gb * 0.65
+                    estimated_vram = _apple_gpu_gb(mem.total / (1024 ** 3))
                     return [{
                         "name": model_name,
                         "vram_total_gb": round(estimated_vram, 1),
@@ -525,6 +508,13 @@ class HardwareDetector:
         # En Apple Silicon no existe nvidia-smi: usar la estimación de memoria
         # unificada de la detección inicial.
         if sys.platform == "darwin":
+            try:
+                from app.providers import unified_memory
+                libre_um = unified_memory.free_now_gb()      # None si no es Apple Silicon
+                if libre_um is not None:
+                    return libre_um
+            except Exception:                                # noqa: BLE001 — sigue el cálculo de siempre
+                pass
             # Antes: `system_profiler` (0,3-1 s en macOS) en CADA mensaje, antes de
             # generar, para devolver siempre el 75 % del total, estuviera la
             # memoria libre o llena. Ahora: memoria realmente disponible (psutil,
@@ -541,7 +531,7 @@ class HardwareDetector:
                     libre = min(libre, _APPLE_VRAM_TOTAL)
                 return round(libre, 1)
             except Exception:
-                pass
+                logger.debug("error ignorado a propósito", exc_info=True)
         # NVIDIA: nvidia-smi se ejecutaba en CADA mensaje antes de generar (en
         # Windows, 0,1-0,5 s por la creación del proceso). Ahora un hilo lo
         # consulta cada pocos segundos y aquí se devuelve el último valor.
@@ -595,3 +585,17 @@ class HardwareDetector:
             "tier": f"T{info.max_tier}",
             "vram_total_gb": info.total_vram_gb,
         }
+
+
+
+def _apple_gpu_gb(total_gib: float) -> float:
+    """«VRAM» de un Mac con memoria unificada = el MISMO presupuesto de GPU que usa el resto de la app (unified_memory.gpu_budget_gb,
+    que respeta ANDROMEDA_HOST_VRAM_GB). D4: antes era total − 4 GB (44,0 en un M4 Max de 48 GiB) mientras el presupuesto real y el de
+    Ollama eran 37,4 GiB, así que «Margen libre» y «apto» del selector de modelos sobreestimaban."""
+    try:
+        from app.providers.unified_memory import gpu_budget_gb
+        return float(gpu_budget_gb(total_gib))
+    except Exception:                                                     # noqa: BLE001 — sin el módulo, la estimación antigua
+        if total_gib >= 32:
+            return total_gib - 4.0
+        return total_gib - 5.0 if total_gib >= 16 else total_gib * 0.65

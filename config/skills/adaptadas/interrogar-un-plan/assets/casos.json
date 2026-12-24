@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Ponme a prueba el plan de migración, hazme preguntas difíciles",
+    "invoke": true
+  },
+  {
+    "prompt": "Interrógame sobre esta decisión de arquitectura",
+    "invoke": true
+  },
+  {
+    "prompt": "Busca huecos en mi plan de lanzamiento",
+    "invoke": true
+  },
+  {
+    "prompt": "Haz de abogado del diablo con mi idea de negocio",
+    "invoke": true
+  },
+  {
+    "prompt": "Grill me hard about this plan",
+    "invoke": true
+  },
+  {
+    "prompt": "Cuestiona la decisión de cambiar de proveedor antes de seguir",
+    "invoke": true
+  },
+  {
+    "prompt": "Haz un plan de proyecto con Gantt",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe el plan de implementación",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este código",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es Kubernetes",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume esta reunión",
+    "invoke": false
+  }
+]

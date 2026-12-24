@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Prueba en el navegador si el formulario de contacto funciona",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe un test de Playwright para el login de mi web local",
+    "invoke": true
+  },
+  {
+    "prompt": "El botón de enviar no hace nada, pruébalo en localhost",
+    "invoke": true
+  },
+  {
+    "prompt": "Haz una prueba de extremo a extremo de la web local",
+    "invoke": true
+  },
+  {
+    "prompt": "Test my local webapp in the browser with Playwright",
+    "invoke": true
+  },
+  {
+    "prompt": "Saca una captura de pantalla de la web local y mira la consola del navegador",
+    "invoke": true
+  },
+  {
+    "prompt": "Audita la accesibilidad y el SEO de mi web",
+    "invoke": false
+  },
+  {
+    "prompt": "Crea una página web de presentación",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe tests unitarios para esta función",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este código",
+    "invoke": false
+  },
+  {
+    "prompt": "Diseña la API",
+    "invoke": false
+  }
+]

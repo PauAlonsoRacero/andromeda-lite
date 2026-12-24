@@ -206,7 +206,7 @@ async def test_sandbox_check_high_risk(app_client):
         json={"code":"exec('x')\neval('y')\n__import__('os')","language":"python"})
     d = r.json()
     assert d["risk"] == "high"
-    assert not d["safe_to_run"]
+    assert d["guarantee"] is False and "safe_to_run" not in d      # SEC-01: ya no promete seguridad
 
 @pytest.mark.asyncio
 async def test_sandbox_check_safe(app_client):
@@ -214,7 +214,7 @@ async def test_sandbox_check_safe(app_client):
         json={"code":"result = sum(range(10))\nprint(result)","language":"python"})
     d = r.json()
     assert d["risk"] == "low"
-    assert d["safe_to_run"] is True
+    assert d["guarantee"] is False
 
 @pytest.mark.asyncio
 async def test_sandbox_empty_code_400(app_client):
@@ -423,9 +423,6 @@ def test_memory_classify_category():
     assert c("Good morning!") == "general"
 
 def test_memory_importance():
+    """F55: la importancia ya no se deduce de la longitud ni del código de la respuesta del asistente."""
     from app.memory.store import SemanticMemoryStore
-    est = SemanticMemoryStore._estimate_importance
-    short = est("hi","ok")
-    long_code = est("fix","Here:\n```python\n"+"x=1\n"*50+"```\nThis works.")
-    assert long_code > short
-    assert 0.0 <= short <= 1.0
+    assert not hasattr(SemanticMemoryStore, "_estimate_importance")

@@ -1,0 +1,27 @@
+id: mlops-datos
+name: MLOps y datos
+category: data
+description: 'IA, datos y MLOps en la empresa y en local: contrastes y tests A/B, pipelines de datos con calidad, seguimiento de experimentos con MLflow, evaluación honesta de modelos y evals de prompts. Entornos separados (desarrollo, preproducción, producción), paso a producción con aprobación y trazabilidad de datos, versión y métricas.'
+version: 1.0.0
+modes:
+- code
+- chat
+connectors: []
+cli: []
+default_enabled: false
+runtimes:
+- none
+license: MIT
+origin: local
+requires:
+  tools: [read_file, write_file, run_command, run_analysis, query_data]
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+permissions:
+  read: []
+  write: []
+  network: []
+  commands: []
+smoke_test:
+- activates: seguimiento-de-experimentos
+  prompt: Registra este experimento en MLflow con sus parámetros y métricas

@@ -1,0 +1,84 @@
+{
+ "skill": "instrucciones-del-proyecto",
+ "nota": "Ronda 4 (15-dic), metodos-de-trabajo: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Revisa el AGENTS.md del proyecto y mejóralo",
+   "should_activate": true
+  },
+  {
+   "query": "Crea un ANDROMEDA.md para este repositorio",
+   "should_activate": true
+  },
+  {
+   "query": "Actualiza las instrucciones del proyecto para el agente",
+   "should_activate": true
+  },
+  {
+   "query": "El CLAUDE.md está desactualizado, ¿lo arreglas?",
+   "should_activate": true
+  },
+  {
+   "query": "Improve the agent instructions file of this project",
+   "should_activate": true
+  },
+  {
+   "query": "Mejora las reglas del proyecto que lee el agente",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe el README del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este código",
+   "should_activate": false
+  },
+  {
+   "query": "Configura el pipeline de CI",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este documento",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña la API",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Audita el ANDROMEDA.md: ¿los comandos existen?",
+   "should_activate": true
+  },
+  {
+   "query": "Añade al AGENTS.md la regla de no tocar migrations",
+   "should_activate": true
+  },
+  {
+   "query": "Update the project instructions for the agent",
+   "should_activate": true
+  },
+  {
+   "query": "Haz más corto el archivo de instrucciones del proyecto",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe la guía de instalación",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige este error de importación",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame git rebase",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un plan de estudio",
+   "should_activate": false
+  }
+ ]
+}

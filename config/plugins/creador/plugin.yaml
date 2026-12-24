@@ -1,0 +1,12 @@
+id: creador
+name: Creación de skills y conectores
+category: ai
+description: Crear skills nuevas y diseñar servidores MCP para conectar Andromeda
+  con cualquier servicio.
+modes:
+- chat
+- code
+connectors: []
+cli: []
+# 1.2: solo aporta plantillas de texto (ni conectores, ni CLI, ni herramientas propias). No se ofrece; quien lo tenga activo lo conserva.
+retired: true

@@ -1,0 +1,36 @@
+{
+ "skill_name": "analisis-de-riesgos",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "analisis-de--1",
+   "prompt": "Riesgo con probabilidad 4 e impacto 5: ¿cuánto vale y cómo lo trato?",
+   "expected_output": "20, alto, tratamiento con responsable y plazo",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "20"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)responsable|plazo"
+    }
+   ]
+  },
+  {
+   "id": "analisis-de--2",
+   "prompt": "Haz el análisis de riesgos del servidor de ficheros",
+   "expected_output": "Activos, amenazas, P, I, residual, tratamiento",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)residual"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)tratamiento"
+    }
+   ]
+  }
+ ]
+}

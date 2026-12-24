@@ -1,0 +1,25 @@
+.choice-pop {
+  box-sizing:border-box; margin:0; border:1px solid var(--hairline); border-radius:var(--rad-xl);
+  padding:5px; background:var(--bg-2); color:var(--text-1); box-shadow:0 10px 36px #0004;
+  font:13px/1.35 system-ui; overflow:hidden; max-height:min(65vh,394px)
+}
+.choice-pop:popover-open { display:flex; flex-direction:column }
+.choice-search { flex:none; margin:4px; background:var(--hover-surface); color:inherit; border:0; border-radius:var(--rad-md); padding:8px }
+.choice-list {overflow:auto; overscroll-behavior:contain; max-height:340px; overflow-anchor:none}
+.choice-row {box-sizing:border-box; height:34px; padding:0 10px; border-radius:var(--rad-md);display:flex;align-items:center;gap:8px;cursor:pointer}
+.choice-row span { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.choice-row small { color:var(--text-2) }
+.choice-row:is(:hover,.current) { background:var(--hover-surface) }
+.choice-row[aria-disabled=true] {opacity:.5; cursor:default}
+.choice-row b {color:var(--accent-vivid)}
+@media(max-width:719px){.choice-pop{inset:auto 8px 8px;width:auto!important;max-height:65dvh}}
+.and-tooltip {
+  margin:0; width:max-content; max-width:min(320px,80vw)!important;
+  overflow-wrap:anywhere; padding:6px 10px; font:12px/1.45 system-ui;
+  color:var(--text-1); background:var(--bg-2); border:1px solid var(--hairline);
+  border-radius:var(--rad-md); box-shadow:0 6px 20px #0003
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.no-anim) .and-tooltip:not(.warm) {animation:and-tip-in 150ms ease-out}
+  @keyframes and-tip-in {from{opacity:0;transform:translateY(2px)}}
+}

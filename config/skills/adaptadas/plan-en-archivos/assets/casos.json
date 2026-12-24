@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Es una tarea larga de muchos pasos, guarda el plan en archivos",
+    "invoke": true
+  },
+  {
+    "prompt": "Retoma donde lo dejé ayer con el task_plan.md",
+    "invoke": true
+  },
+  {
+    "prompt": "Esto va a durar varias sesiones, lleva el progreso en un archivo",
+    "invoke": true
+  },
+  {
+    "prompt": "Continúa la migración donde lo dejé",
+    "invoke": true
+  },
+  {
+    "prompt": "Long multi-step task: keep a plan file and resume where I left off",
+    "invoke": true
+  },
+  {
+    "prompt": "Reprendre la tasca llarga on la vaig deixar",
+    "invoke": true
+  },
+  {
+    "prompt": "Haz una lista de tareas para la semana",
+    "invoke": false
+  },
+  {
+    "prompt": "Crea un plan de estudio para el examen",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este documento",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe tests para esta función",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es Markdown",
+    "invoke": false
+  }
+]

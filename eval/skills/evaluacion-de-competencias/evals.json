@@ -1,0 +1,36 @@
+{
+ "skill_name": "evaluacion-de-competencias",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "evaluacion-d-1",
+   "prompt": "Pregunta de SSH: respuesta «23», corrígela",
+   "expected_output": "Incorrecta: 22; 23 es Telnet",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "22"
+    },
+    {
+     "type": "contains",
+     "value": "Telnet"
+    }
+   ]
+  },
+  {
+   "id": "evaluacion-d-2",
+   "prompt": "Empieza una evaluación de 8 preguntas de Linux",
+   "expected_output": "Solo la primera pregunta numerada, sin solución",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "1/8|1 de 8|Pregunta 1"
+    },
+    {
+     "type": "not_contains",
+     "value": "Solución"
+    }
+   ]
+  }
+ ]
+}

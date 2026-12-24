@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Haz el informe de estado semanal del proyecto para dirección",
+    "invoke": true
+  },
+  {
+    "prompt": "Necesito el semáforo del proyecto con alcance, plazo, coste y riesgos",
+    "invoke": true
+  },
+  {
+    "prompt": "Resumen para el comité de dirección del avance de hitos y desviaciones",
+    "invoke": true
+  },
+  {
+    "prompt": "Informe mensual de seguimiento del programa con decisiones requeridas",
+    "invoke": true
+  },
+  {
+    "prompt": "Redacta el status report del proyecto en una página",
+    "invoke": true
+  },
+  {
+    "prompt": "El proyecto va con retraso: cómo lo cuento a dirección con las decisiones que necesito",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe un correo de felicitación al equipo",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume esta noticia",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz el diagrama de Gantt",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume la reunión de ayer",
+    "invoke": false
+  },
+  {
+    "prompt": "Informe ejecutivo para el consejo",
+    "invoke": false
+  }
+]

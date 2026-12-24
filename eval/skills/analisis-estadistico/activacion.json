@@ -1,0 +1,84 @@
+{
+ "skill": "analisis-estadistico",
+ "nota": "Ronda 2 (01-dic), mlops-datos: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "¿Es significativa la diferencia de conversión del test A/B?",
+   "should_activate": true
+  },
+  {
+   "query": "Calcula el tamaño muestral para detectar un 1 % de mejora",
+   "should_activate": true
+  },
+  {
+   "query": "Contraste de hipótesis entre las notas de dos grupos",
+   "should_activate": true
+  },
+  {
+   "query": "Dame el p-valor y el intervalo de confianza de esta diferencia",
+   "should_activate": true
+  },
+  {
+   "query": "Is this A/B test result statistically significant?",
+   "should_activate": true
+  },
+  {
+   "query": "Fes una prova d'hipòtesi amb chi-cuadrado per a aquestes categories",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un gráfico de barras de las ventas por mes",
+   "should_activate": false
+  },
+  {
+   "query": "Explora este CSV y dime qué columnas tiene nulos",
+   "should_activate": false
+  },
+  {
+   "query": "Evalúa mi modelo de clasificación con F1",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza esta consulta SQL",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es la media aritmética",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Test A/B: 4,8 % frente a 5,6 % de conversión, ¿es significativo?",
+   "should_activate": true
+  },
+  {
+   "query": "¿Uso t de Welch o Mann-Whitney para estos tiempos?",
+   "should_activate": true
+  },
+  {
+   "query": "Sample size and duration for an AB test",
+   "should_activate": true
+  },
+  {
+   "query": "Tamaño del efecto y significación de la mejora del nuevo diseño",
+   "should_activate": true
+  },
+  {
+   "query": "Visualiza la evolución de usuarios",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña el pipeline de datos de ventas",
+   "should_activate": false
+  },
+  {
+   "query": "Calcula la matriz de confusión del modelo",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este informe trimestral",
+   "should_activate": false
+  }
+ ]
+}

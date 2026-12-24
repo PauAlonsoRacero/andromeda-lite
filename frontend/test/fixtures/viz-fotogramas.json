@@ -1,0 +1,102 @@
+{
+ "sine": [
+  "75cfcf1c843a3b2d",
+  "56ba6d9e7881e913",
+  "a996ececd92d58f3"
+ ],
+ "fourier": [
+  "ebcaa4fec3a1ecfe",
+  "9498b3a606413e8b",
+  "424834bcd6d8f775"
+ ],
+ "derivative": [
+  "9bda745612e682be",
+  "c7717caa4b03c559",
+  "22829985b75bfb48"
+ ],
+ "integral": [
+  "ac5ead229a814ff9",
+  "795585d9f8994314",
+  "04ef43bac2b23dd5"
+ ],
+ "normal": [
+  "5653de0c40690384",
+  "fe0feee55ae68bbc",
+  "9d8776d93d892514"
+ ],
+ "montecarlo": [
+  "81277cf31cb2b4d7",
+  "8a8e6210fffb1162",
+  "5b2dfa44e49f5ace"
+ ],
+ "projectile": [
+  "89e46f22f23302b4",
+  "d40e53ac3cbe4d72",
+  "8f83704c88024087"
+ ],
+ "pendulum": [
+  "859f4f2e67727707",
+  "7da3f26262633263",
+  "adc9e66b0334e6ec"
+ ],
+ "interference": [
+  "372ca1d76fbe9189",
+  "af584ca9335c194b",
+  "1de9983bc7330019"
+ ],
+ "orbit": [
+  "31daa0f845c36ef9",
+  "7c76cc4334e9c29b",
+  "31daa0f845c36ef9"
+ ],
+ "binary_search": [
+  "00e0d0355ed03d7f",
+  "cdeaad8f5e42a427",
+  "2754e3216236fafa"
+ ],
+ "complexity": [
+  "9556a252e40ebc88",
+  "9556a252e40ebc88",
+  "9556a252e40ebc88"
+ ],
+ "queue": [
+  "babd4fc2a88a960d",
+  "445c1b122b35e4e2",
+  "445c1b122b35e4e2"
+ ],
+ "gradient_descent": [
+  "fda1d26cf2cb6963",
+  "c135d8e5b94b4607",
+  "9dff04eb05189f10"
+ ],
+ "softmax": [
+  "c4f04ee5c95fa64b",
+  "c5aeeb617e317b19",
+  "c5aeeb617e317b19"
+ ],
+ "sigmoid": [
+  "8faf51fb1e720fef",
+  "5222fee943034886",
+  "87af197d4a9395ca"
+ ],
+ "regression": [
+  "a645a3a09fd8723e",
+  "d982c3dd3522df8e",
+  "3efa04532c7b5966"
+ ],
+ "bayes": [
+  "202ac110cedf581e",
+  "db206f16db510da2",
+  "db206f16db510da2"
+ ],
+ "compound": [
+  "379bada04210a91f",
+  "34e8ac293a95b4d0",
+  "893f196f3df87485"
+ ],
+ "sorting": [
+  "cb57d121968400de",
+  "d7490e6926798a91",
+  "fa78b8abe98b7402"
+ ]
+}

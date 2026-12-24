@@ -1,0 +1,18 @@
+# ContextEditor (P45). Valores por defecto del maestro; ajustar con mediciones (P44/P47).
+trigger_ratio: 0.70
+clear_tool_results:
+  keep_last: 2
+  clear_at_least_tokens: 400
+  exclude_tools: ["memory_*"]
+  clear_inputs: false
+summarize:
+  keep_recent_messages: 4
+  summary_sections: [tarea, estado, descubrimientos, siguientes_pasos, preservar]
+  max_tokens: 350
+  model_level: fast
+# Respaldo por nivel cuando faltan mediciones de caché KV. Si se conoce el techo, se aplica el porcentaje de potencia en ctx_policy.py.
+por_potencia:
+  low: 8192
+  mid: 32768       # equilibrado: igual que lo de siempre en equipos de 32 GB+
+  high: 65536      # potente: lo que Ollama recomienda para agentes (≥ 64k)
+  ultra: 131072    # máximo: documentos y repositorios largos (solo si el modelo y la memoria lo permiten)

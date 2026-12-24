@@ -58,9 +58,17 @@ def test_final_prompt_is_recorded(tmp_path, monkeypatch):
         c.post("/api/chat", json={"prompt": "hola mundo", "stream": False})
         prompts = [e for e in diag.get_events() if e["category"] == "prompt"]
         assert prompts, "el prompt final no se registró"
-        assert "hola mundo" in prompts[-1]["detail"]
+        assert "hola mundo" not in prompts[-1]["detail"]                # A1: sin la opción «con contenido» solo hay longitud
         assert "total_chars" in prompts[-1]["data"]
+        diag.clear()
+        c.put("/api/diagnostics", json={"enabled": True, "content": True})        # decisión explícita
+        c.post("/api/chat", json={"prompt": "hola mundo", "stream": False})
+        prompts = [e for e in diag.get_events() if e["category"] == "prompt"]
+        assert "hola mundo" in prompts[-1]["detail"]
+        c.post("/api/chat", json={"prompt": "secreto-incognito", "stream": False, "incognito": True})
+        assert "secreto-incognito" not in str([e["detail"] for e in diag.get_events() if e["category"] == "prompt"])
         c.put("/api/diagnostics", json={"enabled": False})
+        assert diag.content_logging_enabled() is False                  # al apagar, la opción de contenido también se apaga
 
 
 def test_incremental_polling(tmp_path, monkeypatch):
@@ -114,9 +122,9 @@ def test_log_is_capped():
     from app.observability import diagnostics as diag
     diag.set_enabled(True)
     diag.clear()
-    for i in range(2500):
+    for i in range(40500):
         diag.log("test", f"evento {i}")
-    assert len(diag.get_events()) <= 2000
+    assert len(diag.get_events()) <= 40000
     diag.set_enabled(False)
 
 
@@ -145,9 +153,9 @@ def test_every_key_subsystem_is_instrumented():
     """Un subsistema sin registrar es un punto ciego cuando algo falla ahí."""
     from pathlib import Path
     raiz = Path(__file__).resolve().parent.parent / "backend/app"
-    for modulo in ("core/streaming.py", "core/prompt_builder.py", "core/web_search.py",
-                   "routes/chat.py", "mcp/manager.py", "mcp/protocol.py",
-                   "memory/extractor.py", "core/executor.py"):
+    for modulo in ("harness/chat_stream.py", "harness/prompt_builder.py", "core/web_search.py",
+                   "routes/chat.py", "execution/mcp_manager.py", "mcp/protocol.py",
+                   "memory/extractor.py", "execution/specialists.py"):
         src = (raiz / modulo).read_text(encoding="utf-8")
         assert "diagnostics" in src, f"{modulo} no reporta nada"
 
@@ -197,14 +205,13 @@ def test_export_includes_system_state(tmp_path, monkeypatch):
 
 # ── Visibilidad del panel en el menú ──────────────────────────────────────
 
-def test_panel_hidden_by_default_in_release(tmp_path, monkeypatch):
-    """Versión publicada: sin ANDROMEDA_DIAGNOSTICS=1 el panel no aparece
-    (expone prompts completos y variables de entorno)."""
+def test_panel_available_by_default(tmp_path, monkeypatch):
+    """La consola está siempre disponible (informe para reparar fallos); se puede dejar de registrar con ANDROMEDA_DIAGNOSTICS=0."""
     from app.observability import diagnostics as diag
     diag.set_enabled(False)
     monkeypatch.delenv("ANDROMEDA_DIAGNOSTICS", raising=False)
     with _client(tmp_path, monkeypatch) as c:
-        assert c.get("/api/diagnostics").json()["available"] is False
+        assert c.get("/api/diagnostics").json()["available"] is True
 
 
 def test_frontend_starts_with_the_panel_hidden():
@@ -268,20 +275,10 @@ def test_menu_uses_a_reactive_signal():
     assert "checkDiagnostics" in app
 
 
-def test_removal_is_documented():
-    """El panel expone prompts y variables de entorno: quitarlo antes de
-    publicar no puede depender de que alguien se acuerde."""
-    from pathlib import Path
-    doc = Path(__file__).resolve().parent.parent / "docs/QUITAR-DIAGNOSTICO.md"
-    assert doc.exists(), "falta la guía para retirar el panel"
-    texto = doc.read_text(encoding="utf-8")
-    assert "ANDROMEDA_DIAGNOSTICS" in texto and "available" in texto
-
-
-def test_panel_can_be_disabled_for_release(tmp_path, monkeypatch):
-    """Debe poder apagarse sin tocar código, para poder publicar rápido."""
+def test_registro_se_puede_apagar(tmp_path, monkeypatch):
+    """El registro puede apagarse sin tocar código."""
     from app.observability import diagnostics as diag
     diag.set_enabled(False)
     monkeypatch.setenv("ANDROMEDA_DIAGNOSTICS", "0")
     with _client(tmp_path, monkeypatch) as c:
-        assert c.get("/api/diagnostics").json()["available"] is False
+        assert c.get("/api/diagnostics").json()["enabled"] is False

@@ -1,0 +1,84 @@
+{
+ "skill": "pipeline-ci",
+ "nota": "Skill adaptada (config/skills/adaptadas): train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Mi repo no tiene CI, créame un workflow de GitHub Actions",
+   "should_activate": true
+  },
+  {
+   "query": "Configura integración continua para ejecutar los tests",
+   "should_activate": true
+  },
+  {
+   "query": "Hazme el .gitlab-ci.yml con lint, test y build",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa este workflow de github actions",
+   "should_activate": true
+  },
+  {
+   "query": "Create a continuous integration pipeline with a python version matrix",
+   "should_activate": true
+  },
+  {
+   "query": "Integració contínua per al projecte",
+   "should_activate": true
+  },
+  {
+   "query": "Lista de comprobación para desplegar a producción",
+   "should_activate": false
+  },
+  {
+   "query": "Arregla este test que falla",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es Docker",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe el mensaje de commit",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este PDF",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Pipeline de CI con caché y matriz de versiones",
+   "should_activate": true
+  },
+  {
+   "query": "Add GitHub Actions to run pytest on every pull request",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero tests automáticos en cada cambio con gitlab-ci",
+   "should_activate": true
+  },
+  {
+   "query": "Workflow yaml de CI para un proyecto Node con pnpm",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un gráfico circular",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña las tablas",
+   "should_activate": false
+  },
+  {
+   "query": "Crea un plan de estudio",
+   "should_activate": false
+  }
+ ]
+}

@@ -11,12 +11,11 @@ poder inspeccionarlos.
 """
 from __future__ import annotations
 
-import json
-import threading
 import time
 from pathlib import Path
 
-_lock = threading.Lock()
+from app.mlops.docstore import DocStore
+
 _MAX_RECENT = 200
 
 
@@ -24,26 +23,20 @@ class FeedbackStore:
     def __init__(self, path: str | Path):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._doc = DocStore(self.path, lambda: {"up": 0, "down": 0, "recent": []})   # SQLite con transacciones
+
+    def _write(self, data: dict) -> None:           # compatibilidad: sustituye el documento
+        self._doc.replace(data)
 
     def _read(self) -> dict:
-        if not self.path.exists():
-            return {"up": 0, "down": 0, "recent": []}
-        try:
-            d = json.loads(self.path.read_text(encoding="utf-8"))
-            d.setdefault("up", 0); d.setdefault("down", 0); d.setdefault("recent", [])
-            return d
-        except Exception:
-            return {"up": 0, "down": 0, "recent": []}
-
-    def _write(self, data: dict) -> None:
-        tmp = self.path.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-        tmp.replace(self.path)
+        d = self._doc.read()
+        d.setdefault("up", 0); d.setdefault("down", 0); d.setdefault("recent", [])
+        return d
 
     def record(self, request_id: str, positive: bool, model: str | None = None,
                comment: str | None = None) -> None:
-        with _lock:
-            data = self._read()
+        with self._doc.tx() as data:
+            data.setdefault("up", 0); data.setdefault("down", 0); data.setdefault("recent", [])
             if positive:
                 data["up"] += 1
             else:
@@ -56,7 +49,10 @@ class FeedbackStore:
                 "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             })
             data["recent"] = data["recent"][:_MAX_RECENT]
-            self._write(data)
+
+    def votes(self) -> list[dict]:
+        """Los votos recientes guardados (lo más nuevo primero; hay un tope _MAX_RECENT)."""
+        return list(self._read()["recent"])
 
     def stats(self) -> dict:
         data = self._read()

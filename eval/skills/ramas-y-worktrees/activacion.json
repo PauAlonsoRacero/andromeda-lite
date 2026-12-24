@@ -1,0 +1,84 @@
+{
+ "skill": "ramas-y-worktrees",
+ "nota": "Ronda 2 (01-dic), adaptadas: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Crea un git worktree para trabajar en la rama de exportación",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero trabajar en varias ramas a la vez sin mezclar cambios",
+   "should_activate": true
+  },
+  {
+   "query": "He terminado la feature branch, ¿cómo cierro la rama?",
+   "should_activate": true
+  },
+  {
+   "query": "Crear rama aislada para probar el refactor del login",
+   "should_activate": true
+  },
+  {
+   "query": "Set up a worktree for this feature branch",
+   "should_activate": true
+  },
+  {
+   "query": "Vull tancar la branca i fusionar-la amb main",
+   "should_activate": true
+  },
+  {
+   "query": "Escríbeme el mensaje de commit",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este pull request",
+   "should_activate": false
+  },
+  {
+   "query": "Configura GitHub Actions para los tests",
+   "should_activate": false
+  },
+  {
+   "query": "¿Qué ha cambiado desde la versión 1.2? Haz el changelog",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es una rama de un árbol binario",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Necesito un worktree nuevo para la rama de pagos",
+   "should_activate": true
+  },
+  {
+   "query": "Terminar la rama: ¿fusiono en local o abro PR?",
+   "should_activate": true
+  },
+  {
+   "query": "Finish branch and clean up the worktree",
+   "should_activate": true
+  },
+  {
+   "query": "Crear rama nueva y comprobar que los tests pasan antes de empezar",
+   "should_activate": true
+  },
+  {
+   "query": "Divide estos cambios en varios commits",
+   "should_activate": false
+  },
+  {
+   "query": "¿Qué versión toca según semver?",
+   "should_activate": false
+  },
+  {
+   "query": "Explica git a un principiante",
+   "should_activate": false
+  },
+  {
+   "query": "Despliega la versión en producción",
+   "should_activate": false
+  }
+ ]
+}

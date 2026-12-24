@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Compara los dos PDF adjuntos sin internet",
+    "invoke": true,
+    "expected": "dos referencias locales y diferencias"
+  },
+  {
+    "prompt": "Busca precios actuales en la web",
+    "invoke": false
+  }
+]

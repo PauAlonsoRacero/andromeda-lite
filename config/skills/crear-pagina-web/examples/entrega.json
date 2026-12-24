@@ -1,0 +1,60 @@
+{
+  "brief": "Página informativa de un taller de cerámica",
+  "audiencia": "Personas sin experiencia previa",
+  "tokens": {
+    "paleta": [
+      {
+        "nombre": "fondo",
+        "hex": "#ffffff"
+      },
+      {
+        "nombre": "texto",
+        "hex": "#1f2937"
+      },
+      {
+        "nombre": "primario",
+        "hex": "#1d4ed8"
+      },
+      {
+        "nombre": "suave",
+        "hex": "#f3f4f6"
+      }
+    ],
+    "tipografia": {
+      "titulos": "system-ui",
+      "cuerpo": "system-ui",
+      "escala": 1.25
+    },
+    "espaciado": 1
+  },
+  "layout": {
+    "concepto": "Taller local con clases en grupos pequeños",
+    "wireframe_ascii": "[hero]\n[text]",
+    "alineacion": "izquierda"
+  },
+  "paginas": [
+    {
+      "ruta": "index.html",
+      "titulo": "Taller de cerámica",
+      "secciones": [
+        {
+          "componente": "hero",
+          "contenido": {
+            "titulo": "Taller de cerámica",
+            "subtitulo": "Modela tu primera pieza a mano."
+          }
+        },
+        {
+          "componente": "text",
+          "contenido": {
+            "titulo": "Materiales",
+            "texto": "El barro y la cocción están incluidos."
+          }
+        }
+      ]
+    }
+  ],
+  "accesibilidad": {
+    "lang": "es"
+  }
+}

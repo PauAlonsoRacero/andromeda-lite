@@ -11,31 +11,100 @@ on:
     tags: ["v*"]
   workflow_dispatch:        # permite lanzarlo a mano desde la pestaña Actions
 
+# Mínimo privilegio: cada job concede lo que necesita (solo publish escribe contenido).
+permissions:
+  contents: read
+
 jobs:
+
+  # ── Tests y coherencia de versión: sin esto no se publica nada ──────────────
+  # REL-02: tres sistemas. Cada uno deja una evidencia (sistema, commit, resultado) SOLO si sus pruebas terminan en verde;
+  # la puerta de lanzamiento (scripts/release_gate.py) exige las tres para este commit.
+  test:
+    name: Tests antes de publicar (${{ matrix.so }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { so: linux,   os: ubuntu-latest,  lock: dev-linux,   sh: bash }
+          - { so: macos,   os: macos-latest,   lock: dev-macos,   sh: bash }
+          - { so: windows, os: windows-latest, lock: dev-windows, sh: bash }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: { python-version: "3.13" }
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
+        with: { node-version: "22" }
+
+      - name: La etiqueta coincide con VERSION
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          esperado="v$(tr -d '[:space:]' < VERSION)"
+          if [ "${GITHUB_REF_NAME}" != "$esperado" ]; then
+            echo "::error::La etiqueta ${GITHUB_REF_NAME} no coincide con VERSION ($esperado)"; exit 1
+          fi
+
+      # Hay pruebas de Python que ejecutan vite.config.js y la batería de ajustes de la interfaz con Node.
+      - name: Interfaz compilada (la usan las pruebas con backend real)
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Backend deps (versiones fijadas) + tests
+        run: |
+          python -m pip install --upgrade pip
+          pip install --require-hashes -r backend/locks/${{ matrix.lock }}.txt
+          pytest tests/ -q
+
+      - name: Frontend (tests)
+        working-directory: frontend
+        run: npm test
+
+      - name: Evidencia de pruebas en verde (${{ matrix.so }})
+        run: |
+          mkdir -p evidence
+          printf '{"os": "%s", "sha": "%s", "result": "success"}\n' "${{ matrix.so }}" "${GITHUB_SHA}" > "evidence/tests-${{ matrix.so }}.json"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: evidence-${{ matrix.so }}
+          path: evidence/tests-${{ matrix.so }}.json
 
   # ── Windows: .exe + instalador Inno Setup ──────────────────────────────────
   build-windows:
     name: Build Windows
+    needs: [test]
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: { python-version: "3.13" }
 
-      - uses: actions/setup-node@v5
-        with: { node-version: "20" }
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
+        with: { node-version: "22" }
 
       - name: Frontend build
         working-directory: frontend
         run: |
-          npm install
+          npm ci
           npm run build
 
       - name: Backend deps + PyInstaller
         run: |
           python -m pip install --upgrade pip
-          pip install -r backend/requirements.txt pyinstaller pywebview
+          pip install --require-hashes -r backend/locks/desktop-windows.txt
 
       - name: PyInstaller (.exe)
         run: pyinstaller build_desktop.spec --noconfirm --clean
@@ -43,80 +112,157 @@ jobs:
       - name: Install Inno Setup
         run: choco install innosetup --no-progress -y
 
-      - name: Download Ollama redist (bundled in installer)
+      # F83: Ollama con versión fijada y SHA-256 verificado. Sin hash en
+      # packaging/ollama.lock.json el paso falla y no se publica instalador.
+      - name: Fetch Ollama redist (pinned + SHA-256)
+        run: python scripts/fetch_redist.py packaging/ollama.lock.json windows packaging/redist
+
+      - name: Download WebView2 bootstrapper (Microsoft, firmado)
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force packaging\redist | Out-Null
-          Invoke-WebRequest -Uri "https://ollama.com/download/OllamaSetup.exe" `
-            -OutFile "packaging\redist\OllamaSetup.exe"
-          if (-not (Test-Path "packaging\redist\OllamaSetup.exe")) {
-            Write-Host "::warning::No se pudo descargar OllamaSetup.exe; el instalador no incluirá Ollama"
-          }
           Invoke-WebRequest -Uri "https://go.microsoft.com/fwlink/p/?LinkId=2124703" `
             -OutFile "packaging\redist\MicrosoftEdgeWebView2Setup.exe"
-          if (-not (Test-Path "packaging\redist\MicrosoftEdgeWebView2Setup.exe")) {
-            Write-Host "::warning::No se pudo descargar WebView2; Windows 11 lo trae de serie"
-          }
+          $sig = Get-AuthenticodeSignature "packaging\redist\MicrosoftEdgeWebView2Setup.exe"
+          if ($sig.Status -ne "Valid") { throw "WebView2: firma no válida ($($sig.Status))" }
 
       - name: Build installer
         run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" packaging\installer.iss'
 
+      # F82 (Fase H): firma del instalador SOLO si hay certificado en los secretos del repositorio. Sin él NO se firma ni se simula:
+      # el instalador sale sin firmar (SmartScreen avisará) y las notas de la release lo dicen. Ver docs/FIRMA.md. NO PROBADO en un runner real.
+      - name: Firmar instalador (solo con certificado)
+        shell: pwsh
+        env:
+          WIN_CERT_PFX_BASE64: ${{ secrets.WIN_CERT_PFX_BASE64 }}
+          WIN_CERT_PASSWORD: ${{ secrets.WIN_CERT_PASSWORD }}
+        run: |
+          New-Item -ItemType Directory -Force dist\installer | Out-Null
+          if (-not $env:WIN_CERT_PFX_BASE64) {
+            "unsigned" | Out-File dist\installer\signing-windows.txt -Encoding ascii
+            Write-Host "::warning::Sin certificado de Windows: el instalador NO está firmado."
+            exit 0
+          }
+          [IO.File]::WriteAllBytes("$env:RUNNER_TEMP\cert.pfx", [Convert]::FromBase64String($env:WIN_CERT_PFX_BASE64))
+          $signtool = (Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName | Select-Object -Last 1).FullName
+          Get-ChildItem dist\installer\*.exe | ForEach-Object {
+            & $signtool sign /f "$env:RUNNER_TEMP\cert.pfx" /p $env:WIN_CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 $_.FullName
+            if ($LASTEXITCODE -ne 0) { throw "signtool falló" }
+            & $signtool verify /pa $_.FullName
+            if ($LASTEXITCODE -ne 0) { throw "la firma no verifica" }
+          }
+          Remove-Item "$env:RUNNER_TEMP\cert.pfx" -Force
+          "signed" | Out-File dist\installer\signing-windows.txt -Encoding ascii
+
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
           name: andromeda-windows
-          path: dist/installer/*.exe
+          path: |
+            dist/installer/*.exe
+            dist/installer/signing-windows.txt
 
   # ── macOS: .app empaquetada en .dmg/zip ─────────────────────────────────────
   build-macos:
     name: Build macOS
+    needs: [test]
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: { python-version: "3.13" }
 
-      - uses: actions/setup-node@v5
-        with: { node-version: "20" }
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
+        with: { node-version: "22" }
 
       - name: Frontend build
         working-directory: frontend
         run: |
-          npm install
+          npm ci
           npm run build
 
       - name: Backend deps + PyInstaller
         run: |
           python -m pip install --upgrade pip
-          pip install -r backend/requirements.txt pyinstaller pywebview
+          pip install --require-hashes -r backend/locks/desktop-macos.txt
 
       - name: PyInstaller (.app)
         run: pyinstaller build_desktop.spec --noconfirm --clean
 
+      # F82 (Fase H): firma Developer ID + hardened runtime + notarización SOLO si están los secretos. Sin ellos NO se firma ni se simula:
+      # la .app sale sin firmar (Gatekeeper avisará) y las notas de la release lo dicen. Ver docs/FIRMA.md. NO PROBADO en un runner real.
+      - name: Firmar y notarizar (solo con credenciales de Apple)
+        shell: bash
+        env:
+          MACOS_CERT_P12_BASE64: ${{ secrets.MACOS_CERT_P12_BASE64 }}
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+          MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          if [ -z "$MACOS_CERT_P12_BASE64" ] || [ -z "$MACOS_SIGN_IDENTITY" ] || [ -z "$APPLE_ID" ] || [ -z "$APPLE_TEAM_ID" ] || [ -z "$APPLE_APP_PASSWORD" ]; then
+            echo "unsigned" > dist/signing-macos.txt
+            echo "::warning::Sin credenciales de Apple: la .app NO está firmada ni notarizada."
+            exit 0
+          fi
+          KC="$RUNNER_TEMP/andromeda.keychain-db"; KCPW="$(uuidgen)"
+          echo "$MACOS_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$KCPW" "$KC"
+          security set-keychain-settings -lut 3600 "$KC"
+          security unlock-keychain -p "$KCPW" "$KC"
+          security import "$RUNNER_TEMP/cert.p12" -k "$KC" -P "$MACOS_CERT_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$KCPW" "$KC"
+          security list-keychains -d user -s "$KC" login.keychain
+          rm -f "$RUNNER_TEMP/cert.p12"
+          # primero los binarios anidados de PyInstaller, después la .app
+          find dist/Andromeda.app -type f \( -name "*.so" -o -name "*.dylib" \) -print0 | \
+            xargs -0 -n1 codesign --force --options runtime --timestamp --sign "$MACOS_SIGN_IDENTITY"
+          codesign --force --options runtime --timestamp --entitlements packaging/macos.entitlements --sign "$MACOS_SIGN_IDENTITY" dist/Andromeda.app
+          codesign --verify --strict --verbose=2 dist/Andromeda.app
+          ditto -c -k --keepParent dist/Andromeda.app "$RUNNER_TEMP/notarize.zip"
+          xcrun notarytool submit "$RUNNER_TEMP/notarize.zip" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --wait
+          xcrun stapler staple dist/Andromeda.app
+          xcrun stapler validate dist/Andromeda.app
+          spctl --assess --type execute --verbose=2 dist/Andromeda.app      # REL-04: lo que comprobará Gatekeeper; falla el job si lo rechaza
+          echo "signed" > dist/signing-macos.txt
+
       - name: Zip .app
         run: |
           cd dist
-          zip -r -y Andromeda-macos.zip Andromeda.app
+          ditto -c -k --norsrc --noextattr --keepParent Andromeda.app Andromeda-macos.zip   # sin archivos «._» del sistema
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
           name: andromeda-macos
-          path: dist/Andromeda-macos.zip
+          path: |
+            dist/Andromeda-macos.zip
+            dist/signing-macos.txt
 
   # ── Publicar Release con los binarios ───────────────────────────────────────
   publish:
     name: Publish Release
-    needs: [build-windows, build-macos]
+    needs: [test, build-windows, build-macos]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          persist-credentials: false   # el token de contents:write no queda en .git/config durante los pasos siguientes
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: { python-version: "3.13" }
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
+        with: { node-version: "22" }
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4
         with: { path: artifacts }
 
       # Notas escritas de la versión (docs/releases/<tag>.md). Si no existen,
@@ -127,12 +273,97 @@ jobs:
           f="docs/releases/${GITHUB_REF_NAME}.md"
           if [ -f "$f" ]; then cp "$f" release-notes.md
           else echo "Andromeda Lite ${GITHUB_REF_NAME}" > release-notes.md; fi
+          # Notas complementarias de la misma versión (docs/releases/<tag>-*.md), p. ej. la entrega «Maestro 1.2».
+          for extra in docs/releases/"${GITHUB_REF_NAME}"-*.md; do
+            [ -f "$extra" ] && { printf '\n\n---\n\n'; cat "$extra"; } >> release-notes.md
+          done
+
+      # F82: lo que no está firmado se dice en las notas de la release (no se esconde).
+      - name: Aviso de firma en las notas
+        shell: bash
+        run: |
+          aviso() { printf '\n> **%s** %s\n' "$1" "$2" >> release-notes.md; }
+          [ "$(cat artifacts/andromeda-windows/signing-windows.txt 2>/dev/null)" = "signed" ] || \
+            aviso "El instalador de Windows no está firmado." "Windows SmartScreen avisará al ejecutarlo."
+          [ "$(cat artifacts/andromeda-macos/signing-macos.txt 2>/dev/null)" = "signed" ] || \
+            aviso "La app de macOS no está firmada ni notarizada." "Gatekeeper la bloqueará la primera vez: ver los pasos manuales en las notas."
+
+      - name: Reunir los binarios
+        shell: bash
+        run: |
+          mkdir -p release-files
+          cp artifacts/andromeda-windows/*.exe artifacts/andromeda-macos/*.zip release-files/
+
+      # SBOM (CycloneDX) de lo que se distribuye: Python (de los locks con hashes) y frontend (npm, del lockfile; sin dependencias nuevas).
+      - name: SBOM (CycloneDX)
+        shell: bash
+        run: |
+          pip install --require-hashes -r backend/locks/sbom-linux.txt
+          for p in windows macos; do
+            cyclonedx-py requirements backend/locks/desktop-$p.txt --of JSON --output-reproducible -o release-files/andromeda-sbom-python-$p.cdx.json
+          done
+          (cd frontend && npm sbom --sbom-format cyclonedx --omit dev --package-lock-only > ../release-files/andromeda-sbom-frontend.cdx.json)
+
+      # REL-04: qué está firmado y qué no, EN un archivo que cubre la firma de SHA256SUMS (la app lo lee; ver routes/updates.py).
+      - name: release-status.json
+        shell: bash
+        run: |
+          python scripts/release_artifacts.py status \
+            --windows artifacts/andromeda-windows/signing-windows.txt --macos artifacts/andromeda-macos/signing-macos.txt \
+            --out release-files/release-status.json
+
+      # Sumas SHA-256 de cada archivo publicado, para que se pueda verificar la descarga.
+      - name: SHA256SUMS
+        shell: bash
+        run: |
+          (cd release-files && sha256sum * > SHA256SUMS && cat SHA256SUMS)
+
+      # REL-04/05: firma de SHA256SUMS (Ed25519) con el secreto ANDROMEDA_UPDATE_SIGNING_KEY. Sin secreto NO se firma ni se simula:
+      # no se publica SHA256SUMS.sig y la app lo trata como «sin firma» (solo integridad, no autoría). La clave pública va en
+      # backend/app/core/update_keys.json. NO PROBADO en un runner real (ver docs/dev/rel04-firma-sbom.md).
+      - name: Firmar SHA256SUMS (solo con la clave)
+        shell: bash
+        env:
+          ANDROMEDA_UPDATE_SIGNING_KEY: ${{ secrets.ANDROMEDA_UPDATE_SIGNING_KEY }}
+        run: |
+          if [ -z "$ANDROMEDA_UPDATE_SIGNING_KEY" ]; then
+            echo "::warning::Sin ANDROMEDA_UPDATE_SIGNING_KEY: SHA256SUMS NO está firmado (la app solo podrá comprobar integridad, no autoría)."
+            printf '\n> **SHA256SUMS no está firmado.** Los hashes comprueban la descarga, no quién la publicó.\n' >> release-notes.md
+            exit 0
+          fi
+          pip install --require-hashes -r backend/locks/dev-linux.txt
+          python scripts/sign_release.py sign release-files/SHA256SUMS
+
+      # REL-04: verificación automática de lo que se publica (hashes, estado, SBOM y, si hay firma, que verifica con la clave de la app).
+      - name: Verificar los artefactos antes de publicar
+        shell: bash
+        run: |
+          pip install --require-hashes -r backend/locks/dev-linux.txt
+          python scripts/release_artifacts.py verify release-files
+
+      # REL-02: la puerta de lanzamiento. Sin exenciones silenciosas: solo docs/releases/waivers.json para esta versión y con motivo.
+      - name: Frontend (npm ci + build) para los presupuestos
+        shell: bash
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Puerta de lanzamiento
+        shell: bash
+        run: |
+          # bandit viene de backend/locks/dev-linux.txt (instalado con --require-hashes en el paso anterior)
+          pip install --require-hashes -r backend/locks/dev-linux.txt
+          mkdir -p evidence && cp artifacts/evidence-*/tests-*.json evidence/
+          python scripts/release_gate.py --tag "${GITHUB_REF_NAME}" --sha "${GITHUB_SHA}" --evidence-dir evidence \
+            --release-dir release-files --report release-gate-report.json --notes-out gate-notes.md
+          cat gate-notes.md >> release-notes.md
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65  # v2
         with:
           body_path: release-notes.md
           files: |
-            artifacts/andromeda-windows/*.exe
-            artifacts/andromeda-macos/*.zip
+            release-files/*
+            release-gate-report.json
           generate_release_notes: true

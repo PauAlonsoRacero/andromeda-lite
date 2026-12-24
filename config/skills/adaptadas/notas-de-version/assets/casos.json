@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Genera el changelog desde la última etiqueta",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe las release notes de la versión 1.4",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Qué versión semver toca con estos commits?",
+    "invoke": true
+  },
+  {
+    "prompt": "Qué ha cambiado desde la última versión, en notas de versión",
+    "invoke": true
+  },
+  {
+    "prompt": "Update CHANGELOG.md using keep a changelog format",
+    "invoke": true
+  },
+  {
+    "prompt": "Fes les notes de versió del registre de canvis",
+    "invoke": true
+  },
+  {
+    "prompt": "Escríbeme el mensaje de commit de estos cambios",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe el README de este proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este diff antes del merge",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume esta reunión",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es semántica en lingüística",
+    "invoke": false
+  }
+]

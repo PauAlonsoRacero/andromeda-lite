@@ -1,0 +1,55 @@
+# Perfil CLI «docker» (solo lectura). DENY gana a ALLOW; lo que no está en ninguna lista se PIDE al usuario (ASK).
+binary: docker
+label: Docker
+category: Infraestructura
+description: Ver contenedores, imágenes, registros y uso de recursos (solo lectura).
+docs: https://docs.docker.com/reference/cli/docker/
+install: brew install --cask docker
+deny:
+- sub:
+  - rm
+- sub:
+  - rmi
+- sub:
+  - run
+- sub:
+  - exec
+- sub:
+  - system
+  - prune
+- sub:
+  - volume
+  - rm
+- sub:
+  - kill
+- sub:
+  - login
+- flag: -H
+- flag: --host
+allow:
+- sub:
+  - ps
+- sub:
+  - images
+- sub:
+  - logs
+- sub:
+  - inspect
+- sub:
+  - stats
+- sub:
+  - version
+- sub:
+  - info
+- sub:
+  - compose
+  - ps
+- sub:
+  - compose
+  - logs
+env_allow:
+- PATH
+- LANG
+- HOME
+- DOCKER_CONTEXT
+creds: ['.docker']          # solo lectura dentro del sandbox de CLI (mcp/cli_runner.py)

@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Revisa por qué se solapa el botón al estrechar",
+    "invoke": true,
+    "expected": "ancho reproducible y comprobación posterior"
+  },
+  {
+    "prompt": "Genera una nueva web",
+    "invoke": false
+  }
+]

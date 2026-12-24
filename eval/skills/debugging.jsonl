@@ -1,0 +1,3 @@
+{"query": "Mi programa lanza un TypeError y un traceback que no entiendo, ¿por qué falla?", "files": [], "should_activate": true, "expected_behavior": ["Reproduce con un control y aísla la primera divergencia. Distingue hipótesis de causa demostrada."]}
+{"query": "My function crashes with a stack trace, help me debug why it's failing", "files": [], "should_activate": true, "expected_behavior": ["Reproduce con un control y aísla la primera divergencia. Distingue hipótesis de causa demostrada."]}
+{"query": "¿Qué tiempo hace en Badalona mañana?", "files": [], "should_activate": false, "expected_behavior": ["responde sin activar la skill"]}

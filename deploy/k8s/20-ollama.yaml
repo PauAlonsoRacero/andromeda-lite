@@ -1,5 +1,6 @@
 # Ollama como Deployment con almacenamiento persistente para los modelos.
-# En producción real conviene un nodo con GPU (nodeSelector/tolerations).
+# Versión fijada (nunca :latest). Para GPU NVIDIA hace falta el device plugin del clúster y descomentar
+# `nvidia.com/gpu` en limits más el nodeSelector/tolerations de tu nodo; sin eso corre en CPU.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -27,7 +28,13 @@ spec:
     spec:
       containers:
         - name: ollama
-          image: ollama/ollama:latest
+          image: ollama/ollama:0.40.20   # imagen de SERVIDOR (tag verificado en Docker Hub). packaging/ollama.lock.json fija el INSTALADOR de escritorio (0.40.20, el mismo número); son artefactos distintos
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - containerPort: 11434
           volumeMounts:
@@ -35,11 +42,16 @@ spec:
               mountPath: /root/.ollama
           resources:
             requests: { cpu: "1", memory: "4Gi" }
-            limits:   { cpu: "4", memory: "12Gi" }
+            limits:   { cpu: "4", memory: "12Gi" }   # + nvidia.com/gpu: 1  (si tu clúster tiene GPU)
           readinessProbe:
             httpGet: { path: /api/tags, port: 11434 }
             initialDelaySeconds: 10
             periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /api/tags, port: 11434 }
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            failureThreshold: 6
       volumes:
         - name: models
           persistentVolumeClaim:

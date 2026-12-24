@@ -46,7 +46,9 @@ fi
 
 # Escribir/actualizar el .env (sin duplicar)
 touch "$ENV_FILE"
-sed -i.bak '/^ANDROMEDA_HOST_/d' "$ENV_FILE" 2>/dev/null || true
+# `touch` ya garantiza que existe; si `sed` falla (permisos, disco lleno) hay que parar, no seguir con un .env a medias.
+sed -i.bak '/^ANDROMEDA_HOST_/d' "$ENV_FILE"
+rm -f "$ENV_FILE.bak"
 {
     echo "ANDROMEDA_HOST_OS=$HOST_OS"
     echo "ANDROMEDA_HOST_CPU=$CPU"

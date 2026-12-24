@@ -1,0 +1,36 @@
+{
+ "skill_name": "desarrollo-de-funcionalidad",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "desarrollo-d-1",
+   "prompt": "Añade al proyecto la exportación de facturas a CSV",
+   "expected_output": "Explorar código parecido, preguntar dudas, proponer enfoque antes de implementar",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)existente|parecid|ya (hay|existe)"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)\\?"
+    }
+   ]
+  },
+  {
+   "id": "desarrollo-d-2",
+   "prompt": "Implementa notificaciones por correo en esta app",
+   "expected_output": "Dudas concretas y opciones con coste",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)opci[oó]n|enfoque"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)test"
+    }
+   ]
+  }
+ ]
+}

@@ -8,6 +8,7 @@ Endpoints:
   DELETE /api/traces           → borrar todos (solo en development)
 """
 
+from app.core.db import open_db
 import logging
 
 from fastapi import APIRouter, Query, Request
@@ -114,7 +115,13 @@ async def get_trace(request_id: str, request: Request) -> JSONResponse:
     store = getattr(request.app.state, "store", None)
     if store is None:
         return JSONResponse(status_code=404, content={"error": True, "code": "NOT_FOUND", "message": "Trace store no disponible"})
+    import re as _re
+    if not _re.fullmatch(r"[A-Za-z0-9_.:-]{1,128}", request_id or ""):
+        return JSONResponse(status_code=422, content={"error": True, "code": "INVALID_ID", "message": "request_id no válido"})
+    from app.observability.store import sanitize, trace_policy
     trace = await store.get_by_request_id(request_id)
+    if trace is not None:
+        trace = sanitize(trace, keep_content=bool(trace_policy()["content"]))
 
     if trace is None:
         return JSONResponse(
@@ -127,6 +134,20 @@ async def get_trace(request_id: str, request: Request) -> JSONResponse:
         )
 
     return JSONResponse(content=trace)
+
+
+@router.get("/export")
+async def export_traces(request: Request, limit: int = 200) -> JSONResponse:
+    """HAR-06: exportación saneada. Siempre SIN contenido (aunque se guardara), sin rutas internas ni secretos."""
+    from app.observability.store import sanitize, trace_policy
+    store = getattr(request.app.state, "store", None)
+    if store is None:
+        return JSONResponse(status_code=404, content={"error": True, "code": "NOT_FOUND", "message": "Trace store no disponible"})
+    filas = await store.get_recent(limit=max(1, min(int(limit), 2000)))
+    pol = trace_policy()
+    return JSONResponse(content={"version": 1, "sanitized": True, "content_included": False,
+                                 "policy": {"store_content": pol["content"], "retention_days": pol["days"], "max_traces": pol["limit"]},
+                                 "traces": [sanitize(f, keep_content=False) for f in filas]})
 
 
 @router.delete("")
@@ -153,7 +174,7 @@ async def delete_traces(request: Request) -> JSONResponse:
     store = getattr(request.app.state, "store", None)
 
     def _delete_all():
-        conn = sqlite3.connect(store.db_path)
+        conn = open_db(store.db_path)
         cursor = conn.execute("DELETE FROM traces")
         deleted = cursor.rowcount
         conn.commit()
@@ -171,3 +192,8 @@ async def delete_traces(request: Request) -> JSONResponse:
         "deleted": deleted,
         "message": f"Se eliminaron {deleted} traces",
     })
+
+
+# Hallazgo HAR-06: `get_trace` no tenía decorador y `GET /api/traces/{request_id}` no existía aunque el docstring lo anunciara.
+# Se registra al final para que las rutas fijas (`/metrics`, `/export`, `/quality/history`) tengan prioridad.
+router.add_api_route("/{request_id}", get_trace, methods=["GET"])

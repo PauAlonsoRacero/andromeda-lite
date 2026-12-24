@@ -1,0 +1,3 @@
+{"query": "Explícame desde cero cómo funciona el protocolo TCP", "files": [], "should_activate": true, "expected_behavior": ["sigue los pasos de la skill"]}
+{"query": "Teach me how recursion works, I'm just learning", "files": [], "should_activate": true, "expected_behavior": ["sigue los pasos de la skill"]}
+{"query": "Hola, ¿qué tal estás hoy?", "files": [], "should_activate": false, "expected_behavior": ["responde sin activar la skill"]}

@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Compara ventas entre cinco regiones",
+    "invoke": true,
+    "expected": "barras ordenadas con base cero, unidad y periodo"
+  },
+  {
+    "prompt": "Calcula solo el total",
+    "invoke": false
+  }
+]

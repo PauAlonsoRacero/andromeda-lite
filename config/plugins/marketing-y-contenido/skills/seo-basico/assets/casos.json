@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Revisa los títulos de mi catálogo",
+    "invoke": true,
+    "expected": "intención, título único y relación con el encabezado real"
+  },
+  {
+    "prompt": "Traduce el título",
+    "invoke": false
+  }
+]

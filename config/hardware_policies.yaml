@@ -75,3 +75,28 @@ tier_4:
     - quality_first
     - latency_first
     - hardware_aware_fallback
+
+# ── MEMORIA UNIFICADA (solo macOS con Apple Silicon) ──────────────────────────
+# En un Mac la RAM y la «VRAM» son la misma memoria. El porcentaje de swap no
+# mide nada (el fichero de swap de macOS crece y se encoge solo): se usa la
+# presión de memoria del sistema y los page-outs sostenidos.
+# En Windows y Linux esta sección no se usa.
+unified_memory:
+  gpu_fraction: 0.779                 # PROVISIONAL hasta M2: Metal da el 77,9 % de la RAM en un M4 Max 48 GiB (37,4 GiB)
+  pressure_factor:                    # multiplica el presupuesto según kern.memorystatus_vm_pressure_level
+    normal: 1.0                       # nivel 1
+    aviso: 0.8                        # nivel 2
+    critica: 0.6                      # nivel 4
+  pageout_mb_s_sustained: 50.0        # PROVISIONAL (pendiente de la investigación Q3): MB/s de page-outs que se considera «sostenido»
+  pageout_samples: 3                  # muestras seguidas por encima del umbral
+  pageout_factor: 0.8                 # factor máximo si hay page-outs sostenidos
+  pressure_cache_s: 2.0               # no se pregunta al sistema más de una vez cada tantos segundos
+
+# ── PRESUPUESTO DE MEMORIA (todos los sistemas) ───────────────────────────────
+# Lo único del presupuesto que no se puede medir. La HUELLA de cada modelo no está
+# aquí: se aprende de /api/ps la primera vez que se carga (core/memory_profile.py).
+memory_budget:
+  headroom_fraction: 0.85             # holgura para el sistema, el KV cache y la propia app
+  cpu_only_ram_fraction: 0.6          # sin GPU, parte de la RAM que puede ocupar un modelo
+  swap_alert_percent: 50              # (solo Windows/Linux) swap a partir del cual se recorta el presupuesto
+  swap_factor: 0.6                    # factor que se aplica entonces

@@ -1,0 +1,10 @@
+{
+ "source": "knowledge-work-plugins",
+ "modes": [
+  "chat"
+ ],
+ "category": "contacts",
+ "license": "MIT",
+ "author": "Apollo.io",
+ "upstream": "https://github.com/anthropics/knowledge-work-plugins/tree/main/partner-built/apollo"
+}

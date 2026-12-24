@@ -1,0 +1,24 @@
+{
+  "before": "limit ?? 20",
+  "after": "limit || 20",
+  "inputs": [
+    null,
+    0,
+    1
+  ],
+  "expected": {
+    "before": [
+      20,
+      0,
+      1
+    ],
+    "after": [
+      20,
+      20,
+      1
+    ],
+    "regression": [
+      0
+    ]
+  }
+}

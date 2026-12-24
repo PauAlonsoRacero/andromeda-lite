@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Simplifica el código que acabo de escribir",
+    "invoke": true
+  },
+  {
+    "prompt": "Esta función tiene demasiados if anidados, simplifícala",
+    "invoke": true
+  },
+  {
+    "prompt": "Pule el cambio reciente para que sea más legible",
+    "invoke": true
+  },
+  {
+    "prompt": "Reduce la complejidad de esta función sin cambiar lo que hace",
+    "invoke": true
+  },
+  {
+    "prompt": "Simplify this code, it has too many nested ifs",
+    "invoke": true
+  },
+  {
+    "prompt": "Limpia el código muerto del último cambio",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe tests para esta función",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este PR",
+    "invoke": false
+  },
+  {
+    "prompt": "La app lanza un TypeError al guardar",
+    "invoke": false
+  },
+  {
+    "prompt": "Diseña la API de pedidos",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este documento",
+    "invoke": false
+  }
+]

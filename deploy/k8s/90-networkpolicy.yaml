@@ -1,5 +1,6 @@
-# NetworkPolicy: el backend solo acepta tráfico del frontend y del Ingress,
-# y solo puede salir hacia Ollama y DNS. Principio de mínimo privilegio de red.
+# NetworkPolicy del backend: entra solo desde el frontend y desde el namespace del controlador de Ingress;
+# sale solo a Ollama y DNS. Con esta política MCP remoto, búsqueda web y descargas NO funcionan (es lo seguro por defecto).
+# Si el usuario las activa, aplica además examples-pro/91-egress-web.yaml.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -12,7 +13,12 @@ spec:
   ingress:
     - from:
         - podSelector: { matchLabels: { app: andromeda-frontend } }
-        - namespaceSelector: {}    # Ingress controller (ajustar en producción)
+        - namespaceSelector:                   # controlador de Ingress: ajusta el nombre si no es ingress-nginx
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+        - namespaceSelector:                   # Prometheus (scrape de /metrics con token); ajusta el nombre
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
       ports:
         - { protocol: TCP, port: 8000 }
   egress:

@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Analiza este balance y esta cuenta de resultados",
+    "invoke": true
+  },
+  {
+    "prompt": "Calcula los ratios de liquidez y endeudamiento de la empresa",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Cuál es el punto de equilibrio con estos costes fijos y variables?",
+    "invoke": true
+  },
+  {
+    "prompt": "Margen bruto, margen neto y EBITDA del último ejercicio",
+    "invoke": true
+  },
+  {
+    "prompt": "Interpreta el ROA y el ROE de esta compañía",
+    "invoke": true
+  },
+  {
+    "prompt": "Fondo de maniobra y periodo medio de cobro: ¿hay tensión de caja?",
+    "invoke": true
+  },
+  {
+    "prompt": "Prepara el presupuesto anual",
+    "invoke": false
+  },
+  {
+    "prompt": "Variación del presupuesto frente al real",
+    "invoke": false
+  },
+  {
+    "prompt": "Calcula el ROI y el VAN del proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Informe mensual con KPI",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz un asiento contable",
+    "invoke": false
+  }
+]

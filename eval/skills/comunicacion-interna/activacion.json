@@ -1,0 +1,84 @@
+{
+ "skill": "comunicacion-interna",
+ "nota": "Ronda 6 (15-dic), a partir de los zips de Pau: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Escribe la actualización semanal del equipo",
+   "should_activate": true
+  },
+  {
+   "query": "Haz el 3P de esta semana: progreso, planes y problemas",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta el boletín interno de diciembre",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara las preguntas frecuentes para la plantilla sobre el cambio de horario",
+   "should_activate": true
+  },
+  {
+   "query": "Write our team weekly update",
+   "should_activate": true
+  },
+  {
+   "query": "Comunicado interno para anunciar la nueva herramienta al equipo",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta un correo a mi jefe",
+   "should_activate": false
+  },
+  {
+   "query": "Haz el informe de estado del proyecto para el comité",
+   "should_activate": false
+  },
+  {
+   "query": "Resume la reunión",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests",
+   "should_activate": false
+  },
+  {
+   "query": "Traduce este texto",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Company newsletter for this month",
+   "should_activate": true
+  },
+  {
+   "query": "Comunicat intern sobre les vacances",
+   "should_activate": true
+  },
+  {
+   "query": "Newsletter interna con las novedades del trimestre",
+   "should_activate": true
+  },
+  {
+   "query": "Actualización 3P del equipo de soporte",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe un artículo para el blog",
+   "should_activate": false
+  },
+  {
+   "query": "Haz una presentación comercial",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es un KPI",
+   "should_activate": false
+  },
+  {
+   "query": "Configura el CI",
+   "should_activate": false
+  }
+ ]
+}

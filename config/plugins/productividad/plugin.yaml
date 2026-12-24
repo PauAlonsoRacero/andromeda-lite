@@ -1,0 +1,30 @@
+id: productividad
+name: Productividad
+category: productivity
+description: 'Tareas, reuniones y correo: convertir conversaciones en acciones concretas.'
+modes:
+- chat
+connectors:
+- notion-remote
+- asana
+- google-calendar
+- gmail
+- linear
+cli: []
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+requires:
+  tools:
+  - write_file
+  - read_document
+permissions:
+  read: []
+  write: []
+  network:
+  - mcp.asana.com
+  - mcp.linear.app
+  - mcp.notion.com
+  commands: []
+smoke_test:
+- activates: resumen-de-reunion
+  prompt: Resume esta reunión con decisiones y próximos pasos a partir de la transcripción

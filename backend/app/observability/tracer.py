@@ -24,6 +24,7 @@ Uso:
 
 import logging
 import time
+import uuid
 from collections import defaultdict
 from datetime import datetime, timezone
 
@@ -68,6 +69,8 @@ class AndromedalTracer:
             "start_timestamp": datetime.now(timezone.utc).isoformat(),
             "events": [],
             "children": [],
+            "span_id": uuid.uuid4().hex[:16],          # POST-OBS-01: el span raíz es la ejecución (run_id = request_id)
+            "seq": 0,
         }
         logger.debug(f"[{request_id[:8]}] Span iniciado: {operation}")
 
@@ -118,15 +121,24 @@ class AndromedalTracer:
         if request_id not in self._active_spans:
             return
 
+        raiz = self._active_spans[request_id]
+        raiz["seq"] = raiz.get("seq", 0) + 1
+        attrs = dict(attributes or {})
+        # POST-OBS-01: identidad y parentesco por paso/intento. El llamador puede fijar `attempt`; por defecto 1.
         child = {
             "name": span_name,
             "duration_ms": round(duration_ms, 1),
-            "attributes": attributes or {},
+            "span_id": uuid.uuid4().hex[:16],
+            "parent_id": raiz.get("span_id", ""),
+            "run_id": request_id,
+            "step": raiz["seq"],
+            "attempt": int(attrs.pop("attempt", 1) or 1),
+            "attributes": attrs,
         }
-        self._active_spans[request_id]["children"].append(child)
+        raiz["children"].append(child)
         logger.debug(f"[{request_id[:8]}] Child span: {span_name} ({duration_ms:.0f}ms)")
 
-    async def end_span(self, request_id: str, trace: object) -> None:
+    async def end_span(self, request_id: str, trace: object, status: str | None = None) -> None:
         """
         Finaliza el span activo, calcula la duración y persiste el TraceRecord.
 
@@ -145,8 +157,14 @@ class AndromedalTracer:
         total_duration = (time.perf_counter() - span_data["start_time"]) * 1000
 
         # Construir el árbol de spans completo para el TraceRecord
+        if status is None:                                   # causa de finalización: completed / failed / incomplete (nunca «ok» inventado)
+            ok = getattr(trace, "success", None)
+            status = "completed" if ok is True else ("failed" if getattr(trace, "error", None) else "incomplete")
         span_tree = {
             "name": span_data["name"],
+            "span_id": span_data.get("span_id", ""),
+            "run_id": request_id,
+            "status": status,
             "duration_ms": round(total_duration, 1),
             "events": span_data["events"],
             "children": span_data["children"],
@@ -159,6 +177,21 @@ class AndromedalTracer:
         # Persistir el trace en SQLite
         await self._store.save(trace)
         logger.debug(f"[{request_id[:8]}] Trace completado: {total_duration:.0f}ms")
+
+    async def cancel_span(self, request_id: str, trace: object, reason: str = "cancelled") -> bool:
+        """POST-OBS-01: cierra el span de una ejecución cancelada como `cancelled` (no queda huérfano en memoria ni se pierde)."""
+        if request_id not in self._active_spans:
+            return False
+        await self.end_span(request_id, trace, status=reason)
+        return True
+
+    def drop_stale(self, max_age_s: float = 3600.0) -> int:
+        """Descarta spans activos más viejos que `max_age_s` (ejecuciones que nunca llamaron a end_span). Devuelve cuántos."""
+        limite = time.perf_counter() - max_age_s
+        viejos = [r for r, sp in self._active_spans.items() if sp.get("start_time", 0.0) < limite]
+        for r in viejos:
+            self._active_spans.pop(r, None)
+        return len(viejos)
 
     def build_routing_reasoning(
         self,

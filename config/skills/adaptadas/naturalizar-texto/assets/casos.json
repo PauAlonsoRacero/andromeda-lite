@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Este texto suena a IA, hazlo más natural",
+    "invoke": true
+  },
+  {
+    "prompt": "Haz que este párrafo suene más humano",
+    "invoke": true
+  },
+  {
+    "prompt": "Quítale el tono de ChatGPT a este post",
+    "invoke": true
+  },
+  {
+    "prompt": "Naturaliza este texto sin cambiar lo que dice",
+    "invoke": true
+  },
+  {
+    "prompt": "Rewrite this to sound human, it has AI tells",
+    "invoke": true
+  },
+  {
+    "prompt": "Que suene menos artificial esta carta",
+    "invoke": true
+  },
+  {
+    "prompt": "Corrige la ortografía",
+    "invoke": false
+  },
+  {
+    "prompt": "Traduce al inglés",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este documento",
+    "invoke": false
+  },
+  {
+    "prompt": "Redacta un correo para el cliente",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe un artículo nuevo sobre IA",
+    "invoke": false
+  }
+]

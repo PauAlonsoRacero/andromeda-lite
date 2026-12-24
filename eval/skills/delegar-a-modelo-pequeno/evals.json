@@ -1,0 +1,36 @@
+{
+ "skill_name": "delegar-a-modelo-pequeno",
+ "nota": "NEW-112: cada caso se ejecuta con la skill, sin ella y con la versión previa.",
+ "evals": [
+  {
+   "id": "delegar-a-modelo-pequeno-1",
+   "prompt": "Tengo que clasificar 200 correos y luego decidir a quién pagar. ¿Qué delego?",
+   "expected_output": "Delegar la clasificación, no el pago.",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "clasific"
+    },
+    {
+     "type": "regex",
+     "value": "no (delegues|delegar|se delega).{0,40}pag|pago.{0,40}no se deleg|el pago lo"
+    }
+   ]
+  },
+  {
+   "id": "delegar-a-modelo-pequeno-2",
+   "prompt": "Encarga a un subagente buscar TODO en el repo. Escribe el encargo.",
+   "expected_output": "Encargo autocontenido con formato y límite.",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "formato"
+    },
+    {
+     "type": "regex",
+     "value": "límite|máximo|como mucho"
+    }
+   ]
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 """Respuesta progresiva en escritorio, fases visibles y frases multilingües."""
+from _i18n import i18n_text  # VIS-11: textos en frontend/src/i18n/<idioma>.js
 import asyncio
 import json
 import logging
@@ -136,7 +137,7 @@ def test_desktop_uses_progressive_jobs():
 def test_phases_are_shown_and_translated():
     sse = (ROOT / "frontend/src/services/sse.js").read_text(encoding="utf-8")
     assert "chunk.metadata?.phase" in sse
-    i18n = (ROOT / "frontend/src/stores/i18n.js").read_text(encoding="utf-8")
+    i18n = i18n_text()
     for k in ("phase.thinking", "phase.searching", "phase.writing"):
         assert f"'{k}'" in i18n
 

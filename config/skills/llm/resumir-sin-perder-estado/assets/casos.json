@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Haz un relevo de una compilación fallida",
+    "invoke": true,
+    "expected": "incluye fallo y siguiente prueba sin declararla aprobada"
+  },
+  {
+    "prompt": "Reescribe solo un título",
+    "invoke": false
+  }
+]

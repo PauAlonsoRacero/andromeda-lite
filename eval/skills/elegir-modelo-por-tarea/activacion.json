@@ -1,0 +1,84 @@
+{
+ "skill": "elegir-modelo-por-tarea",
+ "nota": "NEW-112: train para iterar la descripción; validation congelada (eval/skills/_validacion.lock.json).",
+ "train": [
+  {
+   "query": "¿Qué modelo de Ollama me conviene para usar herramientas en modo agente?",
+   "should_activate": true
+  },
+  {
+   "query": "Recomiéndame el modelo local más rápido para chatear",
+   "should_activate": true
+  },
+  {
+   "query": "¿Cuál es mejor para programar, gemma4 o qwen3?",
+   "should_activate": true
+  },
+  {
+   "query": "Voy a cambiar de modelo, ¿cuál eliges para resumir informes?",
+   "should_activate": true
+  },
+  {
+   "query": "¿Qué modelo uso para el agente con herramientas en este Mac?",
+   "should_activate": true
+  },
+  {
+   "query": "Compara los modelos del banco y dime cuál conviene para código",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe un poema sobre el mar",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este código Python y dime qué falla",
+   "should_activate": false
+  },
+  {
+   "query": "Traduce este párrafo al inglés",
+   "should_activate": false
+  },
+  {
+   "query": "¿Qué tiempo hace hoy en Badalona?",
+   "should_activate": false
+  },
+  {
+   "query": "Hazme un plan de estudio para el examen de redes",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Which local model should I choose for tool calling?",
+   "should_activate": true
+  },
+  {
+   "query": "¿Qué modelo recomiendas para extraer JSON de facturas?",
+   "should_activate": true
+  },
+  {
+   "query": "Entre phi3.5 y lfm2.5, ¿cuál conviene para el agente?",
+   "should_activate": true
+  },
+  {
+   "query": "¿Cuál es el modelo más barato en energía para tareas de código?",
+   "should_activate": true
+  },
+  {
+   "query": "Crea una presentación sobre energía solar",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame cómo funciona TCP",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo para pedir vacaciones",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza esta consulta SQL lenta",
+   "should_activate": false
+  }
+ ]
+}

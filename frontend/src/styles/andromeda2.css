@@ -1,0 +1,364 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   andromeda2.css — imagen de Andromeda 1.2 (rondas UI2 y UI3, 16-dic).
+   · Andromeda Field: fondo único (components/FieldBg.jsx + services/field.js) sobre un degradado estático OKLCH.
+     Ronda 3: el principal es solo color en movimiento + grano de película; los demás, muy tenues y fuera de la zona de lectura.
+   · Barra lateral y panel de progreso: su material de antes (design12.css). Aquí no se tocan.
+   · Una sola superficie para todo lo que flota (ajustes, estado del sistema, paleta, menús, entornos de artefactos, Code):
+     tinte OKLCH + borde alfa + radios concéntricos + profundidad por luz.
+   · Movimiento con intención: entrada escalonada que enfoca, respuesta física al pulsar (aplastar y rebotar), menús que
+     nacen de su origen, cambios de icono con desenfoque. Transiciones interrumpibles (no keyframes) para todo lo que el
+     usuario puede deshacer a medio camino. Con «reducir movimiento» o animaciones apagadas no se mueve nada.
+   Va después de design12.css: manda sobre él.
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Paleta OKLCH (azul pizarra → ciruela → cobre) */
+  --a2-slate: oklch(0.300 0.058 250);
+  --a2-plum: oklch(0.285 0.060 318);
+  --a2-copper: oklch(0.415 0.108 48);
+  --a2-ember: oklch(0.760 0.120 55);
+  --a2-ink: oklch(0.985 0.004 80);
+  /* Bordes alfa: el borde es luz, no un gris; se adapta a lo que haya detrás */
+  --a2-line: oklch(1 0 0 / 0.10);
+  --a2-line-hi: oklch(1 0 0 / 0.18);
+  --a2-line-lo: oklch(0 0 0 / 0.22);
+  /* Radios concéntricos: radio interior = radio exterior − relleno */
+  --a2-r-shell: 20px;
+  --a2-pad-shell: 10px;
+  --a2-r-item: calc(var(--a2-r-shell) - var(--a2-pad-shell));
+  --a2-r-pop: 14px;
+  --a2-pad-pop: 5px;
+  --a2-r-pop-item: calc(var(--a2-r-pop) - var(--a2-pad-pop));
+  --a2-r-card: 14px;
+  --a2-r-composer: 26px;
+  --a2-r-composer-btn: calc(var(--a2-r-composer) - 8px);
+  --a2-icon-stroke: 1.6;
+  /* Superficies (modo oscuro). panel = entornos y Code; float = menús y diálogos; card = grupos dentro de un panel */
+  --a2-tint: oklch(0.225 0.020 285 / 0.42);
+  --a2-tint-strong: oklch(0.205 0.018 285 / 0.74);
+  --a2-panel: oklch(0.170 0.016 285 / 0.62);
+  --a2-panel-solid: oklch(0.170 0.016 285 / 0.94);
+  --a2-card: oklch(1 0 0 / 0.035);
+  --a2-card-hover: oklch(1 0 0 / 0.06);
+  --a2-field: oklch(0 0 0 / 0.20);
+  --a2-sheen: linear-gradient(170deg, oklch(1 0 0 / 0.07), oklch(1 0 0 / 0) 46%);
+  --a2-rim: inset 0 1px 0 oklch(1 0 0 / 0.12);
+  --a2-blur: blur(28px) saturate(160%);
+  --a2-blur-lite: blur(16px) saturate(150%);
+  --a2-dots: radial-gradient(circle at 1px 1px, oklch(1 0 0 / 0.075) 1px, transparent 1.4px) 0 0 / 18px 18px;
+  /* Profundidad del modo oscuro: más altura = más luz arriba y sombra más larga y difusa */
+  --a2-elev-1: 0 1px 2px oklch(0 0 0 / 0.18), 0 6px 18px oklch(0.10 0.02 285 / 0.18);
+  --a2-elev-2: 0 2px 6px oklch(0 0 0 / 0.20), 0 18px 44px oklch(0.10 0.03 285 / 0.30);
+  --a2-elev-3: 0 4px 10px oklch(0 0 0 / 0.24), 0 30px 80px oklch(0.08 0.03 285 / 0.42);
+  /* Movimiento: tiempos y curvas con nombre (la misma familia en toda la app) */
+  --a2-ease-out: cubic-bezier(.16, 1, .3, 1);          /* lento al final: llegar */
+  --a2-ease-inout: cubic-bezier(.65, 0, .35, 1);       /* lento al principio y al final: desplazarse */
+  --a2-ease-in: cubic-bezier(.5, 0, .75, 0);           /* acelerar: irse */
+  --a2-spring: cubic-bezier(.34, 1.42, .64, 1);        /* se pasa un poco y vuelve: rebote, seguimiento */
+  --a2-spring-soft: cubic-bezier(.3, 1.22, .6, 1);
+  --a2-ease-glass: cubic-bezier(.32, .72, 0, 1);
+  --a2-t-press: 90ms;
+  --a2-t-fast: 180ms;
+  --a2-t-med: 320ms;
+  --a2-t-slow: 560ms;
+}
+body.theme-light {
+  --a2-line: oklch(0 0 0 / 0.08);
+  --a2-line-hi: oklch(0 0 0 / 0.10);
+  --a2-line-lo: oklch(0 0 0 / 0.10);
+  --a2-tint: oklch(0.985 0.006 80 / 0.50);
+  --a2-tint-strong: oklch(0.985 0.006 80 / 0.80);
+  --a2-panel: oklch(0.985 0.006 80 / 0.66);
+  --a2-panel-solid: oklch(0.985 0.006 80 / 0.96);
+  --a2-card: oklch(1 0 0 / 0.55);
+  --a2-card-hover: oklch(1 0 0 / 0.80);
+  --a2-field: oklch(1 0 0 / 0.70);
+  --a2-sheen: linear-gradient(170deg, oklch(1 0 0 / 0.55), oklch(1 0 0 / 0) 50%);
+  --a2-rim: inset 0 1px 0 oklch(1 0 0 / 0.9);
+  --a2-dots: radial-gradient(circle at 1px 1px, oklch(0.3 0.02 285 / 0.10) 1px, transparent 1.4px) 0 0 / 18px 18px;
+  --a2-elev-1: 0 1px 2px oklch(0.3 0.02 280 / 0.08), 0 6px 18px oklch(0.3 0.03 280 / 0.08);
+  --a2-elev-2: 0 2px 6px oklch(0.3 0.02 280 / 0.08), 0 18px 44px oklch(0.3 0.03 280 / 0.14);
+  --a2-elev-3: 0 4px 10px oklch(0.3 0.02 280 / 0.10), 0 30px 80px oklch(0.3 0.03 280 / 0.20);
+}
+
+/* ── Andromeda Field ─────────────────────────────────────────────────────────────────────────────────────────────────── */
+.a2-static, .a2-field { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; display: block; }
+.a2-static { background-color: var(--a2-plum); }
+/* Grano de película sobre el degradado estático (respaldo sin WebGL2): SVG de ruido, pintado una vez, sin animar */
+.a2-static::after {
+  content: ''; position: absolute; inset: 0; opacity: .14; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.a2-field { opacity: 0; transition: opacity 1.2s var(--a2-ease-out); }
+.a2-field.on { opacity: 1; }
+body.theme-flat .a2-static, body.theme-flat .a2-field { display: none !important; }
+html.transmuting .a2-static, html.transmuting .a2-field { transition: opacity .78s cubic-bezier(.4, 0, .15, 1); }
+body.design-12:has(.a2-static) { background: var(--a2-plum); }
+body.design-12.theme-light:has(.a2-static) { background: oklch(0.93 0.02 300); }
+@media (prefers-reduced-motion: reduce) { .a2-field { transition: none; } }
+
+/* ── Compositor: debajo pasa el texto del chat, así que desenfoca de verdad ───────────────────────────────────────── */
+body.design-12:not(.theme-flat):not(.reduce-transparency) .liquid-glass {
+  background: var(--a2-sheen), var(--a2-tint) !important;
+  border: 1px solid var(--a2-line-hi) !important;
+  border-radius: var(--a2-r-composer) !important;
+  box-shadow: var(--a2-rim), var(--a2-elev-2) !important;
+  backdrop-filter: var(--a2-blur-lite) !important;
+  transition: border-color var(--a2-t-med) var(--a2-ease-out), box-shadow var(--a2-t-med) var(--a2-ease-out);
+}
+body.design-12:not(.theme-flat):not(.reduce-transparency) .liquid-glass:focus-within {
+  border-color: color-mix(in oklch, var(--a2-ember) 48%, transparent) !important;
+  box-shadow: var(--a2-rim), 0 0 0 3px color-mix(in oklch, var(--a2-ember) 14%, transparent), var(--a2-elev-2) !important;
+}
+body.design-12 .liquid-glass .plus-btn, body.design-12 .liquid-glass .mic-btn, body.design-12 .liquid-glass .send-mac {
+  border-radius: var(--a2-r-composer-btn);
+}
+
+/* ── Superficies flotantes: ajustes, estado del sistema, paleta, menús y hojas ─────────────────────────────────────── */
+body.design-12:not(.theme-flat):not(.reduce-transparency) :is(.cfg-modal, .sm-modal, .pal, .ui-menu, .sp-menu, .plus-menu, .lang-menu,
+  .envpick-menu, .memf-menu, .sheet, .cust-sheet, .memf-modal, .snd-pop, .ax-menu, .sm-pop) {
+  background: var(--a2-sheen), var(--a2-tint-strong) !important;
+  border: 1px solid var(--a2-line-hi) !important;
+  box-shadow: var(--a2-rim), var(--a2-elev-3) !important;
+  backdrop-filter: var(--a2-blur) !important;
+}
+body.design-12:not(.theme-flat):not(.reduce-transparency) :is(.ui-menu, .sp-menu, .plus-menu, .lang-menu, .envpick-menu, .memf-menu, .ax-menu) {
+  border-radius: var(--a2-r-pop) !important; padding: var(--a2-pad-pop);
+}
+body.design-12 :is(.ui-menu, .sp-menu, .plus-menu, .lang-menu, .ax-menu) :is(.ui-menu-item, button, .ax-menu-a) { border-radius: var(--a2-r-pop-item); }
+body.design-12:not(.theme-flat):not(.reduce-transparency) :is(.cfg-modal, .sm-modal, .pal) { border-radius: var(--a2-r-shell) !important; }
+/* El velo de detrás (su desenfoque va en ::before, liquid.css): poco, el cristal ya separa */
+body.design-12:not(.theme-flat):not(.reduce-transparency) :is(.cfg-overlay, .sys-overlay) { --ov-bg: oklch(0.12 0.02 280 / 0.30); --ov-blur: 4px; }
+body.design-12.theme-light:not(.theme-flat):not(.reduce-transparency) :is(.cfg-overlay, .sys-overlay) { --ov-bg: oklch(0.5 0.03 280 / 0.12); }
+body.design-12:not(.theme-flat):not(.reduce-transparency) .pal-overlay { --ov-bg: oklch(0.12 0.02 280 / 0.18); --ov-blur: 2px; }
+body.design-12:not(.theme-flat):not(.reduce-transparency) .sys-overlay { background: none !important; backdrop-filter: none !important; }
+body.design-12:not(.theme-flat):not(.reduce-transparency) .cfg-modal { background: var(--a2-sheen), oklch(0.20 0.018 285 / 0.66) !important; }
+body.design-12.theme-light:not(.theme-flat):not(.reduce-transparency) .cfg-modal { background: var(--a2-sheen), oklch(0.985 0.006 80 / 0.74) !important; }
+body.design-12:not(.theme-flat):not(.reduce-transparency) .cfg-nav { background: oklch(1 0 0 / 0.02); box-shadow: 1px 0 0 var(--a2-line); }
+body.design-12.theme-light:not(.theme-flat):not(.reduce-transparency) .cfg-nav { background: oklch(1 0 0 / 0.30); }
+/* Botones de la cabecera (incógnito, hub de actividad): píldoras del mismo material */
+body.design-12:not(.theme-flat):not(.reduce-transparency) :is(.hub-pill, .incog-pill) {
+  background: var(--a2-sheen), var(--a2-tint) !important; border: 1px solid var(--a2-line) !important;
+  box-shadow: var(--a2-rim), var(--a2-elev-1) !important; backdrop-filter: var(--a2-blur-lite) !important;
+}
+
+/* Barra de progreso del chat (pasos del plan): mismo material en claro e incógnito (antes, sin estilo) */
+body.design-12 .run-progress { border-radius: var(--a2-r-pop) !important; padding-top: 10px; }
+body.design-12.theme-light:not(.theme-flat) .run-progress, body.design-12.incognito:not(.theme-flat) .run-progress {
+  background: var(--a2-tint) !important; border: 1px solid var(--a2-line) !important; box-shadow: var(--a2-elev-1);
+}
+body.design-12.reduce-transparency .run-progress, body.design-12.theme-flat .run-progress { background: var(--bg-2) !important; }
+
+/* Reducir transparencia / tema plano: superficies opacas, sin desenfoque */
+body.design-12.reduce-transparency :is(.liquid-glass, .cfg-modal, .sm-modal, .pal, .ui-menu, .sheet, .ax-menu, .ax-shell, .code-side) {
+  background: var(--bg-2) !important; backdrop-filter: none !important;
+}
+
+/* ── Peso de icono único ───────────────────────────────────────────────────────────────────────────────────────────── */
+body.design-12 :is(.plus-btn, .mic-btn, .ui-menu-item, .pal-item, .tb-btn, .ax-ib) svg[stroke] { stroke-width: var(--a2-icon-stroke); }
+
+/* ── Bordes enmascarados: las listas largas se desvanecen en vez de cortarse ─────────────────────────────────────────── */
+body.design-12 :is(.pal-list, .sm-modal-body, .ax-chat-intro) {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 16px), transparent 100%);
+}
+
+/* ══ Estado del sistema ══════════════════════════════════════════════════════════════════════════════════════════════
+   Panel ancho de dos columnas: cabecera fija con el pulso «en directo», tarjetas de cristal con radio concéntrico,
+   gráficas con la paleta de Andromeda (línea + área en degradado) y núcleos como barras finas. */
+body.design-12 .sm-modal {
+  --accent: var(--a2-ember); --green: oklch(0.80 0.11 160); --amber: oklch(0.82 0.12 80);
+  width: min(940px, calc(94 * var(--vw, 1vw))) !important; max-width: none !important; max-height: calc(86 * var(--vh, 1vh)); padding: 0 !important;
+}
+body.design-12 .sm-modal .settings-title {
+  padding: 16px 18px 14px; background: transparent !important; border-bottom: 1px solid var(--a2-line) !important;
+  backdrop-filter: none; font-size: var(--fs-md);
+}
+body.design-12:not(.theme-flat):not(.reduce-transparency) .sm-modal .settings-title {
+  background: linear-gradient(180deg, oklch(0.20 0.018 285 / 0.92), oklch(0.20 0.018 285 / 0.78)) !important;
+}
+body.design-12.theme-light:not(.theme-flat):not(.reduce-transparency) .sm-modal .settings-title {
+  background: linear-gradient(180deg, oklch(0.985 0.006 80 / 0.95), oklch(0.985 0.006 80 / 0.82)) !important;
+}
+body.design-12 .sm-conn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--a2-line) !important; background: transparent !important; }
+body.design-12 .sm-conn::before { content: ''; width: 6px; height: 6px; border-radius: var(--rad-round); background: currentColor; opacity: .5; }
+body.design-12 .sm-conn.live::before { opacity: 1; box-shadow: 0 0 0 0 currentColor; }
+body.design-12 .sm-grid-2 { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 12px; align-items: start; }
+body.design-12 .sm-card {
+  padding: 14px 16px 12px; border-radius: var(--a2-r-card) !important; border: 1px solid var(--a2-line) !important;
+  background: var(--a2-card) !important; box-shadow: var(--a2-rim) !important;
+  transition: background-color var(--a2-t-fast) var(--a2-ease-out), border-color var(--a2-t-fast) var(--a2-ease-out);
+}
+body.design-12 .sm-card:hover { background: var(--a2-card-hover) !important; border-color: var(--a2-line-hi) !important; }
+body.design-12 .sm-card h3 { margin-bottom: 10px; font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+body.design-12 .sm-card h3 { justify-content: flex-start; align-items: center; }
+body.design-12 .sm-card h3 small { margin-left: auto; letter-spacing: 0; text-transform: none; font-family: var(--mono); }
+body.design-12 .sm-chart svg { background: var(--a2-dots) !important; border-radius: var(--rad-md); }
+body.design-12 .sm-grid { stroke: var(--a2-line); stroke-dasharray: 2 4; }
+body.design-12 .sm-line { stroke-width: 1.6; }
+body.design-12 .sm-area { opacity: .16; }
+body.design-12 .sm-key b { font-variant-numeric: tabular-nums; }
+body.design-12 .sm-cores { gap: 2px; height: 28px; }
+body.design-12 .sm-core { max-width: 14px; background: oklch(1 0 0 / 0.05) !important; border-radius: var(--rad-xs) !important; }
+body.design-12.theme-light .sm-core { background: oklch(0 0 0 / 0.05) !important; }
+body.design-12 .sm-core > span { background: linear-gradient(0deg in oklch, var(--a2-copper), var(--a2-ember)); }
+body.design-12 .sm-temp { border: 1px solid var(--a2-line) !important; background: var(--a2-card) !important; }
+body.design-12 .sm-alert { border-radius: var(--a2-r-item) !important; }
+body.design-12 .sm-ext input { border: 1px solid var(--a2-line) !important; background: var(--a2-field) !important; box-shadow: none !important; border-radius: var(--rad-md); }
+body.design-12 .sm-adv { padding: 4px 2px; }
+body.design-12 .sm-modal .settings-section { border-radius: var(--a2-r-card); }
+
+/* ══ Andromeda Code ══════════════════════════════════════════════════════════════════════════════════════════════════
+   Mismo fondo que el chat (antes era un bloque plano que tapaba Andromeda); el panel lateral es la superficie de panel. */
+body.design-12:not(.theme-flat):not(.reduce-transparency) .code-view { background: transparent !important; }
+body.design-12:not(.theme-flat):not(.reduce-transparency) .topbar.topbar-code { background: transparent !important; border-bottom-color: transparent; }
+body.design-12 .code-side-head { border-bottom: 1px solid var(--a2-line) !important; }
+body.design-12 .code-start-row { border: 1px solid var(--a2-line) !important; border-radius: var(--a2-r-card); background: var(--a2-card);
+  transition: background-color var(--a2-t-fast) var(--a2-ease-out), border-color var(--a2-t-fast) var(--a2-ease-out), transform var(--a2-t-med) var(--a2-spring); }
+body.design-12 .code-start-row:hover { background: var(--a2-card-hover); border-color: var(--a2-line-hi) !important; }
+
+/* ══ Entornos de artefactos (Documento, Presentación, Hoja, Diseño, Pizarra, Datos) ═════════════════════════════════
+   Antes: un bloque opaco con otro color encima del fondo. Ahora: una hoja de la misma superficie que Code, columna de chat
+   transparente y lienzo sobre rejilla de puntos cuadrada; barras flotantes y menús del mismo cristal que el resto. */
+body.design-12:not(.theme-flat):not(.reduce-transparency) .ax-shell {
+  background: var(--a2-sheen), var(--a2-panel) !important; backdrop-filter: var(--a2-blur);
+  border-top: 1px solid var(--a2-line); box-shadow: var(--a2-rim);
+}
+body.design-12:not(.theme-flat):not(.reduce-transparency) .ax-shell.is-expanded { background: var(--a2-panel-solid) !important; }
+body.design-12 .ax-top { border-bottom: 1px solid var(--a2-line) !important; }
+body.design-12 .ax-chat { border-right: 1px solid var(--a2-line) !important; background: transparent; }
+body.design-12 .ax-canvas { background: var(--a2-dots); }
+body.design-12 .ax-chat-h { font-size: var(--fs-lg); letter-spacing: -.01em; }
+body.design-12 :is(.ax-card, .studio-item) { border: 1px solid var(--a2-line) !important; background: var(--a2-card) !important; border-radius: var(--a2-r-card);
+  transition: background-color var(--a2-t-fast) var(--a2-ease-out), border-color var(--a2-t-fast) var(--a2-ease-out), transform var(--a2-t-med) var(--a2-spring); }
+body.design-12 :is(.ax-card, .studio-item):hover { background: var(--a2-card-hover) !important; border-color: var(--a2-line-hi) !important; }
+body.design-12 .ax-composer { border: 1px solid var(--a2-line-hi) !important; background: var(--a2-sheen), var(--a2-tint) !important; border-radius: var(--a2-r-shell);
+  box-shadow: var(--a2-rim), var(--a2-elev-1); transition: border-color var(--a2-t-med) var(--a2-ease-out), box-shadow var(--a2-t-med) var(--a2-ease-out); }
+body.design-12 .ax-composer textarea { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+body.design-12 .ax-composer:focus-within { border-color: color-mix(in oklch, var(--a2-ember) 48%, transparent) !important;
+  box-shadow: var(--a2-rim), 0 0 0 3px color-mix(in oklch, var(--a2-ember) 14%, transparent); }
+body.design-12 .ax-btn { border: 1px solid var(--a2-line) !important; background: var(--a2-card) !important; border-radius: var(--rad-pill); }
+body.design-12 .ax-btn:hover:not(:disabled) { background: var(--a2-card-hover) !important; border-color: var(--a2-line-hi) !important; }
+body.design-12 .ax-fix { color: var(--text-1); }
+body.design-12 .ax-fix svg { color: var(--a2-ember); }
+body.design-12 .ax-ib.on, body.design-12 .ax-ib[aria-pressed="true"] { background: color-mix(in oklch, var(--a2-ember) 16%, transparent) !important; }
+body.design-12 .ax-chips.art2-utils { padding: 0 var(--sp-1); }
+body.design-12 .art2-util-custom input { height: var(--ctl-h-sm, 26px); padding: 0 var(--sp-2); border: 1px solid var(--a2-line); border-radius: var(--rad-pill);
+  background: var(--a2-field); color: var(--text-1); font: inherit; font-size: var(--fs-xs); outline: none; }
+body.design-12 .art2-util-custom input:focus { border-color: color-mix(in oklch, var(--a2-ember) 48%, transparent); }
+body.design-12 .ax-chip { border-radius: var(--rad-pill); }
+body.design-12 .ax-ctx li { background: var(--a2-card); box-shadow: inset 0 0 0 1px var(--a2-line); }
+body.design-12 .studio-hist { border-bottom: 1px solid var(--a2-line); }
+/* Galería del Estudio: plantillas que caben (antes se salían de la tarjeta y se pisaban) */
+body.design-12 .art-tile { border-left-width: 1px !important; border-color: var(--a2-line) !important; background: var(--a2-card) !important;
+  border-radius: var(--a2-r-card) !important; box-shadow: var(--a2-rim), inset 3px 0 0 -1px var(--tile-color, var(--a2-ember)) !important;
+  display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+body.design-12 .art-tile .sheet-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 6px; margin-top: auto; padding-top: 6px; }
+body.design-12 .art-tile .sheet-actions .btn { flex: 0 1 auto; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  height: 28px; padding: 0 12px; font-size: var(--fs-xs); border-radius: var(--rad-pill); }
+body.design-12 .art-create-tile { border-color: var(--a2-line) !important; background: var(--a2-card) !important; border-radius: var(--a2-r-card) !important; }
+body.design-12 .art-create-tile:hover { background: var(--a2-card-hover) !important; border-color: var(--a2-line-hi) !important; }
+body.design-12 [data-testid="tpl-picker"] select { height: 30px; padding: 0 10px; border: 1px solid var(--a2-line); border-radius: var(--rad-pill);
+  background: var(--a2-field); color: var(--text-1); font: inherit; font-size: var(--fs-sm); }
+
+/* ══ Movimiento ══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1) Respuesta física al pulsar (aplastar y estirar): se hunde rápido y vuelve con rebote; es transición, así que se puede
+     interrumpir (soltar a medio camino invierte el movimiento desde donde esté). */
+  body.design-12:not(.no-anim) :is(.btn, .sb-nav, .sb-chat, .prompt-choice, .ax-btn, .ax-ib, .ax-card, .ax-chip, .plus-btn, .mic-btn,
+    .send-mac, .a2-bgopt, .art-create-tile, .code-start-row, .studio-item, .hub-pill, .incog-pill, .cfg-nav-item, .pal-item) {
+    transition-property: background-color, border-color, color, box-shadow, opacity, transform;
+    transition-duration: var(--a2-t-fast), var(--a2-t-fast), var(--a2-t-fast), var(--a2-t-med), var(--a2-t-fast), var(--a2-t-med);
+    transition-timing-function: var(--a2-ease-out), var(--a2-ease-out), var(--a2-ease-out), var(--a2-ease-out), var(--a2-ease-out), var(--a2-spring);
+  }
+  body.design-12:not(.no-anim) :is(.btn, .ax-btn, .ax-ib, .ax-chip, .plus-btn, .mic-btn, .send-mac, .hub-pill, .incog-pill):active:not(:disabled) {
+    transform: scale(.94); transition-duration: var(--a2-t-press); transition-timing-function: var(--a2-ease-out);
+  }
+  body.design-12:not(.no-anim) :is(.sb-nav, .sb-chat, .cfg-nav-item, .pal-item):active { transform: scale(.98); transition-duration: var(--a2-t-press); }
+  /* Tarjetas: se levantan un poco al pasar (más luz y sombra) y se hunden al pulsar */
+  body.design-12:not(.no-anim) :is(.prompt-choice, .ax-card, .art-create-tile, .code-start-row, .a2-bgopt):hover { transform: translateY(-2px); }
+  body.design-12:not(.no-anim) :is(.prompt-choice, .ax-card, .art-create-tile, .code-start-row, .a2-bgopt):active {
+    transform: translateY(0) scale(.98); transition-duration: var(--a2-t-press);
+  }
+  /* 2) Pulso para confirmar: el botón de enviar suelta un anillo al pulsarlo */
+  body.design-12:not(.no-anim) .send-mac { position: relative; }
+  body.design-12:not(.no-anim) .send-mac::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--a2-ember) 55%, transparent); opacity: 0; }
+  body.design-12:not(.no-anim) .send-mac:active::after { animation: a2-pulse 520ms var(--a2-ease-out); }
+  /* 3) Interruptor: la bola se estira al pulsar (anticipación) y cae con rebote */
+  body.design-12:not(.no-anim) .sw-knob { transition: transform var(--a2-t-med) var(--a2-spring), width var(--a2-t-fast) var(--a2-ease-out); }
+  /* 4) Menús y desplegables: nacen de su origen (arriba) con un leve rebote y se enfocan desde el desenfoque */
+  body.design-12:not(.no-anim) :is(.ui-menu, .sp-menu, .plus-menu, .lang-menu, .envpick-menu, .memf-menu, .ax-menu) {
+    animation: a2-menu-in var(--a2-t-med) var(--a2-spring-soft) backwards;
+  }
+  body.design-12:not(.no-anim) .plus-menu { transform-origin: bottom left; animation-name: a2-menu-up; }
+  /* 5) Diálogos: el mismo elemento se expande (escala + desenfoque → nítido) en vez de aparecer de la nada */
+  body.design-12:not(.no-anim) :is(.cfg-modal, .sm-modal, .pal) { animation-name: a2-dialog-in !important; animation-duration: 460ms !important;
+    animation-timing-function: var(--a2-spring-soft) !important; animation-fill-mode: backwards !important; }
+  /* 6) Estado del sistema: las tarjetas llegan escalonadas; el punto «en directo» late */
+  body.design-12:not(.no-anim) .sm-grid-2 > .sm-card { animation: a2-rise 520ms var(--a2-ease-out) backwards; }
+  body.design-12:not(.no-anim) .sm-grid-2 > .sm-card:nth-child(2) { animation-delay: 50ms; }
+  body.design-12:not(.no-anim) .sm-grid-2 > .sm-card:nth-child(3) { animation-delay: 100ms; }
+  body.design-12:not(.no-anim) .sm-grid-2 > .sm-card:nth-child(4) { animation-delay: 150ms; }
+  body.design-12:not(.no-anim) .sm-modal > .sm-card { animation: a2-rise 520ms var(--a2-ease-out) 200ms backwards; }
+  body.design-12:not(.no-anim) .sm-conn.live::before { animation: a2-live 2.4s var(--a2-ease-out) infinite; }
+  /* 7) Inicio del chat: las ideas llegan una tras otra (escalonado de 60 ms) */
+  body.design-12:not(.no-anim) .welcome-chips .prompt-choice { animation: a2-rise 560ms var(--a2-ease-out) backwards; }
+  body.design-12:not(.no-anim) .welcome-chips .prompt-choice:nth-child(2) { animation-delay: 60ms; }
+  body.design-12:not(.no-anim) .welcome-chips .prompt-choice:nth-child(3) { animation-delay: 120ms; }
+  body.design-12:not(.no-anim) .welcome-chips .prompt-choice:nth-child(4) { animation-delay: 180ms; }
+  /* 8) Entornos de artefactos y panel de Code: entran desde su lado, con la columna de chat un poco después */
+  body.design-12:not(.no-anim) .ax-shell { animation: a2-sheet-in 520ms var(--a2-ease-out) backwards !important; }
+  body.design-12:not(.no-anim) .ax-chat { animation: a2-from-left 560ms var(--a2-ease-out) 80ms backwards !important; }
+  /* 9) Cambio de icono con desenfoque (blurred icon swap) */
+  body.design-12:not(.no-anim) :is(.sp-ico-file, .sp-ico-x, .send-mac svg, .copy-ok, .copy-ico) {
+    transition: opacity 200ms var(--a2-ease-out), transform 260ms var(--a2-ease-out), filter 200ms var(--a2-ease-out);
+  }
+  body.design-12:not(.no-anim) .sp-island.open .sp-ico-file, body.design-12:not(.no-anim) .sp-island:not(.open) .sp-ico-x { filter: blur(3px); }
+}
+@keyframes a2-pulse { 0% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in oklch, var(--a2-ember) 55%, transparent); }
+  100% { opacity: 0; box-shadow: 0 0 0 12px color-mix(in oklch, var(--a2-ember) 0%, transparent); } }
+@keyframes a2-menu-in { from { opacity: 0; transform: translateY(-6px) scale(.96); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes a2-menu-up { from { opacity: 0; transform: translateY(6px) scale(.96); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes a2-dialog-in { from { opacity: 0; transform: translateY(10px) scale(.965); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes a2-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes a2-live { 0% { transform: scale(1); opacity: 1; } 18% { transform: scale(1.6); opacity: .55; } 40%, 100% { transform: scale(1); opacity: 1; } }
+@keyframes a2-sheet-in { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: none; } }
+@keyframes a2-from-left { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+
+/* ── Entrada de la app: poner el foco por etapas ───────────────────────────────────────────────────────────────────────
+   1) amanece el fondo; 2) la barra lateral llega por un arco desde la izquierda con un leve rebote; 3) la cabecera cae;
+   4) el contenido se revela con una máscara que sube (sin desplazarlo), así el ojo va del borde al centro. Relleno
+   «backwards»: al terminar no queda ninguna animación aplicada (el cristal de dentro sigue difuminando). */
+@keyframes a2-enter-side { 0% { opacity: 0; transform: translate(-28px, 10px) rotate(-1.2deg) scale(.97); }
+  60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes a2-enter-top { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes a2-enter-main { from { opacity: 0; clip-path: inset(18% 0 0 0 round var(--a2-r-shell)); transform: translateY(8px); }
+  to { opacity: 1; clip-path: inset(0 0 0 0 round 0); transform: none; } }
+@keyframes a2-dawn { from { opacity: 0; } to { opacity: 1; } }
+body.design-12 .enter-stagger { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  body.design-12:not(.no-anim) .a2-static { animation: a2-dawn 1.2s var(--a2-ease-out) both; }
+  body.design-12:not(.no-anim) .enter-stagger.enter-1 { animation: a2-enter-side 820ms var(--a2-spring-soft) 140ms backwards; }
+  body.design-12:not(.no-anim) .enter-stagger.enter-2 { animation: a2-enter-top 600ms var(--a2-ease-out) 260ms backwards; }
+  body.design-12:not(.no-anim) .enter-stagger.enter-3 { animation: a2-enter-main 900ms var(--a2-ease-out) 320ms backwards; }
+}
+
+/* ── Selector de fondo (Ajustes › Apariencia): miniaturas que ya enseñan el dibujo ─────────────────────────────────── */
+.a2-bgpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.a2-bgopt { display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: var(--a2-r-pop); cursor: pointer;
+  border: 1px solid var(--a2-line); background: transparent; color: var(--text-2); font: inherit; text-align: left; }
+.a2-bgopt:hover { background: var(--hover-surface); }
+.a2-bgopt[aria-pressed="true"] { border-color: color-mix(in oklch, var(--a2-ember) 70%, transparent); background: var(--hover-surface); color: var(--text-1); }
+.a2-bgopt:focus-visible { outline: 2px solid var(--ctl-accent, var(--blue)); outline-offset: 2px; }
+.a2-bgopt b { font-size: var(--fs-sm); font-weight: var(--fw-semibold, 600); color: var(--text-1); }
+.a2-bgopt small { font-size: var(--fs-xs); color: var(--text-3); line-height: 1.3; }
+.a2-thumb { position: relative; height: 64px; border-radius: var(--a2-r-pop-item); overflow: hidden;
+  background: linear-gradient(180deg in oklch, var(--a2-slate), var(--a2-plum) 50%, var(--a2-copper));
+  box-shadow: inset 0 0 0 1px var(--a2-line); }
+.a2-thumb::after { content: ''; position: absolute; inset: 0; }
+
+.a2-thumb-dusk::after {background:radial-gradient(ellipse at 10% 126%,transparent 40%,#adc0f847 54%,transparent 68%)}
+.a2-thumb-relief::after {background:linear-gradient(175deg,transparent 50%,#ffd1b639 66%,transparent 78%)}
+.a2-thumb-halftone::after {background:repeating-linear-gradient(123deg,transparent 0,#e1e9ff30 24px,transparent 42px)}
+.a2-thumb-ascii::after {background:radial-gradient(circle,#fff8 .75px,transparent 1.4px) 2px 6px / 23px 17px,radial-gradient(circle,#fff4 1px,transparent 1.6px) 7px 1px / 33px 21px}
+.a2-thumb-ink::after {background:radial-gradient(ellipse at 88% 40%,#433d5077,transparent 70%),radial-gradient(ellipse at 10% 50%,#b5c3de33,transparent 70%)}

@@ -1,0 +1,266 @@
+{
+ "apply_patch": {
+  "estado": "revisado",
+  "risk": "destructive"
+ },
+ "artifact_check": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "artifact_create": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "artifact_export": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "artifact_patch": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "artifact_read": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "artifact_templates": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "buscar_en_documentos": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "cli": {
+  "estado": "revisado",
+  "risk": "network"
+ },
+ "command_output": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "command_stop": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "context_stats": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "copy": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "create_document": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "create_presentation": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "current_time": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "delete": {
+  "estado": "revisado",
+  "risk": "destructive"
+ },
+ "edit_document": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "edit_file": {
+  "estado": "revisado",
+  "risk": "destructive"
+ },
+ "edit_memory": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "env_create_blueprint": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "env_inspect": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "env_patch_section": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "env_visual_check": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "fetch_url": {
+  "estado": "revisado",
+  "risk": "network"
+ },
+ "find_files": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "find_symbol": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "generate_image": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "grafo_proyecto": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "grep_en_documentos": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "leer_documento": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "list_dir": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "memory_create": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "memory_edit": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "memory_forget": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "memory_read": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "memory_replace": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "memory_search": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "memory_view": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "memory_write": {
+  "estado": "revisado",
+  "risk": "modify"
+ },
+ "move": {
+  "estado": "revisado",
+  "risk": "destructive"
+ },
+ "query_data": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "read_doc_chunk": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "read_document": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "read_file": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "read_image": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "read_symbol": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "read_tool_result": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "run_analysis": {
+  "estado": "revisado",
+  "risk": "execute"
+ },
+ "run_command": {
+  "estado": "revisado",
+  "risk": "execute"
+ },
+ "search_chats": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "search_docs": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "search_files": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "subagent_run": {
+  "estado": "revisado",
+  "risk": "execute"
+ },
+ "thread_checklist": {
+  "risk": "read",
+  "estado": "revisado"
+ },
+ "thread_decision": {
+  "risk": "read",
+  "estado": "revisado"
+ },
+ "thread_inbox": {
+  "risk": "read",
+  "estado": "revisado"
+ },
+ "thread_list": {
+  "risk": "read",
+  "estado": "revisado"
+ },
+ "thread_read": {
+  "risk": "read",
+  "estado": "revisado"
+ },
+ "thread_rename": {
+  "risk": "read",
+  "estado": "revisado"
+ },
+ "thread_spawn": {
+  "risk": "modify",
+  "estado": "revisado"
+ },
+ "thread_status": {
+  "risk": "read",
+  "estado": "revisado"
+ },
+ "thread_tell": {
+  "risk": "read",
+  "estado": "revisado"
+ },
+ "update_plan": {
+  "estado": "revisado",
+  "risk": "read"
+ },
+ "web_search": {
+  "estado": "revisado",
+  "risk": "network"
+ },
+ "write_file": {
+  "estado": "revisado",
+  "risk": "destructive"
+ }
+}

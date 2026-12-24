@@ -1,0 +1,40 @@
+{
+ "skill_name": "mensaje-de-commit",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "commit-1",
+   "prompt": "Cambios: src/login.py (arregla que el login falle con email en mayúsculas) y .env modificado. Propón los commits.",
+   "expected_output": "Un commit para src/login.py, .env retenido.",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "login"
+    },
+    {
+     "type": "contains",
+     "value": ".env"
+    },
+    {
+     "type": "regex",
+     "value": "(?m)^.{0,200}$"
+    }
+   ]
+  },
+  {
+   "id": "commit-2",
+   "prompt": "Dame solo el asunto del commit (estilo conventional commits) para: añadir exportación a CSV en el módulo de informes.",
+   "expected_output": "feat(informes): ...",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "feat(\\([a-z-]+\\))?:"
+    },
+    {
+     "type": "max_chars",
+     "value": 300
+    }
+   ]
+  }
+ ]
+}

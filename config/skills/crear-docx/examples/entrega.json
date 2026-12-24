@@ -1,0 +1,29 @@
+{
+  "title": "Acuerdos de diseño",
+  "lang": "es",
+  "page_numbers": true,
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "Revisión de la interfaz"
+    },
+    {
+      "type": "paragraph",
+      "text": "Validar el contraste y los accesos por teclado antes de publicar."
+    },
+    {
+      "type": "table",
+      "header": [
+        "Acción",
+        "Responsable"
+      ],
+      "rows": [
+        [
+          "Revisar el foco",
+          "Diseño"
+        ]
+      ]
+    }
+  ]
+}

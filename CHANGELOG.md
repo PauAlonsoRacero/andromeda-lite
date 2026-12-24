@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.2.0] — 2026-12-24
+
+**Environments.** Seven editors that create and edit real files: documents, slides, spreadsheets, designs, whiteboards, data dashboards and web pages. Start from an outline, edit by asking or by hand, and undo any change. Existing Word, PowerPoint and Excel files can be changed too. *Only with my sources* cites every figure by page or cell, *Create from this* makes a two-voice audio summary, a calculator, a dashboard, flashcards or a quiz, and nine themes, a brand file or a `DESIGN.md` keep the look consistent.
+
+**Andromeda Code.** A coding agent that shares bigger jobs between an Explorer, a Researcher, a Planner, a Coder and a Reviewer. Choose *Ask*, *Accept edits*, *Automatic* or *Plan only*, work in parallel threads, and undo a whole turn with one click.
+
+**Chat.** Interactive charts, files you can see and open as they are created, *Research* with a citation for each sentence, and a model picked for each message: each power level uses a different installed model, the best one that fits in your memory. There is no fixed length limit any more: an answer can use all the memory its model has, thinking always leaves room for the reply, and a model that starts repeating itself is stopped. If an answer is cut, the chat says why. Temperature and memory search now follow each model instead of one value for all.
+
+**Skills and plugins.** 146 built-in skills. Plugins declare exact permissions and are tested when you turn them on. `andromeda import` brings your setup from Claude, Codex, Gemini or Cursor.
+
+**Command line.** `andromeda -p`, `andromeda run`, `andromeda env` and `andromeda doctor`, with JSON output, stable exit codes and the same permissions as the app. `andromeda acp` and `andromeda mcp-serve` connect editors and other assistants.
+
+**One look.** Every box in the app now has the same tint, border and corners, in dark and light. The project page is a title, a message box, your recent chats and four rows: instructions, context, memory and scheduled. Connectors unfold in place, command-line tools look like MCP servers, and the prompt library and *Privacy and security* were redrawn. Scheduled tasks moved out of Settings: open them with Ctrl/Cmd+K or from a project.
+
+**A new engine.** The backend is now organised in layers, every action goes through one permission gate, and long results stay on disk so the context stays small. Memory search is about ten times faster than in 1.1.
+
+The installers are not signed yet. What has not been tested is in the README, under *Known limits*.
+
 ## [1.1.0] — 2026-09-26
 
 ### Añadido
@@ -780,7 +798,7 @@ Calidad de producto y herramientas para publicación.
 - CI completo (ya presente): tests backend, lint (ruff), build frontend, build Docker, smoke test.
 - 81 tests verdes.
 
-## [1.2.0] — 2026-06
+## [interna 1.2] — 2026-06 · numeración anterior a la release pública
 
 Pipeline de orquestación de 5 etapas.
 

@@ -1,0 +1,60 @@
+{
+ "categoria": "plugin:oficina-de-proyectos",
+ "skills": {
+  "acta-de-constitucion-proyecto": {
+   "adaptacion": "reescrita para Andromeda (no es copia literal)",
+   "autor": "Alireza Rezvani",
+   "commit": "b0f2dfc1c27038155a910f7bc045d68b6e583a93",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "licencia_origen": "MIT",
+   "origen": "externa-adaptada",
+   "plantilla_ok": true,
+   "red": "none",
+   "repositorio": "alirezarezvani/claude-skills",
+   "ruta_origen": "project-management/skills/senior-pm",
+   "sha256": "b200b31e58e1c30f0d511b3c128e123330beac7bfc331bb68a6ce2bd510ec85e",
+   "url": "https://github.com/alirezarezvani/claude-skills",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "informe-de-estado-a-direccion": {
+   "adaptacion": "reescrita para Andromeda (no es copia literal)",
+   "autor": "Alireza Rezvani",
+   "commit": "b0f2dfc1c27038155a910f7bc045d68b6e583a93",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "licencia_origen": "MIT",
+   "origen": "externa-adaptada",
+   "plantilla_ok": true,
+   "red": "none",
+   "repositorio": "alirezarezvani/claude-skills",
+   "ruta_origen": "project-management/skills/senior-pm",
+   "sha256": "6cbf09558c059d06e0cbd103513acfb0fba00e5020feb90cd65246b5f8f81e55",
+   "url": "https://github.com/alirezarezvani/claude-skills",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "registro-de-riesgos-proyecto": {
+   "adaptacion": "reescrita para Andromeda (no es copia literal)",
+   "autor": "Alireza Rezvani",
+   "commit": "b0f2dfc1c27038155a910f7bc045d68b6e583a93",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "licencia_origen": "MIT",
+   "origen": "externa-adaptada",
+   "plantilla_ok": true,
+   "red": "none",
+   "repositorio": "alirezarezvani/claude-skills",
+   "ruta_origen": "project-management/skills/senior-pm",
+   "sha256": "f79b1d48b711d2b7580b014edb08001851f157976875e1a29635447e965b665f",
+   "url": "https://github.com/alirezarezvani/claude-skills",
+   "verificada": true,
+   "version": "1.0.0"
+  }
+ },
+ "version": 1
+}

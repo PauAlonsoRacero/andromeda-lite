@@ -1,0 +1,82 @@
+{
+ "memoria.extractor": {
+  "version": 1,
+  "sha256": "2b3e9d7ff82154002dc55402248dcaf3e6c7be2fdcefaa742d6e4f6b176031af"
+ },
+ "memoria.consolidar": {
+  "version": 1,
+  "sha256": "f61978f2b38923c74ac6776bd639de8da370a339da804903e2471bf008aae80e"
+ },
+ "contexto.aviso_memoria": {
+  "version": 1,
+  "sha256": "7caa058f36d9da67e4f14484a398af5acda80529f32e233abbf65b55aae14577"
+ },
+ "razonamiento.varios_pasos": {
+  "version": 1,
+  "sha256": "df44285e18889b5c95ef68f6e0b41f0ac93006eaf9e5c124a3bdcbbeae52f02b"
+ },
+ "artefactos.llm_entorno": {
+  "version": 1,
+  "sha256": "98997e0a727788468f62aaf56f28fecfb4b4b4652f42cbe028704e8fc0bfaf8f"
+ },
+ "razonamiento.varios_pasos_agente": {
+  "version": 1,
+  "sha256": "d3e895332f8b2e795ee2209636f6722558f17d7835ab4906dc1e1e6369cafe2f"
+ },
+ "razonamiento.verificar_varios_pasos": {
+  "version": 1,
+  "sha256": "5cfa4ce55a38f5ac106a270f3dd5c9ff986c05d1fbfd9c2aef0ff625aced5717"
+ },
+ "tarea.responder": {
+  "version": 1,
+  "sha256": "dc130e1caaf7699d8ff5b721343e7e91567964a2ff54746d7701415a951c041c"
+ },
+ "tarea.crear_archivo": {
+  "version": 1,
+  "sha256": "7dbc7af95c1f0ff0cf682ba144a3f1efa9b24fb5f866e3289cd6544ccfbbea9b"
+ },
+ "tarea.editar_archivo": {
+  "version": 1,
+  "sha256": "da0bc7fd31e2dfe29a75b0e26cbd89a47b7bd5b57b0ffe51c3e1a161ec5a9933"
+ },
+ "tarea.abierta": {
+  "version": 1,
+  "sha256": "6cf04e0a1b08a03f51bd368a64885c49f0472513092f7dafc684f412222922b2"
+ },
+ "tarea.cierre_sin_archivo": {
+  "version": 1,
+  "sha256": "a46e3a12211b4b0c76a033225fee04b61d6a8cbd976b831a6ebe395ae97d326f"
+ },
+ "fase.verificar": {
+  "version": 1,
+  "sha256": "0606e285da8f85ff174427f8984cf3898bab322d498dc232f2e58c4a136d93c5"
+ },
+ "fase.salida": {
+  "version": 1,
+  "sha256": "b8337688142c18893c168c6795f86dd18e0fe75bfc587b5f90f0d710f6b3fad0"
+ },
+ "fase.implementar": {
+  "version": 1,
+  "sha256": "e9311cbbe3183c1a84a76aab3abc1accc727d339a51c85123c84d2e6c23ad673"
+ },
+ "artefactos.generar": {
+  "version": 1,
+  "sha256": "6aaf09670b875e465b736e85e5d491bebf5db572163e3e4ff5ed629fb44444e6"
+ },
+ "orquestador.informe": {
+  "version": 1,
+  "sha256": "929a4ec335bc03e8c73e20c59b8737d9251af59118985d4d1370d79c8104c73a"
+ },
+ "orquestador.plan": {
+  "version": 1,
+  "sha256": "8c80da4fad6af743810d4ac787eb5786e24314a0b128b6b3432df12555b90a39"
+ },
+ "orquestador.principal": {
+  "version": 1,
+  "sha256": "f1407c75d370bdddc01f2f50507a25d3e288f375ddcfbd21090b875a75e7e938"
+ },
+ "code.memoria": {
+  "version": 1,
+  "sha256": "b861afd21cdc56cdccb6ef8995c6b66c43ca114eccc009b0d2e74fa1eb2fca9c"
+ }
+}

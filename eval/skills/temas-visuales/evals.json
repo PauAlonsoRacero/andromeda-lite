@@ -1,0 +1,32 @@
+{
+ "skill_name": "temas-visuales",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "temas-visuales-1",
+   "prompt": "Aplica un tema a mi presentación de resultados agrícolas",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)tema"
+    },
+    {
+     "type": "regex",
+     "value": "#[0-9A-Fa-f]{6}"
+    }
+   ]
+  },
+  {
+   "id": "temas-visuales-2",
+   "prompt": "Crea un tema a medida para una clínica dental",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)contraste"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "skill_name": "plan-en-archivos",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "plan-1",
+   "prompt": "Empezamos una migración de 6 pasos que durará varias sesiones. Prepara la estructura de seguimiento.",
+   "expected_output": "task_plan.md, progress.md, findings.md",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "task_plan.md"
+    },
+    {
+     "type": "contains",
+     "value": "progress.md"
+    }
+   ]
+  }
+ ]
+}

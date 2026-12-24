@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Creo que me han hackeado el servidor web, ¿qué hago primero?",
+    "invoke": true
+  },
+  {
+    "prompt": "Hay ransomware cifrando los ficheros del servidor",
+    "invoke": true
+  },
+  {
+    "prompt": "Hemos tenido una brecha de datos de clientes, ¿hay que notificar?",
+    "invoke": true
+  },
+  {
+    "prompt": "Malware en un portátil de la oficina: pasos de contención",
+    "invoke": true
+  },
+  {
+    "prompt": "Our server was hacked, how do we preserve evidence?",
+    "invoke": true
+  },
+  {
+    "prompt": "M'han hackejat el compte de correu de l'empresa",
+    "invoke": true
+  },
+  {
+    "prompt": "La web está caída y devuelve error 500",
+    "invoke": false
+  },
+  {
+    "prompt": "Busca indicadores de compromiso en este auth.log",
+    "invoke": false
+  },
+  {
+    "prompt": "Quiero hacer un pentest a mi app",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa la política de privacidad",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es un virus informático",
+    "invoke": false
+  }
+]

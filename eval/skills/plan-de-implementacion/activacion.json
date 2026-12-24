@@ -1,0 +1,84 @@
+{
+ "skill": "plan-de-implementacion",
+ "nota": "Ronda 2 (01-dic), adaptadas: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Ya aprobé el diseño; escribe el plan de implementación",
+   "should_activate": true
+  },
+  {
+   "query": "Desglosa esta especificación en tareas pequeñas con sus tests",
+   "should_activate": true
+  },
+  {
+   "query": "Ejecuta el plan de implementación tarea a tarea",
+   "should_activate": true
+  },
+  {
+   "query": "Write an implementation plan from this design doc",
+   "should_activate": true
+  },
+  {
+   "query": "Fes el pla d'implementació a partir del disseny aprovat",
+   "should_activate": true
+  },
+  {
+   "query": "Desglosa en tareas pequeñas el diseño del importador",
+   "should_activate": true
+  },
+  {
+   "query": "Haz una lluvia de ideas sobre la app",
+   "should_activate": false
+  },
+  {
+   "query": "Escríbeme el mensaje de commit para estos cambios",
+   "should_activate": false
+  },
+  {
+   "query": "¿Por qué falla este test con un TypeError?",
+   "should_activate": false
+  },
+  {
+   "query": "Organízame las tareas de la semana por prioridad",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para la función de login",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Tengo la especificación aprobada, ahora el plan de implementación por tareas",
+   "should_activate": true
+  },
+  {
+   "query": "Executing plan: continúa con la tarea 3 del plan",
+   "should_activate": true
+  },
+  {
+   "query": "Desde el diseño aprobado, desglosa el trabajo en tareas con verificación",
+   "should_activate": true
+  },
+  {
+   "query": "Convierte este diseño en un plan de implementación ejecutable",
+   "should_activate": true
+  },
+  {
+   "query": "Hazme un plan de estudio para el examen de redes",
+   "should_activate": false
+  },
+  {
+   "query": "Crea un diagrama de Gantt del proyecto final",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa la seguridad de este endpoint",
+   "should_activate": false
+  },
+  {
+   "query": "Resume esta reunión en acciones",
+   "should_activate": false
+  }
+ ]
+}

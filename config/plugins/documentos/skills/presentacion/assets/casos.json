@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Prepara una presentación de ventas trimestrales",
+    "invoke": true,
+    "expected": "estructura y notas, sin cifras inventadas"
+  },
+  {
+    "prompt": "Resume en una oración",
+    "invoke": false
+  }
+]

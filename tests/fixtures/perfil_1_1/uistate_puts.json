@@ -1,0 +1,292 @@
+[
+ {
+  "key": "andromeda_theme",
+  "value": "dark"
+ },
+ {
+  "key": "andromeda_temperature",
+  "value": 0.4
+ },
+ {
+  "key": "andromeda_response_style",
+  "value": "conciso"
+ },
+ {
+  "key": "andromeda_auto_title",
+  "value": true
+ },
+ {
+  "key": "andromeda_custom_instructions",
+  "value": "Responde siempre en español.\nUsa ejemplos breves."
+ },
+ {
+  "key": "andromeda_network_egress",
+  "value": false
+ },
+ {
+  "key": "andromeda_accent",
+  "value": "andromeda"
+ },
+ {
+  "key": "andromeda_design",
+  "value": "1.1"
+ },
+ {
+  "key": "andromeda_conversations",
+  "value": [
+   {
+    "id": "63a5042d-3bb4-479e-9749-26af3d554482",
+    "title": "Para archivar",
+    "createdAt": "2026-11-18T09:25:31.657Z",
+    "messages": [
+     {
+      "id": "35ae771d-b475-49c8-93cc-1baaabde0456",
+      "role": "user",
+      "content": "Para archivar",
+      "timestamp": "2026-11-18T09:25:31.657Z",
+      "metadata": null
+     },
+     {
+      "id": "req-10",
+      "role": "assistant",
+      "content": "Hecho.",
+      "streaming": false,
+      "timestamp": "2026-11-18T09:25:31.657Z",
+      "metadata": {
+       "model": "qwen3:8b",
+       "tokens": 6
+      }
+     }
+    ],
+    "updatedAt": "2026-11-18T09:25:31.657Z",
+    "archived": true,
+    "archivedAt": 1794993931658,
+    "purgeAfter": 1797585931658
+   },
+   {
+    "id": "74322a3c-ed5f-4941-a7ec-8982afb1a5b1",
+    "title": "Plan del proyecto",
+    "createdAt": "2026-11-18T09:25:31.657Z",
+    "messages": [
+     {
+      "id": "61e8f268-df53-4db8-9d18-1dcdb8a9b3c9",
+      "role": "user",
+      "content": "Plan del proyecto",
+      "timestamp": "2026-11-18T09:25:31.657Z",
+      "metadata": null
+     },
+     {
+      "id": "req-9",
+      "role": "assistant",
+      "content": "Paso 1, paso 2, paso 3.",
+      "streaming": false,
+      "timestamp": "2026-11-18T09:25:31.657Z",
+      "metadata": {
+       "model": "qwen3:8b",
+       "tokens": 23
+      }
+     }
+    ],
+    "projectId": "proyecto-1",
+    "updatedAt": "2026-11-18T09:25:31.657Z"
+   },
+   {
+    "id": "9e568b94-caed-4502-af8c-98d947dbc90d",
+    "title": "Resume el RGPD en una frase",
+    "createdAt": "2026-11-18T09:25:31.655Z",
+    "messages": [
+     {
+      "id": "7398fbf7-b09d-46bd-ae10-3f9474b223d8",
+      "role": "user",
+      "content": "Resume el RGPD en una frase",
+      "timestamp": "2026-11-18T09:25:31.656Z",
+      "metadata": null,
+      "branches": {
+       "tails": [
+        [
+         {
+          "id": "c60b04c8-3b99-4bfd-83e6-d379625ed18f",
+          "role": "user",
+          "content": "Resume el RGPD",
+          "timestamp": "2026-11-18T09:25:31.655Z",
+          "metadata": null
+         },
+         {
+          "id": "req-6",
+          "role": "assistant",
+          "content": "El RGPD regula la protección de datos personales en la UE.",
+          "streaming": false,
+          "timestamp": "2026-11-18T09:25:31.655Z",
+          "metadata": {
+           "model": "qwen3:8b",
+           "specialists_used": [
+            "legal",
+            "redactor"
+           ]
+          }
+         },
+         {
+          "id": "12390cc9-d859-4b7c-85cf-1716b14460b8",
+          "role": "user",
+          "content": "Más corto",
+          "timestamp": "2026-11-18T09:25:31.655Z",
+          "metadata": null
+         },
+         {
+          "id": "req-7",
+          "role": "assistant",
+          "content": "Protege datos personales en la UE.",
+          "streaming": false,
+          "timestamp": "2026-11-18T09:25:31.655Z",
+          "metadata": {
+           "model": "qwen3:8b",
+           "tokens": 34
+          }
+         }
+        ],
+        null
+       ],
+       "cur": 1
+      }
+     },
+     {
+      "id": "req-8",
+      "role": "assistant",
+      "content": "Protege los datos personales en la UE.",
+      "streaming": false,
+      "timestamp": "2026-11-18T09:25:31.656Z",
+      "metadata": {
+       "model": "qwen3:8b",
+       "tokens": 38
+      }
+     }
+    ],
+    "updatedAt": "2026-11-18T09:25:31.656Z"
+   },
+   {
+    "id": "58101840-7104-4b9f-87d9-501cd9283a1b",
+    "title": "Mira esta imagen",
+    "createdAt": "2026-11-18T09:25:31.654Z",
+    "messages": [
+     {
+      "id": "066b6e94-ebe3-4d78-9c04-85de73781c43",
+      "role": "user",
+      "attachments": {
+       "images": [
+        "data:image/png;base64,iVBORw0KGgo="
+       ],
+       "files": [
+        {
+         "name": "notas.txt",
+         "size": 120
+        }
+       ]
+      },
+      "content": "Mira esta imagen",
+      "timestamp": "2026-11-18T09:25:31.654Z",
+      "metadata": null
+     },
+     {
+      "id": "req-5",
+      "role": "assistant",
+      "content": "Veo un píxel.",
+      "streaming": false,
+      "timestamp": "2026-11-18T09:25:31.654Z",
+      "metadata": {
+       "model": "gemma3:12b"
+      }
+     }
+    ],
+    "updatedAt": "2026-11-18T09:25:31.654Z"
+   },
+   {
+    "id": "dda4de42-e704-4518-8a3c-39e0f28b8afb",
+    "title": "ñandú — 日本語 — emoji 🚀 — \"comillas\" y \\ ba…",
+    "createdAt": "2026-11-18T09:25:31.654Z",
+    "messages": [
+     {
+      "id": "8c5aa1d8-cff1-4578-8734-171883ce1d22",
+      "role": "user",
+      "content": "ñandú — 日本語 — emoji 🚀 — \"comillas\" y \\ barra\ncon salto",
+      "timestamp": "2026-11-18T09:25:31.654Z",
+      "metadata": null
+     },
+     {
+      "id": "req-4",
+      "role": "assistant",
+      "content": "Recibido: ñandú, 日本語, 🚀.\n\nTabla:\n| a | b |\n|---|---|\n| 1 | 2 |",
+      "streaming": false,
+      "timestamp": "2026-11-18T09:25:31.654Z",
+      "metadata": {
+       "model": "qwen3:8b",
+       "tokens": 63
+      }
+     }
+    ],
+    "updatedAt": "2026-11-18T09:25:31.654Z"
+   },
+   {
+    "id": "6f8fb6cd-05ef-4979-978d-616357fdef86",
+    "title": "¿Qué es un índice B-tree?",
+    "createdAt": "2026-11-18T09:25:31.651Z",
+    "messages": [
+     {
+      "id": "9630c694-c2a9-4d87-8d47-0761b845f066",
+      "role": "user",
+      "content": "¿Qué es un índice B-tree?",
+      "timestamp": "2026-11-18T09:25:31.652Z",
+      "metadata": null
+     },
+     {
+      "id": "req-1",
+      "role": "assistant",
+      "content": "Un B-tree es una estructura de árbol equilibrado que mantiene los datos ordenados.",
+      "streaming": false,
+      "timestamp": "2026-11-18T09:25:31.652Z",
+      "metadata": {
+       "model": "qwen3:8b",
+       "tokens": 82
+      }
+     },
+     {
+      "id": "2f02a8ba-39b2-4256-a1c3-131c33f02808",
+      "role": "user",
+      "content": "Dame un ejemplo en SQL",
+      "timestamp": "2026-11-18T09:25:31.653Z",
+      "metadata": null
+     },
+     {
+      "id": "req-2",
+      "role": "assistant",
+      "content": "CREATE INDEX idx_usuario ON usuarios(email);\n```sql\nSELECT * FROM usuarios WHERE email = ?;\n```",
+      "streaming": false,
+      "timestamp": "2026-11-18T09:25:31.653Z",
+      "metadata": {
+       "model": "qwen3:8b",
+       "tokens": 95
+      }
+     },
+     {
+      "id": "180d8be8-79d5-43c4-8065-48127b26261c",
+      "role": "user",
+      "content": "Gracias",
+      "timestamp": "2026-11-18T09:25:31.653Z",
+      "metadata": null
+     },
+     {
+      "id": "req-3",
+      "role": "assistant",
+      "content": "De nada.",
+      "streaming": false,
+      "timestamp": "2026-11-18T09:25:31.653Z",
+      "metadata": {
+       "model": "qwen3:8b",
+       "tokens": 8
+      }
+     }
+    ],
+    "updatedAt": "2026-11-18T09:25:31.654Z"
+   }
+  ]
+ }
+]

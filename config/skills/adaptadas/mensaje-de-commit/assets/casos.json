@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Escríbeme el mensaje de commit para estos cambios",
+    "invoke": true
+  },
+  {
+    "prompt": "Divide estos cambios en varios commits con buenos mensajes",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Qué pongo de asunto del commit siguiendo conventional commits?",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa lo que tengo en stage antes de hacer el commit",
+    "invoke": true
+  },
+  {
+    "prompt": "Write a commit message for my staged changes",
+    "invoke": true
+  },
+  {
+    "prompt": "Fes-me el missatge de commit d'aquests canvis",
+    "invoke": true
+  },
+  {
+    "prompt": "Genera el changelog de la versión 2.0",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este pull request en busca de bugs",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es git rebase",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe tests para esta función",
+    "invoke": false
+  },
+  {
+    "prompt": "Redacta un correo para mi jefe",
+    "invoke": false
+  }
+]

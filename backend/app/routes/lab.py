@@ -229,7 +229,8 @@ async def delete_variant(variant_name: str, request: Request) -> JSONResponse:
         _jobs.pop(variant_name, None)
         return JSONResponse(content={"deleted": variant_name, "ok": r.status_code < 400})
     except Exception as exc:
-        return JSONResponse(content={"error": str(exc)}, status_code=500)
+        from app.security.errors import public_error
+        return public_error(exc, status=500, context="lab")  # CORE-06
 
 
 @router.get("/specialists")
@@ -323,6 +324,7 @@ async def test_variant(request: Request) -> JSONResponse:
         return JSONResponse(content={"error_key": "err.ollama_unavailable"}, status_code=503)
 
     try:
+        await __import__("app.providers.single_model", fromlist=["ensure_logged"]).ensure_logged(base_url, variant, donde="laboratorio")   # un solo LLM
         async with httpx.AsyncClient(timeout=120, trust_env=False) as client:
             r = await client.post(f"{base_url}/api/generate",
                                   json={"model": variant, "prompt": prompt[:2000],

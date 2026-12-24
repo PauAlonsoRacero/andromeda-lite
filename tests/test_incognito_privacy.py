@@ -27,7 +27,10 @@ def test_incognito_does_not_persist_the_prompt(tmp_path, monkeypatch):
 
 
 def test_normal_mode_still_records_preview(tmp_path, monkeypatch):
-    """No vaciar la observabilidad por el camino: fuera de incógnito sí se guarda."""
+    """No vaciar la observabilidad por el camino: fuera de incógnito, CON el flag de contenido (HAR-06), sí se guarda.
+    Por defecto (flag apagado) solo se guarda la estructura: lo cubre tests/test_v10_har06_trazas.py."""
+    from app.observability import store as st
+    monkeypatch.setattr(st, "trace_policy", lambda: {"content": True, "limit": 200, "days": 30})
     with _client(tmp_path, monkeypatch) as c:
         c.post("/api/chat", json={"prompt": "pregunta visible", "stream": False,
                                   "incognito": False})

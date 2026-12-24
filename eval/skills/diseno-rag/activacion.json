@@ -1,0 +1,84 @@
+{
+ "skill": "diseno-rag",
+ "nota": "Skill adaptada (config/skills/adaptadas): train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Quiero un RAG para preguntar a mis PDFs, ¿cómo trocear?",
+   "should_activate": true
+  },
+  {
+   "query": "¿Qué embeddings y base vectorial uso para mi RAG local?",
+   "should_activate": true
+  },
+  {
+   "query": "Mi RAG no encuentra el contexto correcto, ¿qué cambio?",
+   "should_activate": true
+  },
+  {
+   "query": "Evalúa la recuperación con precision@k y recall",
+   "should_activate": true
+  },
+  {
+   "query": "Design a retrieval augmented generation pipeline with chunking and reranking",
+   "should_activate": true
+  },
+  {
+   "query": "Búsqueda híbrida con bm25 y vectores para mis documentos",
+   "should_activate": true
+  },
+  {
+   "query": "Busca en mis documentos la factura de marzo",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es un LLM",
+   "should_activate": false
+  },
+  {
+   "query": "Investiga en la web el estado del arte en LLMs",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este PDF",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña las tablas de la base de datos",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Chunking y embeddings para un manual técnico en RAG",
+   "should_activate": true
+  },
+  {
+   "query": "Which vector store should I use: qdrant, chroma or pgvector?",
+   "should_activate": true
+  },
+  {
+   "query": "Mi sistema RAG tiene recall bajo, ¿añado reranker?",
+   "should_activate": true
+  },
+  {
+   "query": "Cómo medir MRR y precision@5 de la recuperación",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un gráfico de barras",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un correo formal",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige este error de Python",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara la agenda",
+   "should_activate": false
+  }
+ ]
+}

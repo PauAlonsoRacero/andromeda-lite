@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Redacta un SLA con tiempos de respuesta y resolución para nuestro servicio de soporte",
+    "invoke": true
+  },
+  {
+    "prompt": "Necesito un acuerdo de nivel operativo entre el equipo de redes y el de sistemas",
+    "invoke": true
+  },
+  {
+    "prompt": "Montar el catálogo de servicios de TI de la empresa",
+    "invoke": true
+  },
+  {
+    "prompt": "Qué penalizaciones y créditos de servicio incluyo en el acuerdo con el cliente",
+    "invoke": true
+  },
+  {
+    "prompt": "Define la disponibilidad contratada y el horario de servicio",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa este SLA del proveedor: tiempos de respuesta y exclusiones",
+    "invoke": true
+  },
+  {
+    "prompt": "Define los SLO y alertas de Prometheus",
+    "invoke": false
+  },
+  {
+    "prompt": "Calcula el error budget",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa las cláusulas legales del contrato",
+    "invoke": false
+  },
+  {
+    "prompt": "Prioriza esta incidencia",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz el plan de continuidad",
+    "invoke": false
+  }
+]

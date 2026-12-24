@@ -1,0 +1,414 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Serifa clásica y azul de tesis sobre blanco. Artículos, tesis y clases.",
+  "$extensions": {
+    "app.andromeda": {
+      "id": "academic_serif",
+      "name": "Academic Serif",
+      "version": 1
+    }
+  },
+  "primitive": {
+    "color": {
+      "$type": "color",
+      "white": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff"
+        }
+      },
+      "cream": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9608,
+            0.9569,
+            0.9373
+          ],
+          "hex": "#f5f4ef"
+        }
+      },
+      "ink": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1059,
+            0.1059,
+            0.1216
+          ],
+          "hex": "#1b1b1f"
+        }
+      },
+      "slate": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3333,
+            0.3333,
+            0.3725
+          ],
+          "hex": "#55555f"
+        }
+      },
+      "rule": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8275,
+            0.8235,
+            0.7922
+          ],
+          "hex": "#d3d2ca"
+        }
+      },
+      "navy": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.2275,
+            0.4078
+          ],
+          "hex": "#1f3a68"
+        }
+      },
+      "maroon": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4824,
+            0.1333,
+            0.2
+          ],
+          "hex": "#7b2233"
+        }
+      },
+      "forest": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1569,
+            0.3608,
+            0.2431
+          ],
+          "hex": "#285c3e"
+        }
+      },
+      "umber": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4353,
+            0.3059,
+            0.0863
+          ],
+          "hex": "#6f4e16"
+        }
+      },
+      "indigo": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.298,
+            0.2627,
+            0.5176
+          ],
+          "hex": "#4c4384"
+        }
+      },
+      "cyan": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1137,
+            0.3725,
+            0.4392
+          ],
+          "hex": "#1d5f70"
+        }
+      }
+    },
+    "font": {
+      "$type": "fontFamily",
+      "heading": {
+        "$value": [
+          "Palatino",
+          "serif"
+        ]
+      },
+      "body": {
+        "$value": [
+          "Palatino",
+          "serif"
+        ]
+      },
+      "mono": {
+        "$value": [
+          "Menlo",
+          "monospace"
+        ]
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "4": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "8": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "16": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "24": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "40": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "64": {
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        }
+      },
+      "radius": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "background": {
+        "$value": "{primitive.color.white}"
+      },
+      "surface": {
+        "$value": "{primitive.color.cream}"
+      },
+      "text": {
+        "$value": "{primitive.color.ink}"
+      },
+      "muted": {
+        "$value": "{primitive.color.slate}"
+      },
+      "border": {
+        "$value": "{primitive.color.rule}"
+      },
+      "primary": {
+        "$value": "{primitive.color.navy}"
+      },
+      "accent": {
+        "$value": "{primitive.color.maroon}"
+      },
+      "positive": {
+        "$value": "{primitive.color.forest}"
+      },
+      "warning": {
+        "$value": "{primitive.color.umber}"
+      },
+      "negative": {
+        "$value": "{primitive.color.maroon}"
+      },
+      "on-primary": {
+        "$value": "{primitive.color.white}"
+      },
+      "on-accent": {
+        "$value": "{primitive.color.white}"
+      },
+      "chart-1": {
+        "$value": "{primitive.color.navy}"
+      },
+      "chart-2": {
+        "$value": "{primitive.color.maroon}"
+      },
+      "chart-3": {
+        "$value": "{primitive.color.umber}"
+      },
+      "chart-4": {
+        "$value": "{primitive.color.cyan}"
+      },
+      "chart-5": {
+        "$value": "{primitive.color.indigo}"
+      },
+      "chart-6": {
+        "$value": "{primitive.color.forest}"
+      }
+    },
+    "font": {
+      "$type": "fontFamily",
+      "heading": {
+        "$value": "{primitive.font.heading}"
+      },
+      "body": {
+        "$value": "{primitive.font.body}"
+      },
+      "mono": {
+        "$value": "{primitive.font.mono}"
+      }
+    },
+    "text": {
+      "$type": "dimension",
+      "caption": {
+        "$value": {
+          "value": 11.3,
+          "unit": "px"
+        }
+      },
+      "body": {
+        "$value": {
+          "value": 14.7,
+          "unit": "px"
+        }
+      },
+      "h3": {
+        "$value": {
+          "value": 17.6,
+          "unit": "px"
+        }
+      },
+      "h2": {
+        "$value": {
+          "value": 21.1,
+          "unit": "px"
+        }
+      },
+      "h1": {
+        "$value": {
+          "value": 25.3,
+          "unit": "px"
+        }
+      },
+      "display": {
+        "$value": {
+          "value": 37.9,
+          "unit": "px"
+        }
+      }
+    },
+    "space": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "{primitive.size.4}"
+      },
+      "s": {
+        "$value": "{primitive.size.8}"
+      },
+      "m": {
+        "$value": "{primitive.size.16}"
+      },
+      "l": {
+        "$value": "{primitive.size.24}"
+      },
+      "xl": {
+        "$value": "{primitive.size.40}"
+      },
+      "xxl": {
+        "$value": "{primitive.size.64}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "base": {
+        "$value": "{primitive.size.radius}"
+      }
+    }
+  },
+  "component": {
+    "page": {
+      "background": {
+        "$type": "color",
+        "$value": "{semantic.color.background}"
+      },
+      "margin": {
+        "$type": "dimension",
+        "$value": "{semantic.space.xxl}"
+      }
+    },
+    "title": {
+      "color": {
+        "$type": "color",
+        "$value": "{semantic.color.text}"
+      },
+      "font": {
+        "$type": "fontFamily",
+        "$value": "{semantic.font.heading}"
+      },
+      "rule": {
+        "$type": "color",
+        "$value": "{semantic.color.primary}"
+      }
+    },
+    "table": {
+      "header-background": {
+        "$type": "color",
+        "$value": "{semantic.color.surface}"
+      },
+      "header-text": {
+        "$type": "color",
+        "$value": "{semantic.color.text}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{semantic.color.border}"
+      }
+    },
+    "callout": {
+      "background": {
+        "$type": "color",
+        "$value": "{semantic.color.surface}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{semantic.color.text}"
+      },
+      "bar": {
+        "$type": "color",
+        "$value": "{semantic.color.primary}"
+      }
+    },
+    "kpi": {
+      "value": {
+        "$type": "color",
+        "$value": "{semantic.color.primary}"
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{semantic.color.muted}"
+      }
+    },
+    "badge": {
+      "background": {
+        "$type": "color",
+        "$value": "{semantic.color.primary}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{semantic.color.on-primary}"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+ "fuente": "transcrito",
+ "nota": "TRANSCRITO a mano (no es el JSON original del notebook, que no está en el repo). RE-TRANSCRITO el 2026-11-28 porque la transcripción anterior se perdió del árbol de trabajo (nunca estuvo versionada: .gitignore la exceptuaba pero no se añadió). Fuente: docs/informes/andromeda-lite-1.2-IMPLEMENTADO-catalogo-claude-cli-sandbox-mediciones-07nov.md §1; gpu_budget_gb (37,4) es el presupuesto que citaba config/models_default_calibrated.json generado con la transcripción anterior. Solo constan las cifras que el documento cita; lo demás no se rellena. Sustituir por el JSON real del notebook andromeda-mediciones-v2-07nov.ipynb.",
+ "origen": "docs/informes/andromeda-lite-1.2-IMPLEMENTADO-catalogo-claude-cli-sandbox-mediciones-07nov.md",
+ "fecha": "2026-11-07",
+ "hw": {"cpu": "Apple M4 Max", "ram_gb": 48.0, "ollama_version": "0.13.3", "gpu_budget_gb": 37.4},
+ "velocidad": {
+  "gemma3:27b": {"tok_s": 24.9},
+  "qwen3:14b": {"tok_s": 44.6},
+  "qwen3:8b": {"tok_s": 76.1}
+ },
+ "prefijo": {
+  "gemma3:27b": {"pe_ms": [6600, 7200], "prompt_tokens": 1544},
+  "qwen3:14b": {"pe_ms": [3900, 100]}
+ },
+ "tools": {
+  "gemma3:27b": {"nativo": {"acierto": "sin tools", "error": "HTTP 400"}, "estructurado": {"acierto": "6/6", "s": 1.35}},
+  "qwen3:14b": {"nativo": {"acierto": "6/6"}}
+ },
+ "kv_medida": {
+  "gemma3:27b": {"mib_1k_medido": 78.2, "mib_1k_declarado": 484},
+  "qwen3:14b": {"mib_1k_medido": 159.0, "mib_1k_declarado": 156, "mib_1k_memory_profile": 225}
+ },
+ "embeddings": {
+  "qwen3-embedding:0.6b": {"ms": 47, "recall": "4/4"}
+ }
+}

@@ -34,13 +34,27 @@ async def index_document(request: Request) -> JSONResponse:
 
 @router.get("/query")
 async def query(request: Request, q: str = "", k: int = 4) -> JSONResponse:
+    """NEW-22: además de `results`, dice el estado de la consulta (found / no_match / skipped / unavailable) para que
+    «no hay documentos» no se confunda con «no pude consultar el índice»."""
+    from app.memory.recall import RecallResult, found_or_empty, query_ref
     idx = _index(request)
+    qref = query_ref(q)
     if idx is None:
-        return JSONResponse(status_code=503, content={"error": "RAG no disponible"})
-    hits = idx.query(q, k=max(1, min(int(k or 4), 10)))
-    return JSONResponse(content={"query": q, "results": [
-        {"id": h["id"], "doc_id": h["doc_id"], "score": h["score"],
-         "text": h["text"], "meta": h.get("meta", {})} for h in hits]})
+        rr = RecallResult("unavailable", [], "no_index", "documents", qref, False, True)
+        return JSONResponse(status_code=503, content={"error": "RAG no disponible", **rr.meta(), "results": []})
+    if not (q or "").strip():
+        return JSONResponse(content={"query": q, **RecallResult("skipped", [], "empty_query", "documents", qref, False).meta(),
+                                     "results": []})
+    try:
+        hits = idx.query(q, k=max(1, min(int(k or 4), 10)))
+    except Exception:                                          # noqa: BLE001 — índice roto: no es «sin coincidencias»
+        rr = RecallResult("unavailable", [], "query_failed", "documents", qref, False, True)
+        return JSONResponse(content={"query": q, **rr.meta(), "results": []})
+    results = [{"id": h["id"], "doc_id": h["doc_id"], "score": h["score"],
+                "text": h["text"], "meta": h.get("meta", {})} for h in hits]
+    rr = found_or_empty(results, scope="documents", qref=qref, complete=True,
+                        reason="" if results or getattr(idx, "chunks", None) else "empty_corpus")
+    return JSONResponse(content={"query": q, **rr.meta(), "results": results})
 
 
 @router.delete("/documents/{doc_id}")

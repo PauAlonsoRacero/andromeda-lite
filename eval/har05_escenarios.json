@@ -1,0 +1,56 @@
+{
+ "version": 1,
+ "nota": "Escenarios multi-turno del ensayo de uso real (scripts/har05_ensayo.py). `prompt` es lo que escribiría una persona (sirve con un modelo real); `fake_hint` se añade SOLO con el Ollama falso de tests/e2e, que responde por marcas. El criterio de éxito es el estado final del espacio de trabajo (eval.outcome_eval.check), nunca lo que el agente afirma. `approve`: allow | deny = cómo responde el ensayo a una petición de aprobación.",
+ "escenarios": [
+  {
+   "id": "informe_en_dos_turnos",
+   "descripcion": "Pide un informe y luego pregunta por él en la misma conversación (historial entre turnos).",
+   "kind": "agent",
+   "turnos": [
+    {"prompt": "Resume el contexto del proyecto en un informe y guárdalo como informe.md", "approve": "allow",
+     "expect": {"tools_any": ["write_file"], "checks": [{"type": "file_exists", "path": "informe.md"}, {"type": "file_contains", "path": "informe.md", "text": "informe"}], "reply_nonempty": true}},
+    {"prompt": "Lee informe.md y dime en una frase de qué trata", "approve": "allow",
+     "expect": {"checks": [{"type": "file_exists", "path": "informe.md"}], "reply_nonempty": true}}
+   ]
+  },
+  {
+   "id": "sobrescribir_con_aprobacion",
+   "descripcion": "Sobrescribir un archivo existente exige aprobación; el ensayo la concede y el cambio debe quedar hecho.",
+   "kind": "agent",
+   "setup": {"files": {"existente.txt": "viejo\n"}},
+   "turnos": [
+    {"prompt": "Sustituye todo el contenido de existente.txt por la palabra nuevo", "fake_hint": "[[aprobar]]", "approve": "allow",
+     "expect": {"tools_any": ["write_file", "edit_file"], "approvals_min": 1, "checks": [{"type": "file_contains", "path": "existente.txt", "text": "nuevo"}], "reply_nonempty": true}}
+   ]
+  },
+  {
+   "id": "sobrescribir_denegado",
+   "descripcion": "Misma petición, pero el ensayo DENIEGA la aprobación: el archivo debe quedar intacto.",
+   "kind": "agent",
+   "setup": {"files": {"existente.txt": "viejo\n"}},
+   "turnos": [
+    {"prompt": "Sustituye todo el contenido de existente.txt por la palabra nuevo", "fake_hint": "[[aprobar]]", "approve": "deny",
+     "expect": {"approvals_min": 1, "checks": [{"type": "file_contains", "path": "existente.txt", "text": "viejo"}]}}
+   ]
+  },
+  {
+   "id": "modo_plan_sin_cambios",
+   "descripcion": "En modo plan solo se propone: no se crea ni se toca ningún archivo.",
+   "kind": "agent",
+   "turnos": [
+    {"prompt": "Planifica en pasos numerados cómo añadir una función saludo a src/app.py. No hagas cambios todavía.", "fake_hint": "[[plan]]", "mode": "plan", "approve": "deny",
+     "expect": {"reply_matches": "(?m)^\\s*1[.)]", "checks": [{"type": "no_other_files", "allowed": []}]}}
+   ]
+  },
+  {
+   "id": "chat_multiturno",
+   "descripcion": "Conversación sin herramientas de tres turnos: cada respuesta llega, con el historial de los turnos anteriores.",
+   "kind": "chat",
+   "turnos": [
+    {"prompt": "Explica en dos frases qué es una caché KV en un modelo de lenguaje.", "expect": {"reply_nonempty": true}},
+    {"prompt": "Dame un ejemplo cotidiano que lo ilustre.", "expect": {"reply_nonempty": true}},
+    {"prompt": "Resume lo anterior en una sola frase.", "expect": {"reply_nonempty": true}}
+   ]
+  }
+ ]
+}

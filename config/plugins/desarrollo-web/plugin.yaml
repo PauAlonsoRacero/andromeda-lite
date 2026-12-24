@@ -1,0 +1,33 @@
+id: desarrollo-web
+name: Desarrollo web
+category: code
+description: 'Páginas y aplicaciones web cuidadas: diseño con intención, HTML/CSS/JS
+  sin errores y comprobación en navegador.'
+modes:
+- chat
+- code
+connectors:
+- playwright
+- context7
+- figma-remote
+cli:
+- git
+default_enabled: true
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+requires:
+  tools:
+  - read_file
+  - write_file
+  - edit_file
+permissions:
+  read: []
+  write: []
+  network:
+  - mcp.context7.com
+  - mcp.figma.com
+  commands:
+  - git
+smoke_test:
+- activates: diseno-web
+  prompt: Diseña una landing page con HTML y CSS para mi cafetería

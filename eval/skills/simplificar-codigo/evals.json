@@ -1,0 +1,36 @@
+{
+ "skill_name": "simplificar-codigo",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "simplificar--1",
+   "prompt": "Simplifica: def f(u):\n  if u:\n    if u.activo:\n      if u.saldo>0:\n        return True\n  return False",
+   "expected_output": "Retornos tempranos o condición única, mismo comportamiento",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)return"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)comportamiento|mismo resultado|equivalente"
+    }
+   ]
+  },
+  {
+   "id": "simplificar--2",
+   "prompt": "Limpia este cambio: x = calcular(); tmp = 3; return calcular()",
+   "expected_output": "Quita la variable sin uso y la llamada duplicada",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)tmp"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)no se usa|sin uso|innecesari"
+    }
+   ]
+  }
+ ]
+}

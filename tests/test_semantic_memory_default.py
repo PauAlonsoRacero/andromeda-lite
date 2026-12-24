@@ -47,7 +47,7 @@ class _FakeOllama:
         modelos = [{"name": "qwen3:8b"}] + ([{"name": "nomic-embed-text:latest"}] if self.instalado else [])
         return _Resp(data={"models": modelos})
 
-    def stream(self, method, url, json=None, **k):
+    def stream(self, method, url, json=None, **k):  # noqa: F811 (imita la firma de httpx)
         self.descargas.append(json["model"])
         self.instalado = True
         return _Resp(lineas=['{"total": 10, "completed": 5}', '{"status": "success"}'])
@@ -56,10 +56,12 @@ class _FakeOllama:
     def is_closed(self):
         return False
 
-    async def post(self, url, json=None, **k):
+    async def post(self, url, json=None, **k):  # noqa: F811
         if not self.instalado:
             return _Resp(status=404)
-        return _Resp(data={"embedding": [1.0, 0.5, float(len(json["prompt"]) % 5)]})
+        textos = json["input"] if "input" in json else [json["prompt"]]
+        vecs = [[1.0, 0.5, float(len(t) % 5)] for t in textos]
+        return _Resp(data={"embeddings": vecs} if "input" in json else {"embedding": vecs[0]})
 
 
 @pytest.fixture
@@ -74,15 +76,19 @@ def entorno(tmp_path, monkeypatch):
         return "http://ollama"
     monkeypatch.setattr(orv, "resolve_ollama_url", resolver)
     monkeypatch.setattr(ss.httpx, "AsyncClient", ollama.cliente)
-    monkeypatch.setattr(st, "_cliente_http", lambda: ollama)
-    monkeypatch.setattr(flags, "get_flag", lambda s, k: True)
+    from app.memory import embeddings as emb
+    monkeypatch.setattr(emb, "_http", lambda: ollama)
+    # todo activado salvo «Sin red» (que también es un flag); el consentimiento de descarga (SEC-11) queda dado
+    monkeypatch.setattr(flags, "get_flag", lambda s, k: k != "andromeda_offline_mode")
+    from app.core import netpolicy
+    monkeypatch.setattr(netpolicy.policy, "_forced_offline", False)
     store = st.SemanticMemoryStore(db_path=str(tmp_path / "m.db"), ollama_url="http://ollama")
     return ss, st, store, ollama
 
 
 def _vacios(store):
     return sqlite3.connect(store.db_path).execute(
-        "SELECT COUNT(*) FROM memories WHERE embedding='[]'").fetchone()[0]
+        "SELECT COUNT(*) FROM memories WHERE vec IS NULL").fetchone()[0]
 
 
 def test_model_is_downloaded_and_old_memories_backfilled(entorno):
@@ -95,6 +101,16 @@ def test_model_is_downloaded_and_old_memories_backfilled(entorno):
     assert ollama.descargas == [st.EMBED_MODEL]
     assert ss.STATE["status"] == "ready" and ss.STATE["backfilled"] == 2
     assert _vacios(store) == 0
+
+
+def test_sin_consentimiento_no_descarga(entorno, monkeypatch):
+    """SEC-11: con la red activa pero sin consentimiento para descargar, no se descarga nada."""
+    ss, st, store, ollama = entorno
+    import app.core.flags as flags
+    monkeypatch.setattr(flags, "get_flag", lambda s, k: k == "andromeda_network_egress")
+    asyncio.run(ss.ensure_semantic_memory(types.SimpleNamespace(ollama_base_url="x"), store,
+                                          intentos=1, espera_s=0))
+    assert ollama.descargas == [] and ss.STATE["status"] == "needs_consent"
 
 
 def test_no_download_when_network_is_disabled(entorno, monkeypatch):
@@ -112,8 +128,8 @@ def test_nomic_task_prefixes_are_used(entorno):
     enviados = []
     orig = ollama.post
 
-    async def espia(url, json=None, **k):
-        enviados.append(json["prompt"])
+    async def espia(url, json=None, **k):  # noqa: F811
+        enviados.extend(json["input"] if "input" in json else [json["prompt"]])
         return await orig(url, json=json, **k)
     ollama.post = espia
     asyncio.run(store.save("Me gusta el Audi TT", source="chat", category="fact"))
@@ -122,12 +138,16 @@ def test_nomic_task_prefixes_are_used(entorno):
     assert enviados[1].startswith("search_query: ")
 
 
-def test_old_vectors_are_recomputed_once_when_scheme_changes(entorno):
+def test_old_vectors_are_recomputed_once_when_model_changes_never_mixed(entorno):
     ss, st, store, ollama = entorno
     ollama.instalado = True
     asyncio.run(store.save("Recuerdo antiguo", source="chat", category="fact"))
-    assert store.ensure_embed_scheme() == 1          # primera vez: se recalculan
-    assert store.ensure_embed_scheme() == 0          # después, nunca más
+    assert store.ensure_embed_scheme() == 0          # el vector está al día con el modelo actual
+    store.embed.model = "bge-m3"                     # otro modelo: el vector viejo ya no es comparable
+    assert store.ensure_embed_scheme() == 1          # se marca para recalcular (sin borrar nada)
+    assert asyncio.run(store.backfill_embeddings()) == 1
+    assert store.ensure_embed_scheme() == 0          # y después, nunca más
+    assert asyncio.run(store.backfill_embeddings()) == 0
 
 
 def test_threshold_allows_related_but_reworded_matches():

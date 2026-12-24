@@ -1,3 +1,4 @@
+import pytest
 """Estado honesto al activar servidores MCP y seguridad de subprocesos."""
 import logging
 import sys
@@ -53,8 +54,9 @@ def test_subprocess_env_drops_pyinstaller_vars(monkeypatch):
     assert ok and out.strip() == "[][]"
 
 
-def test_failed_enable_does_not_stay_enabled(tmp_path, monkeypatch):
-    """Activar y no conectar no puede dejar el servidor marcado como activo."""
+def test_failed_enable_keeps_desired_and_reports_real_state(tmp_path, monkeypatch):
+    """CORE-03 (Plan Maestro v10): activar y no conectar CONSERVA lo que quiere el usuario (deseado) y dice el estado
+    real con su motivo. Antes se revertía a «desactivado» y un fallo transitorio borraba la preferencia."""
     monkeypatch.setenv("ANDROMEDA_DATA_DIR", str(tmp_path))
     from fastapi.testclient import TestClient
     from app import create_app
@@ -62,12 +64,16 @@ def test_failed_enable_does_not_stay_enabled(tmp_path, monkeypatch):
         # google-calendar requiere una clave que no está configurada: no puede conectar
         r = c.put("/api/mcp/servers/google-calendar", json={"enabled": True}).json()
         assert r["connected"] is False
-        assert r["enabled"] is False, "quedó 'activado' sin estar conectado"
+        assert r["desired"] is True and r["status"] == "requiere_clave" and r["status_key"] == "mcp.st.needs_key"
         listed = {s["id"]: s for s in c.get("/api/mcp/servers").json()["servers"]}
-        assert listed["google-calendar"]["enabled"] is False
+        g = listed["google-calendar"]
+        assert g["desired"] is True and g["connected"] is False and g["status"] == "requiere_clave"
 
 
 def test_successful_enable_reports_connected(tmp_path, monkeypatch):
+    import shutil
+    if not shutil.which("uvx"):
+        pytest.skip("sin uvx no se puede arrancar el servidor MCP real (antes esperaba 11 s a que fallara)")
     monkeypatch.setenv("ANDROMEDA_DATA_DIR", str(tmp_path))
     from fastapi.testclient import TestClient
     from app import create_app

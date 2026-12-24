@@ -1,0 +1,27 @@
+id: legal-y-finanzas
+name: Legal y finanzas (orientativo)
+category: legal
+description: Revisión orientativa de contratos y análisis financiero básico, siempre
+  con límites claros.
+modes:
+- chat
+connectors:
+- stripe
+- paypal
+cli: []
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+requires:
+  tools:
+  - read_document
+  - query_data
+permissions:
+  read: []
+  write: []
+  network:
+  - mcp.paypal.com
+  - mcp.stripe.com
+  commands: []
+smoke_test:
+- activates: revision-de-contrato
+  prompt: Revisa este contrato y señala las cláusulas de riesgo

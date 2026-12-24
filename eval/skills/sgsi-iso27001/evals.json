@@ -1,0 +1,32 @@
+{
+ "skill_name": "sgsi-iso27001",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "sgsi-iso2700-1",
+   "prompt": "Para el control A.8.13 de copias de seguridad, ¿qué anoto en la Declaración de aplicabilidad?",
+   "expected_output": "Aplica, justificación, estado y evidencia",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)aplica|justificaci"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)evidencia"
+    }
+   ]
+  },
+  {
+   "id": "sgsi-iso2700-2",
+   "prompt": "¿Cuántos controles tiene el Anexo A de ISO 27001:2022?",
+   "expected_output": "93 controles en cuatro temas",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "93"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+# Política estricta: solo se escribe en docs/ y notas/, sin red, sin comandos, sin borrar.
+default: ask
+tools:
+  read_file: allow
+  list_dir: allow
+  find_files: allow
+  search_files: allow
+  write_file: {paths: ["docs/**", "notas/**"], extensions: [".md", ".txt"], max_bytes: 100000}
+  edit_file: {paths: ["docs/**", "notas/**"], extensions: [".md", ".txt"], max_bytes: 100000}
+  delete: deny
+  fetch_url: deny
+  web_search: deny
+  run_command: deny

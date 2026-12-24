@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Escribe el manifiesto de Kubernetes para desplegar esta API",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa este YAML de k8s: no tiene liveness ni readiness",
+    "invoke": true
+  },
+  {
+    "prompt": "Crea un chart de Helm con values por entorno",
+    "invoke": true
+  },
+  {
+    "prompt": "Deployment, Service e Ingress para la app en minikube",
+    "invoke": true
+  },
+  {
+    "prompt": "Write a Kubernetes manifest with a restricted securityContext",
+    "invoke": true
+  },
+  {
+    "prompt": "Fes un manifest de kubernetes amb configmap",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Por qué el pod se reinicia en bucle ahora mismo?",
+    "invoke": false
+  },
+  {
+    "prompt": "Escríbeme un Dockerfile multietapa",
+    "invoke": false
+  },
+  {
+    "prompt": "Configura el pipeline de CI",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame la diferencia entre proceso e hilo",
+    "invoke": false
+  },
+  {
+    "prompt": "Lista de comprobación antes de desplegar",
+    "invoke": false
+  }
+]

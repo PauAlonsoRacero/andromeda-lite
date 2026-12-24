@@ -1,0 +1,8 @@
+# UX-012: qué tiers de modelo admite cada nivel de «Potencia». Valores iniciales de la decisión canónica §10.1b del maestro
+# (no son mediciones). Nivel → lista de tiers permitidos (T1 = el más ligero, T4 = el más grande).
+# El backend rechaza (422, con motivo) asignar a un nivel un modelo de un tier no permitido.
+levels:
+  low:   [1]        # rápido
+  mid:   [1, 2]     # equilibrado
+  high:  [3, 4]     # potente
+  ultra: [4]        # máximo

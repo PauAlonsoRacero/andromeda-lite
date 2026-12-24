@@ -1,0 +1,7 @@
+{
+ "nota": "Mediciones de eval/results/ que se guardan pero NO entran en la calibración de modelos hasta repetirlas. Quitar una línea de aquí la activa; después: python scripts/mod03_calibrar.py --escribir",
+ "archivos": {
+  "inference-live-nemotron-3.5-lightning_30b-20261215-121524.json": "22-dic: 54 tok/s frente a 165 en la medición anterior del mismo equipo; se repite antes de usarla",
+  "inference-live-phi3.5_3.8b-20261215-121429.json": "22-dic: 64 tok/s frente a 144 en la medición anterior del mismo equipo; se repite antes de usarla"
+ }
+}

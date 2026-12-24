@@ -1,0 +1,84 @@
+{
+ "skill": "probar-app-web",
+ "nota": "Ronda 4 (15-dic), metodos-de-trabajo: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Prueba en el navegador si el formulario de contacto funciona",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe un test de Playwright para el login de mi web local",
+   "should_activate": true
+  },
+  {
+   "query": "El botón de enviar no hace nada, pruébalo en localhost",
+   "should_activate": true
+  },
+  {
+   "query": "Haz una prueba de extremo a extremo de la web local",
+   "should_activate": true
+  },
+  {
+   "query": "Test my local webapp in the browser with Playwright",
+   "should_activate": true
+  },
+  {
+   "query": "Saca una captura de pantalla de la web local y mira la consola del navegador",
+   "should_activate": true
+  },
+  {
+   "query": "Audita la accesibilidad y el SEO de mi web",
+   "should_activate": false
+  },
+  {
+   "query": "Crea una página web de presentación",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests unitarios para esta función",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este código",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña la API",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Prueba con Playwright el flujo de compra en localhost",
+   "should_activate": true
+  },
+  {
+   "query": "Write an end to end browser test for the signup form",
+   "should_activate": true
+  },
+  {
+   "query": "Comprueba en el navegador que el formulario guarda los datos",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un test e2e del carrito de la web local",
+   "should_activate": true
+  },
+  {
+   "query": "Explícame qué es Playwright",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza esta consulta SQL",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo",
+   "should_activate": false
+  },
+  {
+   "query": "Junta estos PDF",
+   "should_activate": false
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+id: ingenieria
+name: Ingeniería de software
+category: code
+description: Arquitectura, revisión de seguridad, preparación de despliegues y documentación
+  técnica.
+modes:
+- code
+- chat
+connectors:
+- github
+- sentry
+- git
+- context7
+cli:
+- git
+- gh
+- docker
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+requires:
+  tools:
+  - read_file
+  - search_files
+  - find_symbol
+  - run_command
+permissions:
+  read: []
+  write: []
+  network:
+  - api.githubcopilot.com
+  - mcp.context7.com
+  - mcp.sentry.dev
+  commands:
+  - docker
+  - gh
+  - git
+smoke_test:
+- activates: checklist-despliegue
+  prompt: Dame el checklist de despliegue a producción antes del release

@@ -1,0 +1,84 @@
+{
+ "skill": "plan-en-archivos",
+ "nota": "Skill adaptada (config/skills/adaptadas): train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Es una tarea larga de muchos pasos, guarda el plan en archivos",
+   "should_activate": true
+  },
+  {
+   "query": "Retoma donde lo dejé ayer con el task_plan.md",
+   "should_activate": true
+  },
+  {
+   "query": "Esto va a durar varias sesiones, lleva el progreso en un archivo",
+   "should_activate": true
+  },
+  {
+   "query": "Continúa la migración donde lo dejé",
+   "should_activate": true
+  },
+  {
+   "query": "Long multi-step task: keep a plan file and resume where I left off",
+   "should_activate": true
+  },
+  {
+   "query": "Reprendre la tasca llarga on la vaig deixar",
+   "should_activate": true
+  },
+  {
+   "query": "Haz una lista de tareas para la semana",
+   "should_activate": false
+  },
+  {
+   "query": "Crea un plan de estudio para el examen",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este documento",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para esta función",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es Markdown",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Guarda hallazgos y progreso en findings.md y progress.md",
+   "should_activate": true
+  },
+  {
+   "query": "Resume work where I left off on this refactor",
+   "should_activate": true
+  },
+  {
+   "query": "Plan de trabajo en archivos para una tarea de muchos pasos",
+   "should_activate": true
+  },
+  {
+   "query": "Se cortó la sesión, retoma desde el progreso guardado",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un gráfico",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza esta consulta",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña una web",
+   "should_activate": false
+  }
+ ]
+}

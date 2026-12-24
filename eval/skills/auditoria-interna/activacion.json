@@ -1,0 +1,84 @@
+{
+ "skill": "auditoria-interna",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Prepara el plan de auditoría interna de ISO 27001 de este trimestre",
+   "should_activate": true
+  },
+  {
+   "query": "Clasifica estos hallazgos: ¿no conformidad mayor o menor?",
+   "should_activate": true
+  },
+  {
+   "query": "Hazme la lista de verificación de la auditoría interna del control de accesos",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta el informe de auditoría interna con sus hallazgos",
+   "should_activate": true
+  },
+  {
+   "query": "Programa anual de auditorías internas basado en riesgos",
+   "should_activate": true
+  },
+  {
+   "query": "Necesito la reunión de apertura y de cierre de la auditoría interna",
+   "should_activate": true
+  },
+  {
+   "query": "Audita las dependencias de este proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Audita la documentación del repositorio",
+   "should_activate": false
+  },
+  {
+   "query": "Evalúa a un proveedor crítico",
+   "should_activate": false
+  },
+  {
+   "query": "Haz el análisis de riesgos de TI",
+   "should_activate": false
+  },
+  {
+   "query": "Bastiona el servidor",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Prepare an internal audit checklist and sampling plan",
+   "should_activate": true
+  },
+  {
+   "query": "Cómo documento una no conformidad con su evidencia y acción correctiva",
+   "should_activate": true
+  },
+  {
+   "query": "Seguimiento de las acciones de la auditoría interna del año pasado",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara l'auditoria interna i la llista de verificació del sistema de gestió",
+   "should_activate": true
+  },
+  {
+   "query": "Resume la reunión",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un correo formal",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara la certificación ISO 27001",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa mi código",
+   "should_activate": false
+  }
+ ]
+}

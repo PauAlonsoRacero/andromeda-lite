@@ -21,7 +21,7 @@ from __future__ import annotations
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -131,17 +131,17 @@ class ChatRequest(BaseModel):
             "Ejemplo: ['software-engineering', 'verifier']"
         ),
     )
-    temperature: float = Field(
-        default=0.7,
+    temperature: float | None = Field(
+        default=None,
         ge=0.0,
         le=2.0,
-        description="Temperatura de generación (0=determinista, 1=creativo)",
+        description="Temperatura de generación. Sin valor: la que recomienda el fabricante de cada modelo.",
     )
-    max_tokens: int = Field(
-        default=8192,
+    max_tokens: int | None = Field(
+        default=None,
         ge=64,
-        le=32768,
-        description="Número máximo de tokens a generar",
+        le=262144,
+        description="Tope de tokens de la respuesta. Sin valor: lo que cabe en la ventana del modelo.",
     )
     stream: bool = Field(
         default=True,
@@ -150,8 +150,15 @@ class ChatRequest(BaseModel):
     # Proyecto al que pertenece la conversación. Sus instrucciones y archivos
     # se incluyen en el contexto, y su carpeta pasa a ser el espacio de trabajo.
     project_id: str | None = Field(default=None, max_length=64)
+    # AND-84: id estable de la conversación (el frontend solo envía una ventana del historial); clave del congelado de herramientas.
+    conversation_id: str | None = Field(default=None, max_length=128)
     project_name: str | None = Field(default=None, max_length=200)
     project_instructions: str | None = Field(default=None, max_length=20_000)
+    # Instrucciones globales del usuario (Ajustes → Memoria → Instrucciones): se aplican a todas las conversaciones, con o sin proyecto.
+    user_instructions: str | None = Field(default=None, max_length=8_000)
+    # Estilo de respuesta (core/styles.py): normal | concise | explanatory | formal | friendly | tutor | custom
+    response_style: str | None = Field(default=None, max_length=80)         # 80: ids de estilos de plugin (`plug-<plugin>-<nombre>`, ECO-07)
+    style_custom: str | None = Field(default=None, max_length=2000)
     incognito: bool = Field(
         default=False,
         description=(
@@ -159,6 +166,8 @@ class ChatRequest(BaseModel):
             "Si False: puede buscar en internet para enriquecer respuestas."
         ),
     )
+    # PMN-006: política de memoria del turno (normal | history_no_memory | read_only | temporary); None = normal. Incógnito manda.
+    memory_mode: str | None = Field(default=None, max_length=24)
     web_search: bool = Field(
         default=True,
         description="Permitir búsqueda web (solo aplica si incognito=False).",
@@ -186,8 +195,15 @@ class ChatRequest(BaseModel):
         description=(
             "Fuerza un modelo concreto de Ollama para TODA la respuesta, "
             "saltándose el enrutamiento por tiers. Útil para probar un modelo "
-            "recién descargado (p. ej. 'qwen3:32b'). Si está vacío, se usa el "
+            "recién descargado (p. ej. 'qwen3.5:27b'). Si está vacío, se usa el "
             "enrutamiento normal."
+        ),
+    )
+    power_level: Literal["low", "mid", "high", "ultra"] | None = Field(
+        default=None,
+        description=(
+            "15-dic: potencia del MISMO modelo (contexto y razonamiento) cuando se fuerza un modelo con `force_model`. "
+            "Lo envía la interfaz al aceptar la sugerencia «subir potencia». Sin `force_model` manda `specialist_levels`."
         ),
     )
     parallel_policy: str = Field(
@@ -214,6 +230,7 @@ class ChatRequest(BaseModel):
     # ── Multimodalidad ──────────────────────────────────────────────────────
     images: list[str] = Field(
         default_factory=list,
+        max_length=10,                       # SEC-05: core/body_limits.MAX_CHAT_IMAGES (el cuerpo entero sigue limitado a 15 MB)
         description=(
             "Lista de imágenes en base64 (con o sin data URI prefix). "
             "Solo para modelos multimodales como llava, bakllava, moondream. "

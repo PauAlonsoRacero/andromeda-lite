@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Analiza este pliego y extrae los requisitos obligatorios y valorables",
+    "invoke": true
+  },
+  {
+    "prompt": "Prepara la matriz de cumplimiento de la licitación",
+    "invoke": true
+  },
+  {
+    "prompt": "Decide si nos presentamos al concurso: go o no-go con motivos",
+    "invoke": true
+  },
+  {
+    "prompt": "Estructura de la oferta técnica según los criterios de adjudicación del pliego",
+    "invoke": true
+  },
+  {
+    "prompt": "Lista de documentación administrativa y solvencia técnica de la licitación",
+    "invoke": true
+  },
+  {
+    "prompt": "Calendario inverso de la licitación hasta el plazo de presentación del pliego",
+    "invoke": true
+  },
+  {
+    "prompt": "Redacta una propuesta comercial para un cliente privado",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa las cláusulas del contrato",
+    "invoke": false
+  },
+  {
+    "prompt": "Plan de proyecto con Gantt",
+    "invoke": false
+  },
+  {
+    "prompt": "Informe ejecutivo",
+    "invoke": false
+  },
+  {
+    "prompt": "Evalúa a un proveedor",
+    "invoke": false
+  }
+]

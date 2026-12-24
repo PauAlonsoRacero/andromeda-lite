@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Haz el análisis de impacto en el negocio (BIA) de los servicios críticos",
+    "invoke": true
+  },
+  {
+    "prompt": "Define el RTO y el RPO del ERP y de la base de datos",
+    "invoke": true
+  },
+  {
+    "prompt": "Prepara el plan de recuperación ante desastres del centro de datos",
+    "invoke": true
+  },
+  {
+    "prompt": "Necesito un plan de continuidad de negocio ISO 22301",
+    "invoke": true
+  },
+  {
+    "prompt": "Calendario de pruebas de recuperación y evidencias de cada prueba",
+    "invoke": true
+  },
+  {
+    "prompt": "Qué estrategia de copias y réplica cumple un RPO de 15 minutos",
+    "invoke": true
+  },
+  {
+    "prompt": "Restaura la copia de este servidor ahora",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe el runbook de reinicio del servicio",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz el inventario de equipos de la oficina",
+    "invoke": false
+  },
+  {
+    "prompt": "Define el SLA",
+    "invoke": false
+  },
+  {
+    "prompt": "Bastiona el servidor",
+    "invoke": false
+  }
+]

@@ -1,18 +1,23 @@
+import { localeBundle } from './locale-bundle.mjs'
 import { defineConfig } from 'vite'
 import solid from 'vite-plugin-solid'
 
 export default defineConfig({
-  plugins: [solid()],
+  plugins: [localeBundle(), solid()],
   server: {
     port: 5173,
-    host: '0.0.0.0',          // necesario para Docker
+    // F61: solo loopback por defecto. En Docker (docker-compose.dev.yml) se abre
+    // con VITE_HOST=0.0.0.0; sin esa variable el servidor no es visible en la red.
+    host: process.env.VITE_HOST || '127.0.0.1',
     proxy: {
       // Todas las peticiones /api van al backend FastAPI
       // En dev local: http://localhost:8000
       // En Docker: el nombre de servicio 'backend'
       '/api': {
         target: process.env.VITE_API_URL || 'http://localhost:8000',
-        changeOrigin: true,
+        // false: se conserva el Host del navegador; con true el backend vería
+        // «backend:8000» y F21 (Host/Origin) rechazaría las peticiones.
+        changeOrigin: false,
       }
     }
   },

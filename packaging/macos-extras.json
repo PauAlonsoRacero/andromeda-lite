@@ -1,0 +1,9 @@
+{
+  "filename": "Andromeda-Extras-macOS-arm64.zip",
+  "sha256": "47bdd1962f1dd144ea524d6b96b1776cc602d625b4639cdb85b204c3ac8f40bc",
+  "python": [
+    3,
+    13
+  ],
+  "architecture": "arm64"
+}

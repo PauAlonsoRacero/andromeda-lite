@@ -1,0 +1,84 @@
+{
+ "skill": "secretos-y-env",
+ "nota": "Skill adaptada (config/skills/adaptadas): train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "¿Tengo claves API expuestas en el repositorio?",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa si el .env está subido a git",
+   "should_activate": true
+  },
+  {
+   "query": "Se ha filtrado un token, ¿cómo roto las credenciales?",
+   "should_activate": true
+  },
+  {
+   "query": "Compara el .env.example con las variables de entorno que usa el código",
+   "should_activate": true
+  },
+  {
+   "query": "Scan this repo for leaked secrets",
+   "should_activate": true
+  },
+  {
+   "query": "Busca claus api i variables d'entorn al projecte",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa la seguridad general de esta API",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es una variable en Python",
+   "should_activate": false
+  },
+  {
+   "query": "Audita las dependencias vulnerables",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para el login",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este artículo",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Busca secretos en el código: tokens, contraseñas y claves privadas",
+   "should_activate": true
+  },
+  {
+   "query": "Which environment variables are missing from .env.example?",
+   "should_activate": true
+  },
+  {
+   "query": "He subido una api key a GitHub, ¿qué hago?",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa el gitignore para que no se suban los .env",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un gráfico de líneas",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña las tablas de la base de datos",
+   "should_activate": false
+  },
+  {
+   "query": "Crea un plan de estudio",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta el acta de la reunión",
+   "should_activate": false
+  }
+ ]
+}

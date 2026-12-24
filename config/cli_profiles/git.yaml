@@ -1,0 +1,52 @@
+# Perfil CLI «git» (solo lectura). DENY gana a ALLOW; lo que no está en ninguna lista se PIDE al usuario (ASK).
+binary: git
+label: Git
+category: Código
+description: Estado, historial, diferencias y ramas del repositorio (solo lectura).
+docs: https://git-scm.com/docs
+install: xcode-select --install
+deny:
+- sub:
+  - push
+- sub:
+  - reset
+- sub:
+  - clean
+- sub:
+  - rebase
+- sub:
+  - config
+- sub:
+  - remote
+  - add
+- sub:
+  - remote
+  - set-url
+- flag: -c
+- flag: --exec
+allow:
+- sub:
+  - status
+- sub:
+  - log
+- sub:
+  - diff
+- sub:
+  - show
+- sub:
+  - branch
+- sub:
+  - blame
+- sub:
+  - rev-parse
+- sub:
+  - ls-files
+- sub:
+  - shortlog
+- sub:
+  - tag
+env_allow:
+- PATH
+- LANG
+- HOME
+creds: []          # solo lectura dentro del sandbox de CLI (mcp/cli_runner.py)

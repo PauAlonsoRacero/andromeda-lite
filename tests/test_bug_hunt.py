@@ -60,20 +60,21 @@ def test_no_blocking_sleep_in_async_routes():
 
 def test_embedding_client_is_reused():
     """Un cliente nuevo por llamada costaba ~20 ms en cada mensaje."""
-    from app.memory import store
+    from app.memory import embeddings
 
     async def main():
-        return store._cliente_http() is store._cliente_http()
+        return embeddings._http() is embeddings._http()
     assert asyncio.run(main())
 
 
 def test_missing_embedding_model_is_not_retried_every_message(tmp_path, monkeypatch):
-    import httpx
+    from app.memory import embeddings
     from app.memory.store import SemanticMemoryStore
     llamadas = []
 
     class _Resp:
         status_code = 404
+        text = '{"error":"model \\"nomic-embed-text\\" not found"}'
 
     class _Cli:
         is_closed = False
@@ -81,30 +82,11 @@ def test_missing_embedding_model_is_not_retried_every_message(tmp_path, monkeypa
         async def post(self, *a, **k):
             llamadas.append(1)
             return _Resp()
-    import app.memory.store as st
-    monkeypatch.setattr(st, "_cliente_http", lambda: _Cli())
+    monkeypatch.setattr(embeddings, "_http", lambda: _Cli())
     s = SemanticMemoryStore(db_path=str(tmp_path / "m.db"), ollama_url="http://x")
     for _ in range(5):
         assert asyncio.run(s._embed("hola")) is None
     assert len(llamadas) == 1, "reintenta el modelo no instalado en cada mensaje"
-
-
-def test_public_searxng_is_paused_after_failing(monkeypatch):
-    import app.core.web_search as ws
-    intentos = []
-
-    async def falla(q, n, t):
-        intentos.append(1)
-        raise RuntimeError("403")
-    monkeypatch.setattr(ws, "_search_searxng_intento", falla)
-    monkeypatch.setattr(ws, "_searxng_pausa_hasta", 0.0)
-    monkeypatch.delenv("ANDROMEDA_SEARXNG_URL", raising=False)
-    for _ in range(3):
-        try:
-            asyncio.run(ws._search_searxng("x", 3, 1.0))
-        except RuntimeError:
-            pass
-    assert len(intentos) == 1, "vuelve a probar las instancias públicas en cada búsqueda"
 
 
 def test_search_tries_last_working_engine_first(monkeypatch):
@@ -119,7 +101,7 @@ def test_search_tries_last_working_engine_first(monkeypatch):
             return res
         return f
     monkeypatch.setattr(ws, "_ultimo_motor_ok", None)
-    monkeypatch.setattr(ws, "_searxng_pausa_hasta", time.monotonic() + 999)
+    monkeypatch.delenv("ANDROMEDA_SEARXNG_URL", raising=False)   # F81: SearXNG no se intenta
     monkeypatch.setattr(ws, "_search_ddg_lite", motor("lite", []))
     monkeypatch.setattr(ws, "_search_ddg_html", motor("html", [{"title": "T", "snippet": "", "url": "https://a.com"}]))
     asyncio.run(ws.search_web("gta 6"))
@@ -133,14 +115,14 @@ def test_search_tries_last_working_engine_first(monkeypatch):
 def test_message_metadata_is_reactive():
     """Leído una sola vez: sin archivo creado, sin latencia y votos sin request_id."""
     b = (SRC / "components/MessageBubble.jsx").read_text(encoding="utf-8")
-    assert "const meta      = () => message.metadata" in b
+    assert "const meta      = () => props.message.metadata" in b
     assert "request_id: meta()?.request_id" in b
     assert not re.search(r"\bmeta\?\.", b), "queda algún acceso no reactivo a meta"
 
 
 def test_error_state_is_reactive():
     b = (SRC / "components/MessageBubble.jsx").read_text(encoding="utf-8")
-    assert "const isError   = () => message.error" in b
+    assert "const isError   = () => props.message.error" in b
 
 
 def test_trace_viewer_has_no_early_return():
@@ -160,6 +142,15 @@ def test_mac_free_memory_does_not_run_system_profiler_each_time(monkeypatch):
     monkeypatch.setattr(inst, "_detect_apple", lambda: (llamadas.append(1), [{"vram_total_gb": 44.0}])[1])
     monkeypatch.setattr(d.sys, "platform", "darwin")
     monkeypatch.setattr(d, "_APPLE_VRAM_TOTAL", None)
+    monkeypatch.delenv("ANDROMEDA_HOST_VRAM_GB", raising=False)
+    from app.hardware import unified_memory
+    # Camino de Apple Silicon (el de un Mac real): psutil + presupuesto de GPU, sin system_profiler NI UNA vez.
+    monkeypatch.setattr(unified_memory, "free_now_gb", lambda: 30.0)
+    for _ in range(20):
+        assert inst.get_current_vram_free() == 30.0
+    assert llamadas == []
+    # Respaldo (memoria unificada no disponible): system_profiler una sola vez y luego en caché.
+    monkeypatch.setattr(unified_memory, "free_now_gb", lambda: None)
     for _ in range(20):
         v = inst.get_current_vram_free()
     assert len(llamadas) == 1

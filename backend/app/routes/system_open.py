@@ -25,6 +25,12 @@ async def open_url(request: Request) -> JSONResponse:
     # Solo web: nunca file://, javascript: ni esquemas que ejecuten programas.
     if urlparse(url).scheme not in ("http", "https") or len(url) > 4000:
         return JSONResponse(status_code=400, content={"error_key": "err.invalid_url"})
+    from app.security import permissions as _perm
+    _dec = _perm.check(_perm.ToolCall("user", "open_url", {"url": url}, risk="system"))   # abre TU navegador: no es salida de Andromeda
+    if _dec.kind == "deny":                              # P6: solo la política (p. ej. una regla deny) lo frena
+        return JSONResponse(status_code=403, content={"error": f"Bloqueado por tus ajustes de seguridad: {_dec.reason}"})
+    if _dec.kind != "allow":                             # N41-002: `ask` (policy.yaml) = pendiente de aprobación exacta; no se abre nada
+        return JSONResponse(status_code=409, content={"needs_approval": True, "digest": _dec.digest, "reason": _dec.reason})
     try:
         abierto = webbrowser.open(url, new=2)
     except Exception as exc:                              # noqa: BLE001

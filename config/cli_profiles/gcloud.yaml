@@ -1,0 +1,53 @@
+# Perfil CLI «gcloud» (solo lectura). DENY gana a ALLOW; lo que no está en ninguna lista se PIDE al usuario (ASK).
+binary: gcloud
+label: Google Cloud CLI
+category: Nube
+description: Consultar proyectos, instancias, buckets y servicios de Google Cloud
+  (solo lectura).
+docs: https://cloud.google.com/sdk/gcloud/reference
+install: brew install --cask google-cloud-sdk
+deny:
+- sub:
+  - '*'
+  - delete
+- sub:
+  - '*'
+  - '*'
+  - delete
+- sub:
+  - auth
+  - '*'
+- sub:
+  - config
+  - set
+- sub:
+  - '*'
+  - '*'
+  - create
+- flag: --impersonate-service-account
+allow:
+- sub:
+  - projects
+  - list
+- sub:
+  - compute
+  - instances
+  - list
+- sub:
+  - storage
+  - ls
+- sub:
+  - run
+  - services
+  - list
+- sub:
+  - config
+  - list
+- sub:
+  - info
+env_allow:
+- PATH
+- LANG
+- HOME
+- CLOUDSDK_CORE_PROJECT
+creds: ['.config/gcloud']          # solo lectura dentro del sandbox de CLI (mcp/cli_runner.py)

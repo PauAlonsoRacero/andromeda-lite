@@ -1,0 +1,33 @@
+{
+ "title": "Documento sin título",
+ "blocks": [
+  {
+   "type": "heading",
+   "level": 1,
+   "text": "Jardines urbanos",
+   "id": "b3870415f"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Ventaja 1: Mejora ambiental",
+   "id": "bf8a604dc"
+  },
+  {
+   "type": "paragraph",
+   "text": "Los jardines urbanos reducen la contaminación del aire al absorber CO₂ y liberar oxígeno, además de mitigar el efecto isla de calor en las ciudades.",
+   "id": "b9769a411"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Ventaja 2: Bienestar social",
+   "id": "becb95bc1"
+  },
+  {
+   "type": "paragraph",
+   "text": "Proporcionan espacios de relajo y encuentro para los vecinos, mejorando la salud mental y fortaleciendo el sentido de comunidad.",
+   "id": "b72e72f04"
+  }
+ ]
+}

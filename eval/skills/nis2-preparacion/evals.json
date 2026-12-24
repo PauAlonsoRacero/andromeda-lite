@@ -1,0 +1,32 @@
+{
+ "skill_name": "nis2-preparacion",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "nis2-prepara-1",
+   "prompt": "¿Qué plazos de notificación fija NIS2 para un incidente significativo?",
+   "expected_output": "24 h, 72 h y un mes",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "24"
+    },
+    {
+     "type": "contains",
+     "value": "72"
+    }
+   ]
+  },
+  {
+   "id": "nis2-prepara-2",
+   "prompt": "Clasifica una empresa mediana de proveedor de servicios en la nube",
+   "expected_output": "Entidad importante o esencial con motivo y sector",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)esencial|importante"
+    }
+   ]
+  }
+ ]
+}

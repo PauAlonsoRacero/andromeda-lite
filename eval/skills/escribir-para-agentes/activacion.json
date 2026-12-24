@@ -1,0 +1,84 @@
+{
+ "skill": "escribir-para-agentes",
+ "nota": "Ronda 5 (15-dic), adaptadas de GitHub: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Mejora este system prompt para el agente",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe un prompt para que el modelo extraiga facturas",
+   "should_activate": true
+  },
+  {
+   "query": "Ayúdame a redactar las instrucciones de sistema del asistente",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe la descripción de esta skill para que se active bien",
+   "should_activate": true
+  },
+  {
+   "query": "Improve this prompt for my coding agent",
+   "should_activate": true
+  },
+  {
+   "query": "El prompt del agente es muy largo, pódalo",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe el README del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo para el cliente",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este código",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es un LLM",
+   "should_activate": false
+  },
+  {
+   "query": "Junta estos PDF",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Prompt engineering: mejora estas instrucciones para el agente",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta el prompt de sistema del bot de soporte",
+   "should_activate": true
+  },
+  {
+   "query": "Escriure un prompt per a l'agent de vendes",
+   "should_activate": true
+  },
+  {
+   "query": "Write a system prompt for a summarization agent",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe un artículo para el blog",
+   "should_activate": false
+  },
+  {
+   "query": "Traduce este texto",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un resumen ejecutivo",
+   "should_activate": false
+  },
+  {
+   "query": "Planifica el proyecto",
+   "should_activate": false
+  }
+ ]
+}

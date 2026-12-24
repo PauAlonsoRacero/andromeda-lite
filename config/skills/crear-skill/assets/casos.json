@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Convierte mi proceso de resumir actas en skill",
+    "invoke": true,
+    "expected": "incluye disparador, contraejemplo y prueba con acta sin acuerdos"
+  },
+  {
+    "prompt": "Resume esta acta una sola vez",
+    "invoke": false
+  }
+]

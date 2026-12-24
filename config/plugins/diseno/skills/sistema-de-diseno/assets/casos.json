@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Define tokens para controles en modo claro y oscuro",
+    "invoke": true,
+    "expected": "contraste y estados para ambos temas"
+  },
+  {
+    "prompt": "Solo un icono",
+    "invoke": false
+  }
+]

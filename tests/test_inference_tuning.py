@@ -138,18 +138,19 @@ def test_flash_attention_recommended_on_cuda():
     assert recommended_server_env(16, "cuda").get("OLLAMA_FLASH_ATTENTION") == "1"
 
 
-def test_kv_cache_quantization_only_when_vram_is_tight():
-    """Cuantizar la caché permite ~2x de contexto, pero la caché es más
-    sensible a la cuantización que los pesos: solo cuando compensa."""
-    from app.core.inference_tuning import recommended_server_env
-    assert "OLLAMA_KV_CACHE_TYPE" in recommended_server_env(8, "cuda")
-    assert "OLLAMA_KV_CACHE_TYPE" not in recommended_server_env(24, "cuda")
+def test_kv_cache_stays_f16_by_default_and_q8_is_optional():
+    """6.1 (cambia respecto a 1.3): la caché KV NO se cuantiza por defecto; q8_0 es una opción cuando la VRAM es justa."""
+    from app.core.inference_tuning import optional_server_env, recommended_server_env
+    assert "OLLAMA_KV_CACHE_TYPE" not in recommended_server_env(8, "cuda")
+    assert optional_server_env(8, "cuda") == {"OLLAMA_KV_CACHE_TYPE": "q8_0"}
+    assert optional_server_env(24, "cuda") == {}
 
 
-def test_kv_cache_uses_q8_not_q4():
-    """A 4 bits la calidad se resiente en contextos largos."""
-    from app.core.inference_tuning import recommended_server_env
-    assert recommended_server_env(8, "cuda")["OLLAMA_KV_CACHE_TYPE"] == "q8_0"
+def test_kv_cache_never_offers_q4():
+    """A 4 bits la calidad se resiente en contextos largos: q4_0 no se ofrece nunca por defecto."""
+    from app.core.inference_tuning import optional_server_env, recommended_server_env
+    for v in (4, 8, 12, 24):
+        assert "q4_0" not in (*recommended_server_env(v, "cuda").values(), *optional_server_env(v, "cuda").values())
 
 
 def test_no_recommendations_on_apple_silicon():

@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "¿Cómo sirvo mi modelo de ML en producción con un endpoint de inferencia?",
+    "invoke": true
+  },
+  {
+    "prompt": "Monta MLOps para mi modelo con registro de modelos",
+    "invoke": true
+  },
+  {
+    "prompt": "Quiero vigilar el drift de mi modelo y saber cuándo reentrenar",
+    "invoke": true
+  },
+  {
+    "prompt": "Despliegue canary de un modelo nuevo",
+    "invoke": true
+  },
+  {
+    "prompt": "Model deployment and model monitoring checklist",
+    "invoke": true
+  },
+  {
+    "prompt": "Desplegar model de machine learning amb mlflow",
+    "invoke": true
+  },
+  {
+    "prompt": "Entrena un modelo de regresión con este CSV",
+    "invoke": false
+  },
+  {
+    "prompt": "Lista de comprobación para desplegar la web",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es una red neuronal",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz un gráfico de dispersión",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe tests para esta función",
+    "invoke": false
+  }
+]

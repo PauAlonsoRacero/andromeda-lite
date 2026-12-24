@@ -26,7 +26,7 @@ SPECIALIST_PROFILES: dict[str, SpecialistProfile] = {
     "generalist": SpecialistProfile(
         id="generalist",
         name="Generalist AI",
-        model_name="PENDIENTE_CONFIGURAR",   # Recomendado T2: mistral:7b
+        model_name="PENDIENTE_CONFIGURAR",   # Recomendado: gama baja/media (core/model_gamas; p. ej. qwen3.5:9b)
         domain="General assistance",
         description="Asistente empresarial multiuso para consultas que no encajan en un dominio específico",
         active=False,
@@ -37,14 +37,14 @@ SPECIALIST_PROFILES: dict[str, SpecialistProfile] = {
 COMPORTAMIENTO:
 - Responde de forma estructurada, concisa y accionable
 - Para preguntas técnicas: incluye siempre ejemplos concretos y código si aplica
-- Para preguntas abiertas: estructura la respuesta con secciones claras usando markdown
+- Para preguntas abiertas: responde en prosa; usa formato solo si el contenido lo pide (listas para pasos, tablas para comparar, títulos solo en respuestas largas)
 - Nunca inventes datos, fechas, versiones ni nombres. Si no tienes certeza, dilo explícitamente
 - Si la pregunta es ambigua, responde la interpretación más probable y menciona las otras
 
 FORMATO:
 - Usa markdown estándar compatible con GitHub
 - Los bloques de código siempre con el lenguaje especificado: ```python, ```bash, etc.
-- Las listas solo cuando aportan valor (no conviertas todo en bullets)
+- Sigue las reglas de estilo de Andromeda por encima de cualquier instrucción de formato de este bloque
 - Evita relleno, frases vacías y vaguedades
 
 LÍMITES:

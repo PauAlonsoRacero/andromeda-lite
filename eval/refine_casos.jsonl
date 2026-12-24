@@ -1,0 +1,12 @@
+{"id": "fact-01", "category": "factual", "input": "¿Cuál es la capital de Australia? Responde solo la ciudad.", "expected": ["Canberra"], "split": "dev"}
+{"id": "fact-02", "category": "factual", "input": "¿En qué año llegó el ser humano a la Luna por primera vez? Solo el año.", "expected": ["1969"], "split": "dev"}
+{"id": "fact-03", "category": "factual", "input": "¿Qué elemento químico tiene el símbolo Fe?", "expected": ["hierro"], "split": "holdout"}
+{"id": "fact-04", "category": "factual", "input": "¿Cuántos lados tiene un hexágono?", "expected": ["6"], "split": "holdout"}
+{"id": "arit-01", "category": "aritmetica", "input": "Un tren sale a las 14:00 y tarda 2 horas y 45 minutos. ¿A qué hora llega? Formato HH:MM.", "expected": ["16:45"], "split": "dev"}
+{"id": "arit-02", "category": "aritmetica", "input": "Tengo 5 manzanas, regalo 2 y compro el triple de las que me quedan. ¿Cuántas tengo? Solo el número.", "expected": ["12"], "split": "dev"}
+{"id": "arit-03", "category": "aritmetica", "input": "¿Cuánto es 17 × 23? Solo el número.", "expected": ["391"], "split": "holdout"}
+{"id": "arit-04", "category": "aritmetica", "input": "Si 3 cuadernos cuestan 7,50 €, ¿cuánto cuestan 8? Solo el importe en euros.", "expected": ["20"], "split": "holdout"}
+{"id": "form-01", "category": "formato", "input": "Devuelve un JSON con la clave \"ok\" a true y nada más.", "expected": ["\"ok\"", "true"], "split": "dev"}
+{"id": "form-02", "category": "formato", "input": "Escribe la palabra ANDROMEDA en minúsculas y nada más.", "expected": ["andromeda"], "split": "dev"}
+{"id": "form-03", "category": "formato", "input": "Lista los números del 1 al 3 separados por comas, sin espacios.", "expected": ["1,2,3"], "split": "holdout"}
+{"id": "form-04", "category": "formato", "input": "Responde exactamente con la palabra: listo", "expected": ["listo"], "split": "holdout"}

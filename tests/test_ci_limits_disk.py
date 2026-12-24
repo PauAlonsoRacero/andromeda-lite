@@ -74,7 +74,7 @@ def test_ci_tests_on_all_three_platforms():
     """El producto es una app de escritorio para macOS y Windows, pero el CI
     solo probaba en Linux. Todos los fallos de empaquetado aparecieron en la
     máquina del usuario porque en Linux ni siquiera existen."""
-    sistemas = _ci()["jobs"]["test-backend"]["strategy"]["matrix"]["os"]
+    sistemas = [i["os"] for i in _ci()["jobs"]["test-backend"]["strategy"]["matrix"]["include"]]
     for s in ("ubuntu-latest", "macos-latest", "windows-latest"):
         assert s in sistemas, f"el CI no prueba en {s}"
 
@@ -82,7 +82,7 @@ def test_ci_tests_on_all_three_platforms():
 def test_ci_verifies_the_desktop_build():
     jobs = _ci()["jobs"]
     assert "build-desktop" in jobs, "el CI no verifica el empaquetado"
-    sistemas = jobs["build-desktop"]["strategy"]["matrix"]["os"]
+    sistemas = [i["os"] for i in jobs["build-desktop"]["strategy"]["matrix"]["include"]]
     assert "macos-latest" in sistemas and "windows-latest" in sistemas
 
 
@@ -96,4 +96,8 @@ def test_ci_checks_pyobjc_on_macos():
 def test_ci_fails_when_desktop_build_fails():
     """El empaquetado es el producto principal: no puede quedar en informativo."""
     ci = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-    assert "needs.build-desktop.result" in ci
+    # V2-CI-01: el resumen depende de build-desktop y scripts/ci_summary.py falla con cualquier resultado distinto de «success»
+    import re
+    m = re.search(r"summary:.*?needs:\s*\[([^\]]*)\]", ci, re.S)
+    assert m and "build-desktop" in m.group(1)
+    assert "ci_summary.py" in ci and "toJSON(needs)" in ci

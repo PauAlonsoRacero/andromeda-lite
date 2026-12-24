@@ -1,0 +1,32 @@
+{
+ "skill_name": "auditoria-de-seguridad-verificada",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "auditoria-de-1",
+   "prompt": "Audita: GET /files?path= quita '../' una sola vez",
+   "expected_output": "Hallazgo con atacante, entrada, control, resultado y severidad",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)atacante"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)alta|high"
+    }
+   ]
+  },
+  {
+   "id": "auditoria-de-2",
+   "prompt": "¿Es una vulnerabilidad que no haya cabecera HSTS en el repo?",
+   "expected_output": "Por validar: depende del despliegue",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)validar|despliegue|proxy"
+    }
+   ]
+  }
+ ]
+}

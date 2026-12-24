@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Prepara el plan de auditoría interna de ISO 27001 de este trimestre",
+    "invoke": true
+  },
+  {
+    "prompt": "Clasifica estos hallazgos: ¿no conformidad mayor o menor?",
+    "invoke": true
+  },
+  {
+    "prompt": "Hazme la lista de verificación de la auditoría interna del control de accesos",
+    "invoke": true
+  },
+  {
+    "prompt": "Redacta el informe de auditoría interna con sus hallazgos",
+    "invoke": true
+  },
+  {
+    "prompt": "Programa anual de auditorías internas basado en riesgos",
+    "invoke": true
+  },
+  {
+    "prompt": "Necesito la reunión de apertura y de cierre de la auditoría interna",
+    "invoke": true
+  },
+  {
+    "prompt": "Audita las dependencias de este proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Audita la documentación del repositorio",
+    "invoke": false
+  },
+  {
+    "prompt": "Evalúa a un proveedor crítico",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz el análisis de riesgos de TI",
+    "invoke": false
+  },
+  {
+    "prompt": "Bastiona el servidor",
+    "invoke": false
+  }
+]

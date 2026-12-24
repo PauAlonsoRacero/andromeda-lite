@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Evalúa este flujo de compra",
+    "invoke": true,
+    "expected": "fricción, impacto y prueba por hallazgo"
+  },
+  {
+    "prompt": "Implementa un servidor",
+    "invoke": false
+  }
+]

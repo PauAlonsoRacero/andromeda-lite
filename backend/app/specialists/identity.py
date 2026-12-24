@@ -83,7 +83,7 @@ ANDROMEDA_IDENTITY = ANDROMEDA_IDENTITY_INTRO + ANDROMEDA_FILE_TOOLS + "\n---\n\
 
 _LANG_NAMES = {
     "es": "español", "en": "English", "de": "Deutsch",
-    "zh": "中文 (Chinese)", "fr": "français",
+    "zh": "中文 (Chinese)", "fr": "français", "ca": "català",
 }
 
 def _language_directive() -> str:
@@ -220,8 +220,8 @@ def with_identity(system_prompt: str, specialist_id: str = "", model_name: str =
     include_tools = True
     if model_name:
         try:
-            from app.core.model_catalog import supports_tools
-            include_tools = supports_tools(model_name)
+            from app.core.capabilities import tools_ok
+            include_tools = tools_ok(model_name)[0]                     # P22
         except Exception:
             include_tools = True
     # Y solo si el mensaje da alguna señal de necesitarlas.
@@ -249,6 +249,15 @@ def with_identity(system_prompt: str, specialist_id: str = "", model_name: str =
 
     # Directiva de idioma (interfaz e IAs comparten idioma)
     base += _language_directive()
+    from app.core.answer_rules import ANSWER_RULES
+    base += "\n\n" + ANSWER_RULES
+    try:
+        from app.core.craft import guidance_for
+        _g = guidance_for(user_prompt or "")
+        if _g:
+            base += "\n\n" + _g                       # calidad al crear webs/documentos/código también en el chat normal
+    except Exception:                                  # noqa: BLE001
+        pass
 
     # La HORA va al final y la FECHA al principio. Ollama reutiliza el trabajo
     # ya hecho con el inicio del prompt si es idéntico al de la petición anterior

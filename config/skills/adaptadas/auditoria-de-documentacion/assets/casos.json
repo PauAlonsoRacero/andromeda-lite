@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Audita la documentación del proyecto y dime qué está desactualizado",
+    "invoke": true
+  },
+  {
+    "prompt": "Creo que el README está desfasado respecto al código",
+    "invoke": true
+  },
+  {
+    "prompt": "¿La documentación es fiable? Hay comentarios obsoletos",
+    "invoke": true
+  },
+  {
+    "prompt": "Docs audit: find stale docs in this repo",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa si la documentación obsoleta contradice la configuración",
+    "invoke": true
+  },
+  {
+    "prompt": "La documentació està desfasada? Fes-ne una auditoria",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe un README para este proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Genera las notas de versión",
+    "invoke": false
+  },
+  {
+    "prompt": "¿Por dónde empiezo en este repo desconocido?",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este documento PDF",
+    "invoke": false
+  },
+  {
+    "prompt": "Audita las dependencias vulnerables",
+    "invoke": false
+  }
+]

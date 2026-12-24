@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Mejora este system prompt para el agente",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe un prompt para que el modelo extraiga facturas",
+    "invoke": true
+  },
+  {
+    "prompt": "Ayúdame a redactar las instrucciones de sistema del asistente",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe la descripción de esta skill para que se active bien",
+    "invoke": true
+  },
+  {
+    "prompt": "Improve this prompt for my coding agent",
+    "invoke": true
+  },
+  {
+    "prompt": "El prompt del agente es muy largo, pódalo",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe el README del proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Redacta un correo para el cliente",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este código",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es un LLM",
+    "invoke": false
+  },
+  {
+    "prompt": "Junta estos PDF",
+    "invoke": false
+  }
+]

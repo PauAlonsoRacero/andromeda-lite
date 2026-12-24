@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Revisa este Dockerfile, la imagen pesa 1,2 GB",
+    "invoke": true
+  },
+  {
+    "prompt": "Escríbeme un docker-compose con la API, Postgres y Redis",
+    "invoke": true
+  },
+  {
+    "prompt": "Hazme un Dockerfile multietapa para esta app de Go",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Cómo dockerizar esta aplicación Flask sin correr como root?",
+    "invoke": true
+  },
+  {
+    "prompt": "Optimize this Dockerfile and add a healthcheck",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa el docker-compose: la base de datos publica el puerto",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Están sanos los contenedores que tengo en marcha?",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe el manifiesto de Kubernetes para esta API",
+    "invoke": false
+  },
+  {
+    "prompt": "Configura GitHub Actions para los tests",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es la virtualización",
+    "invoke": false
+  },
+  {
+    "prompt": "Lista de comprobación antes de desplegar a producción",
+    "invoke": false
+  }
+]

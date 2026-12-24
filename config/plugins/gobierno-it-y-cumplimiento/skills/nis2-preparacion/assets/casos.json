@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "¿Somos entidad esencial o importante según NIS2?",
+    "invoke": true
+  },
+  {
+    "prompt": "Prepara el procedimiento de notificación de incidentes para NIS2",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Qué exige el artículo 21 de la directiva NIS2 a nuestra empresa?",
+    "invoke": true
+  },
+  {
+    "prompt": "Qué medidas de la directiva NIS2 nos faltan y qué evidencia tenemos",
+    "invoke": true
+  },
+  {
+    "prompt": "Plazos de alerta temprana y notificación de incidentes significativos de la directiva NIS2",
+    "invoke": true
+  },
+  {
+    "prompt": "Informe para el consejo sobre la responsabilidad de la dirección en NIS2",
+    "invoke": true
+  },
+  {
+    "prompt": "Prepara la certificación ISO 27001",
+    "invoke": false
+  },
+  {
+    "prompt": "Un ransomware ha cifrado los servidores, ayuda",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa el RGPD de esta aplicación",
+    "invoke": false
+  },
+  {
+    "prompt": "Bastiona el servidor",
+    "invoke": false
+  },
+  {
+    "prompt": "Evalúa a este proveedor de hosting",
+    "invoke": false
+  }
+]

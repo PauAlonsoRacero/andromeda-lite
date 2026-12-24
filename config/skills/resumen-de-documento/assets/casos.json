@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Resume el acta donde se propuso migrar en abril",
+    "invoke": true,
+    "expected": "propuesta sin decisión ni responsable inventado"
+  },
+  {
+    "prompt": "Redacta un acta ficticia",
+    "invoke": false
+  }
+]

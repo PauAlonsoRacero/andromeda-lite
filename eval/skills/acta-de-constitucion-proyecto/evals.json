@@ -1,0 +1,36 @@
+{
+ "skill_name": "acta-de-constitucion-proyecto",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "acta-de-cons-1",
+   "prompt": "¿Qué secciones lleva un acta de constitución?",
+   "expected_output": "Justificación, objetivos, alcance, hitos, presupuesto, interesados, aprobación",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)alcance"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)objetivos"
+    }
+   ]
+  },
+  {
+   "id": "acta-de-cons-2",
+   "prompt": "Redacta los supuestos y restricciones del proyecto de migración del correo",
+   "expected_output": "Supuestos marcados y restricciones",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)supuesto"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)restricci"
+    }
+   ]
+  }
+ ]
+}

@@ -28,7 +28,7 @@ app = create_app()
 if __name__ == "__main__":
     uvicorn.run(
         "main:app",
-        host="0.0.0.0",
+        host=os.environ.get("ANDROMEDA_HOST", "127.0.0.1"),     # AUD 3 dic: solo loopback por defecto; en Docker/servidor se fija ANDROMEDA_HOST=0.0.0.0 a propósito
         port=settings.port,
         # hot-reload solo en development
         reload=settings.environment == "development",

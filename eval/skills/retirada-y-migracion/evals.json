@@ -1,0 +1,36 @@
+{
+ "skill_name": "retirada-y-migracion",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "retirada-y-m-1",
+   "prompt": "Renombrar la columna email a correo sin parada",
+   "expected_output": "Expandir y contraer por fases",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)expandir|a[ñn]adir"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)contraer|borrar despu"
+    }
+   ]
+  },
+  {
+   "id": "retirada-y-m-2",
+   "prompt": "Retirar la API v1",
+   "expected_output": "Sustituto, aviso con guía y borrar con uso cero",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)gu[ií]a de migraci|aviso"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)uso"
+    }
+   ]
+  }
+ ]
+}

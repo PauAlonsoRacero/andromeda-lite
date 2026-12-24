@@ -1,0 +1,40 @@
+/* Biblioteca de prompts (chat y Configuración): título, buscador en píldora, categorías en una fila y lista a dos columnas */
+.plib { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.plib-title { margin: 0 0 18px; font-size: 26px; font-weight: var(--fw-semibold); letter-spacing: -.02em; color: var(--text-1); }
+.plib-search { display: flex; align-items: center; gap: 10px; flex: none; height: 44px; padding: 0 16px; border: 1px solid var(--box-line); border-radius: var(--rad-pill); background: var(--box); color: var(--text-3); }
+.plib-search:focus-within { border-color: color-mix(in oklch, var(--text-1) 32%, transparent); }
+.plib-search input { flex: 1; min-width: 0; height: 100%; border: 0 !important; outline: 0 !important; box-shadow: none !important; background: none !important; color: var(--text-1); font: inherit; font-size: var(--fs-md); }
+.plib-tabs { display: flex; flex: none; gap: 4px; margin: 14px 0 6px; overflow-x: auto; scrollbar-width: none; }
+.plib-tabs::-webkit-scrollbar { display: none; }
+.plib-tabs button { flex: none; padding: 7px 14px; border: 0; border-radius: var(--rad-pill); background: none; color: var(--text-2); font: inherit; font-size: 14px; cursor: pointer; transition: background-color 140ms ease, color 140ms ease; }
+.plib-tabs button:hover { color: var(--text-1); }
+.plib-tabs button[aria-selected=true] { background: var(--box-hover); color: var(--text-1); }
+/* sin la raya de pestaña activa: aquí manda la píldora */
+.plib-tabs button::after { content: none !important; }
+.plib-list { min-height: 0; }
+.plib-sec { margin-top: 22px; }
+.plib-sec header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.plib-sec h3 { margin: 0; font-size: 17px; font-weight: var(--fw-semibold); letter-spacing: -.01em; color: var(--text-1); }
+.plib-sec header button { border: 0; background: none; color: var(--text-3); font: inherit; font-size: 13px; cursor: pointer; }
+.plib-sec header button:hover { color: var(--text-1); }
+.plib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 2px 14px; margin-inline: -12px; }
+.plib-item { position: relative; min-width: 0; border-radius: var(--rad-xl); transition: background-color 140ms ease; }
+.plib-item:is(:hover, :focus-within) { background: var(--box-hover); }
+.plib-use { display: block; width: 100%; padding: 11px 46px 12px 12px; border: 0; border-radius: inherit; background: none; font: inherit; text-align: start; cursor: pointer; }
+.plib-name { display: block; font-size: 14.5px; font-weight: var(--fw-medium); color: var(--text-1); }
+.plib-body { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 3px; font-size: 13px; line-height: var(--lh-snug); color: var(--text-3); }
+.plib-act { position: absolute; top: 9px; right: 8px; opacity: 0; transition: opacity 140ms ease; }
+.plib-item:is(:hover, :focus-within) .plib-act, .plib-act.done { opacity: 1; }
+@media (hover: none) { .plib-act { opacity: 1; } }
+.plib-new { margin: 12px 0 8px; }
+.plib-form { display: grid; gap: 10px; margin: 12px 0; padding: 14px; border: 1px solid var(--box-line); border-radius: var(--box-r); background: var(--box); }
+.plib-form .g-input { width: 100%; box-sizing: border-box; resize: vertical; }
+.plib-form-act { display: flex; justify-content: flex-end; gap: 8px; }
+.plib-empty { padding: 34px 12px; text-align: center; font-size: 14px; color: var(--text-3); }
+.plib :is(button):focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+/* Ventana sobre el chat */
+.settings-overlay > .plib-modal { position: relative; box-sizing: border-box; display: flex; width: min(820px, 100%); max-width: none; height: min(760px, 86vh); padding: 28px 30px 0; overflow: hidden; background: var(--ws-bg, var(--bg-1)); border-color: var(--box-line); }
+.plib-modal .plib { flex: 1; }
+.plib-modal .plib-list { flex: 1; overflow-y: auto; padding: 0 12px 26px; margin-inline: -12px; }
+@media (max-width: 620px) { .settings-overlay > .plib-modal { padding: 22px 18px 0; } }
+@media (prefers-reduced-motion: reduce) { .plib-tabs button, .plib-item, .plib-act { transition: none; } }

@@ -1,3 +1,4 @@
+import { t as t17 } from './../stores/i18n.js'
 /**
  * Login.jsx — Puerta de entrada. Registro e inicio de sesión contra Andromeda
  * Cloud (cualquiera que se registre queda en el servicio). La sesión persiste
@@ -74,7 +75,7 @@ export default function Login(props) {
           <label style="display:flex;align-items:center;gap:8px;font-size:var(--fs-base);color:var(--text-2);cursor:pointer;margin:2px 2px 4px">
             <input type="checkbox" checked={remember()} onChange={e => setRemember(e.target.checked)}
               style="width:16px;height:16px;accent-color:var(--blue);cursor:pointer" />
-            Recordarme en este dispositivo (30 días)
+            {t17('login.remember_this_device_for_ui')}
           </label>
         </Show>
 
@@ -82,7 +83,7 @@ export default function Login(props) {
           <label style="display:flex;align-items:flex-start;gap:8px;font-size:var(--fs-sm);color:var(--text-2);cursor:pointer;margin:2px 2px 4px;line-height:1.5">
             <input type="checkbox" checked={accept()} onChange={e => setAccept(e.target.checked)}
               style="width:16px;height:16px;accent-color:var(--blue);cursor:pointer;margin-top:1px;flex-shrink:0" />
-            <span>Acepto los <a href="https://andromeda.app/terms" target="_blank" style="color:var(--blue)">{t('login.terms')}</a> y la <a href="https://andromeda.app/privacy" target="_blank" style="color:var(--blue)">{t('login.privacy_policy')}</a>.</span>
+            <span>{t('login.accept_pre')} <a href="https://andromeda.app/terms" target="_blank" rel="noopener noreferrer" style="color:var(--blue)">{t('login.terms')}</a> {t('login.accept_and')} <a href="https://andromeda.app/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--blue)">{t('login.privacy_policy')}</a>.</span>
           </label>
         </Show>
 

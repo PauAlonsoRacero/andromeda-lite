@@ -1,0 +1,3 @@
+{"query": "Hazme una hoja de cálculo en Excel con el presupuesto mensual", "files": [], "should_activate": true, "expected_behavior": ["emite el JSON del esquema"]}
+{"query": "Create an Excel spreadsheet with sales per month", "files": [], "should_activate": true, "expected_behavior": ["emite el JSON del esquema"]}
+{"query": "Gracias por todo", "files": [], "should_activate": false, "expected_behavior": ["no activa"]}

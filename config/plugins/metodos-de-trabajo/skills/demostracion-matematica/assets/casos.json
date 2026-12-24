@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Demuestra que la suma de los n primeros impares es n²",
+    "invoke": true
+  },
+  {
+    "prompt": "Comprueba esta demostración por inducción",
+    "invoke": true
+  },
+  {
+    "prompt": "Demostrar el teorema: raíz de 2 es irracional",
+    "invoke": true
+  },
+  {
+    "prompt": "Resuelve este problema de olimpiada matemática",
+    "invoke": true
+  },
+  {
+    "prompt": "Prove that there are infinitely many primes",
+    "invoke": true
+  },
+  {
+    "prompt": "Necesito una prueba matemática de este lema",
+    "invoke": true
+  },
+  {
+    "prompt": "Calcula el 21 % de 340",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es una derivada",
+    "invoke": false
+  },
+  {
+    "prompt": "Analiza estas ventas mensuales",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz un gráfico de la evolución",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe tests para esta función",
+    "invoke": false
+  }
+]

@@ -1,0 +1,84 @@
+{
+ "skill": "slo-y-alertas",
+ "nota": "Skill adaptada (config/skills/adaptadas): train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Define el SLO de disponibilidad de mi API",
+   "should_activate": true
+  },
+  {
+   "query": "Las alertas saltan demasiado, quiero alertas por burn rate",
+   "should_activate": true
+  },
+  {
+   "query": "¿Cuál es el presupuesto de error de un SLO del 99,9 %?",
+   "should_activate": true
+  },
+  {
+   "query": "Qué SLI uso para la latencia p99",
+   "should_activate": true
+  },
+  {
+   "query": "Set up SLOs and error budget alerts in Prometheus",
+   "should_activate": true
+  },
+  {
+   "query": "Massa alertes sorolloses, defineix SLO",
+   "should_activate": true
+  },
+  {
+   "query": "El servidor está caído ahora mismo",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa el estado de los contenedores docker",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un gráfico de ventas",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza esta función lenta",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe el README",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Fatiga de alertas en alertmanager, ¿cómo las reduzco?",
+   "should_activate": true
+  },
+  {
+   "query": "Golden signals dashboard and SLO for my service",
+   "should_activate": true
+  },
+  {
+   "query": "Tasa de consumo del presupuesto de error con dos ventanas",
+   "should_activate": true
+  },
+  {
+   "query": "Objetivo de disponibilidad y latencia para el servicio de pagos",
+   "should_activate": true
+  },
+  {
+   "query": "Resume el documento",
+   "should_activate": false
+  },
+  {
+   "query": "Crea flashcards",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña la base de datos",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta una propuesta comercial",
+   "should_activate": false
+  }
+ ]
+}

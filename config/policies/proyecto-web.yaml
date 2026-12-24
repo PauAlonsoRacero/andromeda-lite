@@ -1,0 +1,8 @@
+# Proyecto web: escribir en src/ y public/, red solo a documentación, comandos de Node/Python acotados.
+tools:
+  write_file: {paths: ["src/**", "public/**", "tests/**", "README.md"], extensions: [".html", ".css", ".js", ".ts", ".tsx", ".json", ".md", ".py"], max_bytes: 300000}
+  delete: {approval: always, paths: ["src/**", "public/**"]}
+  fetch_url: {domains: ["developer.mozilla.org", "docs.python.org", "nodejs.org"], block_private: true}
+  run_command: {languages: ["shell", "python"], network: false, max_seconds: 60}
+  mcp.github.create_issue: ask
+  mcp.github.search_code: {action: allow, args: {q: {regex: "^[\\w .:/-]{1,120}$"}, per_page: {min: 1, max: 30}}}

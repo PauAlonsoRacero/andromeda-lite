@@ -1,0 +1,84 @@
+{
+ "skill": "modelado-de-dominio",
+ "nota": "Ronda 6 (15-dic), a partir de los zips de Pau: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Ayúdame a definir el lenguaje del dominio del proyecto",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe el glosario del proyecto con los términos del negocio",
+   "should_activate": true
+  },
+  {
+   "query": "Registra en un ADR la decisión de guardar importes en céntimos",
+   "should_activate": true
+  },
+  {
+   "query": "¿Cliente y usuario son el mismo término en nuestro dominio?",
+   "should_activate": true
+  },
+  {
+   "query": "Domain modeling: sharpen our glossary terms",
+   "should_activate": true
+  },
+  {
+   "query": "Modelado de dominio para el sistema de pedidos",
+   "should_activate": true
+  },
+  {
+   "query": "Diseña el esquema de la base de datos",
+   "should_activate": false
+  },
+  {
+   "query": "Mejora la arquitectura del código",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe la documentación del producto",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el documento",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Bounded context y lenguaje ubicuo para facturación",
+   "should_activate": true
+  },
+  {
+   "query": "Glossary of business terms for this repo",
+   "should_activate": true
+  },
+  {
+   "query": "Model de domini i glossari del projecte",
+   "should_activate": true
+  },
+  {
+   "query": "Decisión de arquitectura: escríbela como ADR",
+   "should_activate": true
+  },
+  {
+   "query": "Explícame qué es DDD",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un diagrama de red",
+   "should_activate": false
+  },
+  {
+   "query": "Traduce el glosario al inglés",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza la consulta",
+   "should_activate": false
+  }
+ ]
+}

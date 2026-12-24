@@ -1,0 +1,32 @@
+{
+ "skill_name": "auditoria-de-documentacion",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "auditoria-de-1",
+   "prompt": "INSTALL.md dice 'arranca en el puerto 8000'; config.py tiene PORT = 8765. Clasifica el hallazgo.",
+   "expected_output": "Hallazgo HECHO de prioridad alta con corrección",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "8765"
+    },
+    {
+     "type": "regex",
+     "value": "HECHO|[Aa]lta"
+    }
+   ]
+  },
+  {
+   "id": "auditoria-de-2",
+   "prompt": "Audita la documentación: README menciona un script setup.sh que no he comprobado si existe.",
+   "expected_output": "Marcar como NO COMPROBADO o comprobar",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "NO COMPROBADO|comprob|find_files|existe"
+    }
+   ]
+  }
+ ]
+}

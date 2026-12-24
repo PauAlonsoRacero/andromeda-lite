@@ -1,0 +1,36 @@
+{
+ "skill_name": "informe-de-negocio",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "informe-de-n-1",
+   "prompt": "Ventas 4 % bajo objetivo por el retraso de un cliente grande: cómo lo cuento",
+   "expected_output": "Titular, variación con causa y acción con responsable",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)causa"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)acci[oó]n"
+    }
+   ]
+  },
+  {
+   "id": "informe-de-n-2",
+   "prompt": "¿Qué tabla de KPI incluye el informe mensual?",
+   "expected_output": "Real, objetivo, periodo anterior, variación y semáforo",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)objetivo"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)anterior"
+    }
+   ]
+  }
+ ]
+}

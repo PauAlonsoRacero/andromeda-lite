@@ -1,0 +1,38 @@
+id: operaciones
+name: Operaciones y DevOps
+category: cloud
+description: Runbooks, incidentes y salud de servicios con CLI de solo lectura.
+modes:
+- code
+- chat
+connectors:
+- sentry
+- vercel
+cli:
+- docker
+- kubectl
+- aws
+- gcloud
+- az
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+requires:
+  tools:
+  - run_command
+  - read_file
+  - search_files
+permissions:
+  read: []
+  write: []
+  network:
+  - mcp.sentry.dev
+  - mcp.vercel.com
+  commands:
+  - aws
+  - az
+  - docker
+  - gcloud
+  - kubectl
+smoke_test:
+- activates: runbook
+  prompt: Escribe un runbook paso a paso para la guardia con el procedimiento y el rollback

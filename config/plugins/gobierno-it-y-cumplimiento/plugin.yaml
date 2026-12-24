@@ -1,0 +1,28 @@
+id: gobierno-it-y-cumplimiento
+name: Gobierno de TI y cumplimiento
+category: security
+description: "Para responsables de seguridad, cumplimiento y auditoría: SGSI e ISO 27001, NIS2, ENS, RGPD y LOPDGDD, análisis de riesgos, auditoría interna y gestión de proveedores. Documentos con trazabilidad, supuestos explícitos y trabajo en local; no sustituye al asesor jurídico ni al auditor."
+version: 1.0.0
+modes:
+- chat
+- code
+connectors: []
+cli: []
+default_enabled: false
+runtimes:
+- none
+license: MIT
+origin: local
+requires:
+  tools: [create_document, read_file, search_files, write_file]
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+permissions:
+  read: []
+  write: []
+  network: []
+  commands: []
+smoke_test:
+- document: docx
+- activates: nis2-preparacion
+  prompt: Prepara un plan para cumplir la directiva NIS2 en nuestra empresa

@@ -1,0 +1,47 @@
+# Perfil CLI «az» (solo lectura). DENY gana a ALLOW; lo que no está en ninguna lista se PIDE al usuario (ASK).
+binary: az
+label: Azure CLI
+category: Nube
+description: Consultar suscripciones, grupos de recursos y servicios de Azure (solo
+  lectura).
+docs: https://learn.microsoft.com/cli/azure/
+install: brew install azure-cli
+deny:
+- sub:
+  - '*'
+  - delete
+- sub:
+  - '*'
+  - create
+- sub:
+  - login
+- sub:
+  - account
+  - set
+- sub:
+  - role
+  - '*'
+allow:
+- sub:
+  - account
+  - show
+- sub:
+  - account
+  - list
+- sub:
+  - group
+  - list
+- sub:
+  - resource
+  - list
+- sub:
+  - vm
+  - list
+- sub:
+  - webapp
+  - list
+env_allow:
+- PATH
+- LANG
+- HOME
+creds: ['.azure']          # solo lectura dentro del sandbox de CLI (mcp/cli_runner.py)

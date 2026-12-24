@@ -1,0 +1,17 @@
+{
+ "skill_name": "perfilado-de-rendimiento",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "perf-1",
+   "prompt": "Un script Python tarda 8 s. ¿Qué comando uso primero para perfilarlo?",
+   "expected_output": "cProfile ordenado por cumtime",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "cProfile"
+    }
+   ]
+  }
+ ]
+}

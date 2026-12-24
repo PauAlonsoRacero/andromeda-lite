@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # ============================================================
 #  ANDROMEDA CLI — Instalador para macOS / Linux
+#  Copia el CLI a ~/.andromeda/bin y crea el comando `andromeda`.
+#  El CLI NO se actualiza con la app: vuelve a ejecutar este script
+#  tras actualizar Andromeda para tener la versión que le corresponde.
 # ============================================================
 set -e
 
@@ -14,36 +17,54 @@ echo ""
 echo -e "${CYAN}  ✦ Instalando Andromeda CLI...${NC}"
 echo ""
 
-# Verificar Python 3
-if ! command -v python3 &>/dev/null; then
+# Python 3.9 o superior (el CLI solo usa la biblioteca estándar)
+PYTHON_BIN=""
+if command -v python3 >/dev/null 2>&1; then
+    PYTHON_BIN="$(command -v python3)"
+fi
+if [ -z "$PYTHON_BIN" ]; then
     echo -e "${RED}  [ERROR] Python 3 no encontrado.${NC}"
     echo "  Instala con: brew install python3  (macOS)"
     echo "               sudo apt install python3  (Ubuntu)"
     exit 1
 fi
-echo -e "${GREEN}  [OK] $(python3 --version)${NC}"
+if ! "$PYTHON_BIN" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)'; then
+    echo -e "${RED}  [ERROR] Hace falta Python 3.9 o superior: $("$PYTHON_BIN" --version)${NC}"
+    exit 1
+fi
+echo -e "${GREEN}  [OK] $("$PYTHON_BIN" --version) en $PYTHON_BIN${NC}"
+echo "      El comando usará ese Python. Si lo desinstalas, vuelve a ejecutar este script."
 
-# Crear directorio
 mkdir -p "$BIN_DIR"
-
-# Copiar CLI
 cp "$CLI_SRC" "$BIN_DIR/andromeda_cli.py"
 
-# Crear wrapper ejecutable
-cat > "$BIN_DIR/andromeda" << 'WRAPPER'
+# Wrapper: fija el Python con el que se instaló
+cat > "$BIN_DIR/andromeda" << WRAPPER
 #!/usr/bin/env bash
-python3 "$HOME/.andromeda/bin/andromeda_cli.py" "$@"
+exec "$PYTHON_BIN" "\$HOME/.andromeda/bin/andromeda_cli.py" "\$@"
 WRAPPER
 chmod +x "$BIN_DIR/andromeda"
 
-# Añadir al PATH en .bashrc y .zshrc
-for RCFILE in "$HOME/.bashrc" "$HOME/.zshrc" "$HOME/.bash_profile"; do
-    if [ -f "$RCFILE" ] && ! grep -q "andromeda/bin" "$RCFILE" 2>/dev/null; then
-        echo '' >> "$RCFILE"
-        echo '# Andromeda CLI' >> "$RCFILE"
-        echo "export PATH=\"\$HOME/.andromeda/bin:\$PATH\"" >> "$RCFILE"
-        echo -e "${GREEN}  [OK] PATH añadido a $RCFILE${NC}"
+# PATH: bash y zsh (se crea el rc si falta: un Mac nuevo no trae ~/.zshrc) y fish
+add_line() {  # archivo, línea
+    mkdir -p "$(dirname "$1")"
+    touch "$1"
+    if ! grep -q "andromeda/bin" "$1" 2>/dev/null; then
+        printf '\n# Andromeda CLI\n%s\n' "$2" >> "$1"
+        echo -e "${GREEN}  [OK] PATH añadido a $1${NC}"
     fi
+}
+LINE_POSIX='export PATH="$HOME/.andromeda/bin:$PATH"'
+case "$(basename "${SHELL:-}")" in
+    zsh)  add_line "$HOME/.zshrc" "$LINE_POSIX" ;;
+    bash) add_line "$HOME/.bashrc" "$LINE_POSIX"
+          [ "$(uname)" = "Darwin" ] && add_line "$HOME/.bash_profile" "$LINE_POSIX" ;;
+    fish) add_line "$HOME/.config/fish/config.fish" 'fish_add_path $HOME/.andromeda/bin' ;;
+    *)    add_line "$HOME/.profile" "$LINE_POSIX" ;;
+esac
+# además, los rc de otros shells que ya existan
+for RCFILE in "$HOME/.bashrc" "$HOME/.zshrc"; do
+    if [ -f "$RCFILE" ]; then add_line "$RCFILE" "$LINE_POSIX"; fi
 done
 
 # Symlink en /usr/local/bin si hay permisos
@@ -53,26 +74,8 @@ if [ -w "/usr/local/bin" ]; then
 fi
 
 echo ""
-echo -e "${GREEN}  ╔══════════════════════════════════════════════╗${NC}"
-echo -e "${GREEN}  ║   ✦  Andromeda CLI instalado               ║${NC}"
-echo -e "${GREEN}  ║                                              ║${NC}"
-echo -e "${GREEN}  ║   Uso:                                      ║${NC}"
-echo -e "${GREEN}  ║     andromeda \"explica este error\"          ║${NC}"
-echo -e "${GREEN}  ║     andromeda --shell                       ║${NC}"
-echo -e "${GREEN}  ║     andromeda --help                        ║${NC}"
-echo -e "${GREEN}  ╚══════════════════════════════════════════════╝${NC}"
-echo ""
-echo -e "${YELLOW}  Reinicia tu terminal para usar 'andromeda'${NC}"
-echo ""
-
-# Activar en la sesión actual
-export PATH="$BIN_DIR:$PATH"
-echo -e "${GREEN}  PATH activado para esta sesión${NC}"
-
-# Probar
-if python3 "$BIN_DIR/andromeda_cli.py" status --json &>/dev/null; then
-    echo -e "${GREEN}  [OK] CLI funciona correctamente${NC}"
-else
-    echo -e "${YELLOW}  [!] CLI instalado pero Andromeda puede no estar corriendo${NC}"
-fi
+echo -e "${GREEN}  ✦ Andromeda CLI instalado${NC}"
+echo "    Uso:  andromeda \"explica este error\"   |   andromeda --shell   |   andromeda --help"
+echo -e "${YELLOW}  Abre una terminal nueva para usar 'andromeda'.${NC}"
+echo "  El CLI encuentra la app y su token en ~/.andromeda/session.json (la app debe estar abierta)."
 echo ""

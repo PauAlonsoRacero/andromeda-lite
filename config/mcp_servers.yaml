@@ -2,6 +2,11 @@
 # <datos>/mcp_state.json). Depurado en la 1.1: fuera los que duplican funciones de
 # Andromeda (archivos, lectura de webs, fecha, memoria), los de prueba, los que
 # confunden a modelos locales, los archivados por sus autores y WhatsApp (no oficial).
+# 07/11/2026: ampliado con conectores remotos OFICIALES (vía mcp-remote, inicio de sesión OAuth en el navegador o clave) para
+# acercarse al catálogo de Claude. `verified: false` = la URL sale de la documentación del proveedor y NO se ha probado en un equipo
+# real; la interfaz lo muestra. Slack y Google Drive siguen fuera: sus servidores de referencia están archivados y no hay uno
+# oficial verificado para uso local (ver test_mcp_catalog_is_curated).
+# CORE-02 (v10): `needs: node|uv` = dependencia que debe estar instalada; `runtime: native|docker|wsl` = aislamiento (defecto native).
 servers:
   git:
     label: Git
@@ -9,15 +14,16 @@ servers:
     description: 'Operar sobre repositorios Git locales: estado, log, diff, commits y ramas.'
     command:
     - uvx
-    - mcp-server-git
+    - mcp-server-git==2026.10.19
     - --repository
     - ${ANDROMEDA_WORKSPACE}
-    install: uvx mcp-server-git
-    runtime: python
+    install: uvx mcp-server-git==2026.10.19
+    needs: uv
     requires_key: []
     env:
       ANDROMEDA_WORKSPACE: ${ANDROMEDA_WORKSPACE}
     docs: https://github.com/modelcontextprotocol/servers/tree/main/src/git
+    category: Código
   playwright:
     label: Navegador (Playwright)
     enabled: false
@@ -25,22 +31,24 @@ servers:
     command:
     - npx
     - -y
-    - '@playwright/mcp@latest'
-    install: npx -y @playwright/mcp@latest
-    runtime: node
+    - '@playwright/mcp@0.0.83'
+    install: npx -y @playwright/mcp@0.0.83
+    needs: node
     requires_key: []
     docs: https://github.com/microsoft/playwright-mcp
+    category: Navegador
   pandoc:
     label: Conversión de documentos
     enabled: false
     description: 'Convertir documentos entre formatos: markdown, HTML, docx, PDF y más.'
     command:
     - uvx
-    - mcp-pandoc
-    install: uvx mcp-pandoc
-    runtime: python
+    - mcp-pandoc==0.11.1
+    install: uvx mcp-pandoc==0.11.1
+    needs: uv
     requires_key: []
     docs: https://github.com/vivekVells/mcp-pandoc
+    category: Documentos
   notion:
     label: Notion
     enabled: false
@@ -48,14 +56,15 @@ servers:
     command:
     - npx
     - -y
-    - '@notionhq/notion-mcp-server'
-    install: npx -y @notionhq/notion-mcp-server
-    runtime: node
+    - '@notionhq/notion-mcp-server@2.5.2'
+    install: npx -y @notionhq/notion-mcp-server@2.5.2
+    needs: node
     requires_key:
     - NOTION_API_KEY
     env:
       NOTION_API_KEY: ${NOTION_API_KEY}
     docs: https://github.com/makenotion/notion-mcp-server
+    category: Productividad
   linear:
     label: Linear
     enabled: false
@@ -63,12 +72,13 @@ servers:
     command:
     - npx
     - -y
-    - mcp-remote
+    - mcp-remote@0.15.1
     - https://mcp.linear.app/sse
-    install: npx -y mcp-remote
-    runtime: node
+    install: npx -y mcp-remote@0.15.1
+    needs: node
     requires_key: []
     docs: https://linear.app/docs/mcp
+    category: Proyectos y tareas
   figma:
     label: Figma
     enabled: false
@@ -76,41 +86,44 @@ servers:
     command:
     - npx
     - -y
-    - figma-developer-mcp
+    - figma-developer-mcp@0.13.2
     - --stdio
-    install: npx -y figma-developer-mcp
-    runtime: node
+    install: npx -y figma-developer-mcp@0.13.2
+    needs: node
     requires_key:
     - FIGMA_API_KEY
     env:
       FIGMA_API_KEY: ${FIGMA_API_KEY}
     docs: https://github.com/GLips/Figma-Context-MCP
+    category: Diseño
   obsidian:
     label: Obsidian
     enabled: false
     description: Leer y buscar notas en tu bóveda local de Obsidian.
     command:
     - uvx
-    - mcp-obsidian
-    install: uvx mcp-obsidian
-    runtime: python
+    - mcp-obsidian==0.2.3
+    install: uvx mcp-obsidian==0.2.3
+    needs: uv
     requires_key:
     - OBSIDIAN_API_KEY
     env:
       OBSIDIAN_API_KEY: ${OBSIDIAN_API_KEY}
       OBSIDIAN_HOST: ${OBSIDIAN_HOST}
     docs: https://github.com/MarkusPfundstein/mcp-obsidian
+    category: Notas
   aws:
     label: AWS
     enabled: false
     description: Consultar documentación y recursos de AWS desde el chat.
     command:
     - uvx
-    - awslabs.aws-documentation-mcp-server@latest
-    install: uvx awslabs.aws-documentation-mcp-server@latest
-    runtime: python
+    - awslabs.aws-documentation-mcp-server==1.2.3
+    install: uvx awslabs.aws-documentation-mcp-server==1.2.3
+    needs: uv
     requires_key: []
     docs: https://github.com/awslabs/mcp
+    category: Nube
   gmail:
     label: Gmail
     enabled: false
@@ -119,12 +132,13 @@ servers:
     command:
     - npx
     - -y
-    - '@artymclabin/gmail-mcp'
-    install: npx -y @artymclabin/gmail-mcp
-    runtime: node
+    - '@artymclabin/gmail-mcp@1.2.3'
+    install: npx -y @artymclabin/gmail-mcp@1.2.3
+    needs: node
     requires_key: []
     setup: manual
     docs: https://github.com/ArtyMcLabin/Gmail-MCP-Server
+    category: Correo y calendario
   google-calendar:
     label: Google Calendar
     enabled: false
@@ -132,11 +146,373 @@ servers:
     command:
     - npx
     - -y
-    - '@cocal/google-calendar-mcp'
-    install: npx -y @cocal/google-calendar-mcp
-    runtime: node
+    - '@cocal/google-calendar-mcp@2.7.0'
+    install: npx -y @cocal/google-calendar-mcp@2.7.0
+    needs: node
     requires_key:
     - GOOGLE_OAUTH_CREDENTIALS
     env:
       GOOGLE_OAUTH_CREDENTIALS: ${GOOGLE_OAUTH_CREDENTIALS}
     docs: https://github.com/nspady/google-calendar-mcp
+    category: Correo y calendario
+  atlassian:
+    label: Atlassian (Jira y Confluence)
+    enabled: false
+    category: Proyectos y tareas
+    description: Buscar, leer y actualizar incidencias de Jira y páginas de Confluence con tu cuenta (inicio de sesión en el navegador).
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.atlassian.com/v1/sse
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://support.atlassian.com/rovo/docs/getting-started-with-the-atlassian-remote-mcp-server/
+    auth: oauth
+    verified: false
+  asana:
+    label: Asana
+    enabled: false
+    category: Proyectos y tareas
+    description: Ver y gestionar tareas, proyectos y comentarios de Asana (inicio de sesión en el navegador).
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.asana.com/sse
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://developers.asana.com/docs/using-asanas-mcp-server
+    auth: oauth
+    verified: false
+  monday:
+    label: monday.com
+    enabled: false
+    category: Proyectos y tareas
+    description: Consultar y actualizar tableros, elementos y actualizaciones de monday.com.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.monday.com/sse
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://developer.monday.com/apps/docs/mondaycom-mcp-integration
+    auth: oauth
+    verified: false
+  notion-remote:
+    label: Notion (cuenta)
+    enabled: false
+    category: Productividad
+    description: Notion con inicio de sesión en el navegador, sin crear una integración ni copiar claves.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.notion.com/mcp
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://developers.notion.com/docs/mcp
+    auth: oauth
+    verified: false
+  github:
+    label: GitHub
+    enabled: false
+    category: Código
+    description: Repositorios, issues, pull requests y Actions con el servidor oficial de GitHub. Necesita un token personal (fine-grained, solo los permisos que quieras).
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://api.githubcopilot.com/mcp/
+    - --header
+    - Authorization:Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key:
+    - GITHUB_PERSONAL_ACCESS_TOKEN
+    docs: https://github.com/github/github-mcp-server
+    auth: clave
+    verified: false
+    env:
+      GITHUB_PERSONAL_ACCESS_TOKEN: ${GITHUB_PERSONAL_ACCESS_TOKEN}
+  sentry:
+    label: Sentry
+    enabled: false
+    category: Código
+    description: Consultar errores, incidencias y trazas de rendimiento de tus proyectos en Sentry.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.sentry.dev/mcp
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://docs.sentry.io/product/sentry-mcp/
+    auth: oauth
+    verified: false
+  vercel:
+    label: Vercel
+    enabled: false
+    category: Nube
+    description: Ver proyectos, despliegues y registros de Vercel.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.vercel.com
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://vercel.com/docs/mcp/vercel-mcp
+    auth: oauth
+    verified: false
+  supabase:
+    label: Supabase
+    enabled: false
+    category: Datos
+    description: Gestionar bases de datos, tablas, autenticación y almacenamiento de Supabase.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.supabase.com/mcp
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://supabase.com/docs/guides/getting-started/mcp
+    auth: oauth
+    verified: false
+  cloudflare-docs:
+    label: Cloudflare (documentación)
+    enabled: false
+    category: Documentación
+    description: Buscar en la documentación oficial de Cloudflare. Sin cuenta.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://docs.mcp.cloudflare.com/sse
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://github.com/cloudflare/mcp-server-cloudflare
+    auth: oauth
+    verified: false
+  microsoft-learn:
+    label: Microsoft Learn
+    enabled: false
+    category: Documentación
+    description: Buscar y leer la documentación oficial de Microsoft y Azure. Sin cuenta.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://learn.microsoft.com/api/mcp
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://learn.microsoft.com/training/support/mcp
+    auth: oauth
+    verified: false
+  context7:
+    label: Context7 (documentación de librerías)
+    enabled: false
+    category: Documentación
+    description: Documentación actualizada de librerías y frameworks para programar sin inventar APIs. Sin cuenta.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.context7.com/mcp
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://github.com/upstash/context7
+    auth: oauth
+    verified: false
+  deepwiki:
+    label: DeepWiki
+    enabled: false
+    category: Documentación
+    description: Preguntar sobre cualquier repositorio público de GitHub a partir de su documentación generada. Sin cuenta.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.deepwiki.com/mcp
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://docs.devin.ai/work-with-devin/deepwiki-mcp
+    auth: oauth
+    verified: false
+  huggingface:
+    label: Hugging Face
+    enabled: false
+    category: IA y datos
+    description: Buscar modelos, datasets, Spaces y artículos en Hugging Face.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://huggingface.co/mcp
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://huggingface.co/settings/mcp
+    auth: oauth
+    verified: false
+  canva:
+    label: Canva
+    enabled: false
+    category: Diseño
+    description: Buscar, crear y exportar diseños de Canva con tu cuenta.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.canva.com/mcp
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://www.canva.dev/docs/connect/canva-mcp-server-setup/
+    auth: oauth
+    verified: false
+  figma-remote:
+    label: Figma (cuenta)
+    enabled: false
+    category: Diseño
+    description: 'Servidor oficial de Figma con inicio de sesión: contexto de diseño para generar código.'
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.figma.com/mcp
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://help.figma.com/hc/en-us/articles/32132100833559
+    auth: oauth
+    verified: false
+  webflow:
+    label: Webflow
+    enabled: false
+    category: Web
+    description: Gestionar sitios, colecciones y contenido de Webflow.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.webflow.com/sse
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://developers.webflow.com/data/docs/ai-tools
+    auth: oauth
+    verified: false
+  stripe:
+    label: Stripe
+    enabled: false
+    category: Pagos y finanzas
+    description: Consultar clientes, pagos, suscripciones y facturas de Stripe.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.stripe.com
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://docs.stripe.com/mcp
+    auth: oauth
+    verified: false
+  paypal:
+    label: PayPal
+    enabled: false
+    category: Pagos y finanzas
+    description: Consultar transacciones, facturas y pedidos de PayPal.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.paypal.com/sse
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://developer.paypal.com/tools/mcp-server/
+    auth: oauth
+    verified: false
+  square:
+    label: Square
+    enabled: false
+    category: Pagos y finanzas
+    description: Pagos, catálogo, pedidos y clientes de Square.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.squareup.com/sse
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://developer.squareup.com/docs/mcp
+    auth: oauth
+    verified: false
+  intercom:
+    label: Intercom
+    enabled: false
+    category: Atención al cliente
+    description: Buscar conversaciones, contactos y artículos de ayuda de Intercom.
+    command:
+    - npx
+    - -y
+    - mcp-remote@0.15.1
+    - https://mcp.intercom.com/sse
+    install: npx -y mcp-remote@0.15.1
+    needs: node
+    requires_key: []
+    docs: https://developers.intercom.com/docs/guides/mcp
+    auth: oauth
+    verified: false
+  brave-search:
+    label: Brave Search
+    enabled: false
+    category: Búsqueda web
+    description: Búsqueda web con el índice propio de Brave (alternativa a DuckDuckGo cuando falla). Necesita una clave gratuita.
+    command:
+    - npx
+    - -y
+    - '@brave/brave-search-mcp-server@2.1.4'
+    install: npx -y @brave/brave-search-mcp-server@2.1.4
+    needs: node
+    requires_key:
+    - BRAVE_API_KEY
+    env:
+      BRAVE_API_KEY: ${BRAVE_API_KEY}
+    docs: https://github.com/brave/brave-search-mcp-server
+    auth: clave
+    verified: false
+  firecrawl:
+    label: Firecrawl
+    enabled: false
+    category: Búsqueda web
+    description: Extraer contenido limpio de webs (incluso con JavaScript) y rastrear sitios. Necesita clave.
+    command:
+    - npx
+    - -y
+    - firecrawl-mcp@3.38.0
+    install: npx -y firecrawl-mcp@3.38.0
+    needs: node
+    requires_key:
+    - FIRECRAWL_API_KEY
+    env:
+      FIRECRAWL_API_KEY: ${FIRECRAWL_API_KEY}
+    docs: https://github.com/firecrawl/firecrawl-mcp-server
+    auth: clave
+    verified: false

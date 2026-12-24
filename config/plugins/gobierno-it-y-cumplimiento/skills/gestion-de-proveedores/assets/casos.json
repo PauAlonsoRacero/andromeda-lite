@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Evalúa a este proveedor de hosting antes de contratarlo",
+    "invoke": true
+  },
+  {
+    "prompt": "Prepara un cuestionario de seguridad para proveedores críticos",
+    "invoke": true
+  },
+  {
+    "prompt": "Clasifica a nuestros proveedores por criticidad",
+    "invoke": true
+  },
+  {
+    "prompt": "Cuadro de mando de proveedor con los indicadores de servicio",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisión anual de los proveedores de nivel crítico",
+    "invoke": true
+  },
+  {
+    "prompt": "Riesgo de terceros: qué pedir a un proveedor que trata nuestros datos",
+    "invoke": true
+  },
+  {
+    "prompt": "Traduce esta cláusula del contrato al inglés",
+    "invoke": false
+  },
+  {
+    "prompt": "Redacta un correo de agradecimiento",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz el análisis de riesgos de TI",
+    "invoke": false
+  },
+  {
+    "prompt": "Calcula el presupuesto del proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Bastiona el servidor",
+    "invoke": false
+  }
+]

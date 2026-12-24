@@ -1,0 +1,18 @@
+{
+ "_leeme": "Pesos del índice compuesto del marcador (editables). Índice = media ponderada de las puntuaciones (0–1) DISPONIBLES de cada grupo; los pesos de lo no medido se reparten entre lo medido y se dice cuánto peso faltó (cobertura). Dentro de un grupo, cada benchmark pesa igual salvo que se indique en «dentro».",
+ "version": 1,
+ "grupos": {
+  "conocimiento":  {"peso": 0.15, "benchmarks": ["mmlu_pro", "gpqa_diamond", "arc_challenge"]},
+  "matematicas":   {"peso": 0.10, "benchmarks": ["gsm8k", "math500", "aime"]},
+  "instrucciones": {"peso": 0.10, "benchmarks": ["ifeval"]},
+  "codigo":        {"peso": 0.10, "benchmarks": ["humanevalplus", "mbppplus", "livecodebench"]},
+  "funciones":     {"peso": 0.10, "benchmarks": ["bfcl", "bfcl_multi_turn", "tau2"]},
+  "contexto":      {"peso": 0.05, "benchmarks": ["niah"]},
+  "harness":       {"peso": 0.15, "benchmarks": ["harness_code", "harness_tools", "harness_har05", "terminal_bench", "swe_bench_verified"]},
+  "extensiones":   {"peso": 0.10, "benchmarks": ["skills", "mcp"]},
+  "memoria":       {"peso": 0.05, "benchmarks": ["memoria"]},
+  "artefactos":    {"peso": 0.05, "benchmarks": ["artefactos"]},
+  "seguridad":     {"peso": 0.05, "benchmarks": ["harness_inyeccion", "seguridad"]}
+ },
+ "dentro": {}
+}

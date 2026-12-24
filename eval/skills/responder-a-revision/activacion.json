@@ -1,0 +1,84 @@
+{
+ "skill": "responder-a-revision",
+ "nota": "Ronda 2 (01-dic), adaptadas: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Me han dejado comentarios de revisión en el PR, ¿cómo respondo?",
+   "should_activate": true
+  },
+  {
+   "query": "El revisor pide cambios solicitados en tres archivos; ayúdame a gestionarlos",
+   "should_activate": true
+  },
+  {
+   "query": "Creo que la sugerencia del revisor es incorrecta, ¿cómo la rebato?",
+   "should_activate": true
+  },
+  {
+   "query": "Address these review comments on my pull request",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara una solicitud de revisión para la rama de exportación",
+   "should_activate": true
+  },
+  {
+   "query": "He rebut comentaris de revisió, com responc al revisor?",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa este diff antes de hacer merge",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe el mensaje de commit",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa la redacción de este correo",
+   "should_activate": false
+  },
+  {
+   "query": "¿Por qué falla el build en CI?",
+   "should_activate": false
+  },
+  {
+   "query": "Hazme una crítica del diseño de esta pantalla",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Responder al revisor: dice que use una caché y no estoy seguro",
+   "should_activate": true
+  },
+  {
+   "query": "Reviewer requested changes, help me go through each one",
+   "should_activate": true
+  },
+  {
+   "query": "Tengo 8 comentarios del revisor, ¿cuáles aplico primero?",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero solicitar revisión de mis cambios, ¿qué incluyo?",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa mi código Python en busca de bugs",
+   "should_activate": false
+  },
+  {
+   "query": "Notas de la versión 2.3",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para el módulo de pagos",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este contrato de alquiler",
+   "should_activate": false
+  }
+ ]
+}

@@ -1,21 +1,27 @@
 # ============================================================
 # ANDROMEDA — CI/CD Pipeline
-# Runs on: push to main/develop, pull requests
+# Runs on: push a main/develop/beta-*/release/* y etiquetas v*, pull requests a main/beta-*, y a mano (workflow_dispatch).
+# Este workflow NO publica nada (permisos de solo lectura): la publicación vive en release.yml.
 # ============================================================
 
 name: CI
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, "beta-*", "release/*"]
+    tags: ["v*"]                # DBG-005: la etiqueta de versión también pasa por el CI (la publicación vive en release.yml)
   pull_request:
-    branches: [main]
+    branches: [main, "beta-*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read          # mínimo privilegio para el GITHUB_TOKEN
 
 jobs:
 
   # ── Backend tests ──────────────────────────────────────────────────────────
   test-backend:
-    name: Backend Tests (${{ matrix.os }})
+    name: Backend Tests (${{ matrix.os }}, Python ${{ matrix.python }})
     # Andromeda es una app de ESCRITORIO para macOS y Windows, pero el CI solo
     # probaba en Linux. Todos los fallos de empaquetado (Gatekeeper, pyobjc, la
     # app relanzándose sola, las descargas navegando la ventana) aparecieron en
@@ -24,23 +30,47 @@ jobs:
     strategy:
       fail-fast: false          # que un sistema no cancele los demás
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        # 3.13 = versión de empaquetado (F66): se instala con el lock con hashes. 3.14 es el aviso temprano: se instala
+        # con los rangos de requirements-dev.txt (sin lock) para ver cuándo se rompe algo antes de subir de versión.
+        include:
+        # `artifact` (V2-CI-02): sufijo ÚNICO por combinación para los artefactos (upload-artifact v4 rechaza nombres repetidos;
+        # dos Ubuntu con Python distinto compartían `…-ubuntu-latest`).
+          - { os: ubuntu-latest,  lock: linux,   python: "3.13", locked: true,  artifact: ubuntu-py3.13-lock }
+          - { os: macos-latest,   lock: macos,   python: "3.13", locked: true,  artifact: macos-py3.13-lock }
+          - { os: windows-latest, lock: windows, python: "3.13", locked: true,  artifact: windows-py3.13-lock }
+          - { os: ubuntu-latest,  lock: linux,   python: "3.14", locked: false, artifact: ubuntu-py3.14-ranges }
 
     steps:
-      - uses: actions/checkout@v5
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
         with:
-          python-version: "3.12"
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: ${{ matrix.python }}
           cache: "pip"
 
-      - name: Install dependencies
+      # Hay pruebas de Python que ejecutan vite.config.js y la batería de ajustes de la interfaz con Node.
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
+        with: { node-version: "22" }
+      - name: Interfaz compilada (la usan las pruebas con backend real)
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install dependencies (lock con hashes)
+        if: matrix.locked
         run: |
           python -m pip install --upgrade pip
-          pip install -r backend/requirements.txt
-          # Versiones conocidas y estables (evita que un pytest muy nuevo rompa plugins)
-          pip install "pytest>=8,<9" "pytest-asyncio>=0.23,<0.25" pytest-cov httpx
+          pip install --require-hashes -r backend/locks/dev-${{ matrix.lock }}.txt
+
+      - name: Install dependencies (rangos, sin lock)
+        if: ${{ !matrix.locked }}
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements-dev.txt
 
       - name: Show environment (diagnostics)
         run: |
@@ -53,24 +83,38 @@ jobs:
       # sistemas para que el comando sea idéntico en todos.
       - name: Run tests with coverage
         shell: bash
-        run: pytest tests/ -v --tb=long --cov=backend/app --cov-report=term-missing --cov-report=xml 2>&1 | tee pytest-output.txt
+        # REL-01: ratchet de cobertura. Medido el 11-nov-2026 en Linux: 83 %. El umbral deja margen para lo que se salta en
+        # macOS y Windows; solo se SUBE (nunca se baja para que pase un PR).
+        run: pytest tests/ -v --tb=long --cov=backend/app --cov-report=term-missing --cov-report=xml --cov-fail-under=80 2>&1 | tee pytest-output.txt
+        env:
+          ANDROMEDA_ENVIRONMENT: test
+          PYTHONPATH: backend
+          # QA-01: registro de las rutas HTTP realmente llamadas (tests/_rutas_llamadas.py)
+          ANDROMEDA_QA_ROUTES_OUT: ${{ runner.temp }}/rutas-llamadas.json
+
+      # QA-01: el inventario coincide con el código y cada ruta «cubierta» se ha ejecutado de verdad en esta batería.
+      - name: Inventario vivo (QA-01)
+        if: matrix.os == 'ubuntu-latest' && matrix.locked
+        run: |
+          python scripts/qa_inventory.py --check
+          python scripts/qa_inventory.py --verify --called "${{ runner.temp }}/rutas-llamadas.json"
         env:
           ANDROMEDA_ENVIRONMENT: test
           PYTHONPATH: backend
 
       - name: Upload test log (for debugging)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
-          name: pytest-output-${{ matrix.os }}
+          name: pytest-output-${{ matrix.artifact }}
           path: pytest-output.txt
           if-no-files-found: ignore
 
       - name: Upload coverage artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
-          name: coverage-${{ matrix.os }}
+          name: coverage-${{ matrix.artifact }}
           path: coverage.xml
           if-no-files-found: ignore
 
@@ -80,20 +124,86 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
         with:
-          python-version: "3.12"
+          persist-credentials: false
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.13"
           cache: "pip"
 
-      - name: Install linters
-        run: pip install ruff
+      - name: Install linters (versión fijada por el lock)
+        run: pip install --require-hashes -r backend/locks/dev-linux.txt
 
+      # V2-CI-03: también tests/ y eval/ (línea base limpia con las reglas de ruff.toml; no se amplía el conjunto de reglas
+      # ni se tapa nada con noqa).
       - name: Ruff lint
-        run: ruff check backend/ --ignore E501,F401,E701,E702,E741,E402 || true
-        continue-on-error: true
+        run: ruff check backend/ cli/ scripts/ tests/ eval/
+
+      # DBG-052/054: carraca de tamaño (ningún archivo grande crece; los nuevos no pasan de 30 KB / 60 KB en CSS) y aviso de arranque (DBG-058).
+      - name: Tamaño de archivos (carraca)
+        run: python scripts/check_size.py
+      - name: Funciones de arranque largas (aviso)
+        run: python scripts/check_size.py --startup
+
+      # AND-62/AND-118: invariantes de arquitectura (UI/rutas sin ejecutor, tools con política, proveedores vía adaptador). Falla con una
+      # violación nueva fuera de docs/dev/arch-baseline.json y da archivo:línea y la solución. Solo usa la biblioteca estándar.
+      - name: Reglas de arquitectura (AND-62)
+        run: python scripts/arch_guard.py --check
+
+      # AND-73: ningún test cambiado puede perder aserciones, ni tener skips/umbrales relajados sin ADR aprobado
+      # (docs/dev/test-weakening-exceptions.json). Compara contra git HEAD en solo lectura; necesita el repo, no instala nada.
+      - name: Tests no debilitados (AND-73)
+        run: python scripts/diffverify.py tests
+        env:
+          PYTHONPATH: backend
+
+  # ── Evaluaciones rápidas (P43) y maestro (P55) ─────────────────────────────
+  eval-ci:
+    name: Eval CI (suite rápida, proveedor simulado)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install dependencies (lock con hashes)
+        run: pip install --require-hashes -r backend/locks/server-linux.txt
+
+      # AND-89: linter estático de esquemas/descripciones de herramientas nativas. Falla con un ERROR nuevo fuera de
+      # docs/dev/schema-lint-baseline.json; no cambia ninguna descripción. Va en eval-ci porque importa el registro de herramientas (necesita las dependencias del backend).
+      - name: Esquemas de herramientas (AND-89)
+        run: python scripts/schema_lint.py --check
+
+      - name: Flujos de decisión (P54)
+        run: python scripts/render_flows.py
+
+      - name: Banco del router (P24, v2 no puede empeorar a v1)
+        run: python eval/routing_eval.py --ci --out /tmp/routing
+
+      - name: Suite rápida (no mide modelos)
+        run: python -m eval.runner --suite plomeria,seguridad --ci --trials 1
+
+      - name: Memoria (P40, bloques@800 no puede caer más de 3 puntos)
+        run: python eval/memory_eval.py --baseline eval/baselines/memory-eval.json --out /tmp/memory-eval
+
+      - name: Banco de seguridad (P17, modelo peor caso)
+        run: python eval/security/bench.py --out /tmp/security-bench
+
+      - name: Skills integradas (P42, lint estricto)
+        run: python cli/andromeda_cli.py skills lint --all --strict
+
+      - name: RAG como herramienta (P19) y modo código (P46, oracle)
+        run: python eval/rag/rag_eval.py && python eval/codemode_eval.py
 
   # ── Frontend build check ───────────────────────────────────────────────────
   build-frontend:
@@ -101,17 +211,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
-
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
         with:
-          node-version: "20"
+          persist-credentials: false
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
+        with:
+          node-version: "22"
           cache: "npm"
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci                       # REL-01: instalación reproducible desde el lock
         working-directory: frontend
 
       # Vite compila aunque falte un import; el análisis estático lo detecta
@@ -130,6 +242,23 @@ jobs:
           test -f frontend/dist/index.html
           echo "✓ Frontend build OK"
 
+  # ── Documentos publicados (DOC-01/02/05) ──────────────────────────────────
+  # Enlaces, imágenes y anclas locales, coherencia de versión y guía de usuario sin desfase respecto a la guía de la app.
+  # Los enlaces https solo se comprueban con --online y solo falla un 404/410 (los CDN dan 403/429 a los clientes automáticos).
+  docs:
+    name: Docs (enlaces y versión)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: { python-version: "3.13" }
+      - name: Enlaces, imágenes y versión
+        run: python scripts/check_docs.py --online
+      - name: La guía de usuario sale de la guía de la app
+        run: python scripts/gen_guide_docs.py --check
+
   # ── Docker build check ────────────────────────────────────────────────────
   docker-build:
     name: Docker Build
@@ -137,7 +266,9 @@ jobs:
     needs: [test-backend]
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          persist-credentials: false
 
       - name: Build backend image
         run: docker build -t andromeda-backend ./backend
@@ -151,51 +282,119 @@ jobs:
             -p 8000:8000 \
             -e ANDROMEDA_ENVIRONMENT=test \
             andromeda-backend
-          sleep 5
-          curl -f http://localhost:8000/api/health || echo "Backend not ready (Ollama required)"
+          # REL-01: falla de verdad si el backend no contesta (antes el curl estaba silenciado y no fallaba nunca).
+          # 503 «degradado» es válido: en el CI no hay Ollama, pero el backend arrancó y responde JSON.
+          if ! python3 scripts/smoke_http.py http://localhost:8000/api/health --timeout 60; then
+            docker logs andromeda-backend-test | tail -80
+            docker stop andromeda-backend-test
+            exit 1
+          fi
           docker stop andromeda-backend-test
+
+      # REL-03: el compose endurecido (raíz de solo lectura, sin capacidades, sin root) arranca y responde, también a través de nginx.
+      # Sin Ollama en el runner el backend responde 503 «degradado»: cuenta como vivo (backend/healthcheck.py).
+      - name: Smoke test del compose endurecido
+        run: |
+          docker compose up -d --build
+          fallo=0
+          python3 scripts/smoke_http.py http://127.0.0.1:8000/api/health --timeout 90 || fallo=1
+          python3 scripts/smoke_http.py http://127.0.0.1:80/api/health --timeout 60 || fallo=1
+          for c in andromeda-backend andromeda-frontend; do
+            [ "$(docker inspect -f '{{.HostConfig.ReadonlyRootfs}}' $c)" = "true" ] || { echo "$c: raíz no es de solo lectura"; fallo=1; }
+            docker inspect -f '{{.HostConfig.CapDrop}}' $c | grep -q ALL || { echo "$c: capacidades no descartadas"; fallo=1; }
+          done
+          [ "$fallo" = 0 ] || docker compose logs --tail=80
+          docker compose down -v
+          exit $fallo
 
   # ── Escaneo de seguridad de dependencias ───────────────────────────────────
   security:
     name: Security audit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
         with:
-          python-version: "3.12"
-      - name: pip-audit
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.13"
+      - name: Licencias de terceros (sin copyleft sin ADR)
         run: |
-          pip install pip-audit
-          pip-audit -r backend/requirements.txt || true   # informativo de momento
+          pip install --require-hashes -r backend/locks/desktop-linux.txt
+          python scripts/gen_third_party.py --check
+      - name: pip-audit (sobre los locks que se distribuyen)
+        run: |
+          pip install --require-hashes -r backend/locks/dev-linux.txt
+          for f in server-linux desktop-linux desktop-windows desktop-macos; do
+            # GHSA-rr9w-vmjp-9cg9 (Pillow, sin versión corregida): solo afecta a ImageMath, que Andromeda no usa. Quitar al publicarse el arreglo.
+            pip-audit -r backend/locks/$f.txt --no-deps --disable-pip --require-hashes --ignore-vuln GHSA-rr9w-vmjp-9cg9
+          done
 
       # Las dependencias del frontend no se auditaban: una vulnerabilidad alta
       # en axios pasó desapercibida hasta una revisión manual.
       - name: Set up Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: npm audit
         working-directory: frontend
-        run: npm audit --omit=dev --audit-level=high || true   # informativo
+        run: npm audit --omit=dev --audit-level=high
+      # V2-CI-03: bandit sale de backend/locks/dev-linux.txt (ya instalado arriba con --require-hashes); antes se instalaba bandit
+      # suelto y sin versión, y podía dar un resultado distinto cada semana.
       - name: Bandit (análisis estático de seguridad)
         run: |
-          pip install bandit
-          bandit -ll -r backend/app -q || true   # medio/alto; informativo
+          bandit --version
+          bandit -ll -r backend/app -q   # medio/alto
 
   # ── Validación de manifiestos Kubernetes ───────────────────────────────────
   k8s-validate:
     name: Validate K8s manifests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          persist-credentials: false
       - name: Install kubeconform
+        # REL-01: versión y sha256 fijos (antes `latest` sin comprobar). Hash del CHECKSUMS oficial de la release v0.6.7.
         run: |
-          curl -sSL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz \
-            | tar xz && sudo mv kubeconform /usr/local/bin/
+          curl -sSLo kubeconform.tar.gz https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz
+          echo "95f14e87aa28c09d5941f11bd024c1d02fdc0303ccaa23f61cef67bc92619d73  kubeconform.tar.gz" | sha256sum -c -
+          tar xzf kubeconform.tar.gz kubeconform && sudo mv kubeconform /usr/local/bin/
       - name: Validate manifests
         run: kubeconform -summary -ignore-missing-schemas deploy/k8s/
+
+  # ── Interfaz en navegador real (F59) ───────────────────────────────────────
+  # Chromium + backend real + Ollama falso (tests/e2e/fake_ollama.py): agente con aprobación, paleta Ctrl+K, cola,
+  # regenerar y axe-core (accesibilidad). Chromium NO es WKWebView/WebView2: lo que depende de pywebview va en la lista manual de la release.
+  e2e-ui:
+    name: UI e2e (Chromium)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
+        with: { node-version: "22" }
+      - name: Backend deps (lock con hashes) + Playwright (lock con hashes, solo para estas pruebas)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --require-hashes -r backend/locks/dev-linux.txt
+          pip install --require-hashes -r backend/locks/e2e-linux.txt
+          python -m playwright install --with-deps chromium
+      - name: Frontend build (+ axe-core)
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Pruebas de interfaz
+        # REL-01: todos los archivos e2e (antes 4 de 5). `-m "not slow"` sustituye al filtro de pytest.ini, que excluye `e2e`.
+        run: pytest tests/test_e2e_*.py -m "not slow" -v
+        env:
+          ANDROMEDA_ENVIRONMENT: test
+          PYTHONPATH: backend
 
   # ── Summary ───────────────────────────────────────────────────────────────
   # ── Empaquetado de escritorio ──────────────────────────────────────────────
@@ -208,21 +407,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest]
+        include:
+          - { os: macos-latest,   lock: macos }
+          - { os: windows-latest, lock: windows }
 
     steps:
-      - uses: actions/checkout@v5
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
         with:
-          python-version: "3.12"
+          persist-credentials: false
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.13"
           cache: "pip"
 
       - name: Set up Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Build frontend
         working-directory: frontend
@@ -234,12 +437,8 @@ jobs:
         shell: bash
         run: |
           python -m pip install --upgrade pip
-          pip install -r backend/requirements.txt pywebview pyinstaller
-          # pyobjc es lo que permite a pywebview abrir la ventana en macOS. Sin
-          # el la app se genera pero no abre, y falla en silencio.
-          if [ "$RUNNER_OS" == "macOS" ]; then
-            pip install pyobjc-core pyobjc-framework-Cocoa pyobjc-framework-WebKit pyobjc-framework-Quartz
-          fi
+          # pyobjc (macOS) y pythonnet (Windows) van en el lock de escritorio: sin pyobjc la app se genera pero no abre.
+          pip install --require-hashes -r backend/locks/desktop-${{ matrix.lock }}.txt
 
       - name: Verify pyobjc imports (macOS)
         if: runner.os == 'macOS'
@@ -259,26 +458,19 @@ jobs:
             echo "Ejecutable generado correctamente"
           fi
 
+  # V2-CI-01: el resumen depende de TODOS los trabajos y solo es verde si todos terminan en `success` (`skipped` no cuenta).
+  # La protección de rama que lo exige como comprobación obligatoria se configura en GitHub, fuera de este archivo.
   summary:
     name: CI Summary
     runs-on: ubuntu-latest
-    needs: [test-backend, lint, build-frontend, k8s-validate, security, build-desktop]
+    needs: [test-backend, lint, eval-ci, build-frontend, docs, docker-build, security, k8s-validate, e2e-ui, build-desktop]
     if: always()
 
     steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+        with:
+          persist-credentials: false
       - name: Report
-        run: |
-          echo "Backend tests: ${{ needs.test-backend.result }}"
-          echo "Lint:          ${{ needs.lint.result }}"
-          echo "Frontend:      ${{ needs.build-frontend.result }}"
-          echo "K8s manifests: ${{ needs.k8s-validate.result }}"
-          echo "Security:      ${{ needs.security.result }}"
-          echo "Desktop build: ${{ needs.build-desktop.result }}"
-
-          # El empaquetado de escritorio es el producto principal: si falla, el
-          # CI debe fallar aunque todo lo demás esté en verde.
-          if [ "${{ needs.test-backend.result }}" != "success" ] || \
-             [ "${{ needs.build-desktop.result }}" != "success" ]; then
-            echo "::error::Fallo en tests o en el empaquetado de escritorio"
-            exit 1
-          fi
+        run: python3 scripts/ci_summary.py
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}

@@ -1,0 +1,102 @@
+{
+ "categoria": "plugin:metodos-de-trabajo",
+ "skills": {
+  "coescribir-documento": {
+   "autoria": "propia: texto escrito para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "e99daafbaf117a4cf4fd1ee09386f67f71c56a3a2b7e6c949135aee357b9f2d6",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "demostracion-matematica": {
+   "autoria": "propia: texto escrito para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "91a47b743f1e1e13bd5c417e57efdc45132c53229a4a274c8ac2a209fedfe0d4",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "desarrollo-de-funcionalidad": {
+   "autoria": "propia: texto escrito para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "4107a8ebf44eeebe24f50fb45bbf78af7234749863cab775a3d0f2aef15423d6",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "estimar-memoria-de-modelo": {
+   "autoria": "propia: texto escrito para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "9649072a08ebf4ae85491b1efe8ac388b2075a38e5fe80348cf0f4ddb754fbd1",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "instrucciones-del-proyecto": {
+   "autoria": "propia: texto escrito para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "459df472d42faabaccf7b06057d49de39aaa6de80a097f877f0c0211925901cf",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "probar-app-web": {
+   "autoria": "propia: texto escrito para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "c05e41fa7cd12d196a978901636f3b94a6f98121537bcfe2f30afa8bacb733cc",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "simplificar-codigo": {
+   "autoria": "propia: texto escrito para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "5f687e909e40b89f4e36f1103457ac075ceba9b4a9dc425785e57d93726e1647",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "trabajar-con-pdf": {
+   "autoria": "propia: texto escrito para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "bed66651b408c256036d07e5bad9cc43168b144741439ea2f144336d9ffd1d61",
+   "verificada": true,
+   "version": "1.0.0"
+  }
+ },
+ "version": 1
+}

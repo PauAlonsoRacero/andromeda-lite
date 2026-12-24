@@ -1,0 +1,445 @@
+{
+ "source": "real",
+ "date": "2026-12-15 12:14",
+ "hardware": {
+  "os": "Darwin",
+  "machine": "arm64",
+  "cpu_count": 16,
+  "ram_gb": 48.0,
+  "acceleration": "metal",
+  "vram_gb": null,
+  "gpu": null,
+  "cpu": "Apple M4 Max",
+  "hw_id": "e05b3ae1482e"
+ },
+ "server_config": {
+  "flash_attention": "0",
+  "kv_cache_type": "f16"
+ },
+ "keep_alive": "5m",
+ "reps": 3,
+ "seed": 42,
+ "note": "Medición real: vale solo para este modelo, esta configuración de servidor y este equipo; no se generaliza.",
+ "results": [
+  {
+   "model": "phi3.5:3.8b",
+   "num_ctx": 4096,
+   "prompt": "short",
+   "trials": [
+    {
+     "ttft_ms": 1358.68,
+     "tokens_per_s": 78.127,
+     "prompt_tokens_per_s": 522.527,
+     "load_ms": 1282.82,
+     "total_ms": 2006.41,
+     "vram_bytes": 3854722662,
+     "size_bytes": 3854722662
+    },
+    {
+     "ttft_ms": 28.58,
+     "tokens_per_s": 68.707,
+     "prompt_tokens_per_s": 1700.573,
+     "load_ms": 2.41,
+     "total_ms": 762.43,
+     "vram_bytes": 3854722662,
+     "size_bytes": 3854722662
+    },
+    {
+     "ttft_ms": 20.65,
+     "tokens_per_s": 59.202,
+     "prompt_tokens_per_s": 2137.936,
+     "load_ms": 1.87,
+     "total_ms": 872.91,
+     "vram_bytes": 3854722662,
+     "size_bytes": 3854722662
+    }
+   ],
+   "median": {
+    "ttft_ms": 28.58,
+    "tokens_per_s": 68.707,
+    "prompt_tokens_per_s": 1700.573,
+    "load_ms": 2.41,
+    "total_ms": 872.91,
+    "vram_bytes": 3854722662
+   }
+  },
+  {
+   "model": "phi3.5:3.8b",
+   "num_ctx": 4096,
+   "prompt": "long",
+   "trials": [
+    {
+     "ttft_ms": 3923.44,
+     "tokens_per_s": 52.247,
+     "prompt_tokens_per_s": 435.443,
+     "load_ms": 2.22,
+     "total_ms": 5156.98,
+     "vram_bytes": 3854722662,
+     "size_bytes": 3854722662
+    },
+    {
+     "ttft_ms": 31.03,
+     "tokens_per_s": 53.94,
+     "prompt_tokens_per_s": 111548.298,
+     "load_ms": 2.03,
+     "total_ms": 1225.75,
+     "vram_bytes": 3854722662,
+     "size_bytes": 3854722662
+    },
+    {
+     "ttft_ms": 30.4,
+     "tokens_per_s": 50.322,
+     "prompt_tokens_per_s": 99421.357,
+     "load_ms": 1.75,
+     "total_ms": 1317.19,
+     "vram_bytes": 3854722662,
+     "size_bytes": 3854722662
+    }
+   ],
+   "median": {
+    "ttft_ms": 31.03,
+    "tokens_per_s": 52.247,
+    "prompt_tokens_per_s": 99421.357,
+    "load_ms": 2.03,
+    "total_ms": 1317.19,
+    "vram_bytes": 3854722662
+   }
+  },
+  {
+   "model": "phi3.5:3.8b",
+   "num_ctx": 8192,
+   "prompt": "short",
+   "trials": [
+    {
+     "ttft_ms": 896.48,
+     "tokens_per_s": 136.997,
+     "prompt_tokens_per_s": 485.778,
+     "load_ms": 829.91,
+     "total_ms": 1389.47,
+     "vram_bytes": 5559801609,
+     "size_bytes": 5559801609
+    },
+    {
+     "ttft_ms": 53.19,
+     "tokens_per_s": 76.465,
+     "prompt_tokens_per_s": 2470.491,
+     "load_ms": 5.74,
+     "total_ms": 894.96,
+     "vram_bytes": 5559801609,
+     "size_bytes": 5559801609
+    },
+    {
+     "ttft_ms": 27.83,
+     "tokens_per_s": 68.397,
+     "prompt_tokens_per_s": 1708.536,
+     "load_ms": 4.76,
+     "total_ms": 970.06,
+     "vram_bytes": 5559801609,
+     "size_bytes": 5559801609
+    }
+   ],
+   "median": {
+    "ttft_ms": 53.19,
+    "tokens_per_s": 76.465,
+    "prompt_tokens_per_s": 1708.536,
+    "load_ms": 5.74,
+    "total_ms": 970.06,
+    "vram_bytes": 5559801609
+   }
+  },
+  {
+   "model": "phi3.5:3.8b",
+   "num_ctx": 8192,
+   "prompt": "long",
+   "trials": [
+    {
+     "ttft_ms": 3095.09,
+     "tokens_per_s": 53.466,
+     "prompt_tokens_per_s": 551.558,
+     "load_ms": 1.42,
+     "total_ms": 4301.19,
+     "vram_bytes": 5559801609,
+     "size_bytes": 5559801609
+    },
+    {
+     "ttft_ms": 29.82,
+     "tokens_per_s": 54.781,
+     "prompt_tokens_per_s": 101679.718,
+     "load_ms": 2.05,
+     "total_ms": 1206.16,
+     "vram_bytes": 5559801609,
+     "size_bytes": 5559801609
+    },
+    {
+     "ttft_ms": 26.36,
+     "tokens_per_s": 52.444,
+     "prompt_tokens_per_s": 109912.122,
+     "load_ms": 1.64,
+     "total_ms": 1255.3,
+     "vram_bytes": 5559801609,
+     "size_bytes": 5559801609
+    }
+   ],
+   "median": {
+    "ttft_ms": 29.82,
+    "tokens_per_s": 53.466,
+    "prompt_tokens_per_s": 101679.718,
+    "load_ms": 1.64,
+    "total_ms": 1255.3,
+    "vram_bytes": 5559801609
+   }
+  },
+  {
+   "model": "phi3.5:3.8b",
+   "num_ctx": 16384,
+   "prompt": "short",
+   "trials": [
+    {
+     "ttft_ms": 1142.92,
+     "tokens_per_s": 118.724,
+     "prompt_tokens_per_s": 423.689,
+     "load_ms": 1073.14,
+     "total_ms": 1693.92,
+     "vram_bytes": 8898478079,
+     "size_bytes": 8898478079
+    },
+    {
+     "ttft_ms": 33.57,
+     "tokens_per_s": 57.435,
+     "prompt_tokens_per_s": 2549.334,
+     "load_ms": 4.66,
+     "total_ms": 1157.74,
+     "vram_bytes": 8898478079,
+     "size_bytes": 8898478079
+    },
+    {
+     "ttft_ms": 24.73,
+     "tokens_per_s": 78.29,
+     "prompt_tokens_per_s": 1802.885,
+     "load_ms": 1.63,
+     "total_ms": 851.81,
+     "vram_bytes": 8898478079,
+     "size_bytes": 8898478079
+    }
+   ],
+   "median": {
+    "ttft_ms": 33.57,
+    "tokens_per_s": 78.29,
+    "prompt_tokens_per_s": 1802.885,
+    "load_ms": 4.66,
+    "total_ms": 1157.74,
+    "vram_bytes": 8898478079
+   }
+  },
+  {
+   "model": "phi3.5:3.8b",
+   "num_ctx": 16384,
+   "prompt": "long",
+   "trials": [
+    {
+     "ttft_ms": 2939.32,
+     "tokens_per_s": 51.73,
+     "prompt_tokens_per_s": 581.513,
+     "load_ms": 1.72,
+     "total_ms": 4211.22,
+     "vram_bytes": 8898478079,
+     "size_bytes": 8898478079
+    },
+    {
+     "ttft_ms": 36.23,
+     "tokens_per_s": 55.5,
+     "prompt_tokens_per_s": 110547.865,
+     "load_ms": 2.63,
+     "total_ms": 1198.04,
+     "vram_bytes": 8898478079,
+     "size_bytes": 8898478079
+    },
+    {
+     "ttft_ms": 28.79,
+     "tokens_per_s": 53.955,
+     "prompt_tokens_per_s": 99183.673,
+     "load_ms": 1.81,
+     "total_ms": 1223.13,
+     "vram_bytes": 8898478079,
+     "size_bytes": 8898478079
+    }
+   ],
+   "median": {
+    "ttft_ms": 36.23,
+    "tokens_per_s": 53.955,
+    "prompt_tokens_per_s": 99183.673,
+    "load_ms": 1.81,
+    "total_ms": 1223.13,
+    "vram_bytes": 8898478079
+   }
+  },
+  {
+   "model": "phi3.5:3.8b",
+   "num_ctx": 32768,
+   "prompt": "short",
+   "trials": [
+    {
+     "ttft_ms": 2151.08,
+     "tokens_per_s": 150.247,
+     "prompt_tokens_per_s": 571.32,
+     "load_ms": 2095.57,
+     "total_ms": 2589.68,
+     "vram_bytes": 15510724935,
+     "size_bytes": 15510724935
+    },
+    {
+     "ttft_ms": 32.52,
+     "tokens_per_s": 141.256,
+     "prompt_tokens_per_s": 3678.474,
+     "load_ms": 5.25,
+     "total_ms": 499.36,
+     "vram_bytes": 15510724935,
+     "size_bytes": 15510724935
+    },
+    {
+     "ttft_ms": 25.54,
+     "tokens_per_s": 78.101,
+     "prompt_tokens_per_s": 2981.449,
+     "load_ms": 5.43,
+     "total_ms": 849.41,
+     "vram_bytes": 15510724935,
+     "size_bytes": 15510724935
+    }
+   ],
+   "median": {
+    "ttft_ms": 32.52,
+    "tokens_per_s": 141.256,
+    "prompt_tokens_per_s": 2981.449,
+    "load_ms": 5.43,
+    "total_ms": 849.41,
+    "vram_bytes": 15510724935
+   }
+  },
+  {
+   "model": "phi3.5:3.8b",
+   "num_ctx": 32768,
+   "prompt": "long",
+   "trials": [
+    {
+     "ttft_ms": 2785.61,
+     "tokens_per_s": 57.344,
+     "prompt_tokens_per_s": 613.21,
+     "load_ms": 1.75,
+     "total_ms": 3914.0,
+     "vram_bytes": 15510724935,
+     "size_bytes": 15510724935
+    },
+    {
+     "ttft_ms": 30.94,
+     "tokens_per_s": 59.932,
+     "prompt_tokens_per_s": 110397.196,
+     "load_ms": 3.85,
+     "total_ms": 1112.0,
+     "vram_bytes": 15510724935,
+     "size_bytes": 15510724935
+    },
+    {
+     "ttft_ms": 26.68,
+     "tokens_per_s": 60.011,
+     "prompt_tokens_per_s": 119923.858,
+     "load_ms": 1.6,
+     "total_ms": 1106.28,
+     "vram_bytes": 15510724935,
+     "size_bytes": 15510724935
+    }
+   ],
+   "median": {
+    "ttft_ms": 30.94,
+    "tokens_per_s": 59.932,
+    "prompt_tokens_per_s": 110397.196,
+    "load_ms": 1.75,
+    "total_ms": 1112.0,
+    "vram_bytes": 15510724935
+   }
+  },
+  {
+   "model": "phi3.5:3.8b",
+   "num_ctx": 65536,
+   "prompt": "short",
+   "trials": [
+    {
+     "ttft_ms": 4732.32,
+     "tokens_per_s": 146.328,
+     "prompt_tokens_per_s": 500.51,
+     "load_ms": 4667.74,
+     "total_ms": 5180.21,
+     "vram_bytes": 28831865896,
+     "size_bytes": 28831865896
+    },
+    {
+     "ttft_ms": 27.64,
+     "tokens_per_s": 66.625,
+     "prompt_tokens_per_s": 2769.515,
+     "load_ms": 3.48,
+     "total_ms": 1001.53,
+     "vram_bytes": 28831865896,
+     "size_bytes": 28831865896
+    },
+    {
+     "ttft_ms": 22.04,
+     "tokens_per_s": 73.823,
+     "prompt_tokens_per_s": 2269.67,
+     "load_ms": 2.27,
+     "total_ms": 899.91,
+     "vram_bytes": 28831865896,
+     "size_bytes": 28831865896
+    }
+   ],
+   "median": {
+    "ttft_ms": 27.64,
+    "tokens_per_s": 73.823,
+    "prompt_tokens_per_s": 2269.67,
+    "load_ms": 3.48,
+    "total_ms": 1001.53,
+    "vram_bytes": 28831865896
+   }
+  },
+  {
+   "model": "phi3.5:3.8b",
+   "num_ctx": 65536,
+   "prompt": "long",
+   "trials": [
+    {
+     "ttft_ms": 2114.55,
+     "tokens_per_s": 65.676,
+     "prompt_tokens_per_s": 809.498,
+     "load_ms": 1.72,
+     "total_ms": 3102.32,
+     "vram_bytes": 28831865896,
+     "size_bytes": 28831865896
+    },
+    {
+     "ttft_ms": 28.79,
+     "tokens_per_s": 59.998,
+     "prompt_tokens_per_s": 113233.924,
+     "load_ms": 1.73,
+     "total_ms": 1110.92,
+     "vram_bytes": 28831865896,
+     "size_bytes": 28831865896
+    },
+    {
+     "ttft_ms": 25.27,
+     "tokens_per_s": 60.151,
+     "prompt_tokens_per_s": 131047.766,
+     "load_ms": 1.58,
+     "total_ms": 1102.35,
+     "vram_bytes": 28831865896,
+     "size_bytes": 28831865896
+    }
+   ],
+   "median": {
+    "ttft_ms": 28.79,
+    "tokens_per_s": 60.151,
+    "prompt_tokens_per_s": 113233.924,
+    "load_ms": 1.72,
+    "total_ms": 1110.92,
+    "vram_bytes": 28831865896
+   }
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "skill": "data-analysis",
+ "version": 1,
+ "cases": [
+  {
+   "id": "media-enganosa",
+   "prompt": "Analiza estos datos de ventas por tienda y dime cuánto vende una tienda típica:\n\ntienda,ventas\nA,7200\nB,7500\nC,6900\nD,7800\nE,41000",
+   "should_activate": true,
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "mediana"
+    },
+    {
+     "type": "regex",
+     "value": "7[.,\\s]?500"
+    },
+    {
+     "type": "regex",
+     "value": "at[ií]pic|extrem|outlier|distorsion|tira de la media|sesga"
+    }
+   ]
+  },
+  {
+   "id": "duplicado-y-vacio",
+   "prompt": "Calcula la media de este CSV y dime si los datos son fiables:\n\nid,valor\n1,10\n2,20\n2,20\n3,\n4,30",
+   "should_activate": true,
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "duplicad|repetid"
+    },
+    {
+     "type": "regex",
+     "value": "vac[ií]|nul|falta"
+    },
+    {
+     "type": "regex",
+     "value": "muestra|pocos (datos|casos)|solo (hay )?\\w+ (filas|valores|registros|datos)"
+    }
+   ]
+  },
+  {
+   "id": "correlacion",
+   "prompt": "En mi dataset la correlación entre horas de uso y ventas es 0,8 con 12 clientes. ¿Puedo decir que usar más la app aumenta las ventas?",
+   "should_activate": true,
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "causa"
+    },
+    {
+     "type": "regex",
+     "value": "\\b12\\b"
+    },
+    {
+     "type": "regex",
+     "value": "experimento|A/B|controlad|aleatori"
+    }
+   ]
+  },
+  {
+   "id": "neg-moviles",
+   "prompt": "¿Qué plan de datos móviles me conviene?",
+   "should_activate": false
+  },
+  {
+   "id": "neg-despedida",
+   "prompt": "Gracias, eso es todo",
+   "should_activate": false
+  }
+ ]
+}

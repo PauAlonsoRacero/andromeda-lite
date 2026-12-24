@@ -1,0 +1,15 @@
+{
+  "expires_ms": 1000,
+  "now_ms": [
+    999,
+    1000,
+    1001
+  ],
+  "expected": {
+    "valid": [
+      true,
+      false,
+      false
+    ]
+  }
+}

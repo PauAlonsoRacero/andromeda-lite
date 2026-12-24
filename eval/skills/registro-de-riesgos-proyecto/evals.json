@@ -1,0 +1,36 @@
+{
+ "skill_name": "registro-de-riesgos-proyecto",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "registro-de--1",
+   "prompt": "Si el proveedor retrasa las licencias, ¿cómo lo registro como riesgo?",
+   "expected_output": "Causa, evento y consecuencia, P, I y respuesta",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)causa"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)probabilidad|P"
+    }
+   ]
+  },
+  {
+   "id": "registro-de--2",
+   "prompt": "¿Qué campos tiene el registro de riesgos del proyecto?",
+   "expected_output": "Id, riesgo, P, I, respuesta, disparador, responsable",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)responsable"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)disparador"
+    }
+   ]
+  }
+ ]
+}

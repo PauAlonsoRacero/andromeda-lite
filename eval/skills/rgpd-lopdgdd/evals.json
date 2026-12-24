@@ -1,0 +1,36 @@
+{
+ "skill_name": "rgpd-lopdgdd",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "rgpd-lopdgdd-1",
+   "prompt": "Un alumno ejerce el derecho de acceso a sus datos. ¿Cuánto tiempo tengo para responder?",
+   "expected_output": "Un mes, ampliable dos (art. 12.3)",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "un mes|1 mes"
+    },
+    {
+     "type": "regex",
+     "value": "12\\.3|dos meses|ampli"
+    }
+   ]
+  },
+  {
+   "id": "rgpd-lopdgdd-2",
+   "prompt": "Mi app pide consentimiento a usuarios de 13 años para usar sus datos. ¿Vale en España?",
+   "expected_output": "No: desde 14 años (art. 7 LOPDGDD); si no, tutores",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "14"
+    },
+    {
+     "type": "regex",
+     "value": "tutor|padre|progenitor|representante"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+# Router v2 (P23). Desactivado hasta que el banco del router (P24) lo apruebe frente a v1.
+v2: false
+thresholds: {mid: 0.22, high: 0.50, ultra: 0.66}
+swap_margin: 0.12
+# NEW-31: estimador de complejidad con confianza (juez local acotado en la franja dudosa) y escalado acotado.
+# Apagado hasta que eval/routing_eval.py lo apruebe frente a v2 en el corpus propio (calidad, coste y latencia).
+complexity:
+  enabled: false
+  judge_band: 0.05            # franja alrededor de cada umbral donde la estimación se considera dudosa
+  low_confidence: 0.5         # por debajo, se sube un nivel ANTES de responder
+  response_low_confidence: 0.5  # confianza de la respuesta (core/confidence.py) por debajo de la cual se escala
+  max_escalations: 1          # tope de escaladas por petición (tope duro en código: 2)
+  long_context:
+    enabled: false            # requiere además un proveedor remoto con confirmed_remote: true (config/providers.yaml)
+    min_tokens: 24000
+    model: ""                 # «proveedor/modelo», p. ej. «nube/modelo-128k»; nunca recibe contenido privado (S3)

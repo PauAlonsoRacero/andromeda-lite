@@ -1,3 +1,5 @@
+import { toast } from './Toaster.jsx'
+import { ask } from '../services/dialog.js'
 /**
  * MemoryPanel.jsx — Memoria estilo Claude: UN solo bloque de texto cohesivo
  * con lo que Andromeda sabe del usuario (nombre, idioma, stack, preferencias),
@@ -19,27 +21,31 @@ export default function MemoryPanel() {
   const [editing, setEditing] = createSignal(false)
   const [draft, setDraft]     = createSignal('')
   const [saving, setSaving]   = createSignal(false)
-  const [toast, setToast]     = createSignal(null)
 
   function flash(type, text) {
-    setToast({ type, text }); setTimeout(() => setToast(null), 3000)
+    toast[type === 'error' ? 'error' : 'success'](text)
   }
 
   onMount(load)
 
-  // Memoria por significado: se activa sola al arrancar (descarga el modelo de
-  // embeddings si falta). Aquí se muestra su estado, y durante la descarga se
-  // refresca para ver el progreso.
+  // Memoria por significado: se activa sola al arrancar si el modelo de embeddings ya está instalado. SEC-11: si
+  // falta, NO se descarga sin permiso: se muestra el botón «Descargar» (o el ajuste de Capacidades).
   const [sem, setSem] = createSignal(null)
   let semTimer
   const cargarSem = async () => {
     try {
       const d = (await axios.get('/api/memory/semantic')).data
       setSem(d)
-      if (d.status !== 'downloading' && d.status !== 'pending' && d.status !== 'waiting_ollama') clearInterval(semTimer)
+      if (!['downloading', 'pending', 'waiting_ollama', 'queued'].includes(d.status)) clearInterval(semTimer)
     } catch { clearInterval(semTimer) }
   }
-  onMount(() => { cargarSem(); semTimer = setInterval(cargarSem, 2000) })
+  onMount(() => { cargarSem(); semTimer = setInterval(() => { if (!document.hidden) cargarSem() }, 2000) })
+  async function descargarSem() {
+    try {
+      await axios.post('/api/memory/semantic/download', { confirm: true })
+      clearInterval(semTimer); semTimer = setInterval(cargarSem, 2000); cargarSem()
+    } catch (e) { setSem({ ...(sem() || {}), status: e?.response?.status === 409 ? 'offline' : 'error' }) }
+  }
   onCleanup(() => clearInterval(semTimer))
   async function load() {
     setLoading(true)
@@ -69,7 +75,7 @@ export default function MemoryPanel() {
   }
 
   async function clearAll() {
-    if (!confirm(t('mem.clear_confirm'))) return
+    if (!await ask(t('mem.clear_confirm'))) return
     try {
       await axios.delete('/api/memory/profile')
       await load()
@@ -93,6 +99,10 @@ export default function MemoryPanel() {
             <Show when={sem().status === 'downloading'}> · {sem().progress}%</Show>
             <Show when={sem().status === 'ready' && sem().backfilled}> · {sem().backfilled} {t('mem.semantic_backfilled')}</Show>
           </span>
+          <Show when={sem().status === 'needs_consent'}>
+            <button class="btn btn-glass" style="font-size:var(--fs-xs);padding:4px 10px;margin-left:auto"
+                    onClick={descargarSem}>{t('mem.semantic_download')}</button>
+          </Show>
         </div>
       </Show>
       {/* Ajustes y memoria organizada, como en Claude */}
@@ -159,11 +169,7 @@ export default function MemoryPanel() {
             </div>
           </Show>
 
-          <Show when={toast()}>
-            <div style={`margin-top:12px;font-size:var(--fs-sm);padding:8px 12px;border-radius:var(--r-sm);${toast().type === 'ok' ? 'background:rgba(52,211,153,.12);color:var(--green)' : 'background:rgba(248,113,113,.12);color:var(--red)'}`}>
-              {toast().text}
-            </div>
-          </Show>
+          
         </div>
 
         {/* Acciones de gestión */}

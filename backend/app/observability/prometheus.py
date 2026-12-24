@@ -81,4 +81,10 @@ def render_metrics(summary: dict, tools: dict, ab: dict | None = None, version: 
                 out.append(_line("andromeda_ab_success_rate", round(stats.get("success_rate", 0), 2),
                                  {"experiment": exp_id, "variant": variant}))
 
+    # P44/P47/P49/P50: métricas de caché de prefijo, presupuesto de contexto, guard y sonda de inyección
+    for _mod in ("app.core.prefix_telemetry", "app.core.budget", "app.core.guard", "app.core.pi_probe", "app.observability.agent_metrics"):
+        try:
+            out.extend(__import__(_mod, fromlist=["x"]).prometheus_lines())
+        except Exception:                                   # noqa: BLE001 — una métrica rota no tumba /metrics
+            pass
     return "\n".join(out) + "\n"

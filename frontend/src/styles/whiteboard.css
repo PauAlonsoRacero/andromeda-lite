@@ -1,0 +1,44 @@
+/* whiteboard.css — Pizarra: lienzo infinito con puntos, notas, formas, texto y conectores. Respeta el tema (claro/oscuro) y el movimiento reducido. */
+.wb { position: relative; height: 100%; min-height: 420px; display: flex; flex-direction: column; overflow: hidden; }
+.wb-stage { position: relative; flex: 1; overflow: hidden; touch-action: none; user-select: none;
+  background-color: var(--bg-1, #121216);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--text-3, #888) 45%, transparent) 1px, transparent 1.2px);
+  background-size: var(--wb-dot, 20px) var(--wb-dot, 20px); }
+.wb-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.wb-edges { position: absolute; left: 0; top: 0; overflow: visible; color: var(--text-2, #c7c7cc); }
+.wb-edge polyline { fill: none; stroke-linejoin: round; stroke: currentColor; stroke-width: 2; }
+.wb-edge .wb-edge-hit { stroke: transparent; pointer-events: stroke; stroke-width: 14; cursor: pointer; }
+.wb-edge.sel { color: var(--accent, #7c7cff); }
+.wb-edge.sel polyline:not(.wb-edge-hit) { stroke-width: 3; }
+.wb-edge-label { fill: var(--text-1, #fff); font-size: 12px; paint-order: stroke; stroke: var(--bg-1, #121216); stroke-width: 4px; stroke-linejoin: round; }
+.wb-edge-ghost { stroke: var(--accent, #7c7cff); stroke-width: 2; stroke-dasharray: 6 5; color: var(--accent, #7c7cff); }
+.wb-node { position: absolute; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 10px 12px; cursor: grab;
+  color: #1d1d1f; font-size: 14px; line-height: 1.35; text-align: center; border-radius: var(--rad-base);
+  transition: box-shadow .18s var(--ease-mac, ease), transform .18s var(--ease-mac, ease); animation: wbIn .24s var(--ease-mac, cubic-bezier(.32,.72,0,1)) both; }
+@keyframes wbIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+.wb-node.dragging { cursor: grabbing; transition: none; box-shadow: 0 14px 30px rgba(0,0,0,.35) !important; }
+.wb-node.k-note { background: var(--wb-fill); box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 6px 16px rgba(0,0,0,.18); border-radius: var(--rad-sm); text-align: left; align-items: flex-start; justify-content: flex-start; }
+.wb-node.k-shape { background: var(--wb-fill); border: 1.5px solid #495057; }
+.wb-node.s-ellipse { border-radius: var(--rad-round); }
+.wb-node.s-diamond { background: transparent; border: 0; }
+.wb-diamond { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wb-diamond polygon { fill: var(--wb-fill); stroke: #495057; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.wb-node.k-text { color: var(--text-1, #f5f5f7); background: transparent; padding: 4px 6px; justify-content: flex-start; text-align: left; font-size: 16px; }
+.wb-node.sel { outline: 2px solid var(--accent, #7c7cff); outline-offset: 3px; }
+.wb-text { position: relative; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 100%; overflow: hidden; pointer-events: none; }
+.wb-ph { opacity: .45; }
+.wb-edit { position: relative; width: 100%; height: 100%; resize: none; border: 0; outline: 0; background: transparent; color: inherit; font: inherit;
+  text-align: inherit; padding: 0; cursor: text; user-select: text; }
+.wb-handle { position: absolute; right: -7px; bottom: -7px; width: 12px; height: 12px; border-radius: var(--rad-round); background: var(--accent, #7c7cff);
+  border: 2px solid var(--bg-1, #121216); cursor: nwse-resize; }
+.wb-edge-edit { position: absolute; width: 140px; padding: 3px 6px; border-radius: var(--rad-sm); border: 1px solid var(--accent, #7c7cff); background: var(--bg-2, #1c1c22);
+  color: var(--text-1, #fff); font: inherit; font-size: 12px; text-align: center; }
+.wb-colors { display: flex; gap: 5px; padding: 0 4px; align-items: center; }
+.wb-swatch { width: 18px; height: 18px; border-radius: var(--rad-round); border: 1px solid rgba(0,0,0,.25); cursor: pointer; padding: 0;
+  transition: transform .15s var(--ease-mac, ease), box-shadow .15s; }
+.wb-swatch:hover { transform: scale(1.12); }
+.wb-swatch.on { box-shadow: 0 0 0 2px var(--bg-1, #121216), 0 0 0 4px var(--accent, #7c7cff); }
+body.theme-light .wb-stage { background-color: #f6f6f8; }
+body.theme-light .wb-edge-label { stroke: #f6f6f8; }
+@media (prefers-reduced-motion: reduce) { .wb-node { animation: none; transition: none; } }
+body.no-anim .wb-node { animation: none; transition: none; }

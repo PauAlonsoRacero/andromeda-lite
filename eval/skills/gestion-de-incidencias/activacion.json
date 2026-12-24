@@ -1,0 +1,84 @@
+{
+ "skill": "gestion-de-incidencias",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Clasifica este ticket de incidencia y dime su prioridad",
+   "should_activate": true
+  },
+  {
+   "query": "Define los niveles de escalado de nuestro service desk",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta la comunicación a los usuarios de una incidencia P1 en curso",
+   "should_activate": true
+  },
+  {
+   "query": "Matriz de impacto y urgencia para priorizar incidencias ITIL",
+   "should_activate": true
+  },
+  {
+   "query": "Cuándo escalo una incidencia de la mesa de ayuda al segundo nivel",
+   "should_activate": true
+  },
+  {
+   "query": "Proceso de gestión de incidencias para el helpdesk de la empresa",
+   "should_activate": true
+  },
+  {
+   "query": "El servidor de producción está caído, diagnostica",
+   "should_activate": false
+  },
+  {
+   "query": "Me han hackeado la cuenta",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe el postmortem del incidente de ayer",
+   "should_activate": false
+  },
+  {
+   "query": "Planifica el cambio del firewall",
+   "should_activate": false
+  },
+  {
+   "query": "Define el SLA con el cliente",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Set the priority and escalation path for this support ticket",
+   "should_activate": true
+  },
+  {
+   "query": "Plantilla de registro de incidencias con workaround y cierre",
+   "should_activate": true
+  },
+  {
+   "query": "Diseña el flujo de cierre de incidencias con confirmación del usuario",
+   "should_activate": true
+  },
+  {
+   "query": "Defineix l'escalat i la prioritat de les incidències del service desk",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta un correo al cliente",
+   "should_activate": false
+  },
+  {
+   "query": "Haz la lista de tareas de la semana",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza esta consulta SQL",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara el plan de continuidad",
+   "should_activate": false
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "skill": "auditoria-de-dependencias",
+ "nota": "Skill adaptada (config/skills/adaptadas): train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "¿Son seguras las dependencias de mi proyecto? Revisa el lockfile",
+   "should_activate": true
+  },
+  {
+   "query": "Audita los paquetes vulnerables con npm audit",
+   "should_activate": true
+  },
+  {
+   "query": "Tengo una CVE en una dependencia, ¿qué actualizo?",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa las licencias de las dependencias, no quiero GPL",
+   "should_activate": true
+  },
+  {
+   "query": "Run a dependency audit on requirements.txt",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa les dependències vulnerables del projecte",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa la seguridad de este endpoint de login",
+   "should_activate": false
+  },
+  {
+   "query": "Instala pandas en el entorno",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests con pytest para esta clase",
+   "should_activate": false
+  },
+  {
+   "query": "¿Qué es una licencia MIT? Explícamelo",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un contrato de alquiler",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "pip-audit me da avisos, prioriza qué paquetes actualizar",
+   "should_activate": true
+  },
+  {
+   "query": "Check my package-lock.json for vulnerable packages",
+   "should_activate": true
+  },
+  {
+   "query": "Plan para actualizar dependencias desactualizadas sin romper nada",
+   "should_activate": true
+  },
+  {
+   "query": "¿Alguna dependencia tiene licencia AGPL o cves conocidas?",
+   "should_activate": true
+  },
+  {
+   "query": "Haz una página web de portfolio",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este artículo",
+   "should_activate": false
+  },
+  {
+   "query": "Calcula la media y la mediana de este CSV",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara la agenda de la semana",
+   "should_activate": false
+  }
+ ]
+}

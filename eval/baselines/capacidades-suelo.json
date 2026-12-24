@@ -1,0 +1,15 @@
+{
+ "huella": "023407de4948ea50",
+ "fecha": "2026-12-05",
+ "nota": "BM25 solo, partición test; sube con mejoras, nunca baja sin decisión",
+ "produccion": {
+  "top1": 0.7895,
+  "precision_ninguna": 0.913,
+  "ruta_equivocada": 0.0476
+ },
+ "todas": {
+  "top1": 0.7857,
+  "precision_ninguna": 0.8571,
+  "ruta_equivocada": 0.0238
+ }
+}

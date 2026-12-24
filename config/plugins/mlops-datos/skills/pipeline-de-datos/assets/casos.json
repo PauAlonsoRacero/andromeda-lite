@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Diseña un pipeline de datos ETL de ventas a Parquet",
+    "invoke": true
+  },
+  {
+    "prompt": "Mi DAG de Airflow duplica filas cuando lo relanzo",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Batch o streaming con Kafka para la ingesta de eventos?",
+    "invoke": true
+  },
+  {
+    "prompt": "Controles de calidad de datos en el pipeline: nulos y duplicados",
+    "invoke": true
+  },
+  {
+    "prompt": "Design an ELT data pipeline with dbt and a data lake",
+    "invoke": true
+  },
+  {
+    "prompt": "El job de Spark falla con datos erróneos de ayer",
+    "invoke": true
+  },
+  {
+    "prompt": "Explora este CSV y dime qué tiene",
+    "invoke": false
+  },
+  {
+    "prompt": "Configura el pipeline de CI con GitHub Actions",
+    "invoke": false
+  },
+  {
+    "prompt": "Optimiza esta consulta SQL lenta",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz un gráfico de la evolución mensual",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es big O",
+    "invoke": false
+  }
+]

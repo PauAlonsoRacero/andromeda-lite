@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Prepara el presupuesto anual del departamento de TI",
+    "invoke": true
+  },
+  {
+    "prompt": "Haz el forecast de ventas del próximo año con tres escenarios",
+    "invoke": true
+  },
+  {
+    "prompt": "Previsión de tesorería a 12 meses con los cobros y pagos",
+    "invoke": true
+  },
+  {
+    "prompt": "Análisis de sensibilidad del presupuesto al precio y al volumen",
+    "invoke": true
+  },
+  {
+    "prompt": "Escenario prudente, base y optimista para el presupuesto de 2026",
+    "invoke": true
+  },
+  {
+    "prompt": "Cómo documento los supuestos de la previsión de ventas",
+    "invoke": true
+  },
+  {
+    "prompt": "Calcula los ratios de liquidez",
+    "invoke": false
+  },
+  {
+    "prompt": "Informe mensual de resultados",
+    "invoke": false
+  },
+  {
+    "prompt": "Calcula la media de ventas de enero",
+    "invoke": false
+  },
+  {
+    "prompt": "Define KPI",
+    "invoke": false
+  },
+  {
+    "prompt": "Valora el ROI de comprar un servidor",
+    "invoke": false
+  }
+]

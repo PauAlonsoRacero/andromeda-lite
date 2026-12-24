@@ -3,6 +3,7 @@
 Vite genera el paquete aunque falte un import o una traducción. Así llegaron a
 Pau "Can't find variable: PromptCatalog" y el menú "settings.prompts".
 """
+from _i18n import i18n_text  # VIS-11: textos en frontend/src/i18n/<idioma>.js
 import glob
 import re
 import shutil
@@ -11,14 +12,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONT = ROOT / "frontend"
-I18N = (FRONT / "src/stores/i18n.js").read_text(encoding="utf-8")
+I18N = i18n_text()
 LANGS = ("es", "en", "de", "zh", "fr")
 
 
 def _claves(lang):
     i = I18N.index(f"  {lang}: {{")
     j = I18N.index("\n  },", i)
-    return re.findall(r"^\s*'([^']+)':", I18N[i:j], re.M)
+    claves = re.findall(r"^\s*'([^']+)':", I18N[i:j], re.M)
+    lazy = FRONT / "src/i18n/pmn" / f"{lang}.js"                  # PMN: textos cargados bajo demanda (fuera del presupuesto de los 6 diccionarios)
+    if lazy.exists():
+        # `pmn.hub_title` está a propósito en ambos (titleKey del registro de comandos usa el diccionario principal): no cuenta como duplicado
+        claves += [k for k in re.findall(r"^\s*'([^']+)':", lazy.read_text(encoding="utf-8"), re.M) if k != "pmn.hub_title"]
+    return claves
 
 
 def test_eslint_finds_no_undefined_names():
@@ -101,7 +107,7 @@ def test_export_copies_to_downloads_without_overwriting(tmp_path, monkeypatch):
 
 def test_download_buttons_do_not_use_window_open():
     arte = (FRONT / "src/components/ArtifactsPanel.jsx").read_text(encoding="utf-8")
-    assert "downloadWorkspaceFile(file.path)" in arte and "window.open(rawUrl" not in arte
+    assert "downloadWorkspaceFile(a.path)" in arte and "window.open(rawUrl" not in arte
 
 
 def test_zoom_listener_only_while_open():

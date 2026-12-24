@@ -20,11 +20,10 @@ def _client(tmp_path, monkeypatch):
 
 def test_design_and_mode_are_independent():
     st = (SRC / "stores/settings.js").read_text(encoding="utf-8")
-    assert "persisted('andromeda_design', '1.1')" in st
-    assert "if (theme() === 'macos') { setDesign('1.1'); setTheme('dark') }" in st, \
-        "quien tenía el tema macOS debe pasar a 1.1 oscuro"
+    assert "export const design = () => '1.2'" in st
+    assert "if (theme() === 'macos') { setTheme('dark') }" in st
     sp = (SRC / "components/SettingsPanel.jsx").read_text(encoding="utf-8")
-    assert "S.setDesign('1.0')" in sp and "S.setDesign('1.1')" in sp
+    assert "S.setDesign(" not in sp
     assert "S.setTheme('light')" in sp and "setTheme('macos')" not in sp
 
 
@@ -34,12 +33,13 @@ def test_design_11_has_light_dark_and_incognito_palettes():
 
 
 def test_design_11_keeps_colour_spots_but_not_bands():
+    # UI2 16-dic: los fondos de bandas/focos/olas se retiraron; sus ids se traducen al fondo nuevo (Andromeda Field)
     assert "body.design-11 .bg-bands { display: none !important; }" in CSS
     assert "body.design-11 .bg-orbs" not in CSS
     st = (SRC / "stores/settings.js").read_text(encoding="utf-8")
-    assert "design() === '1.1' && bgStyle() === 'bands'" in st
+    assert "export const effectiveBgStyle = () => normalizeStyle(bgStyle())" in st
     sp = (SRC / "components/SettingsPanel.jsx").read_text(encoding="utf-8")
-    assert "<Show when={S.design() !== '1.1'}>" in sp
+    assert "<For each={ALL_STYLES}>" in sp and "'bands'" not in sp
 
 
 def test_design_11_top_bars_are_seamless():
@@ -56,7 +56,7 @@ def test_window_buttons_live_in_an_island_above_overlays():
     assert "<Portal>" in tb and 'class="tl-island"' in tb
     i = CSS.index(".tl-island {")
     bloque = CSS[i:i + 400]
-    assert "position: fixed" in bloque and "z-index: 10000" in bloque and "border-radius: 999px" in bloque
+    assert "position: fixed" in bloque and "z-index: 10000" in bloque and ("border-radius: 999px" in bloque or "border-radius: var(--rad-pill)" in bloque)   # UX-014: token de 999px
 
 
 # ── Memoria por temas ──────────────────────────────────────────────────────
@@ -155,13 +155,14 @@ for estado in [{}, {"andromeda_design": "1.0"}, {"andromeda_design": "1.1", "and
                {"andromeda_theme": "macos"}]:
     (d.DATA_DIR / "ui_state.json").write_text(json.dumps(estado), encoding="utf-8")
     h = d.build_splash_html()
-    res.append([('class="card"' in h), ('<body class="light' in h), ("__SPLASH" in h)])
+    res.append([('class="mark"' not in h), ('<body class="light' in h), ("__SPLASH" in h)])
 open(%r, "w").write(json.dumps(res))
 """ % (str(ROOT), str(tmp_path / "res.json"))
     env = {**os.environ, "HOME": str(tmp_path), "APPDATA": str(tmp_path), "XDG_DATA_HOME": str(tmp_path)}
     subprocess.run([sys.executable, "-c", codigo], env=env, capture_output=True, timeout=60, cwd=str(tmp_path))
     res = json.loads((tmp_path / "res.json").read_text())
-    assert res == [[True, False, False], [False, False, False], [True, True, False], [True, False, False]]
+    # VIS-01/BOOT-03: sin ajustes guardados (instalación nueva) → splash 1.2 (sin .card)
+    assert res == [[False, False, False], [False, False, False], [False, True, False], [False, False, False]]
 
 
 def test_every_text_file_access_declares_utf8():
@@ -175,7 +176,9 @@ def test_every_text_file_access_declares_utf8():
             if not isinstance(n, ast.Call):
                 continue
             if isinstance(n.func, ast.Attribute) and n.func.attr in ("read_text", "write_text"):
-                if not any(k.arg == "encoding" for k in n.keywords):
+                pos = 0 if n.func.attr == "read_text" else 1
+                explicit = len(n.args) > pos and isinstance(n.args[pos], ast.Constant) and n.args[pos].value in ("utf-8", "utf8", "utf-8-sig")
+                if not explicit and not any(k.arg == "encoding" for k in n.keywords):
                     faltan.append(f"{f}:{n.lineno}")
             if isinstance(n.func, ast.Name) and n.func.id == "open":
                 modo = n.args[1].value if len(n.args) > 1 and isinstance(n.args[1], ast.Constant) else "r"
@@ -200,10 +203,10 @@ def test_release_is_ready_to_publish():
     notas = ROOT / "docs" / "releases" / f"v{version}.md"
     assert notas.exists(), "faltan las notas de la release"
     texto = notas.read_text(encoding="utf-8")
-    assert "Right-click" in texto and "Run anyway" in texto, "instrucciones para apps sin firmar"
+    assert "Open Anyway" in texto and "Run anyway" in texto, "instrucciones para apps sin firmar"
     wf = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
-    assert "body_path: release-notes.md" in wf and "actions/checkout@v4" in wf
+    assert "body_path: release-notes.md" in wf and "actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09" in wf
     cl = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert cl.count(f"## [{version}]") == 1 and "sin publicar" not in cl.split("\n## ")[1][:40]
+    assert cl.count(f"## [{version}]") == 1 and "sin publicar" not in cl.split("\n## [" + version + "]")[1][:60]
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert "What's new in 1.1" in readme and "160%20passing" not in readme
+    assert "160%20passing" not in readme and "Andromeda Lite" in readme

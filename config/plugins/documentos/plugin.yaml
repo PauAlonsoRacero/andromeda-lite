@@ -1,0 +1,27 @@
+id: documentos
+name: Documentos y oficina
+category: files
+description: Word, Excel, PowerPoint y PDF bien hechos con las herramientas de documentos
+  de Andromeda.
+modes:
+- chat
+connectors:
+- pandoc
+cli: []
+default_enabled: true
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+requires:
+  tools:
+  - create_document
+  - create_presentation
+  - read_document
+permissions:
+  read: []
+  write: []
+  network: []
+  commands: []
+smoke_test:
+- document: docx
+- document: xlsx
+- document: pptx

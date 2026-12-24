@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Prepara una llamada de seguimiento del cliente",
+    "invoke": true,
+    "expected": "objetivo, preguntas abiertas, cierre y responsable"
+  },
+  {
+    "prompt": "Redacta un correo",
+    "invoke": false
+  }
+]

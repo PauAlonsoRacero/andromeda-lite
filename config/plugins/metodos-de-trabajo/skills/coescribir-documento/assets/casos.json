@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Ayúdame a redactar juntos una propuesta para migrar el correo",
+    "invoke": true
+  },
+  {
+    "prompt": "Quiero escribir contigo un RFC para el nuevo servicio",
+    "invoke": true
+  },
+  {
+    "prompt": "Coescribamos el documento de decisión sobre la base de datos",
+    "invoke": true
+  },
+  {
+    "prompt": "Vamos a redactar juntos la especificación de la app",
+    "invoke": true
+  },
+  {
+    "prompt": "Help me co-author a design doc for the new API",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe conmigo el borrador de la propuesta y revisamos sección a sección",
+    "invoke": true
+  },
+  {
+    "prompt": "Escríbeme un correo para el cliente",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este PDF",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este código",
+    "invoke": false
+  },
+  {
+    "prompt": "Junta estos dos PDF",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz un gráfico de barras con estas ventas",
+    "invoke": false
+  }
+]

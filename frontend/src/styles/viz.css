@@ -1,0 +1,54 @@
+/* viz.css — gráficos interactivos y animaciones del chat (1.2). Se carga con InlineViz y MotionBlock, no al arrancar. */
+.viz { position: relative; max-width: 680px; }
+.viz-stage { border-radius: var(--rad-xl); }
+.viz-stage:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.viz-stage .chart-title, .viz-motion .chart-title { padding-right: 36px; }
+.viz-more { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: var(--rad-base); background: transparent; color: var(--text-3); cursor: pointer; }
+.viz-stage + .viz-more { top: 8px; }
+.viz-more:hover, .viz-more[aria-expanded="true"] { background: var(--hover-surface); color: var(--text-1); }
+.viz-more:focus-visible, .viz-play:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.viz-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 6px 2px; font-size: var(--fs-sm); color: var(--text-1); }
+.viz-row .mx-link { margin-left: 0; min-height: 24px; color: var(--text-2); }
+.viz-input { flex: 1; min-width: 180px; padding: 7px 11px; border: 1px solid var(--glass-border); border-radius: var(--rad-base); background: var(--surface-2); color: var(--text-1); font: inherit; }
+.viz-input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.viz-note { margin: 4px 2px; font-size: var(--fs-xs); line-height: 1.5; color: var(--text-2); }
+.viz-lint { padding-left: 16px; }
+.viz-error { color: var(--red); }
+.viz-load { display: grid; justify-items: start; gap: 6px; padding-bottom: 14px; }
+.viz-prov dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 6px 0; }
+.viz-prov dt { color: var(--text-3); }
+.viz-prov dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.viz-prov code { font-family: var(--mono); }
+
+/* Elementos que se pueden elegir. La selección se marca con contorno además de con opacidad: no depende del color. */
+.ch-pick { cursor: pointer; transition: opacity .12s; }
+.ch-pick.ch-dim { opacity: .28; }
+.ch-pick.ch-sel { stroke: var(--text-1); stroke-width: 2; }
+.ch-hit { fill: transparent; stroke: none; }
+.ch-sel > .ch-hit { stroke: var(--text-1); stroke-width: 1.5; }
+.ch-pick:hover > .ch-hit { stroke: var(--text-3); stroke-width: 1; }
+.ch-ref { stroke: var(--text-2); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.ch-target { stroke-dasharray: none; }
+.ch-anomaly { stroke: var(--red); }
+.ch-note { fill: var(--text-1); paint-order: stroke; stroke: var(--bg-1); stroke-width: 3px; stroke-linejoin: round; }
+.ch-range { fill: var(--text-3); opacity: .14; }
+.ch-band { opacity: .2; }
+.chart-band-note { margin: 4px 0 0; font-size: var(--fs-xs); color: var(--text-3); }
+.ch-mono { --ch-0: #2b2b2b; --ch-1: #8f8f8f; --ch-2: #5a5a5a; --ch-3: #bdbdbd; --ch-4: #434343; --ch-5: #a6a6a6; }
+body:not(.theme-light) .ch-mono { --ch-0: #f0f0f0; --ch-1: #8c8c8c; --ch-2: #c4c4c4; --ch-3: #666; --ch-4: #dadada; --ch-5: #a6a6a6; }
+
+/* Reproductor */
+.viz-motion { padding-bottom: 12px; }
+.viz-canvas { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.viz-drag { cursor: grab; touch-action: none; }
+.viz-caption { min-height: 1.5em; }
+.viz-player { display: flex; align-items: center; gap: 10px; font-size: var(--fs-xs); color: var(--text-2); }
+.viz-player input, .viz-params input { flex: 1; min-width: 0; accent-color: var(--ch-0); }
+.viz-play { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--glass-border); border-radius: var(--rad-pill); background: var(--surface-2); color: var(--text-1); cursor: pointer; }
+.viz-play:hover { background: var(--hover-surface); }
+.viz-time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.viz-player select { padding: 4px 6px; border: 1px solid var(--glass-border); border-radius: var(--rad-sm); background: var(--surface-2); color: var(--text-1); font: inherit; }
+.viz-params { display: grid; gap: 4px; margin-top: 8px; font-size: var(--fs-xs); color: var(--text-2); }
+.viz-params label { display: grid; grid-template-columns: minmax(90px, 30%) 1fr 72px; align-items: center; gap: 10px; min-height: 26px; }
+.viz-params output { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-1); }
+@media (prefers-reduced-motion: reduce) { .ch-pick { transition: none; } }

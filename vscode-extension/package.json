@@ -1,0 +1,30 @@
+{
+  "name": "andromeda-lite-vscode",
+  "displayName": "Andromeda Lite",
+  "description": "Pregunta a tu Andromeda local sobre la selección o el archivo actual. Todo se queda en tu equipo.",
+  "version": "1.2.0",
+  "publisher": "andromeda-lite",
+  "license": "MIT",
+  "engines": { "vscode": "^1.90.0", "node": ">=18" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false, "description": "Andromeda envía texto de tus archivos a un modelo local: solo en carpetas de confianza." },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      { "command": "andromeda.askSelection", "title": "Andromeda: preguntar sobre la selección" },
+      { "command": "andromeda.askFile", "title": "Andromeda: preguntar sobre este archivo" },
+      { "command": "andromeda.doctor", "title": "Andromeda: comprobar conexión" }
+    ],
+    "configuration": {
+      "title": "Andromeda Lite",
+      "properties": {
+        "andromeda.maxContextChars": { "type": "number", "default": 20000, "minimum": 1000, "maximum": 100000, "description": "Máximo de caracteres de código que se envían al modelo." },
+        "andromeda.dataDir": { "type": "string", "default": "", "description": "Carpeta de datos de Andromeda (por defecto ~/.andromeda)." }
+      }
+    }
+  },
+  "scripts": { "test": "node --test test/*.test.js" }
+}

@@ -1,0 +1,469 @@
+{
+ "modelos": {
+  "flint:40b": {
+   "clase": "adaptado",
+   "contexto_efectivo": "no medido",
+   "contexto_nominal_declarado": 262144,
+   "coste": {
+    "code": {
+     "config": "structured@T=perfil",
+     "energia_j_media_tarea": 767.022,
+     "exito": 1.0,
+     "generacion_tok_s": 131.65,
+     "latencia_p50_s": 4.66,
+     "n": 3
+    },
+    "har05": {
+     "config": "auto@T=perfil",
+     "energia_j_media_tarea": 385.012,
+     "exito": 1.0,
+     "generacion_tok_s": 129.79,
+     "latencia_p50_s": 3.247,
+     "n": 2
+    },
+    "tools": {
+     "config": "native@T=perfil",
+     "energia_j_media_tarea": 155.891,
+     "exito": 1.0,
+     "generacion_tok_s": 140.13,
+     "latencia_p50_s": 5.54,
+     "n": 25
+    }
+   },
+   "cuantizacion": "int4",
+   "digest": "b59e9bfcf77d5cb789f35f8d8767bfceb6dc9b9f1100f127798125aa2d3bfb02",
+   "equipo": {
+    "chip": "Apple M4 Max",
+    "ram_gb": 48.0,
+    "so": "Darwin"
+   },
+   "fallos_conocidos": [
+    "write_file: argumentos_invalidos ×3 de 17",
+    "MUESTRA flint:40b · auto@T=perfil: n=3 < 10: las tasas son orientativas",
+    "THROTTLING flint:40b · native@T=perfil: estado térmico «Moderate» (límite CPU None %): las latencias pueden estar infladas"
+   ],
+   "fecha": "2026-11-26T22:49:44",
+   "formato_code": "structured",
+   "formato_herramientas": "native",
+   "fuente": "eval/results/telemetria-rapido-20261126.json",
+   "herramientas": {
+    "native": {
+     "code": {
+      "k": 3,
+      "n": 4,
+      "p": 0.75
+     },
+     "cribado": true,
+     "tools": {
+      "k": 25,
+      "n": 25,
+      "p": 1.0
+     }
+    },
+    "structured": {
+     "code": {
+      "k": 3,
+      "n": 3,
+      "p": 1.0
+     },
+     "cribado": true,
+     "tools": {
+      "k": 23,
+      "n": 30,
+      "p": 0.7667
+     }
+    }
+   },
+   "modelo": "flint:40b",
+   "motivo_clase": "tools 100% (native) y code 100% (structured) ≥ umbral",
+   "parametros": "39.8B"
+  },
+  "gemma3:27b": {
+   "clase": "compatible",
+   "contexto_efectivo": "no medido",
+   "contexto_nominal_declarado": 131072,
+   "coste": {
+    "code": {
+     "config": "structured@T=perfil",
+     "energia_j_media_tarea": 2840.076,
+     "exito": 0.4,
+     "generacion_tok_s": 24.56,
+     "latencia_p50_s": 9.562,
+     "n": 5
+    },
+    "har05": {
+     "config": "auto@T=perfil",
+     "energia_j_media_tarea": 5041.062,
+     "exito": 0.5,
+     "generacion_tok_s": 23.71,
+     "latencia_p50_s": 38.683,
+     "n": 2
+    },
+    "tools": {
+     "config": "structured@T=perfil",
+     "energia_j_media_tarea": 485.993,
+     "exito": 0.923,
+     "generacion_tok_s": 26.36,
+     "latencia_p50_s": 12.643,
+     "n": 26
+    }
+   },
+   "cuantizacion": "Q4_K_M",
+   "digest": "a418f5838eaf7fe2cfe0a3046c8384b68ba43a4435542c942f9db00a5f342203",
+   "equipo": {
+    "chip": "Apple M4 Max",
+    "ram_gb": 48.0,
+    "so": "Darwin"
+   },
+   "fallos_conocidos": [
+    "edit_file: edit_sin_coincidencia ×2 de 9",
+    "NO APLICABLE gemma3:27b: modo(s) native rechazados por el runtime (sin capacidad «tools»); 0 unidades excluidas del éxito (no son un 0 % del modelo)",
+    "THROTTLING gemma3:27b · auto@T=perfil: estado térmico «Heavy» (límite CPU None %): las latencias pueden estar infladas",
+    "MUESTRA gemma3:27b · auto@T=perfil: n=3 < 10: las tasas son orientativas",
+    "THROTTLING gemma3:27b · structured@T=perfil: estado térmico «Heavy» (límite CPU None %): las latencias pueden estar infladas"
+   ],
+   "fecha": "2026-11-26T23:25:37",
+   "formato_code": "structured",
+   "formato_herramientas": "structured",
+   "fuente": "eval/results/telemetria-rapido-20261126.json",
+   "herramientas": {
+    "structured": {
+     "code": {
+      "k": 2,
+      "n": 5,
+      "p": 0.4
+     },
+     "cribado": true,
+     "tools": {
+      "k": 24,
+      "n": 26,
+      "p": 0.9231
+     }
+    }
+   },
+   "modelo": "gemma3:27b",
+   "motivo_clase": "por debajo del umbral o sin medir: code 40% < umbral 70%",
+   "parametros": "27.4B"
+  },
+  "gemma4:12b": {
+   "clase": "adaptado",
+   "contexto_efectivo": "no medido",
+   "contexto_nominal_declarado": 262144,
+   "coste": {
+    "code": {
+     "config": "native@T=perfil",
+     "energia_j_media_tarea": 3009.253,
+     "exito": 1.0,
+     "generacion_tok_s": 47.65,
+     "latencia_p50_s": 8.082,
+     "n": 3
+    },
+    "har05": {
+     "config": "auto@T=perfil",
+     "energia_j_media_tarea": 1575.124,
+     "exito": 1.0,
+     "generacion_tok_s": 50.18,
+     "latencia_p50_s": 11.253,
+     "n": 2
+    },
+    "tools": {
+     "config": "native@T=perfil",
+     "energia_j_media_tarea": 232.951,
+     "exito": 1.0,
+     "generacion_tok_s": 50.79,
+     "latencia_p50_s": 5.019,
+     "n": 25
+    }
+   },
+   "cuantizacion": "Q4_K_M",
+   "digest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+   "equipo": {
+    "chip": "Apple M4 Max",
+    "ram_gb": 48.0,
+    "so": "Darwin"
+   },
+   "fallos_conocidos": [
+    "THROTTLING gemma4:12b · auto@T=perfil: estado térmico «Moderate» (límite CPU None %): las latencias pueden estar infladas",
+    "MUESTRA gemma4:12b · auto@T=perfil: n=3 < 10: las tasas son orientativas",
+    "THROTTLING gemma4:12b · native@T=perfil: estado térmico «Moderate» (límite CPU None %): las latencias pueden estar infladas",
+    "RECARGAS gemma4:12b · native@T=perfil: 4 de 39 llamadas cargaron el modelo (≥1 s): revisa keep_alive / un solo LLM",
+    "THROTTLING gemma4:12b · structured@T=perfil: estado térmico «Moderate» (límite CPU None %): las latencias pueden estar infladas"
+   ],
+   "fecha": "2026-11-26T23:02:15",
+   "formato_code": "native",
+   "formato_herramientas": "native",
+   "fuente": "eval/results/telemetria-rapido-20261126.json",
+   "herramientas": {
+    "native": {
+     "code": {
+      "k": 3,
+      "n": 3,
+      "p": 1.0
+     },
+     "cribado": true,
+     "tools": {
+      "k": 25,
+      "n": 25,
+      "p": 1.0
+     }
+    },
+    "structured": {
+     "code": {
+      "k": 3,
+      "n": 3,
+      "p": 1.0
+     },
+     "cribado": true,
+     "tools": {
+      "k": 24,
+      "n": 26,
+      "p": 0.9231
+     }
+    }
+   },
+   "modelo": "gemma4:12b",
+   "motivo_clase": "tools 100% (native) y code 100% (native) ≥ umbral",
+   "parametros": "11.9B"
+  },
+  "lfm2.5:24b": {
+   "clase": "adaptado",
+   "contexto_efectivo": "no medido",
+   "contexto_nominal_declarado": 131072,
+   "coste": {
+    "code": {
+     "config": "native@T=perfil",
+     "energia_j_media_tarea": 1489.327,
+     "exito": 1.0,
+     "generacion_tok_s": 154.0,
+     "latencia_p50_s": 6.109,
+     "n": 3
+    },
+    "har05": {
+     "config": "auto@T=perfil",
+     "energia_j_media_tarea": 1274.183,
+     "exito": 0.5,
+     "generacion_tok_s": 158.56,
+     "latencia_p50_s": 8.448,
+     "n": 2
+    },
+    "tools": {
+     "config": "structured@T=perfil",
+     "energia_j_media_tarea": 284.861,
+     "exito": 1.0,
+     "generacion_tok_s": 158.84,
+     "latencia_p50_s": 4.893,
+     "n": 25
+    }
+   },
+   "cuantizacion": "Q4_K_M",
+   "digest": "00a755688d0f0e0848bc967f84f28151a4d09a9a5e69c3750ef97a4e21a58fc8",
+   "equipo": {
+    "chip": "Apple M4 Max",
+    "ram_gb": 48.0,
+    "so": "Darwin"
+   },
+   "fallos_conocidos": [
+    "write_file: denegada ×1 de 25",
+    "edit_file: edit_ambiguo ×2 de 20",
+    "edit_file: otro ×2 de 20",
+    "edit_file: edit_sin_coincidencia ×4 de 20",
+    "read_symbol: otro ×1 de 1",
+    "MUESTRA lfm2.5:24b · auto@T=perfil: n=3 < 10: las tasas son orientativas"
+   ],
+   "fecha": "2026-11-26T22:43:37",
+   "formato_code": "native",
+   "formato_herramientas": "structured",
+   "fuente": "eval/results/telemetria-rapido-20261126.json",
+   "herramientas": {
+    "native": {
+     "code": {
+      "k": 3,
+      "n": 3,
+      "p": 1.0
+     },
+     "cribado": true,
+     "tools": {
+      "k": 21,
+      "n": 30,
+      "p": 0.7
+     }
+    },
+    "structured": {
+     "code": {
+      "k": 2,
+      "n": 4,
+      "p": 0.5
+     },
+     "cribado": true,
+     "tools": {
+      "k": 25,
+      "n": 25,
+      "p": 1.0
+     }
+    }
+   },
+   "modelo": "lfm2.5:24b",
+   "motivo_clase": "tools 100% (structured) y code 100% (native) ≥ umbral",
+   "parametros": "24.0B"
+  },
+  "mimo-v2.6:9b": {
+   "clase": "compatible",
+   "contexto_efectivo": "no medido",
+   "contexto_nominal_declarado": 262144,
+   "coste": {
+    "code": {
+     "config": "structured@T=perfil",
+     "energia_j_media_tarea": 1303.152,
+     "exito": 0.0,
+     "generacion_tok_s": 69.76,
+     "latencia_p50_s": 6.673,
+     "n": 3
+    },
+    "har05": {
+     "config": "auto@T=perfil",
+     "energia_j_media_tarea": 1090.445,
+     "exito": 0.5,
+     "generacion_tok_s": 68.16,
+     "latencia_p50_s": 8.188,
+     "n": 2
+    },
+    "tools": {
+     "config": "structured@T=perfil",
+     "energia_j_media_tarea": 118.549,
+     "exito": 0.828,
+     "generacion_tok_s": 70.43,
+     "latencia_p50_s": 3.315,
+     "n": 29
+    }
+   },
+   "cuantizacion": "nvfp4",
+   "digest": "0af2fcf0cdba6e967700d7660a35c2ae905be1680d9afb3d377f6e61dbd1dfc0",
+   "equipo": {
+    "chip": "Apple M4 Max",
+    "ram_gb": 48.0,
+    "so": "Darwin"
+   },
+   "fallos_conocidos": [
+    "read_file: argumentos_invalidos ×4 de 10",
+    "read_file: otro ×4 de 10",
+    "search_files: argumentos_invalidos ×2 de 2",
+    "THROTTLING mimo-v2.6:9b · auto@T=perfil: estado térmico «Heavy» (límite CPU None %): las latencias pueden estar infladas",
+    "PROVEEDOR mimo-v2.6:9b · auto@T=perfil: 1 errores del proveedor (timeout/HTTP); ejemplos en la tabla de errores",
+    "MUESTRA mimo-v2.6:9b · auto@T=perfil: n=3 < 10: las tasas son orientativas",
+    "RECARGAS mimo-v2.6:9b · native@T=perfil: 4 de 6 llamadas cargaron el modelo (≥1 s): revisa keep_alive / un solo LLM",
+    "MUESTRA mimo-v2.6:9b · native@T=perfil: n=6 < 10: las tasas son orientativas",
+    "THROTTLING mimo-v2.6:9b · structured@T=perfil: estado térmico «Moderate» (límite CPU None %): las latencias pueden estar infladas"
+   ],
+   "fecha": "2026-11-26T22:51:58",
+   "formato_code": "structured",
+   "formato_herramientas": "structured",
+   "fuente": "eval/results/telemetria-rapido-20261126.json",
+   "herramientas": {
+    "native": {
+     "code": null,
+     "cribado": false,
+     "tools": {
+      "k": 3,
+      "n": 6,
+      "p": 0.5
+     }
+    },
+    "structured": {
+     "code": {
+      "k": 0,
+      "n": 3,
+      "p": 0.0
+     },
+     "cribado": true,
+     "tools": {
+      "k": 24,
+      "n": 29,
+      "p": 0.8276
+     }
+    }
+   },
+   "modelo": "mimo-v2.6:9b",
+   "motivo_clase": "por debajo del umbral o sin medir: tools 83% < umbral 85%; code 0% < umbral 70%",
+   "parametros": "9.4B"
+  },
+  "phi3.5:3.8b": {
+   "clase": "compatible",
+   "contexto_efectivo": "no medido",
+   "contexto_nominal_declarado": 131072,
+   "coste": {
+    "code": {
+     "config": "structured@T=perfil",
+     "energia_j_media_tarea": 9239.189,
+     "exito": 0.0,
+     "generacion_tok_s": 36.48,
+     "latencia_p50_s": 82.905,
+     "n": 3
+    },
+    "har05": {
+     "config": "auto@T=perfil",
+     "energia_j_media_tarea": 6585.401,
+     "exito": 0.0,
+     "generacion_tok_s": 91.4,
+     "latencia_p50_s": 305.445,
+     "n": 2
+    },
+    "tools": {
+     "config": "structured@T=perfil",
+     "energia_j_media_tarea": 180.737,
+     "exito": 0.714,
+     "generacion_tok_s": 101.19,
+     "latencia_p50_s": 4.091,
+     "n": 14
+    }
+   },
+   "cuantizacion": "Q4_0",
+   "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+   "equipo": {
+    "chip": "Apple M4 Max",
+    "ram_gb": 48.0,
+    "so": "Darwin"
+   },
+   "fallos_conocidos": [
+    "write_file: argumentos_invalidos ×1 de 34",
+    "write_file: denegada ×1 de 34",
+    "read_file: otro ×5 de 14",
+    "read_symbol: argumentos_invalidos ×1 de 7",
+    "read_symbol: otro ×6 de 7",
+    "edit_file: argumentos_invalidos ×1 de 3",
+    "edit_file: otro ×1 de 3",
+    "list_dir: otro ×1 de 1",
+    "create_document: otro ×1 de 1",
+    "NO APLICABLE phi3.5:3.8b: modo(s) native rechazados por el runtime (sin capacidad «tools»); 0 unidades excluidas del éxito (no son un 0 % del modelo)",
+    "THROTTLING phi3.5:3.8b · auto@T=perfil: estado térmico «Moderate» (límite CPU None %): las latencias pueden estar infladas",
+    "MEMORIA phi3.5:3.8b · auto@T=perfil: swap +0.0 MB, presión aviso: el modelo no cabe holgado (baja contexto o cuantización)",
+    "PROVEEDOR phi3.5:3.8b · auto@T=perfil: 1 errores del proveedor (timeout/HTTP); ejemplos en la tabla de errores",
+    "MUESTRA phi3.5:3.8b · auto@T=perfil: n=3 < 10: las tasas son orientativas",
+    "THROTTLING phi3.5:3.8b · structured@T=perfil: estado térmico «Moderate» (límite CPU None %): las latencias pueden estar infladas"
+   ],
+   "fecha": "2026-11-26T23:19:25",
+   "formato_code": "structured",
+   "formato_herramientas": "structured",
+   "fuente": "eval/results/telemetria-rapido-20261126.json",
+   "herramientas": {
+    "structured": {
+     "code": {
+      "k": 0,
+      "n": 3,
+      "p": 0.0
+     },
+     "cribado": true,
+     "tools": {
+      "k": 10,
+      "n": 14,
+      "p": 0.7143
+     }
+    }
+   },
+   "modelo": "phi3.5:3.8b",
+   "motivo_clase": "por debajo del umbral o sin medir: tools 71% < umbral 85%; code 0% < umbral 70%",
+   "parametros": "3.8B"
+  }
+ },
+ "nota": "Generado por scripts/skills_catalog.py desde eval/results; solo cifras medidas.",
+ "version": 1
+}

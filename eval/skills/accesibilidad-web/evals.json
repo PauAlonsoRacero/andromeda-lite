@@ -1,0 +1,32 @@
+{
+ "skill_name": "accesibilidad-web",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "accesibilida-1",
+   "prompt": "Un div con icono de papelera actúa como botón. ¿Accesible?",
+   "expected_output": "No: usar button con nombre accesible",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)<button|button"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)aria-label|nombre"
+    }
+   ]
+  },
+  {
+   "id": "accesibilida-2",
+   "prompt": "¿Qué contraste mínimo pide WCAG AA para texto normal?",
+   "expected_output": "4,5:1",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "4[,.]5"
+    }
+   ]
+  }
+ ]
+}

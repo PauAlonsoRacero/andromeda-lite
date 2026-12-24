@@ -1,0 +1,84 @@
+{
+ "skill": "tool-calling-con-modelo-pequeno",
+ "nota": "NEW-112: train para iterar la descripción; validation congelada (eval/skills/_validacion.lock.json).",
+ "train": [
+  {
+   "query": "El modelo pequeño falla al llamar herramientas, devuelve argumentos inválidos",
+   "should_activate": true
+  },
+  {
+   "query": "¿Uso modo native o structured para las tools con phi3.5?",
+   "should_activate": true
+  },
+  {
+   "query": "Mi modelo de 4B no hace bien el function calling, ¿cómo lo pauto?",
+   "should_activate": true
+  },
+  {
+   "query": "Las llamadas a herramientas fallan con argumentos inválidos en el agente",
+   "should_activate": true
+  },
+  {
+   "query": "¿Cómo consigo que un modelo pequeño use las tools sin errores?",
+   "should_activate": true
+  },
+  {
+   "query": "Configura el tool calling para un modelo pequeño",
+   "should_activate": true
+  },
+  {
+   "query": "Explícame qué es una función en Python",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe una herramienta de línea de comandos en Bash",
+   "should_activate": false
+  },
+  {
+   "query": "¿Qué herramientas de jardinería necesito?",
+   "should_activate": false
+  },
+  {
+   "query": "Haz una tabla con las ventas del mes",
+   "should_activate": false
+  },
+  {
+   "query": "Resume la reunión de ayer",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Small model fails at tool calling with invalid arguments, help",
+   "should_activate": true
+  },
+  {
+   "query": "Las tools fallan en modo native con este modelo pequeño, ¿paso a structured?",
+   "should_activate": true
+  },
+  {
+   "query": "El agente con modelo pequeño repite llamadas a herramientas con argumentos inválidos",
+   "should_activate": true
+  },
+  {
+   "query": "¿Cómo reduzco errores de function calling con un modelo pequeño?",
+   "should_activate": true
+  },
+  {
+   "query": "Crea un documento Word con el informe",
+   "should_activate": false
+  },
+  {
+   "query": "Depura este traceback de Python",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe documentación técnica del módulo",
+   "should_activate": false
+  },
+  {
+   "query": "Prepárame un examen tipo test de historia",
+   "should_activate": false
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Redacta el informe técnico de la migración del servidor de correo",
+    "invoke": true
+  },
+  {
+    "prompt": "Documenta la implantación del nuevo firewall con pruebas y evidencias",
+    "invoke": true
+  },
+  {
+    "prompt": "Informe final de la intervención técnica con criterios de aceptación",
+    "invoke": true
+  },
+  {
+    "prompt": "Haz la documentación de cierre del proyecto de virtualización",
+    "invoke": true
+  },
+  {
+    "prompt": "Estructura del informe de implantación con arquitectura y decisiones",
+    "invoke": true
+  },
+  {
+    "prompt": "Tabla de criterios de aceptación con prueba y resultado real",
+    "invoke": true
+  },
+  {
+    "prompt": "Informe ejecutivo para la dirección",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe la documentación de este módulo de código",
+    "invoke": false
+  },
+  {
+    "prompt": "Redacta el SOP de alta de usuario",
+    "invoke": false
+  },
+  {
+    "prompt": "Informe de estado del proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Acta de la reunión",
+    "invoke": false
+  }
+]

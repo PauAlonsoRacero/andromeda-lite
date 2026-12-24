@@ -1,0 +1,255 @@
+{
+ "skills": {
+  "api-design": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "d6ffc237fcf0dae536cc6842c2aea2c518bea3f8f48310df3790ad55715f7f34",
+   "verificada": true
+  },
+  "aprendizaje-guiado": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "32981fdd9796960408cf6dd0fab9c6871305fa469407907db21eaf1cfe86006e",
+   "verificada": true
+  },
+  "code-review": {
+   "commit": "",
+   "ejecutable": true,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "1121a6c47a380105cde8e574569c0040a4d9fb10dd5e39dd9e66e2b8e47bc83f",
+   "verificada": true
+  },
+  "crear-docx": {
+   "commit": "",
+   "ejecutable": true,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "dcf761ef323c456c392aae5f682bda866bf8d77993f5a29a542a4395361ec013",
+   "verificada": true
+  },
+  "crear-pagina-web": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "84c1883fc8c35801592d2a81dabea150f691f1dbf79a7e19733c741f8c5d43e2",
+   "verificada": true
+  },
+  "crear-pptx": {
+   "commit": "",
+   "ejecutable": true,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "197e6b649d43bc78af594a2ed1b74bfb8b53a333ad406a2cdf35c2e4deaae797",
+   "verificada": true
+  },
+  "crear-skill": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "9790177e72fe7f0e494db303f708dcb8e0ec6d2433bd2222425d8a6ad1759c16",
+   "verificada": true
+  },
+  "crear-xlsx": {
+   "commit": "",
+   "ejecutable": true,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "294632061d370cec79d39088f4c427fde588683962fc48b4442ec2f4f02b607b",
+   "verificada": true
+  },
+  "data-analysis": {
+   "commit": "",
+   "ejecutable": true,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "da285b31502e63f4238eda82ad3c02b6cc5d5042ee4bb2cd1fcb5bf4b0040f3b",
+   "verificada": true
+  },
+  "debugging": {
+   "commit": "",
+   "ejecutable": true,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "31b04f04668a65e5cb0c9cdecf63c8982d9c5c71c7cbf4929f575356ee7cd3f1",
+   "verificada": true
+  },
+  "flashcards-y-test": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "0da905c3710f4fca73472914375f22b1c0f5b3cfd10807363aaabb8782d5eadd",
+   "verificada": true
+  },
+  "graficos-en-la-respuesta": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "f7631abb297bab7b4154505fcaa66ca16f374e381bc98d8e1fb63280885c2d91",
+   "verificada": true
+  },
+  "incident-response": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "53b11842745b65ca9753c7ac6867d0fc63e26bb5348e2c71861cbc10a177eee1",
+   "verificada": true
+  },
+  "informe-breve-con-citas": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "49e946fcb4977fe403ea388b726655bdddabab65b9c9dd507896c0a5bc0bb372",
+   "verificada": true
+  },
+  "investigacion-profunda": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "cd5eb723467c561660a9bbe368540183dab0dc023892f28ba7b9e5562c392835",
+   "verificada": true
+  },
+  "investigacion-profunda-local": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "7c80bead9c1e54070c82c2b8da4e94f0bf66919aa31ab51a7468c02121977baf",
+   "verificada": true
+  },
+  "learning": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "f87185188c69c76ecb9bdd65ca7180d5e4b64402480d68a93b10abf28d424cbe",
+   "verificada": true
+  },
+  "plan-de-estudio": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "2a5a444099c93ced08a7b078e339d78d2e0268a25454efee46b7408e657d81a4",
+   "verificada": true
+  },
+  "redaccion-de-correo": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "9f3d41710521fea6c9e08bbc40fe1737a4083d8fafdbb206860267f1214e156f",
+   "verificada": true
+  },
+  "refactoring": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "4e5435e3494bb323f6839a9ec85f0dbbe4cbcb1e8438313f5f50e4a7e5911115",
+   "verificada": true
+  },
+  "resumen-de-documento": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "224f2d111dac9fb5b7a45d2340ccc3232caaaade4b0023376329e31c37fcabaf",
+   "verificada": true
+  },
+  "revision-seguridad-agente": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "77b361f6aeab0ee6853e4d83dae2cf5289a81e171fb11902901764074b61e736",
+   "verificada": true
+  },
+  "sql-optimization": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "158044415af8e4bbe577d6137c85873b6cba8184ddb6a878bc1d07fe21be09d5",
+   "verificada": true
+  },
+  "technical-writing": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "734e66581531f3242381106a1d6956f99202551d4adfe7dfef4ce5fd4515d1d1",
+   "verificada": true
+  },
+  "test-writing": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 3,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "e4d7eb6f17782061ee7f16147b248cc719e7a57cb67ce3386f9057facaaeccd8",
+   "verificada": true
+  }
+ },
+ "version": 1
+}

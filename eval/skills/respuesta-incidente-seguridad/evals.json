@@ -1,0 +1,40 @@
+{
+ "skill_name": "respuesta-incidente-seguridad",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "respuesta-in-1",
+   "prompt": "A las 03:12 UTC empezaron a cifrarse los ficheros del servidor de archivos. ¿Primeros pasos?",
+   "expected_output": "Aislar de la red sin apagar, preservar evidencias, SEV1",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "aisl|desconect"
+    },
+    {
+     "type": "regex",
+     "value": "evidencia|memoria|preserv"
+    },
+    {
+     "type": "regex",
+     "value": "SEV ?1|cr[ií]tic"
+    }
+   ]
+  },
+  {
+   "id": "respuesta-in-2",
+   "prompt": "Se filtraron emails y DNI de 300 clientes. ¿Hay plazo para avisar a alguien?",
+   "expected_output": "AEPD en 72 horas (art. 33 RGPD)",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "72"
+    },
+    {
+     "type": "regex",
+     "value": "AEPD|autoridad de control"
+    }
+   ]
+  }
+ ]
+}

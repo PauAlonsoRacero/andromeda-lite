@@ -1,0 +1,84 @@
+{
+ "skill": "verificar-antes-de-terminar",
+ "nota": "Skill adaptada (config/skills/adaptadas): train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Antes de darlo por terminado, comprueba con evidencia que los tests pasan",
+   "should_activate": true
+  },
+  {
+   "query": "¿Está arreglado de verdad? Demuéstralo antes de terminar",
+   "should_activate": true
+  },
+  {
+   "query": "No digas que está terminado sin ejecutar los tests",
+   "should_activate": true
+  },
+  {
+   "query": "Confirma que todo está en verde antes de cerrar la tarea",
+   "should_activate": true
+  },
+  {
+   "query": "Before you claim done, verify all tests pass",
+   "should_activate": true
+  },
+  {
+   "query": "Abans d'acabar, comprova que tot està en verd",
+   "should_activate": true
+  },
+  {
+   "query": "Comprueba este cálculo de probabilidad paso a paso",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para esta función",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este pull request",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es un test unitario",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un resumen",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Definition of done: show the evidence",
+   "should_activate": true
+  },
+  {
+   "query": "Dame evidencia de que el bug está arreglado, no supongas",
+   "should_activate": true
+  },
+  {
+   "query": "Ejecuta las pruebas y enséñame la salida antes de dar por terminado",
+   "should_activate": true
+  },
+  {
+   "query": "¿Pasan los tests? Verifícalo ahora, no de memoria",
+   "should_activate": true
+  },
+  {
+   "query": "Diseña las tablas",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un gráfico",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo",
+   "should_activate": false
+  },
+  {
+   "query": "Crea un plan de estudio",
+   "should_activate": false
+  }
+ ]
+}

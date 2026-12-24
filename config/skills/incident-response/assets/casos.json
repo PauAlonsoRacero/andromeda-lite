@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Producción devuelve HTTP 500 tras un despliegue",
+    "invoke": true,
+    "expected": "impacto, cronología, última versión estable y criterio de recuperación"
+  },
+  {
+    "prompt": "Describe HTTP",
+    "invoke": false
+  }
+]

@@ -1,0 +1,84 @@
+{
+ "skill": "mensaje-de-commit",
+ "nota": "Skill adaptada (config/skills/adaptadas): train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Escríbeme el mensaje de commit para estos cambios",
+   "should_activate": true
+  },
+  {
+   "query": "Divide estos cambios en varios commits con buenos mensajes",
+   "should_activate": true
+  },
+  {
+   "query": "¿Qué pongo de asunto del commit siguiendo conventional commits?",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa lo que tengo en stage antes de hacer el commit",
+   "should_activate": true
+  },
+  {
+   "query": "Write a commit message for my staged changes",
+   "should_activate": true
+  },
+  {
+   "query": "Fes-me el missatge de commit d'aquests canvis",
+   "should_activate": true
+  },
+  {
+   "query": "Genera el changelog de la versión 2.0",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este pull request en busca de bugs",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es git rebase",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para esta función",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo para mi jefe",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Quiero partir el trabajo en commits pequeños y redactar sus mensajes",
+   "should_activate": true
+  },
+  {
+   "query": "Help me split these changes into separate commits",
+   "should_activate": true
+  },
+  {
+   "query": "Tengo cambios staged, propón el mensaje de commit",
+   "should_activate": true
+  },
+  {
+   "query": "Mensaje de commit con conventional commits para un fix del login",
+   "should_activate": true
+  },
+  {
+   "query": "Resume este documento PDF",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza esta consulta SQL lenta",
+   "should_activate": false
+  },
+  {
+   "query": "Haz una presentación en PowerPoint",
+   "should_activate": false
+  },
+  {
+   "query": "Crea un plan de estudio para el examen",
+   "should_activate": false
+  }
+ ]
+}

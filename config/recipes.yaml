@@ -1,0 +1,20 @@
+# Recetas del router (P34). when: condiciones sobre señales (all/any/not, signal + eq/gt/lt/truthy). do: acciones.
+recipes:
+  - name: private
+    when: {any: [{signal: explicit_intent.force_local, truthy: true}, {signal: risk.pii, gt: 0.5}]}
+    do: {force_local: true, attach: []}
+  - name: vision
+    when: {signal: modality, eq: vision}
+    do: {require: [vision]}
+  - name: fast
+    when: {signal: explicit_intent.max_level, eq: mid}
+    do: {choose: mid}
+  - name: deep
+    when: {signal: explicit_intent.min_level, eq: high}
+    do: {choose: high, cascade: {max_up: 1, verifier: citations}}
+  - name: code
+    when: {signal: complexity, gt: 0.6}
+    do: {cascade: {max_up: 1, verifier: python}}
+  - name: auto
+    when: {truthy: false}
+    do: {}

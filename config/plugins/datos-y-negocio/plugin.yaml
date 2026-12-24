@@ -1,0 +1,19 @@
+id: datos-y-negocio
+name: Datos y negocio
+category: data
+description: "Para gestión y finanzas: definición de KPI y cuadros de mando, informe periódico de negocio, análisis financiero básico y previsión o presupuesto con escenarios y supuestos explícitos."
+version: 1.0.0
+modes:
+- chat
+- code
+connectors: []
+cli: []
+default_enabled: false
+runtimes:
+- none
+license: MIT
+origin: local
+requires:
+  tools: [read_file, write_file]
+# 1.2: solo aporta plantillas de texto (ni conectores, ni CLI, ni herramientas propias). No se ofrece; quien lo tenga activo lo conserva.
+retired: true

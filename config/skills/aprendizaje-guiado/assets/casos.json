@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Guíame sin dar la respuesta a 2x=10",
+    "invoke": true,
+    "expected": "pregunta por el paso inverso y espera"
+  },
+  {
+    "prompt": "Dame solo el resultado",
+    "invoke": false
+  }
+]

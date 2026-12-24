@@ -1,0 +1,84 @@
+{
+ "skill": "sgsi-iso27001",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Prepara la Declaración de aplicabilidad de nuestro SGSI",
+   "should_activate": true
+  },
+  {
+   "query": "Queremos certificarnos en ISO 27001, ¿por dónde empezamos?",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa el SGSI: contexto, partes interesadas y Declaración de aplicabilidad",
+   "should_activate": true
+  },
+  {
+   "query": "¿Qué controles del Anexo A de la ISO 27002 aplican a una pyme de software?",
+   "should_activate": true
+  },
+  {
+   "query": "Plan de implantación de un sistema de gestión de seguridad de la información",
+   "should_activate": true
+  },
+  {
+   "query": "Hazme el acta de revisión por la dirección del SGSI",
+   "should_activate": true
+  },
+  {
+   "query": "Bastiona este servidor Linux",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa el cumplimiento del RGPD de esta web",
+   "should_activate": false
+  },
+  {
+   "query": "Hazme un simulacro de examen de redes",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara el calendario de vacaciones del equipo",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un correo al proveedor de hosting",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "We need an ISMS roadmap for ISO 27001 certification",
+   "should_activate": true
+  },
+  {
+   "query": "Estado de nuestros controles del Anexo A y huecos para la certificación 27001",
+   "should_activate": true
+  },
+  {
+   "query": "Qué documentos exige la ISO 27001 para el SGSI y cómo se controlan",
+   "should_activate": true
+  },
+  {
+   "query": "Necessitem preparar la certificació ISO 27001 del sistema de gestió de seguretat",
+   "should_activate": true
+  },
+  {
+   "query": "Planifica la auditoría interna del trimestre",
+   "should_activate": false
+  },
+  {
+   "query": "Resume esta política en una página",
+   "should_activate": false
+  },
+  {
+   "query": "¿Cómo instalo fail2ban?",
+   "should_activate": false
+  },
+  {
+   "query": "Calcula el ROI de este proyecto de ciberseguridad",
+   "should_activate": false
+  }
+ ]
+}

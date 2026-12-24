@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Diseña el plan de onboarding de un técnico de sistemas que entra el lunes",
+    "invoke": true
+  },
+  {
+    "prompt": "Plan de 30-60-90 días para el nuevo responsable de soporte",
+    "invoke": true
+  },
+  {
+    "prompt": "Checklist de altas de empleados con accesos aprobados",
+    "invoke": true
+  },
+  {
+    "prompt": "Qué hago el primer día de una persona nueva en la empresa",
+    "invoke": true
+  },
+  {
+    "prompt": "Checklist de bajas: revocar accesos y recoger el equipo",
+    "invoke": true
+  },
+  {
+    "prompt": "Plan de acogida con mentor y formación obligatoria de seguridad",
+    "invoke": true
+  },
+  {
+    "prompt": "Explícame el repositorio nuevo, por dónde empiezo",
+    "invoke": false
+  },
+  {
+    "prompt": "Prepara una evaluación del nivel técnico",
+    "invoke": false
+  },
+  {
+    "prompt": "Crea una política de uso aceptable",
+    "invoke": false
+  },
+  {
+    "prompt": "Hazme un plan de estudio",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe un correo de bienvenida",
+    "invoke": false
+  }
+]

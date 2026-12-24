@@ -1,0 +1,6 @@
+/* VIS-10: galería de desarrollo (solo existe con body.gallery) */
+body.gallery { overflow: auto; }
+body.gallery .gal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); padding: var(--sp-6); max-width: 1100px; }
+body.gallery .gal-h { grid-column: 1 / -1; font-size: var(--fs-lg); }
+body.gallery .gal-item { border: 1px dashed var(--hairline); border-radius: 10px; padding: var(--sp-3); }
+body.gallery .gal-name { font-size: var(--fs-micro); color: var(--text-3); margin-bottom: var(--sp-2); font-family: var(--mono); }

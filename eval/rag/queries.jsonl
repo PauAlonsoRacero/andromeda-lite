@@ -1,0 +1,14 @@
+{"q": "¿Qué necesita Andromeda para funcionar?", "rel": ["instalacion.md"], "frase": "Ollama"}
+{"q": "¿Se guardan las contraseñas en la memoria?", "rel": ["memoria.md"], "frase": "contraseñas"}
+{"q": "¿Qué pasa con la memoria en modo incógnito?", "rel": ["memoria.md"], "frase": "incógnito"}
+{"q": "¿Cómo deshago un cambio de memoria?", "rel": ["memoria.md"], "frase": "deshacer"}
+{"q": "¿Qué desactiva el modo Sin red?", "rel": ["seguridad.md"], "frase": "búsqueda web"}
+{"q": "¿Qué ocurre si el modelo intenta escribir fuera de la carpeta de trabajo?", "rel": ["seguridad.md"], "frase": "deniegan"}
+{"q": "¿Con qué entorno se ejecutan los conectores MCP?", "rel": ["seguridad.md"], "frase": "entorno mínimo"}
+{"q": "¿Cuántos modelos carga la versión Lite a la vez?", "rel": ["rendimiento.md"], "frase": "un solo modelo"}
+{"q": "¿Por qué lo estable va al principio del prompt?", "rel": ["rendimiento.md"], "frase": "reutiliza"}
+{"q": "¿Cómo se calcula el num_ctx?", "rel": ["rendimiento.md"], "frase": "memoria disponible"}
+{"q": "¿Cómo se verifican las actualizaciones?", "rel": ["instalacion.md"], "frase": "firma"}
+{"q": "¿Qué muestra el primer arranque?", "rel": ["instalacion.md"], "frase": "bienvenida"}
+{"q": "¿Cuál es la receta de la paella valenciana?", "rel": [], "frase": ""}
+{"q": "¿Quién ganó el mundial de 2010?", "rel": [], "frase": ""}

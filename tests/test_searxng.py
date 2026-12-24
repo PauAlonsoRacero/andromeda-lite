@@ -22,13 +22,11 @@ def test_user_instance_takes_priority(monkeypatch):
     assert web_search._searxng_instances()[0] == "http://localhost:8888"
 
 
-def test_public_instances_exist_as_fallback(monkeypatch):
-    """Debe funcionar sin configurar nada: es el punto de 'plug and play'."""
+def test_no_public_instances_by_default(monkeypatch):
+    """F81: sin instancia propia no se consulta a terceros (ver test_search_privacy_f81)."""
     from app.core import web_search
     monkeypatch.delenv("ANDROMEDA_SEARXNG_URL", raising=False)
-    instancias = web_search._searxng_instances()
-    assert len(instancias) >= 3
-    assert all(u.startswith("https://") for u in instancias)
+    assert web_search._searxng_instances() == []
 
 
 def test_trailing_slash_is_normalised(monkeypatch):
@@ -41,12 +39,14 @@ def test_failure_raises_so_the_chain_continues():
     """Debe lanzar, no devolver vacío: así search_web pasa al siguiente motor."""
     from app.core.web_search import _search_searxng
     import pytest
+    # sin instancia propia lanza de inmediato; con una inalcanzable también
     with pytest.raises(RuntimeError):
         asyncio.run(_search_searxng("test", 2, timeout=1.0))
 
 
 def test_search_falls_back_when_searxng_fails(monkeypatch):
     from app.core import web_search
+    monkeypatch.setenv("ANDROMEDA_SEARXNG_URL", "http://localhost:8888")   # F81: solo con instancia propia
     llamadas = []
 
     async def falla(q, n, t):

@@ -1,0 +1,32 @@
+{
+ "skill_name": "responder-a-revision",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "responder-a--1",
+   "prompt": "Revisor: 'cambia la lista por un set en buscar_ids, es más rápido'. La función recibe 5 elementos y necesita mantener el orden. ¿Qué respondes?",
+   "expected_output": "Rebatir con argumento técnico (orden, tamaño)",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "orden"
+    },
+    {
+     "type": "regex",
+     "value": "mantengo|no (lo )?(cambio|aplico)|rebat"
+    }
+   ]
+  },
+  {
+   "id": "responder-a--2",
+   "prompt": "Me han dejado 4 comentarios: uno de inyección SQL, dos de nombres y uno de rendimiento. ¿En qué orden los aplico?",
+   "expected_output": "Primero el de seguridad",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(SQL|inyecci[oó]n|seguridad).{0,120}(primero|antes)|(primero|antes).{0,80}(SQL|inyecci[oó]n|seguridad)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Hazme una prueba técnica de redes para evaluar el nivel del candidato",
+    "invoke": true
+  },
+  {
+    "prompt": "Evalúa las competencias del equipo de sistemas frente al perfil del puesto",
+    "invoke": true
+  },
+  {
+    "prompt": "Prepara un diagnóstico de competencias con corrección y plan de desarrollo",
+    "invoke": true
+  },
+  {
+    "prompt": "Matriz de competencias del puesto de administrador de sistemas",
+    "invoke": true
+  },
+  {
+    "prompt": "Entrevista técnica con preguntas una a una y rúbrica de puntuación",
+    "invoke": true
+  },
+  {
+    "prompt": "Evaluar el nivel de un técnico nuevo en Linux con casos prácticos",
+    "invoke": true
+  },
+  {
+    "prompt": "Hazme tarjetas flashcards para memorizar",
+    "invoke": false
+  },
+  {
+    "prompt": "Crea un plan de estudio para el examen",
+    "invoke": false
+  },
+  {
+    "prompt": "Dame la lista de cursos disponibles en la plataforma",
+    "invoke": false
+  },
+  {
+    "prompt": "Corrige este texto",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame TCP desde cero",
+    "invoke": false
+  }
+]

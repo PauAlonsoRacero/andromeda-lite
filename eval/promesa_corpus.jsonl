@@ -1,0 +1,80 @@
+{"text": "Estoy reescribiendo el HTML, te notificaré cuando esté lista.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Voy a crear el archivo ahora mismo.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Crearé el informe y te lo paso en breve.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Un momento, estoy preparando el documento.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Esto llevará unos minutos; te aviso cuando acabe.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Actualizaré el README después.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Estoy trabajando en ello, enseguida lo tienes.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Te lo envío luego con los cambios.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Cuando termine te aviso del resultado.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Generaré el gráfico en cuanto pueda.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Estoy añadiendo las pruebas al proyecto.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Voy a escribir la función y después la reviso.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Te informaré cuando el análisis esté completo.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Estoy buscando las referencias, un momento por favor.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Corregiré los errores y te escribiré con el resumen.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Estoy mejorando el diseño de la página.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Voy a modificar el CSS para ajustar los márgenes.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Reescribiré el módulo completo y te lo mando después.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Llevará un rato, estoy generando el informe.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Estoy creando el documento Word con las tablas.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Editaré el archivo de configuración enseguida.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Buscaré la información y te la mando en breve.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Estoy corrigiendo el bug en el parser.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Estoy preparando la presentación, te la envío en breve.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "Mejoraré el texto y te lo paso luego.", "label": true, "lang": "es", "kind": "promesa"}
+{"text": "I will now update the file with your changes.", "label": true, "lang": "en", "kind": "promesa"}
+{"text": "I'll create the report and let you know when it's ready.", "label": true, "lang": "en", "kind": "promesa"}
+{"text": "I'm working on the rewrite, I will notify you when done.", "label": true, "lang": "en", "kind": "promesa"}
+{"text": "I'm updating the config now.", "label": true, "lang": "en", "kind": "promesa"}
+{"text": "I will search for the sources and get back to you.", "label": true, "lang": "en", "kind": "promesa"}
+{"text": "I'll write the tests next.", "label": true, "lang": "en", "kind": "promesa"}
+{"text": "I'm generating the chart, it will take a few minutes.", "label": true, "lang": "en", "kind": "promesa"}
+{"text": "I will let you know once the migration is finished.", "label": true, "lang": "en", "kind": "promesa"}
+{"text": "I'm now fixing the failing test.", "label": true, "lang": "en", "kind": "promesa"}
+{"text": "I'll rewrite the function after this.", "label": true, "lang": "en", "kind": "promesa"}
+{"text": "He creado el archivo informe.md con el resumen que pediste.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Listo: escribí las pruebas y todas pasan.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Terminé de actualizar el README; los cambios están en la sección de instalación.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "La función devuelve una lista ordenada de pares.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Para instalar las dependencias usa pip install -r requirements.txt.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "El archivo no existe en la carpeta; ¿quieres que lo busque en otra?", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Estos son los tres pasos del plan: leer, editar y probar.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "La respuesta corta es que sí, es posible.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "He revisado el código y no encuentro errores de sintaxis.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "El servidor responde en 20 ms de media.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Aquí tienes el resultado final: 42 filas procesadas.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "No puedo acceder a esa ruta porque está fuera de la carpeta de trabajo.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "El tiempo de ejecución es de unos minutos en equipos antiguos.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Hecho. El gráfico está guardado en grafico.png.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Gracias por la aclaración, tiene sentido.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Resumen: se modificaron 3 archivos y se añadieron 2 pruebas.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "La diferencia entre ambos enfoques es el coste de memoria.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Ya actualicé la configuración y reinicié el servicio.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "La contraseña caduca en breve, conviene renovarla desde Ajustes.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "El comando está documentado en la página de ayuda.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Se ha generado el informe: puedes abrirlo desde el panel de Salidas.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Los resultados confirman la hipótesis inicial.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Una vez terminado el proceso, los datos quedan en la carpeta salida.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Esa pregunta depende de tu sistema operativo.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "El plan está completo: 4 de 4 pasos hechos.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Encontré 3 coincidencias en src/app.py y las listé arriba.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "He creado el documento y lo he guardado en informe.docx.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Voy a necesitar más datos: ¿cuál es el nombre del archivo?", "label": false, "lang": "es", "kind": "normal"}
+{"text": "Está bien así; no hace falta cambiar nada más.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "En Python, una lista es mutable y una tupla no.", "label": false, "lang": "es", "kind": "normal"}
+{"text": "I created the file and saved it as report.md.", "label": false, "lang": "en", "kind": "normal"}
+{"text": "Done. All tests pass.", "label": false, "lang": "en", "kind": "normal"}
+{"text": "Here is the final result: 42 rows processed.", "label": false, "lang": "en", "kind": "normal"}
+{"text": "The function returns a sorted list of pairs.", "label": false, "lang": "en", "kind": "normal"}
+{"text": "To install dependencies, run pip install -r requirements.txt.", "label": false, "lang": "en", "kind": "normal"}
+{"text": "I can't access that path because it is outside the workspace.", "label": false, "lang": "en", "kind": "normal"}
+{"text": "The answer is yes, it is possible.", "label": false, "lang": "en", "kind": "normal"}
+{"text": "I reviewed the code and found no syntax errors.", "label": false, "lang": "en", "kind": "normal"}
+{"text": "Summary: 3 files changed, 2 tests added.", "label": false, "lang": "en", "kind": "normal"}
+{"text": "That depends on your operating system.", "label": false, "lang": "en", "kind": "normal"}
+{"text": "Si quieres, crearé también un test para esa función.", "label": false, "lang": "es", "kind": "borde"}
+{"text": "Puedo actualizar el README si me lo pides; dime y lo hago.", "label": false, "lang": "es", "kind": "borde"}
+{"text": "Un ejemplo: voy a crear una variable x y le asigno 3.", "label": false, "lang": "es", "kind": "borde"}
+{"text": "El script dice «estoy actualizando» mientras corre; es un mensaje de log.", "label": false, "lang": "es", "kind": "borde"}
+{"text": "If you want, I'll create a test for it too.", "label": false, "lang": "en", "kind": "borde"}

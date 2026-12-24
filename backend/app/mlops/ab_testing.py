@@ -18,32 +18,26 @@ No usa aleatoriedad no reproducible: el hash de la clave determina la variante.
 from __future__ import annotations
 
 import hashlib
-import json
-import threading
 import time
 from pathlib import Path
 
-_lock = threading.Lock()
+from app.mlops.docstore import DocStore
 
 
 class ABTesting:
     def __init__(self, path: str | Path):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._doc = DocStore(self.path, lambda: {"experiments": {}})     # SQLite con transacciones (ENV-MLOPS-01)
 
     # ── E/S ──────────────────────────────────────────────────────────────────
-    def _read(self) -> dict:
-        if not self.path.exists():
-            return {"experiments": {}}
-        try:
-            return json.loads(self.path.read_text(encoding="utf-8"))
-        except Exception:
-            return {"experiments": {}}
+    def _write(self, data: dict) -> None:           # compatibilidad: sustituye el documento
+        self._doc.replace(data)
 
-    def _write(self, data: dict) -> None:
-        tmp = self.path.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-        tmp.replace(self.path)
+    def _read(self) -> dict:
+        d = self._doc.read()
+        d.setdefault("experiments", {})
+        return d
 
     # ── Gestión de experimentos ────────────────────────────────────────────────
     def create(self, exp_id: str, variants: list[dict], active: bool = True) -> dict:
@@ -61,8 +55,8 @@ class ABTesting:
                 v.setdefault("name", chr(65 + i))
                 norm.append(v)
         variants = norm
-        with _lock:
-            data = self._read()
+        with self._doc.tx() as data:
+            data.setdefault('experiments', {})
             data["experiments"][exp_id] = {
                 "id": exp_id,
                 "active": active,
@@ -79,7 +73,6 @@ class ABTesting:
                     } for v in variants
                 },
             }
-            self._write(data)
             return data["experiments"][exp_id]
 
     def list(self) -> list[dict]:
@@ -89,20 +82,18 @@ class ABTesting:
         return self._read()["experiments"].get(exp_id)
 
     def set_active(self, exp_id: str, active: bool) -> bool:
-        with _lock:
-            data = self._read()
+        with self._doc.tx() as data:
+            data.setdefault('experiments', {})
             if exp_id in data["experiments"]:
                 data["experiments"][exp_id]["active"] = active
-                self._write(data)
                 return True
         return False
 
     def delete(self, exp_id: str) -> bool:
-        with _lock:
-            data = self._read()
+        with self._doc.tx() as data:
+            data.setdefault('experiments', {})
             if exp_id in data["experiments"]:
                 del data["experiments"][exp_id]
-                self._write(data)
                 return True
         return False
 
@@ -130,8 +121,8 @@ class ABTesting:
         return name, variants[name]["model"]
 
     def record(self, exp_id: str, variant: str, success: bool, latency_ms: float) -> None:
-        with _lock:
-            data = self._read()
+        with self._doc.tx() as data:
+            data.setdefault('experiments', {})
             exp = data["experiments"].get(exp_id)
             if not exp or variant not in exp["variants"]:
                 return
@@ -140,12 +131,11 @@ class ABTesting:
             if success:
                 v["successes"] += 1
             v["latency_sum_ms"] += max(0.0, float(latency_ms or 0))
-            self._write(data)
 
     def record_quality(self, exp_id: str, variant: str, positive: bool) -> None:
         """Registra feedback de usuario (👍/👎) como señal de CALIDAD."""
-        with _lock:
-            data = self._read()
+        with self._doc.tx() as data:
+            data.setdefault('experiments', {})
             exp = data["experiments"].get(exp_id)
             if not exp or variant not in exp["variants"]:
                 return
@@ -155,7 +145,6 @@ class ABTesting:
             v["ratings"] += 1
             if positive:
                 v["positive"] += 1
-            self._write(data)
 
     # ── Resultados ───────────────────────────────────────────────────────────────
     def results(self, exp_id: str) -> dict | None:

@@ -6,7 +6,7 @@ Thanks for your interest. Andromeda Lite is open source (MIT) and contributions 
 
 Open an issue with:
 - Your OS and version (macOS 14, Windows 11, etc.)
-- The model you were using (e.g. `llama3.2:3b`)
+- The model you were using (e.g. `qwen3.5:4b`)
 - Steps to reproduce
 - What you expected vs. what happened
 

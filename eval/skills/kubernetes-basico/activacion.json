@@ -1,0 +1,84 @@
+{
+ "skill": "kubernetes-basico",
+ "nota": "Ronda 2 (01-dic), sysadmin-ciberseguridad: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Escribe el manifiesto de Kubernetes para desplegar esta API",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa este YAML de k8s: no tiene liveness ni readiness",
+   "should_activate": true
+  },
+  {
+   "query": "Crea un chart de Helm con values por entorno",
+   "should_activate": true
+  },
+  {
+   "query": "Deployment, Service e Ingress para la app en minikube",
+   "should_activate": true
+  },
+  {
+   "query": "Write a Kubernetes manifest with a restricted securityContext",
+   "should_activate": true
+  },
+  {
+   "query": "Fes un manifest de kubernetes amb configmap",
+   "should_activate": true
+  },
+  {
+   "query": "¿Por qué el pod se reinicia en bucle ahora mismo?",
+   "should_activate": false
+  },
+  {
+   "query": "Escríbeme un Dockerfile multietapa",
+   "should_activate": false
+  },
+  {
+   "query": "Configura el pipeline de CI",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame la diferencia entre proceso e hilo",
+   "should_activate": false
+  },
+  {
+   "query": "Lista de comprobación antes de desplegar",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Helm chart para PostgreSQL con secretos fuera de values.yaml",
+   "should_activate": true
+  },
+  {
+   "query": "Añade requests y limits a este deployment de kubernetes",
+   "should_activate": true
+  },
+  {
+   "query": "Desplegar en Kubernetes con k3s: manifiestos mínimos",
+   "should_activate": true
+  },
+  {
+   "query": "Kubernetes configmap and ingress for my web app",
+   "should_activate": true
+  },
+  {
+   "query": "Docker compose para WordPress",
+   "should_activate": false
+  },
+  {
+   "query": "Bastiona el servidor Debian",
+   "should_activate": false
+  },
+  {
+   "query": "Calcula las subredes del aula",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este informe de incidentes",
+   "should_activate": false
+  }
+ ]
+}

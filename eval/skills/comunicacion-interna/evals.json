@@ -1,0 +1,36 @@
+{
+ "skill_name": "comunicacion-interna",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "comunicacion-interna-1",
+   "prompt": "Haz el 3P del equipo de soporte: bajamos el tiempo de respuesta de 9 h a 4 h y falta gente",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)progreso"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)planes"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)problemas"
+    }
+   ]
+  },
+  {
+   "id": "comunicacion-interna-2",
+   "prompt": "Boletín interno de diciembre con dos incorporaciones",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)incorporaci"
+    }
+   ]
+  }
+ ]
+}

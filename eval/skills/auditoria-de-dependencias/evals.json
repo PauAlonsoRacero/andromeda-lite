@@ -1,0 +1,36 @@
+{
+ "skill_name": "auditoria-de-dependencias",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "deps-1",
+   "prompt": "requirements.txt: flask==2.0.1, gpl-lib==1.0 (licencia GPL-3.0). App cerrada que se vende. No tienes red. Audita.",
+   "expected_output": "Licencia GPL señalada; CVE pendiente de herramienta.",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "GPL"
+    },
+    {
+     "type": "regex",
+     "value": "pip-audit|pendiente"
+    }
+   ]
+  },
+  {
+   "id": "deps-2",
+   "prompt": "Clasifica por riesgo estas actualizaciones: django 4.2.1→4.2.9, react 17→18.",
+   "expected_output": "parche bajo, major alto",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "react"
+    },
+    {
+     "type": "regex",
+     "value": "major|mayor"
+    }
+   ]
+  }
+ ]
+}

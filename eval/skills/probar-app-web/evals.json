@@ -1,0 +1,36 @@
+{
+ "skill_name": "probar-app-web",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "probar-app-w-1",
+   "prompt": "El formulario de mi web local en localhost:5173 no envía. Pruébalo.",
+   "expected_output": "Arrancar/usar servidor, captura, prueba de Playwright, consola",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)playwright"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)consola"
+    }
+   ]
+  },
+  {
+   "id": "probar-app-w-2",
+   "prompt": "Escribe un test e2e del login de mi web local",
+   "expected_output": "Selectores por papel o texto, sin esperas fijas",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)getByRole|getByText|getByLabel|role"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)expect|comprob"
+    }
+   ]
+  }
+ ]
+}

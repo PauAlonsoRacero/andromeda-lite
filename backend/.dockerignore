@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.venv-build/
+data/
+logs/
+tests/
+locks/*.tmp
+*.db
+*.sqlite
+.env
+.env.*
+.git
+.andromeda-probe-*

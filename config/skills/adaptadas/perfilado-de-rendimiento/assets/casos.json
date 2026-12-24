@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Diagnostica una animación a 30 FPS",
+    "invoke": true,
+    "expected": "descarta pestañas ocultas y distingue refresco de renderizado"
+  },
+  {
+    "prompt": "Elige un color",
+    "invoke": false
+  }
+]

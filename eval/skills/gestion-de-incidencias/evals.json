@@ -1,0 +1,32 @@
+{
+ "skill_name": "gestion-de-incidencias",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "gestion-de-i-1",
+   "prompt": "Fallo del correo para 40 usuarios de Contabilidad con webmail disponible: prioridad",
+   "expected_output": "P2 por impacto alto, urgencia alta y alternativa",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "P2"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)impacto"
+    }
+   ]
+  },
+  {
+   "id": "gestion-de-i-2",
+   "prompt": "¿Cuándo se abre un problema desde una incidencia?",
+   "expected_output": "Cuando solo hay workaround o se repite",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)workaround|repite"
+    }
+   ]
+  }
+ ]
+}

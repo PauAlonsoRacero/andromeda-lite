@@ -1,0 +1,84 @@
+{
+ "skill": "gestion-de-cambios-cab",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Prepara la solicitud de cambio (RFC) para actualizar el firewall",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara el CAB de esta semana con las solicitudes de cambio pendientes",
+   "should_activate": true
+  },
+  {
+   "query": "¿Este cambio es estándar, normal o de emergencia?",
+   "should_activate": true
+  },
+  {
+   "query": "Evalúa el riesgo y el impacto de la solicitud de cambio del servidor de base de datos",
+   "should_activate": true
+  },
+  {
+   "query": "Planifica la ventana de mantenimiento del sábado con plan de retroceso",
+   "should_activate": true
+  },
+  {
+   "query": "Proceso de gestión de cambios ITIL con comité de cambios para la empresa",
+   "should_activate": true
+  },
+  {
+   "query": "Despliega la aplicación en producción, checklist",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe el mensaje de commit",
+   "should_activate": false
+  },
+  {
+   "query": "Analiza el incidente de ayer",
+   "should_activate": false
+  },
+  {
+   "query": "Define el SLA del servicio",
+   "should_activate": false
+  },
+  {
+   "query": "Bastiona el servidor Linux",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Write a change request with risk assessment and rollback plan for the CAB",
+   "should_activate": true
+  },
+  {
+   "query": "Revisión posterior a la implantación del cambio",
+   "should_activate": true
+  },
+  {
+   "query": "Plantilla de aprobación de la solicitud de cambio con segregación de funciones",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara la sol·licitud de canvi per al comitè de canvis",
+   "should_activate": true
+  },
+  {
+   "query": "Haz el informe de estado del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Resume la reunión",
+   "should_activate": false
+  },
+  {
+   "query": "Crea el pipeline de integración continua",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un procedimiento operativo",
+   "should_activate": false
+  }
+ ]
+}

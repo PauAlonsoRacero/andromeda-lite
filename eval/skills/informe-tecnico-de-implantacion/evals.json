@@ -1,0 +1,36 @@
+{
+ "skill_name": "informe-tecnico-de-implantacion",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "informe-tecn-1",
+   "prompt": "Criterio de conmutación en 5 minutos probado en 212 segundos: cómo lo registro",
+   "expected_output": "Prueba, esperado, real y estado",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)esperado"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)real"
+    }
+   ]
+  },
+  {
+   "id": "informe-tecn-2",
+   "prompt": "¿Qué anexos lleva el informe técnico?",
+   "expected_output": "Configuraciones sin claves, inventario y glosario",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)claves|contrase"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)inventario"
+    }
+   ]
+  }
+ ]
+}

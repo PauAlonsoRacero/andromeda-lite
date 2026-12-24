@@ -1,0 +1,5 @@
+{
+  "_nota": "UX-004: selección curada para «Destacadas» en Personalizar → Descubrir. No hay contadores reales de instalaciones; esta lista es editorial (revísala). Ids de config/skills y de config/claude_directory.json.",
+  "skills": ["crear-pagina-web", "code-review", "debugging", "data-analysis", "crear-docx", "investigacion-profunda-local"],
+  "plugins": ["chrome-devtools-mcp", "figma", "sentry", "supabase", "notion", "atlassian"]
+}

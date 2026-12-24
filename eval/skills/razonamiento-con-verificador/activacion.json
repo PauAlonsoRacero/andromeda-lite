@@ -1,0 +1,84 @@
+{
+ "skill": "razonamiento-con-verificador",
+ "nota": "NEW-112: train para iterar la descripción; validation congelada (eval/skills/_validacion.lock.json).",
+ "train": [
+  {
+   "query": "Resuelve este problema de varios pasos y verifica el resultado",
+   "should_activate": true
+  },
+  {
+   "query": "Calcula el interés compuesto a 10 años y comprueba el cálculo",
+   "should_activate": true
+  },
+  {
+   "query": "Comprueba si mi solución de este problema de lógica es correcta",
+   "should_activate": true
+  },
+  {
+   "query": "Razona paso a paso esta ecuación y verifica la respuesta",
+   "should_activate": true
+  },
+  {
+   "query": "Problema de matemáticas: demuestra y verifica que la suma es correcta",
+   "should_activate": true
+  },
+  {
+   "query": "Haz el cálculo encadenado y verifica cada paso con una comprobación",
+   "should_activate": true
+  },
+  {
+   "query": "Dame tu opinión sobre esta película",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un cuento para niños",
+   "should_activate": false
+  },
+  {
+   "query": "Busca vuelos baratos a Roma",
+   "should_activate": false
+  },
+  {
+   "query": "Resume esta noticia",
+   "should_activate": false
+  },
+  {
+   "query": "Traduce este correo al catalán",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Solve this multi-step math problem and verify the answer",
+   "should_activate": true
+  },
+  {
+   "query": "Verifica este razonamiento lógico paso a paso",
+   "should_activate": true
+  },
+  {
+   "query": "Calcula la amortización del préstamo y comprueba el resultado",
+   "should_activate": true
+  },
+  {
+   "query": "Comprueba con un verificador si este cálculo de probabilidades es correcto",
+   "should_activate": true
+  },
+  {
+   "query": "Haz una presentación de ventas",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa el estilo de este texto",
+   "should_activate": false
+  },
+  {
+   "query": "Crea un plan de estudio de inglés",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un informe breve con citas sobre IA",
+   "should_activate": false
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "skill_name": "entrega-incremental",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "entrega-incremental-1",
+   "prompt": "Implementa por incrementos las etiquetas en las notas",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)test"
+    }
+   ]
+  },
+  {
+   "id": "entrega-incremental-2",
+   "prompt": "Mientras implementas, vi una importación sin usar en otro archivo",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)no tocad|fuera de alcance|aparte"
+    }
+   ]
+  }
+ ]
+}

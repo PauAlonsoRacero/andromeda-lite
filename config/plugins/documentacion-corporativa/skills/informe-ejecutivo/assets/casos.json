@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Convierte este análisis de 20 páginas en un informe ejecutivo de una página",
+    "invoke": true
+  },
+  {
+    "prompt": "Redacta la nota de decisión para el comité sobre el cambio de proveedor",
+    "invoke": true
+  },
+  {
+    "prompt": "Resumen ejecutivo con recomendación, opciones y riesgos para la dirección",
+    "invoke": true
+  },
+  {
+    "prompt": "Briefing ejecutivo para el director general con la recomendación y la decisión solicitada",
+    "invoke": true
+  },
+  {
+    "prompt": "Necesito una página para que la dirección decida: opciones con coste y riesgo",
+    "invoke": true
+  },
+  {
+    "prompt": "Cómo empiezo un informe ejecutivo con la decisión solicitada",
+    "invoke": true
+  },
+  {
+    "prompt": "Informe de estado semanal del proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Informe mensual de negocio con KPI",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este documento en tres líneas",
+    "invoke": false
+  },
+  {
+    "prompt": "Redacta el acta de la reunión",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe la propuesta comercial",
+    "invoke": false
+  }
+]

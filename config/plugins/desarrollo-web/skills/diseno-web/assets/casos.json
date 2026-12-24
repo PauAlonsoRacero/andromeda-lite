@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Diseña una portada corporativa",
+    "invoke": true,
+    "expected": "una acción primaria y composición a 360 y 1280 px"
+  },
+  {
+    "prompt": "Evalúa una página existente",
+    "invoke": false
+  }
+]

@@ -1,4 +1,5 @@
 """Traducción de errores, accesibilidad, carga diferida y velocidad de la suite."""
+from _i18n import i18n_text  # VIS-11: textos en frontend/src/i18n/<idioma>.js
 import logging
 import re
 from pathlib import Path
@@ -9,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def _i18n():
-    return (ROOT / "frontend/src/stores/i18n.js").read_text(encoding="utf-8")
+    return i18n_text()
 
 
 # ── P5: errores del backend traducibles ────────────────────────────────────
@@ -79,10 +80,12 @@ def test_inputs_have_labels():
 def test_heavy_panels_are_lazy_loaded():
     """Al abrir la app se cargaba todo, incluido lo que el usuario no abre."""
     src = (ROOT / "frontend/src/App.jsx").read_text(encoding="utf-8")
-    for panel in ("AnalyticsPanel", "SettingsPanel", "Codex", "LabPanel"):
+    for panel in ("AnalyticsPanel", "SettingsPanel", "LabPanel"):
         assert f"lazy(() => import('./components/{panel}.jsx'))" in src, \
             f"{panel} no usa carga diferida"
     assert "Suspense" in src, "faltan los límites de Suspense"
+    dock = (ROOT / "frontend/src/components/Dock.jsx").read_text(encoding="utf-8")       # CODE-01: Codex ahora es el panel «Ejecutar» del dock
+    assert "lazy(() => import('./RunPanel.jsx'))" in dock, "RunPanel no usa carga diferida"
 
 
 # ── P13: velocidad de la suite ─────────────────────────────────────────────

@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Corrige el texto de esta carta al cliente, tiene faltas de ortografía",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa la redacción de este informe y quita los calcos del inglés",
+    "invoke": true
+  },
+  {
+    "prompt": "Corregeix el text d'aquesta comunicació en català segons l'IEC",
+    "invoke": true
+  },
+  {
+    "prompt": "Mejora la redacción de este párrafo con un tono más profesional",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa tildes y puntuación de esta comunicación corporativa",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa la redacció i la puntuació d'aquest informe",
+    "invoke": true
+  },
+  {
+    "prompt": "Redáctame un informe desde cero",
+    "invoke": false
+  },
+  {
+    "prompt": "Traduce este contrato al inglés",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este artículo",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe un post para LinkedIn",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este código en busca de bugs",
+    "invoke": false
+  }
+]

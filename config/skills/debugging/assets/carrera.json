@@ -1,0 +1,20 @@
+{
+  "events": [
+    "send A",
+    "send B",
+    "finish B",
+    "finish A"
+  ],
+  "expected": {
+    "active": "B",
+    "history": {
+      "A": [
+        "A"
+      ],
+      "B": [
+        "B"
+      ]
+    },
+    "pending": []
+  }
+}

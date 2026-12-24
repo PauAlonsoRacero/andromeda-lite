@@ -1,0 +1,36 @@
+{
+ "skill_name": "acta-formal-de-reunion",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "acta-formal--1",
+   "prompt": "Comité de seguridad con 5 votos a favor, ¿cómo redacto el acuerdo?",
+   "expected_output": "«Se aprueba…» con resultado de votación",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)se aprueba"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)votos|votaci"
+    }
+   ]
+  },
+  {
+   "id": "acta-formal--2",
+   "prompt": "¿Qué lleva la cabecera de un acta?",
+   "expected_output": "Órgano, fecha, hora, lugar, presidente y secretario",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)fecha"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)secretario|presidente"
+    }
+   ]
+  }
+ ]
+}

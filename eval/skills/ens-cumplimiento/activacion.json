@@ -1,0 +1,84 @@
+{
+ "skill": "ens-cumplimiento",
+ "nota": "Ronda 2 (01-dic), sysadmin-ciberseguridad: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Adecuación al ENS de la plataforma de cita previa del ayuntamiento",
+   "should_activate": true
+  },
+  {
+   "query": "¿Qué categoría ENS tiene un sistema con integridad alta y el resto medio?",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara la declaración de aplicabilidad del Esquema Nacional de Seguridad",
+   "should_activate": true
+  },
+  {
+   "query": "Somos proveedor de una administración: ¿nos aplica el Real Decreto 311/2022?",
+   "should_activate": true
+  },
+  {
+   "query": "Medidas del Anexo II del ENS para categoría media",
+   "should_activate": true
+  },
+  {
+   "query": "Adequació a l'Esquema Nacional de Seguretat del sistema municipal",
+   "should_activate": true
+  },
+  {
+   "query": "¿Mi web cumple el RGPD?",
+   "should_activate": false
+  },
+  {
+   "query": "Bastiona el servidor Linux",
+   "should_activate": false
+  },
+  {
+   "query": "Plan de proyecto para la migración",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara la auditoría ISO 9001 de calidad",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es la ciberseguridad",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Auditoría del ENS: qué evidencias necesito para categoría MEDIA",
+   "should_activate": true
+  },
+  {
+   "query": "Valoración de dimensiones C I T A D según el ENS",
+   "should_activate": true
+  },
+  {
+   "query": "Guías CCN-STIC para adecuar un sistema al ENS",
+   "should_activate": true
+  },
+  {
+   "query": "Análisis de riesgos con PILAR para el esquema nacional de seguridad",
+   "should_activate": true
+  },
+  {
+   "query": "Cláusula informativa de protección de datos",
+   "should_activate": false
+  },
+  {
+   "query": "Reglas de cortafuegos para la DMZ",
+   "should_activate": false
+  },
+  {
+   "query": "Memoria de la práctica de seguridad",
+   "should_activate": false
+  },
+  {
+   "query": "Respuesta a una brecha de datos",
+   "should_activate": false
+  }
+ ]
+}

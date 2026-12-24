@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Tres tarjetas sobre fracciones",
+    "invoke": true,
+    "expected": "tres preguntas independientes con solución"
+  },
+  {
+    "prompt": "Escribe una monografía",
+    "invoke": false
+  }
+]

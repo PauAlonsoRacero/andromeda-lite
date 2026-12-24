@@ -1,0 +1,36 @@
+{
+ "skill_name": "ens-cumplimiento",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "ens-cumplimi-1",
+   "prompt": "Sistema con C bajo, I medio, T bajo, A medio, D alto. ¿Qué categoría ENS tiene?",
+   "expected_output": "ALTA (máximo de las dimensiones)",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "ALTA|[Aa]lta"
+    },
+    {
+     "type": "regex",
+     "value": "disponibilidad|\\[D\\]|D alto|m[aá]xim"
+    }
+   ]
+  },
+  {
+   "id": "ens-cumplimi-2",
+   "prompt": "¿Una categoría BÁSICA necesita auditoría de certificación?",
+   "expected_output": "No: autoevaluación; auditoría para MEDIA y ALTA",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "autoevaluaci[oó]n"
+    },
+    {
+     "type": "regex",
+     "value": "MEDIA|ALTA|media|alta"
+    }
+   ]
+  }
+ ]
+}

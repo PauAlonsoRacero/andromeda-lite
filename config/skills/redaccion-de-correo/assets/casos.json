@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Redacta un correo para pedir una fecha",
+    "invoke": true,
+    "expected": "solicitud concreta sin fecha inventada ni envío"
+  },
+  {
+    "prompt": "Clasifica el tono del correo",
+    "invoke": false
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Documenta el procedimiento de recuperación del servicio",
+    "invoke": true,
+    "expected": "cada paso tiene señal de éxito y reversión"
+  },
+  {
+    "prompt": "Resume el negocio",
+    "invoke": false
+  }
+]

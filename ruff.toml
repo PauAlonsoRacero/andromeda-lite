@@ -1,0 +1,11 @@
+# Reglas que SÍ bloquean el CI (F16). Son errores de corrección, no de estilo:
+#   E9/F63/F7/F82 → sintaxis, comparaciones y nombres indefinidos
+#   F811          → redefinición sin uso
+#   B033          → elementos duplicados en un set (ocultan listas mal mantenidas)
+#   B905          → zip() sin `strict=` explícito
+# El estilo (orden de imports, except amplios…) se corrige aparte; no se tapa con `|| true`.
+line-length = 120
+target-version = "py310"
+
+[lint]
+select = ["E9", "F63", "F7", "F82", "F811", "B033", "B905"]

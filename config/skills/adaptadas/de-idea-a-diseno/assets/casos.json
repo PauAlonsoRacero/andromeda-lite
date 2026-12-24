@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Hagamos una lluvia de ideas para la app de reservas del gimnasio",
+    "invoke": true
+  },
+  {
+    "prompt": "Quiero añadir notificaciones pero no sé cómo plantearlo",
+    "invoke": true
+  },
+  {
+    "prompt": "Hagamos brainstorming de cómo sincronizar notas entre dispositivos",
+    "invoke": true
+  },
+  {
+    "prompt": "Antes de programar nada, plantéame enfoques para el panel de administración",
+    "invoke": true
+  },
+  {
+    "prompt": "Fem una pluja d'idees per al projecte de la botiga",
+    "invoke": true
+  },
+  {
+    "prompt": "Let's have a design discussion about approaches before building the importer",
+    "invoke": true
+  },
+  {
+    "prompt": "Cambia el color del botón de enviar a azul",
+    "invoke": false
+  },
+  {
+    "prompt": "Este test falla con un KeyError, ¿por qué?",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este diff antes de hacer merge",
+    "invoke": false
+  },
+  {
+    "prompt": "Escríbeme el mensaje de commit para estos cambios",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es una API REST",
+    "invoke": false
+  }
+]

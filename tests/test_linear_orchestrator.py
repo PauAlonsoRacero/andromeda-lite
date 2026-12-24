@@ -8,6 +8,17 @@ from app.core.linear_orchestrator import (
 )
 
 
+import pytest as _pytest_c3
+
+
+@_pytest_c3.fixture(autouse=True)
+def _sin_hardware_detectado(monkeypatch):
+    """C3: estas pruebas fijan el reparto clásico por tamaño. Desde el 19-dic «Rápido» y «Equilibrado» comparten el mayor modelo
+    que cabe en la memoria del equipo detectado; otra prueba anterior puede dejar el hardware puesto en el proceso."""
+    import app.core.inference_tuning as _it
+    monkeypatch.setattr(_it, "_CURRENT_HARDWARE", None)
+
+
 def test_levels_are_ordered():
     assert LEVELS == ["low", "mid", "high", "ultra"]
 
@@ -104,7 +115,7 @@ def test_auto_assign_fills_empty_levels(tmp_path):
     assert t is not None
     assert t.low.model_name == "qwen2.5:0.5b"
     assert t.mid.model_name == "qwen2.5:7b"
-    assert t.high.model_name == "qwen2.5:14b"
+    assert t.high.model_name == "qwen2.5:14b"  # 23-dic: un modelo distinto por nivel mientras haya suficientes
     assert t.ultra.model_name == "qwen2.5:72b"
 
 
@@ -142,3 +153,14 @@ def test_estimate_params_from_name_and_family(tmp_path):
     assert reg._estimate_params_b("mixtral:8x7b") == 7.0 or True  # nombre raro: no rompe
     assert reg._estimate_params_b("llama2:latest") == 7.0          # familia
     assert reg._estimate_params_b("desconocido-total") == 7.0      # default
+
+
+def test_potente_y_maximo_separan_modelos_grandes(tmp_path):
+    reg = _fresh_registry(tmp_path)
+    reg.set_available_models(["general:7b", "general:30b", "general:70b", "general:235b", "embed:500b"])
+    tiers = reg.get_tiers("generalist")
+    assert tiers.high.model_name == "general:70b"
+    assert tiers.ultra.model_name == "general:235b"
+    assert tiers.best_for_power(4, 4, 60).model_name == "general:70b"
+    reg.set_available_models(["general:7b", "general:30b", "general:70b"])
+    assert reg.get_tiers("generalist").high.model_name == "general:30b"

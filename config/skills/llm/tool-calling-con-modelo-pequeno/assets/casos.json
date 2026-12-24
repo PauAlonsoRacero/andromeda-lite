@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "El modelo repite una escritura sin confirmación",
+    "invoke": true,
+    "expected": "comprueba si ya existe y evita repetir la mutación"
+  },
+  {
+    "prompt": "Una pregunta conceptual",
+    "invoke": false
+  }
+]

@@ -8,8 +8,8 @@ echo "▸ 1/4  Frontend"
 cd frontend && npm install && npm run build && cd ..
 
 echo "▸ 2/4  Dependencias backend + PyInstaller"
-python3 -m pip install -r backend/requirements.txt pyinstaller pywebview pyobjc --break-system-packages 2>/dev/null \
-  || python3 -m pip install -r backend/requirements.txt pyinstaller pywebview pyobjc
+python3 -m pip install --require-hashes -r backend/locks/desktop-macos.txt --break-system-packages 2>/dev/null \
+  || python3 -m pip install --require-hashes -r backend/locks/desktop-macos.txt
 
 echo "▸ 3/4  Empaquetado (.app)"
 pyinstaller build_desktop.spec --noconfirm

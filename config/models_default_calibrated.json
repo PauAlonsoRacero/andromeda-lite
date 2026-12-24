@@ -1,0 +1,371 @@
+{
+ "criterios": {
+  "estado_de_los_umbrales": "hypothesis",
+  "huecos_conocidos": [
+   "ninguna medición de calidad de respuesta (solo velocidad, reutilización del prefijo y elección de herramienta)",
+   "la fracción de memoria utilizable (`max_weight_fraction`, memoria unificada) sigue siendo suposición de config/models_default.yaml"
+  ],
+  "nota": "Umbrales de DISEÑO con los que `scripts/mod03_calibrar.py` decide si un modelo MEDIDO sirve como valor por defecto. Son hipótesis declaradas (no salen de datos): se cambian aquí, no en el código, y la calibración se regenera. Ningún nombre de modelo ni cifra de memoria vive en el script.",
+  "perfiles": {
+   "agente": {
+    "descripcion": "Andromeda Code: cada paso relee el prompt (necesita reutilizar el prefijo) y debe elegir bien la herramienta",
+    "requeridos": [
+     "tok_s",
+     "prefix_reuse",
+     "tool_success"
+    ]
+   },
+   "chat": {
+    "descripcion": "conversación: solo importa que responda a velocidad cómoda",
+    "requeridos": [
+     "tok_s"
+    ]
+   }
+  },
+  "ranking": "entre los que cumplen: mayor tamaño medido (GB) y, si no consta, mayor número de parámetros leído de la etiqueta del modelo; desempate por tok_s. Es una hipótesis: «más grande = más capaz a igual familia y velocidad aceptable».",
+  "umbrales": {
+   "prefix_reuse_time_ratio_max": 0.5,
+   "prefix_reuse_time_saving_min": 0.3,
+   "tok_s_min": 20.0,
+   "tool_success_min": 0.85,
+   "tool_success_min_n": 6,
+   "ttft_ms_max": 15000
+  },
+  "version": 1
+ },
+ "derivado_de_datos": [
+  "velocidad de generación por modelo",
+  "reutilización del prefijo entre peticiones",
+  "acierto de herramientas",
+  "elección entre los modelos MEDIDOS de ese equipo que cumplen los criterios"
+ ],
+ "fuentes": [
+  {
+   "archivo": "inference-live-lfm2.5_24b-20261130-133306.json",
+   "con_equipo": true,
+   "sha256": "e6778a1fad6cf80d",
+   "tipo": "inference_bench"
+  },
+  {
+   "archivo": "inference-live-nemotron-3.5-lightning_30b-20261214-145136.json",
+   "con_equipo": true,
+   "sha256": "7c7726af041f36d8",
+   "tipo": "inference_bench"
+  },
+  {
+   "archivo": "kvcache-qwen3_8b-20261030-1511.json",
+   "con_equipo": false,
+   "sha256": "be2bb91d0a850c54",
+   "tipo": "kvcache"
+  },
+  {
+   "archivo": "kvcache-qwen3_8b-20261030-1514.json",
+   "con_equipo": false,
+   "sha256": "6c6cffd6eca60e9e",
+   "tipo": "kvcache"
+  },
+  {
+   "archivo": "kvcache-qwen3_8b-20261030-1519.json",
+   "con_equipo": false,
+   "sha256": "a2cf586fe469d94d",
+   "tipo": "kvcache"
+  },
+  {
+   "archivo": "kvcache-qwen3_8b-20261030-1525.json",
+   "con_equipo": false,
+   "sha256": "c974b3db2a90527b",
+   "tipo": "kvcache"
+  },
+  {
+   "archivo": "mediciones-07nov-transcritas.json",
+   "con_equipo": true,
+   "sha256": "0b6d039f38db84f7",
+   "tipo": "mediciones"
+  },
+  {
+   "archivo": "tools-live-qwen3_8b-20261030-1529.json",
+   "con_equipo": false,
+   "sha256": "7426aee322ee55e5",
+   "tipo": "tools_vivo"
+  },
+  {
+   "archivo": "tools-live-qwen3_8b-20261030-1552.json",
+   "con_equipo": false,
+   "sha256": "4aa0761b64252249",
+   "tipo": "tools_vivo"
+  },
+  {
+   "archivo": "tools-live-qwen3_8b-x100-20261030-1545.json",
+   "con_equipo": false,
+   "sha256": "aa4161d042f0c279",
+   "tipo": "tools_vivo"
+  }
+ ],
+ "hypotheses": [
+  "umbrales de config/mod03_criterios.json (velocidad mínima, acierto de herramientas, reutilización del prefijo): hipótesis de diseño",
+  "ordenar por tamaño/parámetros como proxy de capacidad: no hay medición de calidad de respuesta",
+  "la fracción de memoria utilizable en memoria unificada (models.defaults.APPLE_UNIFIED_FRACTION) sigue siendo suposición salvo que la medición traiga iogpu.wired_limit_mb",
+  "franja [0, 6) GB de config/models_default.yaml: sin medición en un equipo de esa franja (sigue la tabla)",
+  "franja [6, 10) GB de config/models_default.yaml: sin medición en un equipo de esa franja (sigue la tabla)",
+  "franja [10, 20) GB de config/models_default.yaml: sin medición en un equipo de esa franja (sigue la tabla)",
+  "franja [40, 100000) GB de config/models_default.yaml: sin medición en un equipo de esa franja (sigue la tabla)",
+  "valores de inferencia de config/inference_measured.json (12 en «hypothesis»: ctx, batch, keep_alive, hilos, flash attention, KV): sin `inference-live-*.json` del equipo; la KV medida da el coste de memoria por contexto, no el mejor valor"
+ ],
+ "machines": [
+  {
+   "budget_gb": 33.6,
+   "budget_origen": "estimado por models.defaults.memory_budget (SUPOSICIÓN, no medido)",
+   "evidence": [
+    "agente: qwen3:14b (tok_s=44.6, prefix_ratio=0.026, tool_k=6, tool_n=6) en inference-live-lfm2.5_24b-20261130-133306.json, inference-live-nemotron-3.5-lightning_30b-20261214-145136.json, mediciones-07nov-transcritas.json",
+    "chat: gemma3:27b (tok_s=24.9, prefix_ratio=1.091, tool_k=6, tool_n=6) en inference-live-lfm2.5_24b-20261130-133306.json, inference-live-nemotron-3.5-lightning_30b-20261214-145136.json, mediciones-07nov-transcritas.json"
+   ],
+   "fecha_medicion": "2026-11-07",
+   "fila_de_tabla": {
+    "max_gb": 40,
+    "min_gb": 20
+   },
+   "fuentes": [
+    "inference-live-lfm2.5_24b-20261130-133306.json",
+    "inference-live-nemotron-3.5-lightning_30b-20261214-145136.json",
+    "mediciones-07nov-transcritas.json"
+   ],
+   "machine": {
+    "cpu": "Apple M4 Max",
+    "key": "177601aacc8a",
+    "ram_gb": 48.0
+   },
+   "models": {
+    "gemma3:27b": {
+     "metricas": {
+      "kv_mib_1k": 78.2,
+      "prefix_ratio": 1.091,
+      "tok_s": 24.9,
+      "tool_k": 6,
+      "tool_n": 6,
+      "tool_via": "estructurado"
+     },
+     "metricas_sin_equipo_declarado": [],
+     "veredictos": {
+      "agente": {
+       "criterios": {
+        "prefix_reuse": false,
+        "tok_s": true,
+        "tool_success": true
+       },
+       "cumple": false,
+       "falla": [
+        "prefix_reuse"
+       ],
+       "indeterminado": []
+      },
+      "chat": {
+       "criterios": {
+        "prefix_reuse": false,
+        "tok_s": true,
+        "tool_success": true
+       },
+       "cumple": true,
+       "falla": [],
+       "indeterminado": []
+      }
+     }
+    },
+    "lfm2.5:24b": {
+     "metricas": {
+      "size_gb": 14.38,
+      "tok_s": 50.362,
+      "ttft_ms": 53.92
+     },
+     "metricas_sin_equipo_declarado": [],
+     "veredictos": {
+      "agente": {
+       "criterios": {
+        "prefix_reuse": null,
+        "tok_s": true,
+        "tool_success": null
+       },
+       "cumple": false,
+       "falla": [],
+       "indeterminado": [
+        "prefix_reuse",
+        "tool_success"
+       ]
+      },
+      "chat": {
+       "criterios": {
+        "prefix_reuse": null,
+        "tok_s": true,
+        "tool_success": null
+       },
+       "cumple": true,
+       "falla": [],
+       "indeterminado": []
+      }
+     }
+    },
+    "nemotron-3.5-lightning:30b": {
+     "metricas": {
+      "size_gb": 18.18,
+      "tok_s": 164.647,
+      "ttft_ms": 424.6
+     },
+     "metricas_sin_equipo_declarado": [],
+     "veredictos": {
+      "agente": {
+       "criterios": {
+        "prefix_reuse": null,
+        "tok_s": true,
+        "tool_success": null
+       },
+       "cumple": false,
+       "falla": [],
+       "indeterminado": [
+        "prefix_reuse",
+        "tool_success"
+       ]
+      },
+      "chat": {
+       "criterios": {
+        "prefix_reuse": null,
+        "tok_s": true,
+        "tool_success": null
+       },
+       "cumple": true,
+       "falla": [],
+       "indeterminado": []
+      }
+     }
+    },
+    "phi3.5:3.8b": {
+     "metricas": {
+      "size_gb": 14.45,
+      "tok_s": 144.339,
+      "ttft_ms": 18.66
+     },
+     "metricas_sin_equipo_declarado": [],
+     "veredictos": {
+      "agente": {
+       "criterios": {
+        "prefix_reuse": null,
+        "tok_s": true,
+        "tool_success": null
+       },
+       "cumple": false,
+       "falla": [],
+       "indeterminado": [
+        "prefix_reuse",
+        "tool_success"
+       ]
+      },
+      "chat": {
+       "criterios": {
+        "prefix_reuse": null,
+        "tok_s": true,
+        "tool_success": null
+       },
+       "cumple": true,
+       "falla": [],
+       "indeterminado": []
+      }
+     }
+    },
+    "qwen3:14b": {
+     "metricas": {
+      "kv_mib_1k": 159.0,
+      "prefix_ratio": 0.026,
+      "tok_s": 44.6,
+      "tool_k": 6,
+      "tool_n": 6,
+      "tool_via": "nativo"
+     },
+     "metricas_sin_equipo_declarado": [],
+     "veredictos": {
+      "agente": {
+       "criterios": {
+        "prefix_reuse": true,
+        "tok_s": true,
+        "tool_success": true
+       },
+       "cumple": true,
+       "falla": [],
+       "indeterminado": []
+      },
+      "chat": {
+       "criterios": {
+        "prefix_reuse": true,
+        "tok_s": true,
+        "tool_success": true
+       },
+       "cumple": true,
+       "falla": [],
+       "indeterminado": []
+      }
+     }
+    },
+    "qwen3:8b": {
+     "metricas": {
+      "prefix_saving": 0.655,
+      "tok_s": 76.1,
+      "tool_k": 441,
+      "tool_n": 468,
+      "tool_via": "vivo(todos los modos y ejecuciones)"
+     },
+     "metricas_sin_equipo_declarado": [
+      "prefix_saving",
+      "tool_k",
+      "tool_n",
+      "tool_via"
+     ],
+     "veredictos": {
+      "agente": {
+       "criterios": {
+        "prefix_reuse": true,
+        "tok_s": true,
+        "tool_success": true
+       },
+       "cumple": true,
+       "falla": [],
+       "indeterminado": []
+      },
+      "chat": {
+       "criterios": {
+        "prefix_reuse": true,
+        "tok_s": true,
+        "tool_success": true
+       },
+       "cumple": true,
+       "falla": [],
+       "indeterminado": []
+      }
+     }
+    }
+   },
+   "ollama": null,
+   "recommended": {
+    "agente": {
+     "alternativas": [
+      "qwen3:8b"
+     ],
+     "model": "qwen3:14b",
+     "ordenado_por": "parámetros de la etiqueta (proxy)",
+     "perfil": "agente",
+     "size_gb": null
+    },
+    "chat": {
+     "alternativas": [
+      "lfm2.5:24b",
+      "nemotron-3.5-lightning:30b",
+      "phi3.5:3.8b",
+      "qwen3:14b",
+      "qwen3:8b"
+     ],
+     "model": "gemma3:27b",
+     "ordenado_por": "parámetros de la etiqueta (proxy)",
+     "perfil": "chat",
+     "size_gb": null
+    }
+   }
+  }
+ ],
+ "version": 1
+}

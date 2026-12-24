@@ -1,0 +1,27 @@
+id: metodos-de-trabajo
+name: Métodos de trabajo
+category: engineering
+description: 'Métodos de trabajo probados en empresa, adaptados a modelos locales: desarrollo de funcionalidades en código existente, simplificar código, probar una web local, mantener las instrucciones del proyecto, coescribir documentos importantes, trabajar con PDF, demostraciones matemáticas por etapas y estimar la memoria que necesita un modelo local. Inspirados en skills públicas de Anthropic y Hugging Face (Apache-2.0) con texto propio.'
+version: 1.0.0
+modes:
+- code
+- chat
+connectors: []
+cli: []
+default_enabled: false
+runtimes:
+- none
+license: MIT
+origin: local
+requires:
+  tools: [read_file, write_file, edit_file, run_command, read_document, search_files]
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+permissions:
+  read: []
+  write: []
+  network: []
+  commands: []
+smoke_test:
+- activates: trabajar-con-pdf
+  prompt: Extrae las tablas de este PDF y une las páginas

@@ -1,16 +1,28 @@
+import '../styles/ModelsPanel.css'
+import { t as t17 } from './../stores/i18n.js'
+import { toast } from './Toaster.jsx'
 /**
  * ModelsPanel.jsx — Gestión de especialistas iOS 26.
  * Activar/desactivar IAs, asignar modelo de Ollama, ver info de cada una.
  */
-import { createSignal, onMount, For, Show } from 'solid-js'
+import { tp } from '../services/pmnText.js'
+import { StateBlocked, StateEmpty } from './State'
+import { createSignal, createEffect, createResource, onMount, For, Show } from 'solid-js'
 import axios from 'axios'
 import PowerPack from './PowerPack.jsx'
+import PowerLevels from './PowerLevels.jsx'
+import FootprintCard from './FootprintCard.jsx'
+import SetupWizard from './SetupWizard.jsx'
+import LiteLlmSettings from './LiteLlmSettings.jsx'
 import { refreshHardware } from '../stores/hardware.js'
 import { isPro } from '../stores/edition.js'
 import ModelExplorer from './ModelExplorer.jsx'
+import EmbeddingsLibrary from './EmbeddingsLibrary.jsx'
 import { t } from '../stores/i18n.js'
 import { errorMessage } from '../services/errors.js'
 import InfoButton from './InfoButton.jsx'
+import ModelReliability, { ModelClassBadge } from './ModelReliability.jsx'
+import { agrupar, CLASS_KEY } from '../lib/modelClass.js'
 
 // Traduce los campos del especialista si hay clave i18n (p. ej. generalist).
 function specField(spec, field, fallback) {
@@ -21,18 +33,18 @@ function specField(spec, field, fallback) {
 
 export default function ModelsPanel() {
   const [view, setView]                 = createSignal('specialists')  // specialists | explore
+  const [packNeeded] = createResource(() => view() === 'explore', async () => { try { return (await axios.get('/api/power/pack')).data } catch { return { show: true } } })
   const [specialists, setSpecialists]   = createSignal([])
   const [ollamaModels, setOllamaModels] = createSignal([])
   const [ollamaOnline, setOllamaOnline] = createSignal(false)
-  const [loading, setLoading]           = createSignal(true)
+  const [classes, setClasses]           = createSignal({})      // BANCO-RAPIDO-CLASES: clase por modelo (GET /api/models/ollama)
   const [busy, setBusy]                 = createSignal(null)
   const [msg, setMsg]                   = createSignal({})
   const [adding, setAdding]             = createSignal(false)
 
-  onMount(loadData)
+  createEffect(() => { if (isPro()) void loadData() })
 
   async function loadData() {
-    setLoading(true)
     try {
       const [specs, ollama] = await Promise.allSettled([
         axios.get('/api/models').then(r => r.data),
@@ -41,13 +53,13 @@ export default function ModelsPanel() {
       if (specs.status === 'fulfilled') setSpecialists(specs.value.specialists || [])
       if (ollama.status === 'fulfilled') {
         setOllamaModels(ollama.value.models || [])
+        setClasses(ollama.value.classes || {})
         setOllamaOnline(ollama.value.reachable !== false && (ollama.value.models || []).length >= 0)
         setOllamaOnline(ollama.value.reachable ?? true)
       }
     } catch (e) {
       console.error(e)
     }
-    setLoading(false)
     refreshHardware()
   }
 
@@ -64,12 +76,11 @@ export default function ModelsPanel() {
       if (toUnload) {
         try { await axios.post('/api/models/unload', { models: [toUnload] }) } catch { /* carga de fondo: un fallo puntual no debe molestar al usuario */ }
       }
-      setMsg(m => ({ ...m, [specId]: active ? 'Aplicado' : 'Desactivado' }))
+      toast.success(active ? t('mp.applied') : t('mp.deactivated'))
       await loadData()
-      setTimeout(() => setMsg(m => ({ ...m, [specId]: null })), 2500)
     } catch (e) {
       const detail = errorMessage(e)
-      setMsg(m => ({ ...m, [specId]: 'Error: ' + detail }))
+      setMsg(m => ({ ...m, [specId]: { kind: 'error', text: detail } }))
     } finally {
       setBusy(null)
     }
@@ -85,77 +96,75 @@ export default function ModelsPanel() {
     <div class="panel-page">
       <div class="panel-page-header">
         <div>
-          <div style="display:flex;align-items:center;gap:9px"><div class="panel-page-title">{t('ui2.ai_models')}</div><InfoButton title={t('ui2.ai_models')} intro={t('info.mdl.intro')} tip={t('info.mdl.tip')} items={[
+          <div class="modelspanel-div-display-0"><div class="panel-page-title">{t('ui2.ai_models')}</div><InfoButton title={t('ui2.ai_models')} intro={t('info.mdl.intro')} tip={t('info.mdl.tip')} items={[
             { h: t('info.mdl.1h'), d: t('info.mdl.1d') },
             { h: t('info.mdl.2h'), d: t('info.mdl.2d') },
             { h: t('info.mdl.3h'), d: t('info.mdl.3d') },
             { h: t('info.mdl.4h'), d: t('info.mdl.4d') },
           ]} /></div>
-          <div class="panel-page-sub">{t('mdl.activate')}</div>
+          <div class="panel-page-sub">{isPro() ? t('mdl.activate') : t('llm.sub_lite')}</div>
         </div>
-        <button class="btn btn-ghost" onClick={loadData} disabled={loading()}>
-          {loading() ? <span class="spin" /> : '↺'} {t('common.refresh')}
-        </button>
       </div>
-
-      {/* Pack de potencia: un modelo por nivel según este equipo */}
-      <PowerPack />
 
       {/* Pestañas: Especialistas | Explorar modelos */}
-      <div style="display:flex;gap:4px;background:var(--glass-bright);border-radius:14px;padding:4px;margin-bottom:20px;width:fit-content">
-        <button onClick={() => setView('specialists')}
-          style={`padding:8px 18px;border-radius:10px;border:none;cursor:pointer;font-size:var(--fs-base);font-weight:600;font-family:var(--font);transition:all 0.15s;background:${view()==='specialists'?'var(--glass-hi)':'transparent'};color:${view()==='specialists'?'var(--text-1)':'var(--text-3)'}`}>
-          {t('mdl.tab_specialists')}
-        </button>
-        <button onClick={() => setView('explore')}
-          style={`padding:8px 18px;border-radius:10px;border:none;cursor:pointer;font-size:var(--fs-base);font-weight:600;font-family:var(--font);transition:all 0.15s;background:${view()==='explore'?'var(--glass-hi)':'transparent'};color:${view()==='explore'?'var(--text-1)':'var(--text-3)'}`}>
-          ⌕ {t('mdl.tab_explore')}
-        </button>
+      <div class="mac-seg" role="tablist" aria-label={tp('pmn.tabs_models')} style={`--n:3;--i:${['specialists', 'explore', 'embeddings'].indexOf(view())}`}>
+        <span class="mac-seg-thumb" aria-hidden="true" />
+        <button id={`mdl-tab-${'specialists'}`} aria-controls="mdl-panel" role="tab" tabindex={view() === 'specialists' ? 0 : -1} aria-selected={view() === 'specialists'} classList={{ on: view() === 'specialists' }} onClick={() => setView('specialists')}>{t('mdl.tab_specialists')}</button>
+        <button id={`mdl-tab-${'explore'}`} aria-controls="mdl-panel" role="tab" tabindex={view() === 'explore' ? 0 : -1} aria-selected={view() === 'explore'} classList={{ on: view() === 'explore' }} onClick={() => setView('explore')}>{t('mdl.tab_explore')}</button>
+        <button id={`mdl-tab-${'embeddings'}`} aria-controls="mdl-panel" role="tab" tabindex={view() === 'embeddings' ? 0 : -1} aria-selected={view() === 'embeddings'} classList={{ on: view() === 'embeddings' }} onClick={() => setView('embeddings')}>{t('mdl.tab_embeddings')}</button>
       </div>
 
+      <div role="tabpanel" id="mdl-panel" aria-labelledby={`mdl-tab-${view()}`} tabindex="0">
       <Show when={view() === 'explore'}>
+        {/* UX-012: el pack recomendado, solo al principio de la Biblioteca y solo si falta cubrir algún nivel */}
+        <Show when={packNeeded()?.show}><PowerPack /></Show>
         <ModelExplorer />
       </Show>
 
-      <Show when={view() === 'specialists'}>
+      <Show when={view() === 'embeddings'}>
+        <EmbeddingsLibrary />
+      </Show>
+
+      {/* 13-dic: en Lite, «Niveles» es solo un LLM por nivel de potencia (auto según el equipo) */}
+      <Show when={view() === 'specialists' && !isPro()}><LiteLlmSettings /></Show>
+      <Show when={view() === 'specialists' && isPro()}>
+      <Show when={active()[0]?.id}><PowerLevels specId={active()[0].id} /></Show>
+      <FootprintCard />
+      <SetupWizard />
       {/* Estado Ollama */}
       <Show when={!ollamaOnline()}>
-        <div class="banner banner-warn">
-          <span style="font-size:var(--fs-md)">⚠️</span>
-          <div>
-            <div style="font-weight:700;margin-bottom:3px">{t('mdl.ollama_down')}</div>
-            <div style="font-size:var(--fs-sm)">{t('mdl.install_ollama')}<code style="font-family:var(--mono);background:var(--inset-surface);padding:2px 6px;border-radius:6px">ollama pull mistral:7b</code></div>
-          </div>
-        </div>
+        <StateBlocked variant="banner" title={t('mdl.ollama_down')}>
+          {t('mdl.install_ollama')}<code class="modelspanel-code-font-family-1">ollama pull qwen3.5:4b</code>
+        </StateBlocked>
       </Show>
 
       <Show when={ollamaOnline()}>
         <div class="banner banner-ok">
-          <span style="font-size:var(--fs-md)">✓</span>
-          <div style="font-size:var(--fs-sm)">
+          <span class="modelspanel-span-font-size-2">✓</span>
+          <div class="modelspanel-div-font-size-3">
             <strong>{t('ui2.ollama_connected')}</strong> · {ollamaModels().length} {t('mdl.models_available')}
             <Show when={ollamaModels().length > 0}>
-              <span style="color:var(--text-3)"> · {ollamaModels().map(m => typeof m === 'string' ? m : m.name).join(', ')}</span>
+              <For each={agrupar(ollamaModels().map(m => typeof m === 'string' ? m : m.name), classes())}>
+                {(g) => <div class="mc-group"><ModelClassBadge cls={g.cls} /> <span class="ias-hint">{g.names.join(', ')}</span></div>}
+              </For>
             </Show>
           </div>
         </div>
       </Show>
 
       {/* IAs ACTIVAS */}
-      <div style="margin-bottom:10px;margin-top:24px;display:flex;align-items:center;gap:10px">
-        <span style="width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)" />
-        <span style="font-size:var(--fs-base);font-weight:700;color:var(--text-1)">{isPro() ? t('mdl.ais_active') : t('mdl.your_ai')}</span>
-        <span style="font-size:var(--fs-sm);color:var(--text-3)">{active().length}</span>
+      <div class="modelspanel-div-margin-bottom-4">
+        <span class="modelspanel-span-width-5" />
+        <span class="modelspanel-span-font-size-6">{isPro() ? t('mdl.ais_active') : t('mdl.your_ai')}</span>
+        <span class="modelspanel-span-font-size-7">{active().length}</span>
       </div>
 
       <Show when={active().length > 0} fallback={
-        <div class="card" style="text-align:center;padding:36px">
-          <div style="font-size:var(--fs-md);font-weight:600;margin-bottom:6px">{isPro() ? t('mdl.none_active') : t('mdl.your_ai_inactive')}</div>
-          <div style="font-size:var(--fs-base);color:var(--text-3);margin-bottom:20px">{isPro() ? 'Activa un especialista de la lista de abajo para empezar' : t('mp.assign_model_hint')}</div>
-        </div>
+        <StateEmpty variant="card" title={isPro() ? t('mdl.none_active') : t('mdl.your_ai_inactive')}
+          cause={isPro() ? t('mdl.activate_hint') : t('mp.assign_model_hint')} />
       }>
         <For each={active()}>
-          {(s) => <SpecCard spec={s} ollamaModels={ollamaModels} ollamaOnline={ollamaOnline}
+          {(s) => <SpecCard spec={s} ollamaModels={ollamaModels} ollamaOnline={ollamaOnline} classes={classes}
                             busy={busy()===s.id} msg={msg()[s.id]}
                             onActivate={(model) => setModel(s.id, model, true)}
                             onDeactivate={() => setModel(s.id, s.model_name, false)} />}
@@ -163,20 +172,21 @@ export default function ModelsPanel() {
       </Show>
 
       {/* IAs DISPONIBLES (inactivas) */}
-      <div style="margin-bottom:10px;margin-top:28px;display:flex;align-items:center;gap:10px">
-        <span style="font-size:var(--fs-base);font-weight:700;color:var(--text-2)">{isPro() ? t('mdl.available_activate') : t('mdl.your_ai_unactivated')}</span>
-        <span style="font-size:var(--fs-sm);color:var(--text-3)">{inactive().length}</span>
+      <div class="modelspanel-div-margin-bottom-8">
+        <span class="modelspanel-span-font-size-9">{isPro() ? t('mdl.available_activate') : t('mdl.your_ai_unactivated')}</span>
+        <span class="modelspanel-span-font-size-7">{inactive().length}</span>
       </div>
 
-      <div class="stagger" style="display:flex;flex-direction:column;gap:12px">
+      <div class="stagger modelspanel-div-display-10" >
       <For each={inactive()}>
-        {(s) => <SpecCard spec={s} ollamaModels={ollamaModels} ollamaOnline={ollamaOnline}
+        {(s) => <SpecCard spec={s} ollamaModels={ollamaModels} ollamaOnline={ollamaOnline} classes={classes}
                           busy={busy()===s.id} msg={msg()[s.id]}
                           onActivate={(model) => setModel(s.id, model, true)}
                           onDeactivate={() => setModel(s.id, s.model_name, false)} />}
       </For>
       </div>
       </Show>
+      </div>
     </div>
   )
 }
@@ -200,6 +210,11 @@ function SpecCard(props) {
   }
 
   // Detecta al montar y cada vez que cambia la selección
+  // El modelo guardado puede haberse borrado o no existir: se muestra uno realmente instalado en vez de «no descargado».
+  createEffect(() => {
+    const list = modelList()
+    if (list.length && selectedModel() && !list.includes(selectedModel())) { setSelectedModel(list[0]); detectTier(list[0]) }
+  })
   onMount(() => { detectTier(selectedModel()); loadRole() })
   function onModelChange(v) {
     setSelectedModel(v)
@@ -270,36 +285,36 @@ function SpecCard(props) {
     'summarizer':           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg>,
   }
   const fallbackIcon = <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>
-  const modelList = () => props.ollamaModels().map(m => typeof m === 'string' ? m : m.name)
+  const modelList = () => props.ollamaModels().map(m => typeof m === 'string' ? m : m.name).filter(n => !/embed|bge|nomic|minilm|e5-|rerank/i.test(n))
 
   return (
-    <div class="card fade-up lift" style={`border-color:${s().active ? 'rgba(52,211,153,0.25)' : 'var(--glass-border)'}`}>
-      <div style="display:flex;align-items:flex-start;gap:14px">
+    <div class="card fade-up lift" data-view="modelspanel-0" style={`--modelspanel-0-border-color:${s().active ? 'rgba(52,211,153,0.25)' : 'var(--glass-border)'}`}>
+      <div class="modelspanel-div-display-11">
         {/* Icono */}
-        <div class="app-icon" style={`width:48px;height:48px;font-size:var(--fs-lg);color:${s().active?'var(--green)':'var(--text-3)'};flex-shrink:0`}>
+        <div class="app-icon" data-view="modelspanel-1" style={`--modelspanel-1-color:${s().active?'var(--green)':'var(--text-3)'}`}>
           {ICONS[s().id] || fallbackIcon}
         </div>
 
         {/* Info */}
-        <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
-            <span style="font-size:var(--fs-md);font-weight:700">{specField(s(), "name", s().name)}</span>
-            <span style={`font-size:var(--fs-micro);font-weight:700;padding:2px 8px;border-radius:6px;background:${s().active?'rgba(52,211,153,0.15)':'var(--chip-surface)'};color:${s().active?'var(--green)':'var(--text-3)'}`}>
+        <div class="modelspanel-div-flex-12">
+          <div class="modelspanel-div-display-13">
+            <span class="modelspanel-span-font-size-14">{specField(s(), "name", s().name)}</span>
+            <span data-view="modelspanel-2" style={`--modelspanel-2-background:${s().active?'rgba(52,211,153,0.15)':'var(--chip-surface)'};--modelspanel-2-color:${s().active?'var(--green)':'var(--text-3)'}`}>
               {s().active ? t('mdl.active') : t('mdl.inactive')}
             </span>
           </div>
-          <div style="font-size:var(--fs-sm);color:var(--text-3);margin-bottom:12px">{specField(s(), "desc", s().description || s().domain)}</div>
+          <div class="modelspanel-div-font-size-15">{specField(s(), "desc", s().description || s().domain)}</div>
 
           {/* Campos de info — el Tier ahora se detecta en vivo */}
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:14px">
+          <div class="modelspanel-div-display-16">
             <InfoField label={t("mdl.speciality")} value={specField(s(), "domain", s().domain) || '—'} />
             <InfoField label={t("mdl.vram_est")} value={autoTier() ? `${autoTier().vram_estimated_gb} GB` : `${(s().vram_required_gb || 0).toFixed(1)} GB`} />
-            <div style="padding:8px 11px;background:var(--inset-surface);border-radius:10px;border:1px solid var(--glass-border)">
-              <div style="font-size:var(--fs-micro);font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:0.05em">{t('mdl.tier_auto')}</div>
-              <div style="font-size:var(--fs-sm);margin-top:2px;font-weight:700" class={detecting() ? '' : 'anim-spring'}>
-                <Show when={!detecting()} fallback={<span style="color:var(--text-3)">detectando...</span>}>
-                  <Show when={autoTier()} fallback={<span style="color:var(--text-3)">—</span>}>
-                    <span style={`color:${TIER_COLOR[autoTier().tier]}`}>{autoTier().tier_name}</span>
+            <div class="modelspanel-div-padding-17">
+              <div class="modelspanel-div-font-size-18">{t('mdl.tier_auto')}</div>
+              <div data-layout="modelspanel-div-font-size-19" class={detecting() ? '' : 'anim-spring'}>
+                <Show when={!detecting()} fallback={<span class="modelspanel-span-color-20">{t('mp.detecting')}</span>}>
+                  <Show when={autoTier()} fallback={<span class="modelspanel-span-color-20">—</span>}>
+                    <span data-view="modelspanel-3" style={`--modelspanel-3-color:${TIER_COLOR[autoTier().tier]}`}>{autoTier().tier_name}</span>
                   </Show>
                 </Show>
               </div>
@@ -308,20 +323,20 @@ function SpecCard(props) {
 
           {/* Selector de modelo + acción */}
           <Show when={props.ollamaOnline()} fallback={
-            <div style="font-size:var(--fs-sm);color:var(--text-3);font-style:italic">{t('mdl.connect_ollama')}</div>
+            <div class="modelspanel-div-font-size-21">{t('mdl.connect_ollama')}</div>
           }>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <div class="modelspanel-div-display-22">
               <select
-                class="g-input"
+                class="g-input modelspanel-select-flex-23"
                 value={selectedModel()}
                 onChange={e => onModelChange(e.target.value)}
-                style="flex:1;min-width:160px;cursor:pointer"
+                
               >
                 <Show when={!modelList().includes(selectedModel())}>
-                  <option value={selectedModel()}>{selectedModel()} (no descargado)</option>
+                  <option value={selectedModel()}>{selectedModel()} {t17('models.not_downloaded_ui')}</option>
                 </Show>
-                <For each={modelList()}>
-                  {(m) => <option value={m}>{m}</option>}
+                <For each={agrupar(modelList(), props.classes?.() || {})}>
+                  {(g) => <optgroup label={t(CLASS_KEY[g.cls])}><For each={g.names}>{(m) => <option value={m}>{m}</option>}</For></optgroup>}
                 </For>
               </select>
 
@@ -335,73 +350,75 @@ function SpecCard(props) {
                 </button>
               </Show>
             </div>
+            <ModelReliability model={s().active ? selectedModel() : ''} stopFor={selectedModel()} />
             <Show when={props.msg}>
-              <div style={`font-size:var(--fs-sm);margin-top:8px;color:${props.msg.startsWith('Error')?'var(--red)':'var(--green)'}`}>{props.msg}</div>
+              <div role="status" data-view="modelspanel-4" style={`--modelspanel-4-color:${props.msg.kind === 'error' ? 'var(--red)' : 'var(--green)'}`}>{props.msg.text}</div>
             </Show>
 
+            <Show when={isPro()}>
             {/* ── Especialización: asignar topic ── */}
-            <div style="margin-top:14px;padding-top:14px;border-top:0.5px solid var(--glass-border)">
+            <div class="modelspanel-div-margin-top-24">
               <button onClick={() => setShowRole(!showRole())}
-                style="display:flex;align-items:center;gap:8px;background:none;border:none;color:var(--text-2);font-size:var(--fs-base);cursor:pointer;padding:0;font-weight:600;font-family:var(--font)">
-                <span style={`transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);display:inline-block;transform:rotate(${showRole()?'90':'0'}deg)`}>▸</span>
+                class="modelspanel-button-display-25">
+                <span data-view="modelspanel-5" style={`--modelspanel-5-transform:rotate(${showRole()?'90':'0'}deg)`}>▸</span>
                 {t('mdl.specialize_topic')}
                 <Show when={savedTopic()}>
-                  <span class="ios-tag" style="background:rgba(123,140,240,0.15);color:var(--blue)">{savedTopic()}</span>
+                  <span class="ios-tag modelspanel-span-background-26" >{savedTopic()}</span>
                 </Show>
               </button>
 
               <Show when={showRole()}>
-                <div class="anim-slide" style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+                <div class="anim-slide modelspanel-div-margin-top-27" >
                   <div>
-                    <label style="font-size:var(--fs-xs);color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:5px">{t('mdl.topic_domain')}</label>
-                    <input class="g-input" value={topic()} onInput={e => setTopic(e.target.value)}
+                    <label class="modelspanel-label-font-size-28">{t('mdl.topic_domain')}</label>
+                    <input class="g-input modelspanel-input-width-29" value={topic()} onInput={e => setTopic(e.target.value)}
                       placeholder={t('mdl.ph_topic')}
-                      style="width:100%" />
+                       />
                   </div>
                   <div>
-                    <label style="font-size:var(--fs-xs);color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:5px">{t('mdl.specific_instr')}</label>
-                    <textarea class="g-input" value={instructions()} onInput={e => setInstructions(e.target.value)}
+                    <label class="modelspanel-label-font-size-28">{t('mdl.specific_instr')}</label>
+                    <textarea class="g-input modelspanel-textarea-width-30" value={instructions()} onInput={e => setInstructions(e.target.value)}
                       placeholder={t('mdl.ph_instr')}
-                      style="width:100%;min-height:64px;resize:vertical;font-family:var(--font)" />
+                       />
                   </div>
-                  <div style="display:flex;gap:8px;align-items:center">
-                    <button class="btn btn-primary" style="font-size:var(--fs-base);padding:8px 16px" onClick={saveRole} disabled={!topic().trim()}>
-                      Guardar especialización
+                  <div class="modelspanel-div-display-31">
+                    <button class="btn btn-primary modelspanel-button-font-size-32"  onClick={saveRole} disabled={!topic().trim()}>
+                      {t17('models.save_specialization_ui')}
                     </button>
                     <Show when={savedTopic()}>
-                      <button class="btn btn-ghost" style="font-size:var(--fs-base);padding:8px 14px" onClick={clearRole}>{t('mdl.remove')}</button>
+                      <button class="btn btn-ghost modelspanel-button-font-size-33"  onClick={clearRole}>{t('mdl.remove')}</button>
                     </Show>
                     <Show when={roleSaved()}>
-                      <span class="anim-spring" style="font-size:var(--fs-sm);color:var(--green);font-weight:600">✓ Guardado</span>
+                      <span class="anim-spring modelspanel-span-font-size-34" >✓ {t('mp.saved')}</span>
                     </Show>
                   </div>
 
                   {/* Hornear la especialización en el modelo (Modelfile) */}
                   <Show when={savedTopic() && props.ollamaOnline()}>
-                    <div style="margin-top:6px;padding-top:10px;border-top:0.5px solid var(--glass-border)">
-                      <button class="btn btn-glass" style="font-size:var(--fs-base);padding:8px 16px"
+                    <div class="modelspanel-div-margin-top-35">
+                      <button class="btn btn-glass modelspanel-button-font-size-32" 
                         disabled={baking()}
                         onClick={bakeSpecialized}
                         title={t('mdl.variant_hint')}>
-                        <Show when={!baking()} fallback={<><span class="spin" /> Horneando...</>}>⚙ {t('mdl.record_spec')}</Show>
+                        <Show when={!baking()} fallback={<><span class="spin" /> {t('mp.baking')}</>}>⚙ {t('mdl.record_spec')}</Show>
                       </button>
                       <Show when={bakedVariant()}>
-                        <div class="ios-note ios-note-ok anim-spring" style="margin-top:8px">
-                          Variante creada: <b style="font-family:var(--font-mono)">{bakedVariant()}</b>.
-                          Cuando termine de crearse, selecciónala arriba en el desplegable y pulsa Activar. El topic queda horneado dentro.
+                        <div class="ios-note ios-note-ok anim-spring modelspanel-div-margin-top-36" >
+                          {t17('models.variant_created_ui')} <b class="modelspanel-b-font-family-37">{bakedVariant()}</b>{t17('models.once_ready_select_it_ui')}
                         </div>
                       </Show>
-                      <div style="font-size:var(--fs-xs);color:var(--text-3);margin-top:6px;line-height:1.4">
-                        Diferencia: t('mdl.save_spec') se aplica al instante vía prompt. "Grabar en el modelo" crea una variante permanente con el topic horneado — más difícil de que se desvíe.
+                      <div class="modelspanel-div-font-size-38">
+                        {t17('models.saving_applies_instructions_immediately_ui')}
                       </div>
                     </div>
                   </Show>
-                  <div style="font-size:var(--fs-xs);color:var(--text-3);line-height:1.4">
+                  <div class="modelspanel-div-font-size-39">
                     {t('mdl.topic_applies')}
                   </div>
                 </div>
               </Show>
             </div>
+            </Show>
           </Show>
         </div>
       </div>
@@ -411,9 +428,9 @@ function SpecCard(props) {
 
 function InfoField(props) {
   return (
-    <div style="padding:8px 11px;background:var(--inset-surface);border-radius:10px;border:1px solid var(--glass-border)">
-      <div style="font-size:var(--fs-micro);font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:0.05em">{props.label}</div>
-      <div style="font-size:var(--fs-sm);color:var(--text-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{props.value}</div>
+    <div class="modelspanel-div-padding-17">
+      <div class="modelspanel-div-font-size-18">{props.label}</div>
+      <div class="modelspanel-div-font-size-40">{props.value}</div>
     </div>
   )
 }

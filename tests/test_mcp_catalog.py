@@ -10,7 +10,8 @@ def test_mcp_catalog_is_well_formed():
         assert s.get("label"), f"{sid} sin label"
         assert s.get("description"), f"{sid} sin descripción"
         assert isinstance(s.get("command"), list) and s["command"], f"{sid} sin comando"
-        assert s.get("runtime") in ("node", "python"), f"{sid} runtime inválido"
+        assert s.get("needs") in ("node", "uv"), f"{sid} needs inválido"            # CORE-02: la dependencia va en `needs`
+        assert s.get("runtime", "native") in ("native", "docker", "wsl"), f"{sid} runtime es aislamiento"
         assert s.get("enabled") is False, f"{sid} debe venir desactivado por defecto"
         assert isinstance(s.get("requires_key", []), list)
         # toda variable requerida debe estar declarada en env

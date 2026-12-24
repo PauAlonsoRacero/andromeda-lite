@@ -1,0 +1,32 @@
+{
+ "skill_name": "contrato-de-calidad",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "contrato-de-calidad-1",
+   "prompt": "Define el listón de calidad de un proyecto Python con pytest y ruff",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "ruff"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)suelo"
+    }
+   ]
+  },
+  {
+   "id": "contrato-de-calidad-2",
+   "prompt": "El diff añade un # noqa y marca un test como skip",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)noqa|skip"
+    }
+   ]
+  }
+ ]
+}

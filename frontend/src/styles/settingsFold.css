@@ -1,0 +1,66 @@
+.settings-fold { margin-block:12px; border:1px solid var(--glass-border); border-radius:var(--rad-xl); min-width:0 }
+.settings-fold > button,.mcp-tile > button { display:flex; align-items:center; gap:10px; text-align:start; width:100%; padding:14px; color:var(--text-1); font:inherit; border:0; border-radius:inherit; background:transparent; cursor:pointer; overflow-wrap:anywhere }
+.settings-fold > button:hover,.mcp-tile > button:hover { background:var(--inset-surface) }
+.settings-fold > button b { margin-inline-start:auto; font-variant-numeric:tabular-nums }
+.settings-fold > button svg { flex:none; transition:transform 200ms ease }
+.settings-fold > button[aria-expanded=true] svg { transform:rotate(180deg) }
+.settings-fold-body { display:grid; grid-template-rows:0fr; transition:grid-template-rows 280ms ease }
+.settings-fold-body[aria-hidden=false] { grid-template-rows:1fr }
+.settings-fold-body > div { min-height:0; overflow:hidden }
+.sec-result { color:var(--text-1); font-size:var(--fs-sm) }
+@media (prefers-reduced-motion:no-preference) {
+ .sec-result.saved { animation:sec-saved 300ms ease-out }
+}
+@keyframes sec-saved { from { opacity:.3 } to { opacity:1 } }
+@media (prefers-reduced-motion:reduce) {
+ .settings-fold-body,.settings-fold > button svg { transition:none }
+}
+.mcp-tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr)); grid-auto-flow:dense; gap:10px; align-items:start }
+.mcp-tile { min-width:0; border-radius:var(--rad-xl); border:1px solid var(--glass-border) }
+.mcp-tile.expanded { grid-column:1/-1 }
+.mcp-tile-body { padding:4px 16px 16px; overflow-wrap:anywhere; min-width:0 }
+.mcp-logo,.mcp-logo svg { width:28px; height:28px; flex:none }
+.mcp-dot { margin-inline-start:auto; width:8px; height:8px; flex:none; border-radius:var(--rad-round); background:var(--text-3) }
+.mcp-dot.online { background:var(--green) }
+.mcp-dot.warning { background:var(--amber,#ebad49) }
+@media (prefers-reduced-motion:no-preference) {
+ .mcp-reload[data-state=pending] svg { animation:mcp-turn 900ms linear infinite }
+ .mcp-reload[data-state=ok] path { stroke-dasharray:30; animation:mcp-draw 240ms ease-out }
+ .mcp-reload[data-state=error] svg { animation:mcp-shake 150ms ease 2 }
+ .mcp-subview { animation:mcp-in 280ms ease-out }
+}
+@keyframes mcp-in { from { opacity:0; transform:translateX(10px) } }
+@keyframes mcp-turn { to { transform:rotate(360deg) } }
+@keyframes mcp-shake { 25% {transform:translateX(-3px)} 75% {transform:translateX(3px)} }
+@keyframes mcp-draw { from { stroke-dashoffset:30 } }
+
+body.no-anim :is(.settings-fold-body,.settings-fold > button svg) {transition:none}
+body.no-anim :is(.mcp-reload svg,.mcp-subview,.mcp-tile-body) {animation:none}
+
+/* Ficha de conector (MCP y CLI): se despliega y se pliega en altura; ver ConnectorTile.jsx */
+.mcp-tile > button { min-height:58px }
+.mcp-tile-name { flex:1; min-width:0; font-weight:var(--fw-medium) }
+.mcp-dot { margin-inline-start:0 }
+.mcp-chev { flex:none; color:var(--text-3); transition:transform 280ms cubic-bezier(.2,.8,.2,1) }
+.mcp-tile > button[aria-expanded=true] .mcp-chev { transform:rotate(180deg) }
+.mcp-tile-fold { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows 280ms cubic-bezier(.2,.8,.2,1),opacity 200ms ease }
+.mcp-tile-fold[data-open=true] { grid-template-rows:1fr; opacity:1 }
+.mcp-tile-fold > div { min-height:0; min-width:0; overflow:hidden }
+@media (prefers-reduced-motion:reduce) { .mcp-tile-fold,.mcp-chev { transition:none } }
+body.no-anim :is(.mcp-tile-fold,.mcp-chev,.settings-fold-body) { transition:none }
+.cli-note { margin:0 0 16px; font-size:var(--fs-sm); line-height:1.5; color:var(--text-3) }
+.cli-checks { display:block; margin-top:4px }
+.cli-try-box { margin-top:16px; padding:16px }
+.cli-try-box label { display:block; margin-bottom:10px; font-weight:var(--fw-medium) }
+
+/* Tareas programadas: ventana propia (antes, un apartado de Configuración) */
+.cfg-modal.sch-modal { display:block; width:min(760px,calc(100vw - 32px)); height:auto; max-height:min(84vh,820px); overflow:hidden; outline:0 }
+.sch-modal-in { box-sizing:border-box; max-height:min(84vh,820px); overflow-y:auto; padding:26px 30px 30px }
+.cfg-modal.sch-modal { background:var(--ws-bg,var(--bg-1))!important; border:1px solid var(--box-line)!important; backdrop-filter:none!important }
+.cfg-modal.sch-modal:focus,.cfg-modal.sch-modal:focus-visible { outline:none!important }
+.sch-modal-in .panel-page { max-width:none; padding:0 }
+.sch-modal-in .ios-note { font-size:var(--fs-sm) }
+.sch-modal-in :is(textarea,input:not([type=checkbox],[type=radio]),select) { box-sizing:border-box; max-width:100%; padding:8px 10px; border:1px solid var(--box-line); border-radius:var(--rad-base); background:var(--box); color:var(--text-1); font:inherit; font-size:var(--fs-base) }
+.sch-modal-in textarea { width:100% }
+.sch-modal-in .sheet-card label { display:flex; align-items:center; gap:10px; margin-block:10px; font-size:var(--fs-base) }
+.sch-modal-in .btn-primary { background:var(--text-1)!important; color:var(--bg-1)!important; box-shadow:none!important; border-radius:var(--rad-pill) }

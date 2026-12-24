@@ -1,0 +1,18 @@
+# OPCIONAL: salida a Internet (HTTPS) para búsqueda web, conectores MCP remotos y descargas.
+# Se suma a 90-networkpolicy.yaml. Excluye rangos privados para que el backend no pueda alcanzar la red interna (SSRF).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: andromeda-backend-egress-web
+  namespace: andromeda
+spec:
+  podSelector:
+    matchLabels: { app: andromeda-backend }
+  policyTypes: ["Egress"]
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16"]
+      ports:
+        - { protocol: TCP, port: 443 }

@@ -1,0 +1,25 @@
+{
+ "skill_name": "diseno-rag",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "rag-1",
+   "prompt": "Tengo 2.000 manuales en Markdown con títulos. ¿Cómo trocear y cómo evalúo la recuperación?",
+   "expected_output": "Por sección; precision@k, recall@k, MRR.",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "secci[oó]n"
+    },
+    {
+     "type": "regex",
+     "value": "recall"
+    },
+    {
+     "type": "regex",
+     "value": "precision"
+    }
+   ]
+  }
+ ]
+}

@@ -11,6 +11,7 @@ Prioridad de configuración:
   profiles.py (defaults) → specialists.yaml (usuario) → runtime API
 """
 
+from app.platform_support import paths as _paths
 import logging
 from pathlib import Path
 
@@ -76,6 +77,7 @@ class SpecialistRegistry:
         self._orchestrator_active = False
         self._orchestrator_warm = False
         self._available_models: set[str] = set()
+        self._model_info: dict[str, dict] = {}   # nombre → {"size": bytes en disco, "caps": [...]} según /api/tags
         self._auto_activated_once = False    # auto-activación masiva: solo 1 vez
         self._user_toggled: set[str] = set() # especialistas que el usuario tocó a mano
 
@@ -174,17 +176,25 @@ class SpecialistRegistry:
         del modelo de visión la leían sin existir y obtenían siempre []."""
         return list(getattr(self, "_available_models", None) or [])
 
-    def set_available_models(self, models: list[str]) -> None:
+    def set_available_models(self, models: list[str], tags: list[dict] | None = None) -> None:
         """Guarda la lista de modelos realmente descargados en Ollama.
+
+        `tags`: las fichas de /api/tags (tamaño y capacidades reales). Quien solo conoce los nombres no las pasa y se conservan
+        las que ya hubiera.
 
         Idempotente: si la lista no cambió respecto a la última vez, no hace
         nada (ni log ni reproceso). Esto evita el spam de logs y trabajo
         redundante cuando se llama en cada request de chat.
         """
         nuevos = set(models or [])
-        if nuevos == self._available_models and self._available_models:
+        fichas = {str(m["name"]): {"size": m.get("size"), "caps": m.get("capabilities")}
+                  for m in tags or [] if isinstance(m, dict) and m.get("name")}
+        fichas_nuevas = bool(fichas) and fichas != self._model_info
+        if fichas_nuevas:
+            self._model_info = fichas
+        if nuevos == self._available_models and self._available_models and not fichas_nuevas:
             return  # sin cambios → no-op (evita polling/log infinito)
-        cambio_real = nuevos != self._available_models
+        cambio_real = nuevos != self._available_models or fichas_nuevas
         self._available_models = nuevos
         if models and cambio_real:
             logger.info(f"Modelos disponibles en Ollama: {len(models)}")
@@ -225,7 +235,11 @@ class SpecialistRegistry:
         return any(h in (modelo or "").lower() for h in cls._CODE_HINTS)
     _NON_CHAT_HINTS = ("embed", "embedding", "bge", "nomic", "minilm", "e5-",
                        "reranker", "llava", "bakllava", "moondream")
-    _LEVEL_TARGETS = {"low": 3.0, "mid": 7.0, "high": 22.0, "ultra": 70.0}
+    @classmethod
+    def is_non_chat_model(cls, modelo: str) -> bool:
+        """True para embeddings, rerankers y modelos que no sirven para conversar."""
+        return any(h in (modelo or "").lower() for h in cls._NON_CHAT_HINTS)
+
     # Las asignaciones con esta descripción se recalculan cuando cambian los
     # modelos instalados o el modelo activado; las manuales se respetan siempre.
 
@@ -245,7 +259,7 @@ class SpecialistRegistry:
             except ValueError:
                 pass
         try:
-            from app.core.model_catalog import CATALOG
+            from app.models.catalog import CATALOG
             base = n.split(":")[0]
             for entry in CATALOG:
                 en = str(entry.get("name", "")).lower()
@@ -261,70 +275,120 @@ class SpecialistRegistry:
                 return p
         return 7.0
 
-    def _auto_assign_tiers(self) -> None:
-        """Mapea los modelos instalados a low/mid/high/ultra automáticamente.
+    def model_need_gb(self, model: str) -> float:
+        """Memoria (GiB) que pide un modelo: su tamaño real (Ollama o la ficha del catálogo) + 20 %; sin él, la estimación por
+        parámetros. Un MoE de 40 B en 4 bits ocupa 21 GiB y la estimación decía 31: por eso «Máximo» salía bloqueado."""
+        from app.models.catalog import CATALOG, estimate_vram
+        gib = float((self._model_info.get(model) or {}).get("size") or 0) / 1024 ** 3
+        if gib <= 0:
+            gib = next((float(m.get("size_gb") or 0) for m in CATALOG if m.get("name") == model), 0.0) * 1e9 / 1024 ** 3
+        return round(max(gib * 1.2, gib + 0.8), 1) if gib > 0 else float(estimate_vram(self._estimate_params_b(model)))
 
-        - Respeta cualquier nivel que el usuario ya tenga asignado a un modelo
-          que siga instalado (su elección manda).
-        - Rellena los niveles vacíos (o cuyo modelo ya no existe) con el modelo
-          instalado más cercano al tamaño objetivo del nivel (3/7/22/70 B).
-        - Desempate: prefiere modelos capaces de usar herramientas, luego orden
-          alfabético (determinista).
-        - Excluye embeddings y modelos de visión pura.
+    def _uses_tools(self, model: str) -> bool:
+        caps = (self._model_info.get(model) or {}).get("caps")
+        if caps:
+            return "tools" in caps
+        from app.models.catalog import supports_tools
+        return supports_tools(model)
+
+    @staticmethod
+    def _detected_budget() -> tuple[float, int] | None:
+        """(memoria para un modelo en GiB, tier del equipo), o None si no se ha detectado el hardware."""
+        try:
+            from app.core.linear_orchestrator import memory_budget_gb
+            from app.providers.inference_tuning import current_hardware
+            hw = current_hardware()
+            if hw is None:
+                return None
+            budget = memory_budget_gb(float(getattr(hw, "total_vram_gb", 0) or 0), float(getattr(hw, "ram_total_gb", 0) or 0))
+            return (budget, int(getattr(hw, "max_tier", 4) or 4)) if budget > 0 else None
+        except Exception:                                   # noqa: BLE001 — sin medida no se descarta ningún modelo
+            return None
+
+    def build_level(self, level: str, model: str, description: str):
+        """ModelLevel con la memoria real del modelo. Si cabe en este equipo, su tier no lo bloquea."""
+        from app.models.catalog import classify_tier
+        from app.models.schemas import ModelLevel
+        params, need = self._estimate_params_b(model), self.model_need_gb(model)
+        tier, detected = int(classify_tier(params)), self._detected_budget()
+        if detected and need <= detected[0]:
+            tier = min(tier, detected[1])
+        return ModelLevel(name=level, model_name=model, params_b=params, vram_required_gb=need, min_tier=tier,
+                          description=description)
+
+    def pick_levels(self, models: list[str], anchor: str | None = None) -> dict[str, str]:
+        """El mejor modelo instalado para cada nivel, sin repetir mientras haya modelos suficientes.
+
+        1. Solo entran los que caben en memoria (si no cabe ninguno, el más pequeño), y los de programación solo si no hay otros.
+        2. Se prefieren los que usan herramientas; los demás completan niveles si faltan modelos.
+        3. Máximo = el mayor; Potente = el siguiente; de los demás, el mayor de los tiers que «Equilibrado» y «Rápido» admiten en
+           config/power_tiers.yaml y, si no hay, el mayor que quede. Los cuatro se reparten de menor a mayor.
+        Con menos de cuatro modelos comparten uno los niveles vecinos: el mismo modelo, con más contexto y razonamiento arriba.
+        El tamaño es la única medida de capacidad que existe para cualquier modelo: no hay un banco de calidad de todos.
         """
-        chat_models = [m for m in sorted(self._available_models)
-                       if not any(h in m.lower() for h in self._NON_CHAT_HINTS)]
+        from app.core.power_tiers import load
+        from app.models.catalog import classify_tier
+        if not models:
+            return {}
+        detected = self._detected_budget()
+        size = {m: self._estimate_params_b(m) for m in models}
+        pool = [m for m in models if self.model_need_gb(m) <= detected[0]] if detected else list(models)
+        pool = pool or [min(models, key=lambda m: (self.model_need_gb(m), m))]
+        pool = [m for m in pool if not self._es_de_codigo(m)] or pool
+
+        def power(m: str):                                   # de menos a más capaz; a igual tamaño gana el que activó el usuario
+            return (size[m], m == anchor, m)
+
+        ranked = sorted((m for m in pool if self._uses_tools(m)), key=power, reverse=True)
+        ranked += sorted((m for m in pool if m not in ranked), key=power, reverse=True)[:max(0, 4 - len(ranked))]
+        ranked.sort(key=power, reverse=True)
+        allowed = load()
+        tier = {m: int(classify_tier(size[m])) for m in ranked}
+        if len(ranked) > 4:
+            chosen, rest = ranked[:2], ranked[2:]
+            for level in ("mid", "low"):
+                best = next((m for m in rest if tier[m] in allowed[level]), rest[0])
+                chosen.append(best)
+                rest.remove(best)
+            ranked = sorted(chosen, key=power, reverse=True)
+        up = sorted(ranked, key=lambda m: (size[m], m != anchor, m))     # de menor a mayor
+        if 1 < len(up) < 4 and tier[up[1]] not in allowed["mid"]:
+            up.insert(0, up[0])                              # el segundo es de los grandes: «Equilibrado» comparte el ligero
+        elif len(up) == 2:
+            up.append(up[1])
+        up += [up[-1]] * (4 - len(up))
+        return dict(zip(("low", "mid", "high", "ultra"), up, strict=True))
+
+    def _auto_assign_tiers(self) -> None:
+        """Reparte los modelos instalados entre low/mid/high/ultra (`pick_levels`) en cada especialista.
+
+        Se respeta lo que el usuario fijó a mano mientras siga instalado, y ese modelo no se repite en los niveles automáticos
+        si hay otros. Excluye embeddings y visión pura.
+        """
+        from app.models.schemas import ModelTiers
+        chat_models = [m for m in sorted(self._available_models) if not self.is_non_chat_model(m)]
         if not chat_models:
             return
-
-        try:
-            from app.core.model_catalog import supports_tools, estimate_vram, classify_tier
-        except Exception:
-            supports_tools = lambda _m: True          # noqa: E731
-            estimate_vram = lambda p, q="Q4": p * 0.7  # noqa: E731
-            classify_tier = lambda p, v=0: 1           # noqa: E731
-
-        est = {m: self._estimate_params_b(m) for m in chat_models}
-        from app.models.schemas import ModelTiers, ModelLevel
-
         for spec_id in list(self._profiles.keys()):
             try:
-                _anchor = self.get_model_override(spec_id)
-            except Exception:
-                _anchor = None
+                anchor = self.get_model_override(spec_id)
+            except Exception:                               # noqa: BLE001
+                anchor = None
             tiers = self._tiers.get(spec_id) or ModelTiers()
-            changed = []
-            for level, target in self._LEVEL_TARGETS.items():
-                existing = getattr(tiers, level, None)
-                # Solo se respeta una asignación marcada explícitamente como
-                # manual. Antes se respetaba todo lo que no llevara la marca de
-                # automática, y eso incluía asignaciones heredadas de versiones
-                # antiguas (p. ej. deepseek-coder en todos los niveles): nunca se
-                # sustituían, aunque el usuario descargara los modelos recomendados.
-                if existing and existing.model_name and \
-                        existing.model_name in self._available_models and \
-                        existing.description == self._MANUAL_DESC:
-                    continue
-                # Los modelos de programación (deepseek-coder, codellama…) solo
-                # para conversación general si no hay otro: ante una pregunta
-                # normal responden con fórmulas e ignoran el contexto.
-                best = min(chat_models,
-                           key=lambda m: (1 if self._es_de_codigo(m) else 0,
-                                          abs(est[m] - target),
-                                          0 if m == _anchor else 1,
-                                          0 if supports_tools(m) else 1, m))
-                params = est[best]
-                setattr(tiers, level, ModelLevel(
-                    name=level, model_name=best, params_b=params,
-                    vram_required_gb=round(estimate_vram(params), 1),
-                    min_tier=int(classify_tier(params)),
-                    description=self._AUTO_DESC,
-                ))
-                changed.append(f"{level}→{best}")
-            if changed:
-                self._tiers[spec_id] = tiers
-                logger.info(f"Niveles auto-asignados para '{spec_id}': "
-                            + ", ".join(changed))
+            # Solo cuenta como manual lo marcado así: lo heredado de versiones antiguas se sustituye.
+            manual = {lv: cur.model_name for lv in ("low", "mid", "high", "ultra")
+                      if (cur := getattr(tiers, lv, None)) and cur.description == self._MANUAL_DESC
+                      and cur.model_name in self._available_models}
+            picked = self.pick_levels(chat_models, anchor)
+            free = [lv for lv in picked if lv not in manual]
+            if any(picked[lv] in manual.values() for lv in free):
+                others = self.pick_levels([m for m in chat_models if m not in manual.values()], anchor)
+                picked = others or picked
+            for lv in free:
+                setattr(tiers, lv, self.build_level(lv, picked[lv], self._AUTO_DESC))
+            self._tiers[spec_id] = tiers
+            if free:
+                logger.info(f"Niveles auto-asignados para '{spec_id}': " + ", ".join(f"{lv}→{picked[lv]}" for lv in free))
 
     def _auto_activate_from_available(self) -> None:
         """
@@ -344,7 +408,7 @@ class SpecialistRegistry:
     def _overrides_path(self):
         import os
         from pathlib import Path
-        d = Path(os.environ.get("ANDROMEDA_DATA_DIR", "data"))
+        d = _paths.data_dir()
         d.mkdir(parents=True, exist_ok=True)
         return d / "model_overrides.json"
 
@@ -370,9 +434,8 @@ class SpecialistRegistry:
                 logger.info(f"Override eliminado para {specialist_id}")
             try:
                 path = self._overrides_path()
-                tmp = path.with_suffix(".json.tmp")
-                tmp.write_text(json.dumps(ov, indent=2), encoding="utf-8")
-                os.replace(tmp, path)  # rename atómico: nunca deja el archivo a medias
+                from app.platform_support.fsutil import atomic_write_text as _awt  # CORE-04
+                _awt(path, json.dumps(ov, indent=2))
             except OSError as exc:
                 logger.warning(f"No se pudo persistir overrides: {exc}")
             self._overrides_cache = ov
@@ -403,6 +466,10 @@ class SpecialistRegistry:
         available = getattr(self, "_available_models", set())
         if not available:
             return preferred  # No sabemos qué hay — usar el preferido
+        # Nunca se chatea con embeddings/rerankers: Ollama los rechaza con 400.
+        chat_only = {m for m in available if not self.is_non_chat_model(m)}
+        if chat_only:
+            available = chat_only
         exclude = exclude or set()
         if preferred in available:
             return preferred

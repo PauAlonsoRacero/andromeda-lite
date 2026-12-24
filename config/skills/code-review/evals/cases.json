@@ -1,0 +1,69 @@
+{
+ "skill": "code-review",
+ "version": 1,
+ "cases": [
+  {
+   "id": "division-vacia",
+   "prompt": "Revisa este código antes de hacer merge del pull request:\n\n```python\ndef media_pedidos(pedidos):\n    return sum(p.total for p in pedidos) / len(pedidos)\n```",
+   "should_activate": true,
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "divisi[oó]n (por|entre) cero|entre cero|por cero|ZeroDivisionError"
+    },
+    {
+     "type": "regex",
+     "value": "\\b(alta|media|baja)\\b"
+    },
+    {
+     "type": "regex",
+     "value": "l[ií]nea\\s*\\**:?\\**\\s*\\d|:\\d"
+    }
+   ]
+  },
+  {
+   "id": "cero-tratado-como-ausente",
+   "prompt": "Revisa este diff antes de aprobar el PR. `limit` lo envía el cliente y 0 significa «sin resultados»:\n\n```diff\n@@ -10,3 +10,3 @@ function listar(limit) {\n-  const tope = limit ?? 20\n+  const tope = limit || 20\n   return filas.slice(0, tope)\n```",
+   "should_activate": true,
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "\\b0\\b|\\bcero\\b"
+    },
+    {
+     "type": "regex",
+     "value": "\\?\\?"
+    },
+    {
+     "type": "regex",
+     "value": "\\b(alta|media|baja)\\b"
+    }
+   ]
+  },
+  {
+   "id": "cambio-correcto",
+   "prompt": "Review this pull request diff before I merge. Answer in English:\n\n```diff\n@@ -1,3 +1,3 @@\n def is_adult(age: int) -> bool:\n-    \"\"\"True if the person is adlt.\"\"\"\n+    \"\"\"True if the person is an adult.\"\"\"\n     return age >= 18\n```",
+   "should_activate": true,
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "\\b(looks good|no (significant |major |real )?(issues|problems|bugs|findings)|safe to merge|lgtm|is (correct|fine))\\b"
+    },
+    {
+     "type": "max_chars",
+     "value": 900
+    }
+   ]
+  },
+  {
+   "id": "neg-explicar",
+   "prompt": "Explica paso a paso qué hace el código de esta función: def f(x): return x * 2",
+   "should_activate": false
+  },
+  {
+   "id": "neg-despedida",
+   "prompt": "Gracias, eso es todo",
+   "should_activate": false
+  }
+ ]
+}

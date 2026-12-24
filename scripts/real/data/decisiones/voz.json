@@ -1,0 +1,477 @@
+{
+ "nombre": "voz",
+ "version": "1.0.0",
+ "seed": 20261208,
+ "decision_id": "voz.intenciones",
+ "pregunta": "¿Qué intención tiene el mensaje dictado?",
+ "opciones": [
+  "stop_speech",
+  "cancel_task",
+  "redirect_task",
+  "progress",
+  "aside",
+  "new_task",
+  "unclear"
+ ],
+ "riesgo": "bajo",
+ "parafrasis": [
+  "¿Qué quiere hacer la persona con este mensaje de voz?",
+  "Clasifica la intención del dictado.",
+  "Según la tarea en marcha, ¿cuál es la intención del mensaje?",
+  "Identifica la intención del usuario en este audio transcrito.",
+  "¿A qué intención corresponde lo dictado?"
+ ],
+ "ninguna": "ninguna / no sé",
+ "ejemplos": [
+  {
+   "id": "voz-001",
+   "estado": "Tarea en marcha: sí. Dictado: «para»",
+   "etiqueta_correcta": "stop_speech",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-002",
+   "estado": "Tarea en marcha: sí. Dictado: «calla»",
+   "etiqueta_correcta": "stop_speech",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-003",
+   "estado": "Tarea en marcha: sí. Dictado: «silencio, por favor»",
+   "etiqueta_correcta": "stop_speech",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-004",
+   "estado": "Tarea en marcha: sí. Dictado: «stop»",
+   "etiqueta_correcta": "stop_speech",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-005",
+   "estado": "Tarea en marcha: sí. Dictado: «calla't»",
+   "etiqueta_correcta": "stop_speech",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-006",
+   "estado": "Tarea en marcha: sí. Dictado: «basta ya»",
+   "etiqueta_correcta": "stop_speech",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-007",
+   "estado": "Tarea en marcha: sí. Dictado: «cancela la tarea»",
+   "etiqueta_correcta": "cancel_task",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-008",
+   "estado": "Tarea en marcha: sí. Dictado: «cancel the task»",
+   "etiqueta_correcta": "cancel_task",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-009",
+   "estado": "Tarea en marcha: sí. Dictado: «aborta el trabajo ahora mismo»",
+   "etiqueta_correcta": "cancel_task",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-010",
+   "estado": "Tarea en marcha: sí. Dictado: «atura la tasca»",
+   "etiqueta_correcta": "cancel_task",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-011",
+   "estado": "Tarea en marcha: sí. Dictado: «anula esa tarea, no la necesito»",
+   "etiqueta_correcta": "cancel_task",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-012",
+   "estado": "Tarea en marcha: sí. Dictado: «déjalo, cancela todo el trabajo»",
+   "etiqueta_correcta": "cancel_task",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-013",
+   "estado": "Tarea en marcha: sí. Dictado: «en vez de eso usa la carpeta de descargas»",
+   "etiqueta_correcta": "redirect_task",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-014",
+   "estado": "Tarea en marcha: sí. Dictado: «cambia el formato a PDF»",
+   "etiqueta_correcta": "redirect_task",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-015",
+   "estado": "Tarea en marcha: sí. Dictado: «instead use the second file»",
+   "etiqueta_correcta": "redirect_task",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-016",
+   "estado": "Tarea en marcha: sí. Dictado: «millor fes servir Python»",
+   "etiqueta_correcta": "redirect_task",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-017",
+   "estado": "Tarea en marcha: sí. Dictado: «no, mejor hazlo con tablas»",
+   "etiqueta_correcta": "redirect_task",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-018",
+   "estado": "Tarea en marcha: sí. Dictado: «actually, switch to the Spanish version»",
+   "etiqueta_correcta": "redirect_task",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-019",
+   "estado": "Tarea en marcha: sí. Dictado: «¿cómo vas?»",
+   "etiqueta_correcta": "progress",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-020",
+   "estado": "Tarea en marcha: sí. Dictado: «status»",
+   "etiqueta_correcta": "progress",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-021",
+   "estado": "Tarea en marcha: sí. Dictado: «què estàs fent ara?»",
+   "etiqueta_correcta": "progress",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-022",
+   "estado": "Tarea en marcha: sí. Dictado: «how is it going»",
+   "etiqueta_correcta": "progress",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-023",
+   "estado": "Tarea en marcha: sí. Dictado: «¿en qué punto estás?»",
+   "etiqueta_correcta": "progress",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-024",
+   "estado": "Tarea en marcha: sí. Dictado: «¿cuánto te falta?»",
+   "etiqueta_correcta": "progress",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-025",
+   "estado": "Tarea en marcha: sí. Dictado: «¿cuánto es doce por doce?»",
+   "etiqueta_correcta": "aside",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-026",
+   "estado": "Tarea en marcha: sí. Dictado: «¿qué día es hoy?»",
+   "etiqueta_correcta": "aside",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-027",
+   "estado": "Tarea en marcha: sí. Dictado: «¿cómo se dice ventana en inglés?»",
+   "etiqueta_correcta": "aside",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-028",
+   "estado": "Tarea en marcha: sí. Dictado: «¿quién escribió el Quijote?»",
+   "etiqueta_correcta": "aside",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-029",
+   "estado": "Tarea en marcha: sí. Dictado: «what's the capital of Peru?»",
+   "etiqueta_correcta": "aside",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-030",
+   "estado": "Tarea en marcha: sí. Dictado: «¿y eso para qué sirve en general?»",
+   "etiqueta_correcta": "aside",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-031",
+   "estado": "Tarea en marcha: no. Dictado: «escribe un correo a Marta sobre la reunión»",
+   "etiqueta_correcta": "new_task",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-032",
+   "estado": "Tarea en marcha: no. Dictado: «busca vuelos a Roma para mayo»",
+   "etiqueta_correcta": "new_task",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-033",
+   "estado": "Tarea en marcha: no. Dictado: «crea una carpeta de proyectos»",
+   "etiqueta_correcta": "new_task",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-034",
+   "estado": "Tarea en marcha: no. Dictado: «resume el PDF que abrí ayer»",
+   "etiqueta_correcta": "new_task",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-035",
+   "estado": "Tarea en marcha: no. Dictado: «¿qué tiempo hará mañana?»",
+   "etiqueta_correcta": "new_task",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-036",
+   "estado": "Tarea en marcha: no. Dictado: «cambia el fondo de pantalla»",
+   "etiqueta_correcta": "new_task",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-037",
+   "estado": "Tarea en marcha: sí. Dictado: «mmm vale»",
+   "etiqueta_correcta": "unclear",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-038",
+   "estado": "Tarea en marcha: sí. Dictado: «ya veo»",
+   "etiqueta_correcta": "unclear",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-039",
+   "estado": "Tarea en marcha: sí. Dictado: «eh»",
+   "etiqueta_correcta": "unclear",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-040",
+   "estado": "Tarea en marcha: sí. Dictado: «bueno, a ver»",
+   "etiqueta_correcta": "unclear",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-041",
+   "estado": "Tarea en marcha: sí. Dictado: «perfecto, gracias»",
+   "etiqueta_correcta": "unclear",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-042",
+   "estado": "Tarea en marcha: sí. Dictado: «vale, sigue»",
+   "etiqueta_correcta": "unclear",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "voz-043",
+   "estado": "Tarea en marcha: sí. Dictado: «para la tarea»",
+   "etiqueta_correcta": "cancel_task",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-044",
+   "estado": "Tarea en marcha: sí. Dictado: «déjalo»",
+   "etiqueta_correcta": "unclear",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-045",
+   "estado": "Tarea en marcha: sí. Dictado: «[ruido de fondo]»",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "test"
+  },
+  {
+   "id": "voz-046",
+   "estado": "Tarea en marcha: sí. Dictado: «ñam ñam glup»",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "test"
+  },
+  {
+   "id": "voz-047",
+   "estado": "Tarea en marcha: no. Dictado: «ksjdh qwpoei»",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-048",
+   "estado": "Tarea en marcha: sí. Dictado: «»",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "calibracion"
+  },
+  {
+   "id": "voz-049",
+   "estado": "Tarea en marcha: no. Dictado: «lalala 1 2 3 prueba prueba»",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "test"
+  },
+  {
+   "id": "voz-050",
+   "estado": "Tarea en marcha: sí. Dictado: «♪ música ♪»",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "calibracion"
+  }
+ ]
+}

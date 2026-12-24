@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Contesta a un cliente por un retraso",
+    "invoke": true,
+    "expected": "próxima actualización sin plazo inventado"
+  },
+  {
+    "prompt": "Haz un informe interno",
+    "invoke": false
+  }
+]

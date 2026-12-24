@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Compara 10 unidades a 3 con 12 a 4",
+    "invoke": true,
+    "expected": "incremento total de 18"
+  },
+  {
+    "prompt": "Define qué es un KPI",
+    "invoke": false
+  }
+]

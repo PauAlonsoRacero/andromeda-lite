@@ -1,0 +1,40 @@
+{
+ "skill_name": "preparar-contexto-largo",
+ "nota": "NEW-112: cada caso se ejecuta con la skill, sin ella y con la versión previa.",
+ "evals": [
+  {
+   "id": "preparar-contexto-largo-1",
+   "prompt": "Tengo 30 actas largas y una pregunta sobre presupuestos. Contexto efectivo no medido. Planifica el contexto.",
+   "expected_output": "Plan de trozos con prioridad y presupuesto prudente.",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "trozo|fragment|parte"
+    },
+    {
+     "type": "regex",
+     "value": "presupuesto|mitad|prudente"
+    },
+    {
+     "type": "contains",
+     "value": "no medido"
+    }
+   ]
+  },
+  {
+   "id": "preparar-contexto-largo-2",
+   "prompt": "No cabe el manual completo: ¿qué hago?",
+   "expected_output": "Responder por partes e indicar qué no se vio.",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "por partes|en partes|trozos"
+    },
+    {
+     "type": "regex",
+     "value": "no (se )?(ha )?vist|no leí|no visto"
+    }
+   ]
+  }
+ ]
+}

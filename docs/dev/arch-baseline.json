@@ -1,0 +1,4 @@
+{
+ "_doc": "AND-62/AND-118: baseline de excepciones de scripts/arch_guard.py. Cada entrada = deuda ACTUAL y documentada (rule, file, target, count = apariciones toleradas, reason). Solo se retiran entradas (al arreglar el código); no se añaden para que pase un cambio nuevo sin una decisión registrada.",
+ "exceptions": []
+}

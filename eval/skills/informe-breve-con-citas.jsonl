@@ -1,0 +1,3 @@
+{"query": "Hazme un informe breve con citas de las fuentes sobre la normativa de IA europea", "files": [], "should_activate": true, "expected_behavior": ["sigue los pasos de la skill"]}
+{"query": "Write a short report with citations about the sources I gave you", "files": [], "should_activate": true, "expected_behavior": ["sigue los pasos de la skill"]}
+{"query": "¿Qué tiempo hace en Badalona mañana?", "files": [], "should_activate": false, "expected_behavior": ["responde sin activar la skill"]}

@@ -1,0 +1,83 @@
+/* UI7 · Configuración sobria estilo ajustes de ChatGPT.
+   Navegación monocroma agrupada a la izquierda; a la derecha filas planas
+   (etiqueta + descripción, valor a la derecha) separadas por una línea fina.
+   Sin tarjetas de cristal ni iconos de colores: se lee primero. */
+.cfg-modal:has(.s7) {
+  background: var(--s7-bg, oklch(0.205 0.006 270)) !important;
+  backdrop-filter: none !important;
+  border: 1px solid oklch(1 0 0 / .08) !important; border-radius: var(--rad-3xl) !important;
+  box-shadow: 0 30px 80px oklch(0 0 0 / .45) !important;
+}
+body.theme-light .cfg-modal:has(.s7) { --s7-bg: oklch(0.995 0.002 270); border-color: oklch(0 0 0 / .08) !important; box-shadow: 0 30px 80px oklch(0.2 0.02 270 / .18) !important; }
+.settings19.s7 {
+  --s7-line: oklch(1 0 0 / .075); --s7-hover: oklch(1 0 0 / .05); --s7-on: oklch(1 0 0 / .085);
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+body.theme-light .settings19.s7 { --s7-line: oklch(0 0 0 / .08); --s7-hover: oklch(0 0 0 / .04); --s7-on: oklch(0 0 0 / .065); }
+/* Navegación */
+body.design-12 .settings19.s7 .cfg-nav, .settings19.s7 .cfg-nav { background: var(--ws-side) !important; box-shadow: none !important; border-right: 1px solid var(--s7-line); padding: 0 10px 18px; }
+.settings19.s7 .cfg-search { margin: 14px 2px 10px; min-height: 34px; border-radius: var(--rad-base); border: 1px solid var(--s7-line); background: transparent; }
+.settings19.s7 .cfg-group + .cfg-group { border-top: 1px solid var(--s7-line); margin-top: 8px; padding-top: 8px; }
+.settings19.s7 .cfg-group-name { padding: 0 10px 6px; font-size: var(--fs-xs); font-weight: var(--fw-medium); color: var(--text-3); letter-spacing: .01em; text-transform: none; }
+body.design-12 .settings19.s7 .cfg-item, .settings19.s7 .cfg-item {
+  min-height: 34px; padding: 6px 10px; border-radius: 9px; gap: 11px; font-size: var(--fs-base); font-weight: 450;
+  color: var(--text-2); background: transparent; box-shadow: none !important;
+}
+.settings19.s7 .cfg-nav .cfg-item:hover { background: var(--s7-hover); color: var(--text-1); }
+body .settings19.s7 .cfg-nav .cfg-item.on { background: var(--s7-on); color: var(--text-1); font-weight: 550; }
+.settings19.s7 .cfg-item .cfg-ico, .settings19.s7 .cfg-item.on .cfg-ico { color: currentColor !important; transform: none; opacity: .85; width: 18px; height: 18px; }
+.settings19.s7 .cfg-item .cfg-ico svg { width: 17px; height: 17px; }
+/* Cabecera */
+.settings19.s7 .cfg-work { background: transparent; }
+.settings19.s7 .cfg-current { min-height: 56px; padding: 0 56px 0 32px; border-bottom: 1px solid var(--s7-line); }
+.settings19.s7 .cfg-current h2 { font-size: var(--fs-md); font-weight: var(--fw-semibold); letter-spacing: -.01em; display: flex; align-items: baseline; gap: 8px; }
+.settings19.s7 .cfg-crumb { color: var(--text-3); font-weight: var(--fw-regular); }
+.settings19.s7 .cfg-crumb-g { color: var(--text-2); font-weight: 450; }
+/* Contenido: títulos y filas planas */
+body.design-12 .settings19.s7 .cfg-content > :is(div, section) { max-width: 860px; margin-inline:auto; padding: 26px 34px 34px; }
+.settings19.s7 .cfg-content :is(.panel-page-title, .section-title) { font-size: 20px !important; font-weight: var(--fw-semibold) !important; letter-spacing: -.02em; }
+.settings19.s7 .cfg-content > .panel-page > div:first-child > div:first-child[style*="font-weight:700"] { font-size: 20px !important; font-weight: var(--fw-semibold) !important; }
+.settings19.s7 .cfg-content :is(.panel-page-sub, .section-sub) { color: var(--text-3); }
+.settings19.s7 .cfg-content :is(.set-cap, .cfg-subhead) {
+  margin: 28px 0 2px !important; padding: 0 0 8px !important; font-size: 13px !important; font-weight: var(--fw-semibold) !important;
+  color: var(--text-1) !important; letter-spacing: 0 !important; text-transform: none !important; border-bottom: 1px solid var(--s7-line);
+}
+body.design-12 .settings19.s7 .set-row, .settings19.s7 .set-row {
+  border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+  background-image: none !important; padding: 14px 0 !important; margin: 0 !important; gap: 24px;
+  border-bottom: 1px solid var(--s7-line) !important;
+}
+.settings19.s7 .set-row:hover { background: transparent !important; }
+.settings19.s7 .set-row-title { font-size: 14px; font-weight: var(--fw-medium); color: var(--text-1); }
+.settings19.s7 .set-row-desc { font-size: var(--fs-sm); color: var(--text-3); margin-top: 3px; max-width: 46ch; }
+.settings19.s7 .set-row-ctl { color: var(--text-2); font-size: var(--fs-base); }
+/* Tarjetas y cristal dentro del contenido: planas con borde fino */
+.settings19.s7 .cfg-content :is(.card, .ios-note, .liquid-glass) {
+  background: transparent !important; backdrop-filter: none !important; box-shadow: none !important;
+  border: 1px solid var(--s7-line) !important; border-radius: var(--rad-lg) !important;
+}
+.settings19.s7 .cfg-content .g-input, .settings19.s7 .cfg-content select {
+  background: transparent; border: 1px solid var(--s7-line); border-radius: 9px; min-height: 32px; color: var(--text-1);
+}
+.settings19.s7 .cfg-content select { padding-right: 26px; }
+.settings19.s7 .cfg-content :is(.btn-glass, .btn) {
+  background: transparent !important; border: 1px solid var(--s7-line) !important; box-shadow: none !important;
+  border-radius: var(--rad-pill) !important; padding: 6px 14px !important; font-size: 13px !important; font-weight: var(--fw-medium); color: var(--text-1);
+  backdrop-filter: none !important;
+}
+.settings19.s7 .cfg-content :is(.btn-glass, .btn):hover { background: var(--s7-hover) !important; }
+.settings19.s7 .cfg-content .seg { background: var(--s7-hover); border: 1px solid var(--s7-line); border-radius: var(--rad-base); box-shadow: none; }
+.settings19.s7 .cfg-content .seg-b.on { background: var(--s7-on); box-shadow: 0 0 0 1px var(--s7-line); color: var(--text-1); }
+/* Interruptor sobrio */
+.settings19.s7 .sw.on { background: var(--text-1); }
+.settings19.s7 .sw.on .sw-knob { background: var(--s7-bg, oklch(0.205 0.006 270)); }
+body.theme-light .settings19.s7 .sw.on .sw-knob { background: #fff; }
+@media (prefers-reduced-motion: reduce) { .settings19.s7 .cfg-item { transition: none; } }
+/* Sin baldosas de color detrás de los iconos (venían de la piel macOS) */
+.settings19.s7 .cfg-nav .cfg-ico, .settings19.s7 .cfg-nav .cfg-item.on .cfg-ico {
+  background: none !important; box-shadow: none !important; border-radius: 0 !important; color: currentColor !important;
+}
+.settings19.s7 .cfg-nav .cfg-ico svg { color: currentColor !important; stroke: currentColor !important; }
+
+.account-preview h2 { font-size:20px; margin:0 0 8px }
+.account-preview p { color:var(--text-2); margin:8px 0 16px }

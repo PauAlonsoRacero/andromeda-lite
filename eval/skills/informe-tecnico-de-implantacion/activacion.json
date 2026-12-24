@@ -1,0 +1,84 @@
+{
+ "skill": "informe-tecnico-de-implantacion",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Redacta el informe técnico de la migración del servidor de correo",
+   "should_activate": true
+  },
+  {
+   "query": "Documenta la implantación del nuevo firewall con pruebas y evidencias",
+   "should_activate": true
+  },
+  {
+   "query": "Informe final de la intervención técnica con criterios de aceptación",
+   "should_activate": true
+  },
+  {
+   "query": "Haz la documentación de cierre del proyecto de virtualización",
+   "should_activate": true
+  },
+  {
+   "query": "Estructura del informe de implantación con arquitectura y decisiones",
+   "should_activate": true
+  },
+  {
+   "query": "Tabla de criterios de aceptación con prueba y resultado real",
+   "should_activate": true
+  },
+  {
+   "query": "Informe ejecutivo para la dirección",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe la documentación de este módulo de código",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta el SOP de alta de usuario",
+   "should_activate": false
+  },
+  {
+   "query": "Informe de estado del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Acta de la reunión",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Write the technical implementation report with evidence and incidents",
+   "should_activate": true
+  },
+  {
+   "query": "Informe técnico as-built de la red tras la implantación con evidencias",
+   "should_activate": true
+  },
+  {
+   "query": "Documenta los pasos ejecutados, los resultados y los riesgos pendientes del proyecto de TI",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta l'informe tècnic d'implantació amb les evidències",
+   "should_activate": true
+  },
+  {
+   "query": "Plan de continuidad",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige el texto",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un README",
+   "should_activate": false
+  },
+  {
+   "query": "Propuesta comercial para el cliente",
+   "should_activate": false
+  }
+ ]
+}

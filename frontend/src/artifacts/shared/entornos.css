@@ -1,0 +1,219 @@
+/* entornos.css — un solo diseño para los siete entornos: barra fina arriba, lienzo limpio y UNA barra abajo. Los tipos solo ponen su lienzo.
+   Reglas: legibilidad primero, bordes alfa, radios concéntricos (barra 18 → botón 13), un acento, movimiento corto y sin rebotes. */
+.ax-shell.art-env {
+  --env-accent: var(--a2-ember, var(--accent)); --env-paper: var(--ws-bg, var(--bg-1));
+  --env-line: var(--a2-line, var(--border)); --env-line-hi: var(--a2-line-hi, var(--border));
+  --env-bar: var(--ws-bg, var(--bg-2)); --env-r: 18px; --env-pad: 5px; --env-shadow: var(--a2-elev-2, var(--shadow-float)); --env-dock: 104px;
+}
+body.design-12 .ax-shell.art-env { --env-bar: var(--a2-panel-solid) }
+
+/* ── Arriba ── */
+.ax-nav, .ax-nav > div, .ax-view, .ax-steps, .ax-shell.art-env .env-controls { display: flex; align-items: center; gap: 2px }
+.ax-shell.art-env .ax-top { flex-wrap: nowrap; height: 46px; min-height: 46px; padding: 0 10px; gap: 2px }
+.ax-shell.art-env .ax-top > * { flex: none }
+.ax-shell.art-env .ax-top > .ax-pop:has(> .ax-title) { flex: 0 1 auto; min-width: 0 } .ax-shell.art-env .ax-top > .ax-grow { flex: 1 1 0 }
+.ax-shell.art-env .ax-title { max-width: min(34ch, 100%) }
+.ax-shell.art-env .ax-status { padding-inline-start: 6px }
+.ax-shell.art-env .ax-export { margin-inline-start: 6px }
+
+/* ── Conversación ── */
+.ax-shell.art-env .ax-chat { width: clamp(290px, 30%, 380px); min-width: 0; overflow: hidden }
+.ax-shell.art-env .ax-chat-intro { flex: 1 1 auto; gap: 14px; padding: 24px 22px; justify-content: safe center }
+.ax-art { color: var(--text-2); margin-bottom: 4px }
+.ax-shell.art-env .ax-chat-h { max-width: 24ch; font-size: var(--fs-lg); line-height: 1.3; text-wrap: balance }
+.ax-shell.art-env .ax-chat .art2-conv { flex: 1 1 auto; min-height: 0; max-height: none; overflow: auto; padding: 18px 16px 8px; gap: 14px }
+.ax-shell.art-env .art2-msg { margin: 0; line-height: 1.5; overflow-wrap: anywhere }
+.ax-shell.art-env .art2-msg.user { align-self: flex-end; max-width: 88%; padding: 8px 12px; border-radius: 14px 14px 4px 14px; background: var(--ws-selected, var(--hover-surface)); opacity: 1; white-space: pre-wrap }
+.ax-shell.art-env .art2-msg.error { color: var(--danger, #d64545) }
+.ax-shell.art-env .ax-composer-wrap { padding: 12px; background: transparent }
+
+/* ── Caja para escribir (la misma en la conversación y sobre la barra) ── */
+.ax-shell.art-env .ax-composer { align-items: flex-end; gap: 4px; padding: 6px; border-radius: 20px }
+.ax-shell.art-env .ax-composer textarea { flex: 1; min-width: 0; min-height: 22px; padding: 6px 4px; line-height: 22px; box-sizing: border-box; max-height: 160px; resize: none }
+body .ax-shell.art-env .ax-composer textarea:is(:focus, :focus-visible) { outline: none !important; box-shadow: none !important; border: 0 !important }
+.ax-shell.art-env .ax-composer .ax-ib { width: 34px; height: 34px; border-radius: 14px }
+.ax-send { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border: 0; border-radius: 14px; background: var(--text-1); color: var(--env-paper); cursor: pointer; transition: opacity .18s, background-color .18s }
+.ax-send:disabled { opacity: .25; cursor: default }
+.ax-send:focus-visible, .ax-askbtn:focus-visible, .ax-sample:focus-visible { outline: 2px solid var(--env-accent); outline-offset: 2px }
+
+/* ── Lienzo y barra de abajo ── */
+.ax-main { position: relative; flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column }
+.ax-shell.art-env .ax-canvas { flex: 1; min-height: 0; outline: none; scroll-padding-bottom: var(--env-dock) }
+.ax-dock { position: absolute; inset: auto 0 16px; z-index: 22; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-inline: 16px; pointer-events: none }
+.ax-dock > * { pointer-events: auto; max-width: 100%; box-sizing: border-box }
+.ax-bar, .ax-toast, .ax-askbox .ax-composer, .ax-dock .art2-undo { border: 1px solid var(--env-line-hi); background: var(--env-bar); box-shadow: var(--env-shadow) }
+.ax-bar { display: flex; align-items: center; padding: var(--env-pad); border-radius: var(--env-r) }
+.ax-bar-tools { display: flex; align-items: center; gap: 1px; min-width: 0 }
+.ax-bar-tools:has(button)::after { content: ''; width: 1px; height: 20px; margin-inline: 6px; background: var(--env-line-hi); flex: none }
+.ax-bar .ax-ib { height: 34px; min-width: 34px; border-radius: calc(var(--env-r) - var(--env-pad)) }
+.ax-bar .ax-ib.wide { padding-inline: 9px }
+.ax-pill-sep { flex: none; width: 1px; height: 20px; margin-inline: 6px; background: var(--env-line-hi) }
+.ax-askbtn { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; flex: none; border: 0; border-radius: calc(var(--env-r) - var(--env-pad));
+  background: transparent; color: var(--text-1); font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-medium); white-space: nowrap; cursor: pointer; transition: background-color .18s, color .18s }
+.ax-askbtn svg { color: var(--env-accent) }
+.ax-askbtn:hover { background: var(--ws-selected, var(--hover-surface)) }
+.ax-askbtn[aria-pressed="true"] { background: color-mix(in oklch, var(--env-accent) 20%, transparent) }
+.ax-askbox { width: min(620px, 100%) }
+.ax-askbox .ax-composer-wrap { padding: 0 !important }
+.ax-shell.art-env .ax-askbox .ax-composer { background: var(--env-bar) !important; box-shadow: var(--env-shadow) }
+.ax-askbox .ax-note, .ax-askbox .ax-ctx li { padding: 5px 10px; border-radius: 10px; background: var(--env-bar); border: 1px solid var(--env-line) }
+.ax-askbox .ax-ctx li { background: var(--env-paper) }
+.ax-ctx li.ax-quick { padding: 0 }
+.ax-quick button { padding: 5px 10px; border: 0; border-radius: inherit; background: none; color: var(--text-2); font: inherit; cursor: pointer; transition: color .15s }
+.ax-quick button:hover:not(:disabled) { color: var(--text-1) }
+.ax-quick button.on { color: var(--accent); font-weight: 600 }
+.ax-note.warn { color: var(--danger, #d64545) }
+
+/* Avisos, progreso y resultados: tarjeta corta sobre la barra */
+.ax-toast { position: relative; display: flex; align-items: center; gap: 10px; width: fit-content; max-width: min(620px, 100%); max-height: min(44vh, 380px); overflow: auto; margin: 0; padding: 8px 10px 8px 14px; border-radius: 16px; font-size: var(--fs-sm); line-height: 1.45 }
+.ax-toast.col { flex-direction: column; align-items: stretch; padding: 14px 40px 14px 16px }
+.ax-toast.col > .ax-x { position: absolute; top: 8px; right: 8px }
+.ax-toast .ax-btn { flex: none }
+.ax-links { display: flex; flex-wrap: wrap; gap: 6px }
+.ax-links .ax-btn { text-decoration: none }
+body .ax-shell.art-env .ax-btn.main { background: var(--text-1) !important; color: var(--env-paper) !important }
+.ax-md { min-width: 0; overflow-wrap: anywhere }
+.ax-md > :first-child { margin-top: 0 } .ax-md > :last-child { margin-bottom: 0 }
+.ax-md p, .ax-md ul, .ax-md ol { margin: 0 0 .5em } .ax-md ul, .ax-md ol { padding-inline-start: 1.3em }
+.ax-progress { display: flex; align-items: center; gap: 9px; margin: 0; color: var(--text-1); font-variant-numeric: tabular-nums }
+.ax-pulse { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--env-accent) }
+.ax-dock .art2-undo { border-radius: 16px; padding: 6px 8px 6px 14px }
+
+/* ── Inicio vacío: título y cuatro muestras ── */
+.ax-start { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: 32px 24px var(--env-dock); text-align: center }
+.ax-start h2 { margin: 0; font-size: var(--fs-xl); font-weight: var(--fw-semibold); letter-spacing: -.01em }
+.ax-start > p { margin: 6px 0 26px; color: var(--text-2) }
+.ax-start ul { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 880px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px }
+.ax-start > .ax-btn { margin-top: 22px }
+.ax-sample { width: 100%; padding: 0; border: 0; background: none; color: var(--text-2); font: inherit; font-size: var(--fs-sm); cursor: pointer; border-radius: 14px }
+.ax-sample-v { container-type: inline-size; display: grid; place-items: center; aspect-ratio: 16 / 11; overflow: hidden; border-radius: 14px; border: 1px solid var(--env-line-hi); background: var(--env-paper); color: var(--text-1); transition: transform .32s var(--a2-ease-out, ease), border-color .18s, box-shadow .32s }
+.ax-sample-n { display: block; padding: 9px 4px 2px; transition: color .18s }
+.ax-sample:hover .ax-sample-v, .ax-sample:focus-visible .ax-sample-v { transform: translateY(-3px); border-color: color-mix(in oklch, var(--env-accent) 55%, transparent); box-shadow: var(--env-shadow) }
+.ax-sample:hover .ax-sample-n { color: var(--text-1) }
+.ax-sample[aria-busy="true"] { opacity: .55 }
+.ax-sample .sl-view { text-align: start; font-size: 1.88cqw; width: 100%; aspect-ratio: 16 / 9; align-self: center }
+[data-type="design"] .ax-sample-v { background: var(--ws-selected, var(--surface-2)) } [data-type="design"] .ax-sample-v svg { max-width: 88%; max-height: 88%; height: auto; border-radius: 3px }
+.ax-start.strip { min-height: 0; padding: 0; position: absolute; inset: auto 16px calc(var(--env-dock) - 24px); pointer-events: none }
+.ax-start.strip ul { max-width: 620px; gap: 10px } .ax-start.strip .ax-sample { pointer-events: auto }
+.ax-start.strip .ax-sample-v { aspect-ratio: 16 / 9; background: var(--env-bar) }
+.wb > .ax-start { position: absolute; inset: 0; pointer-events: none } .wb > .ax-start .ax-sample { pointer-events: auto }
+.ax-hint { min-height: 100%; box-sizing: border-box; display: grid; place-items: center; margin: 0; padding: 24px 24px var(--env-dock); color: var(--text-2); text-align: center }
+/* Miniaturas */
+.ax-sample-v :is(b, i, em, u, strong, small) { font-style: normal; text-decoration: none }
+.th-doc { align-self: start; box-sizing: border-box; width: 100%; padding: 9cqw 11cqw 0; display: flex; flex-direction: column; gap: 2.2cqw; text-align: start; font-size: 4.3cqw; line-height: 1.35; color: var(--text-2) }
+.th-doc > * { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical }
+.th-doc b { color: var(--text-1); font-size: 6.4cqw } .th-doc b[data-l="1"] { font-size: 8.4cqw }
+.th-rows { display: grid !important; border: 1px solid var(--env-line-hi); border-radius: 2px } .th-rows span { height: 4.5cqw; border-bottom: 1px solid var(--env-line) }
+.th-sheet { align-self: stretch; width: 100%; display: grid; grid-auto-rows: 1fr; font-size: 5cqw; text-align: start }
+.th-sheet > span { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; align-items: stretch } .th-sheet i { padding: 0 2.4cqw; display: flex; align-items: center; overflow: hidden; white-space: nowrap; border: solid var(--env-line); border-width: 0 1px 1px 0; color: var(--text-2) }
+.th-sheet > span:first-child i { color: var(--text-1); font-weight: 600; background: color-mix(in oklch, var(--env-accent) 16%, transparent) }
+.th-data { width: 100%; height: 100%; box-sizing: border-box; padding: 5cqw; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 3.5cqw; text-align: start }
+.th-data > span { min-width: 0; min-height: 0; padding: 3cqw; border: 1px solid var(--env-line-hi); border-radius: 3cqw; display: flex; flex-direction: column; gap: 1.5cqw; overflow: hidden }
+.th-data small { font-size: 4.2cqw; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis } .th-data b { font-size: 9cqw; line-height: 1 } .th-data svg { flex: 1; min-height: 0; width: 100% }
+.th-board { width: 90%; height: 86% }
+.th-page { align-self: start; position: relative; box-sizing: border-box; width: 100%; padding: 12cqw 8cqw 0; display: flex; flex-direction: column; gap: 3cqw; align-items: flex-start; text-align: start; font-size: 4.6cqw; line-height: 1.35; color: var(--text-2) }
+.th-dots { position: absolute; inset: 0 0 auto; height: 7cqw; display: flex; align-items: center; gap: 2cqw; padding-inline: 3.5cqw; border-bottom: 1px solid var(--env-line) } .th-dots i { width: 2.2cqw; height: 2.2cqw; border-radius: 50%; background: var(--env-line-hi) }
+.th-page b { font-size: 8cqw; line-height: 1.15; color: var(--text-1) } .th-page strong { align-self: center; font-size: 18cqw; line-height: 1; color: var(--text-1) } .th-page em { max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.th-page em.field { width: 100%; box-sizing: border-box; padding: 1.6cqw 3cqw; border: 1px solid var(--env-line-hi); border-radius: 2cqw } .th-page u { padding: 1.6cqw 4cqw; border-radius: 10cqw; background: var(--env-accent); color: #1b1410; font-weight: 600 }
+.th-cards { display: flex; gap: 3cqw } .th-cards:empty { display: none } .th-cards i { padding: 2cqw 3cqw; border: 1px solid var(--env-line-hi); border-radius: 2cqw; white-space: nowrap }
+
+/* ── En vivo: lo que se va terminando ── */
+.lp { position: absolute; inset: 0; z-index: 3; box-sizing: border-box; padding: 28px 28px var(--env-dock); overflow: auto; background: var(--env-paper) }
+.lp-deck { list-style: none; margin: 0 auto; padding: 0; max-width: 1120px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px }
+.lp-deck :is(img, .lp-card) { display: grid; place-items: center; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; border: 1px solid var(--env-line-hi) }
+.lp-card { padding: 12px; font-size: var(--fs-sm); text-align: center } .lp-deck .wait { opacity: .45 }
+.lp-doc, .lp-tab { max-width: 720px; margin: 0 auto 28px } .lp-sec h2 { margin: 1.2em 0 .4em; font-size: var(--fs-lg) } .lp-sec .lp-title { font-size: var(--fs-xl) }
+.ax-shell.art-env .lp-sec .doc-page { min-height: 0; padding: 0; background: none; box-shadow: none; color: inherit }
+/* El documento que se va escribiendo ya parece papel, en claro y en oscuro */
+.lp-doc { padding: 40px 56px; border-radius: 6px; box-shadow: var(--env-shadow); background: #fff; color: #1d2733; --text-1: #1d2733; --text-3: #5b6b7c; --surface-2: #eef2f7; --line: 1px solid #d5dde6 }
+.lp-tab { max-width: 900px; overflow: auto } .lp-tab figcaption { margin-bottom: 8px; font-weight: 600 }
+.lp-tab table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm) } .lp-tab :is(th, td) { padding: 6px 10px; border: 1px solid var(--env-line); text-align: start } .lp-tab .n { text-align: end; font-variant-numeric: tabular-nums }
+
+/* ── Documento ── */
+/* La portada va encima de la hoja, no a su lado */
+.ax-shell.art-env .doc-canvas:has(> .doc-cover) { flex-direction: column; align-items: center }
+.ax-shell.art-env .doc-canvas:has(> .doc-cover) > * { flex: none }
+.doc-cover { position: relative; width: min(100%, 420px); margin: 0 auto 28px } .doc-cover img { display: block; width: 100%; border-radius: 4px; box-shadow: var(--env-shadow) }
+.doc-cover .ax-ib { position: absolute; top: 8px; right: 8px; opacity: 0; background: var(--env-bar) } .doc-cover:is(:hover, :focus-within) .ax-ib { opacity: 1 }
+body .ax-shell.art-env .doc-title { background: none !important; box-shadow: none !important; border: 0 !important; outline: none !important }
+.ax-shell.art-env .doc-canvas { padding: clamp(28px, 7vh, 72px) 24px var(--env-dock) }
+.ax-shell.art-env .doc-env { position: relative; min-height: 100% }
+.ax-shell.art-env.is-empty.is-working .ax-start { opacity: .25; pointer-events: none; transition: opacity .3s }
+.ax-shell.art-env.is-empty .doc-page { min-height: 120px }
+/* ── Presentación: miniaturas a la izquierda ── */
+.ax-shell.art-env .sl-env { flex-direction: row; height: 100%; min-height: 0 }
+.ax-shell.art-env .sl-env > .ax-start { flex: 1 }
+.ax-shell.art-env .sl-strip { flex: none; flex-direction: column; width: 156px; max-height: none; box-sizing: border-box; padding: 16px 12px; gap: 14px; overflow: hidden auto; border: 0; border-inline-end: 1px solid var(--env-line); scroll-snap-type: none }
+.ax-shell.art-env .sl-strip li { width: 100% }
+.ax-shell.art-env .sl-strip .sl-thumb { container-type: inline-size; border-radius: 8px; border: 1px solid var(--env-line-hi); outline: 2px solid transparent; outline-offset: 2px }
+.ax-shell.art-env .sl-strip li.on .sl-thumb { outline-color: var(--env-accent) }
+.ax-shell.art-env .sl-thumb details { display: none }
+.ax-shell.art-env .sl-thumb .sl-view { font-size: 1.88cqw; text-align: start }
+.ax-shell.art-env .sl-tools { bottom: 24px }
+.ax-shell.art-env .sl-stage { flex: 1; min-width: 0; overflow: auto; padding: 24px 24px var(--env-dock); justify-content: safe center; box-sizing: border-box }
+.ax-shell.art-env .sl-frame { max-width: none } .ax-shell.art-env .sl-notes { max-width: none; background: transparent; border-color: transparent; resize: none } .ax-shell.art-env .sl-notes:is(:hover, :focus) { border-color: var(--env-line-hi) }
+/* ── Hoja: rejilla a todo el lienzo y pestañas abajo ── */
+.ax-shell.art-env .art-sheet { position: relative; height: 100%; box-sizing: border-box; padding: 0; gap: 0 }
+.ax-shell.art-env .art-sheet-bar { flex: none; height: 40px; gap: 0; border-bottom: 1px solid var(--env-line) }
+.ax-shell.art-env .art-sheet-ref { width: 56px; min-width: 56px; text-align: center; font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--text-2) }
+.ax-shell.art-env .art-sheet-input { height: 100%; border: 0; border-inline-start: 1px solid var(--env-line); border-radius: 0; background: transparent; color: var(--text-1); padding: 0 12px; outline: none; box-shadow: none; font-size: var(--fs-sm) }
+.ax-shell.art-env .art-sheet-bar:focus-within { box-shadow: inset 0 -2px var(--env-accent) }
+.ax-shell.art-env .art-sheet-scroll { flex: 1; height: auto; min-height: 0; border: 0; border-radius: 0; scroll-padding-bottom: var(--env-dock) }
+.ax-shell.art-env .art-sheet-grid2 { padding-bottom: 72px; font-size: var(--fs-sm) }
+.ax-shell.art-env .art-sheet-row :is(.art-sheet-rh, .art-sheet-corner), .ax-shell.art-env .art-sheet-row.head { background: var(--env-bar) }
+.ax-shell.art-env .art-sheet-cell { border-color: var(--env-line) } .ax-shell.art-env .art-sheet-cell.on { outline-color: var(--env-accent) }
+.ax-shell.art-env .art-sheet-tabs { flex: none; flex-wrap: nowrap; overflow-x: auto; height: 36px; padding: 0 8px; gap: 2px; border-top: 1px solid var(--env-line); background: var(--env-bar) }
+.ax-shell.art-env .art-sheet-tab { height: 26px; padding: 0 11px; border: 0; border-radius: 8px; font: inherit; font-size: var(--fs-xs); white-space: nowrap }
+.ax-shell.art-env .art-sheet-tab.on { color: var(--text-1); background: var(--ws-selected, var(--hover-surface)) }
+.ax-shell[data-type="slides"]:has(.sl-strip) .ax-dock { left: 156px }     /* la barra se centra sobre la diapositiva y no tapa la tira */
+.ax-shell[data-type="sheet"] .ax-dock { bottom: 48px } .ax-shell[data-type="sheet"] { --env-dock: 132px }
+.ax-shell.art-env .art-sheet .art2-ask { position: absolute; z-index: 24; top: 48px; right: 12px; width: min(340px, calc(100% - 24px)); max-height: 55%; overflow: auto; box-sizing: border-box; padding: 14px; display: grid; gap: 10px; border: 1px solid var(--env-line-hi); border-radius: 16px; background: var(--env-bar); box-shadow: var(--env-shadow) }
+.ax-colors { display: grid; grid-template-columns: repeat(4, 26px); gap: 8px; padding: 8px } .ax-colors button { width: 26px; height: 26px; min-height: 0; padding: 0; border: 1px solid var(--env-line-hi); border-radius: 9px; cursor: pointer } .ax-colors button[aria-pressed="true"] { outline: 2px solid var(--env-accent); outline-offset: 2px }
+/* ── Datos ── */
+.ax-shell.art-env .dash { padding: 0; height: 100%; display: block; box-sizing: border-box } .ax-shell.art-env .dash-grid { padding: 20px 20px var(--env-dock) } .ax-shell.art-env .dash > .art2-ask { position: relative; margin: 20px 20px 0; padding-inline-end: 44px } .dash > .art2-ask > .ax-ib { position: absolute; top: 10px; right: 10px }
+/* ── Diseño ── */
+.ax-shell.art-env .dz-env { height: 100%; min-height: 0 } .ax-shell.art-env .dz-stage { min-height: 0; padding: 28px 28px var(--env-dock) } .ax-shell.art-env .dz-stage:focus-visible { box-shadow: none } .ax-shell.art-env .dz-side { padding-bottom: var(--env-dock); border-color: var(--env-line) } .ax-shell.art-env .dz-grid-view { padding-bottom: var(--env-dock) }
+/* ── Pizarra y página ── */
+.ax-shell.art-env .wb { min-height: 0 }
+.ax-shell.art-env .page-preview { box-sizing: border-box; height: 100%; overflow: auto } .page-preview iframe { display: block; margin: 0 auto; border: 0; background: #fff }
+
+/* ── Movimiento ── */
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.no-anim) :is(.ax-askbox, .ax-toast, .lp-deck li, .lp-sec, .lp-tab) { animation: env-up 220ms var(--a2-ease-out, ease-out) backwards }
+  body:not(.no-anim) .ax-start li { animation: env-up 420ms var(--a2-ease-out, ease-out) calc(var(--i) * 45ms + 60ms) backwards }
+  body:not(.no-anim) .ax-pulse { animation: env-pulse 1.2s ease-in-out infinite }
+  @keyframes env-up { from { opacity: 0; transform: translateY(10px) } }
+  @keyframes env-pulse { 50% { opacity: .3; transform: scale(.7) } }
+}
+
+/* ── Paneles estrechos ── */
+@container (max-width: 620px) { .ax-start:not(.strip) ul { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px } }
+.ax-main { container: env-main / inline-size }
+@container env-main (max-width: 640px) {
+  .ax-dock { padding-inline: 8px }
+  .ax-shell.art-env .sl-strip { width: 92px; padding-inline: 8px } .ax-shell[data-type="slides"]:has(.sl-strip) .ax-dock { left: 92px } .ax-shell.art-env .dz-side { display: none }
+}
+@media (max-width: 860px) {
+  .ax-shell.art-env .ax-body { position: relative }
+  .ax-shell.art-env .ax-chat { position: absolute; inset: 0; width: 100%; z-index: 25; background: var(--env-bar) !important; border: 0 !important }
+  .ax-shell.art-env .ax-status { display: none }
+}
+/* Poco sitio: las barras no se parten ni se salen; se quedan los iconos (con su nombre accesible). */
+.ax-shell.art-env { container: env-shell / inline-size; overflow: clip }
+@container env-shell (max-width: 620px) {
+  .ax-shell.art-env .ax-status, .ax-shell.art-env .ax-top > [aria-pressed]:has(+ .ax-export) { display: none }
+  .ax-shell.art-env .ax-top [data-incognito-toggle] { width: 32px; min-width: 32px; padding: 0; justify-content: center; font-size: 0; gap: 0 }
+  .ax-shell.art-env .ax-export .ax-btn { padding-inline: 9px }
+  .ax-bar .ax-trunc { max-width: 8ch } .ax-bar .ax-askbtn { padding-inline: 10px } .ax-bar .ax-askbtn span { font-size: 0 } .ax-askbtn { gap: 0 }
+  .ax-bar .ax-ib { min-width: 30px }
+  .ax-shell.art-env .ax-top > .ax-pop:has(> .ax-title) { min-width: 64px } .ax-shell.art-env .ax-steps [data-tool="redo"] { display: none }
+}
+.ax-main > .pixel-wipe { position: absolute; z-index: 2; pointer-events: none; color: var(--pixel-wipe, var(--blue)) }
+.ax-exp { display: flex; align-items: center; gap: 2px } .ax-exp > :first-child { flex: 1 } .ax-exp > :not(:first-child) { min-width: 0; padding-inline: 8px; color: var(--text-2) }
+.ax-menu button:has(> svg:first-child) { display: flex; align-items: center; gap: 8px }
+.data-start { display: grid; gap: 18px; justify-items: center; padding: clamp(28px, 8vh, 80px) 20px var(--env-dock) }
+.data-prof { width: min(440px, 100%); display: grid; gap: 10px } .data-prof p { margin: 0 } .data-prof-n { color: var(--text-2); font-size: var(--fs-sm) } .data-prof-n b { color: var(--text-1) }
+.data-prof ul { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow: auto } .data-prof li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--env-line); font-size: var(--fs-sm) }
+.data-prof li small, .data-prof-k { color: var(--text-2); font-variant-numeric: tabular-nums } .data-prof .main { justify-self: start } .ax-menu .data-prof { width: 300px; padding: 8px }
+.dash.themed .dash-card { border-color: color-mix(in srgb, var(--text-3) 30%, transparent) } .dash.themed .chart-block { background: none; border: 0; padding: 0 }
+.dz-icons { display: grid; grid-template-columns: repeat(7, 36px); gap: 2px } .ax-menu .dz-icons button { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--text-1); cursor: pointer } .ax-menu .dz-icons button:hover { background: var(--hover-surface) }

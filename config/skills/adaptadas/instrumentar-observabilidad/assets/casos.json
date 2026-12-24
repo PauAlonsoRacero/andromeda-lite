@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Añade logs estructurados y métricas a este servicio",
+    "invoke": true
+  },
+  {
+    "prompt": "Instrumenta el código con OpenTelemetry",
+    "invoke": true
+  },
+  {
+    "prompt": "No sabemos qué pasó en producción, ¿qué telemetría añadimos?",
+    "invoke": true
+  },
+  {
+    "prompt": "Añadir trazas entre el API y la cola",
+    "invoke": true
+  },
+  {
+    "prompt": "Add structured logging and metrics to this code",
+    "invoke": true
+  },
+  {
+    "prompt": "Qué métricas de Prometheus pongo en el endpoint de pagos",
+    "invoke": true
+  },
+  {
+    "prompt": "Define los SLO del servicio",
+    "invoke": false
+  },
+  {
+    "prompt": "El servicio está caído ahora mismo",
+    "invoke": false
+  },
+  {
+    "prompt": "Analiza estos logs en busca de intrusiones",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe tests",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume el informe",
+    "invoke": false
+  }
+]

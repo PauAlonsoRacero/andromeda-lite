@@ -1,0 +1,11 @@
+# Solo lectura: nada que modifique, ejecute o salga a la red.
+default: deny
+tools:
+  read_file: allow
+  list_dir: allow
+  find_files: allow
+  search_files: allow
+  search_docs: allow
+  read_doc_chunk: allow
+  memory_read: allow
+  memory_search: allow

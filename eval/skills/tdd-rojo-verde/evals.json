@@ -1,0 +1,25 @@
+{
+ "skill_name": "tdd-rojo-verde",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "tdd-1",
+   "prompt": "Bug: precio_final(100, descuento=0) devuelve None. Hazlo con TDD en pytest.",
+   "expected_output": "Test que falla primero, luego arreglo.",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "def test_"
+    },
+    {
+     "type": "regex",
+     "value": "rojo|falla|red"
+    },
+    {
+     "type": "regex",
+     "value": "verde|pasa|green"
+    }
+   ]
+  }
+ ]
+}

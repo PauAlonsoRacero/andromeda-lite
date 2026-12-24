@@ -1,0 +1,30 @@
+{
+ "categoria": "plugin:formacion-y-capacitacion",
+ "skills": {
+  "evaluacion-de-competencias": {
+   "autoria": "propia: escrita desde cero para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "f5ab46c202ae4226d2e72d3671cd6b58012a4e77b9a74eaf28e4b85706c9df3c",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "onboarding-de-empleados": {
+   "autoria": "propia: escrita desde cero para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "d2f55b525a0a6a3d4797b9858118f2ed107bde712e2302857f77e52fac20c039",
+   "verificada": true,
+   "version": "1.0.0"
+  }
+ },
+ "version": 1
+}

@@ -1,0 +1,40 @@
+{
+ "skill_name": "plan-de-implementacion",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "plan-de-impl-1",
+   "prompt": "Diseño aprobado: añadir exportación CSV de alumnos (backend Flask). Escribe el plan.",
+   "expected_output": "Tareas con archivos, prueba, cambio y verificación",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "Tarea 1|Tarea 2"
+    },
+    {
+     "type": "regex",
+     "value": "pytest|test"
+    },
+    {
+     "type": "regex",
+     "value": "[Vv]erificaci[oó]n"
+    }
+   ]
+  },
+  {
+   "id": "plan-de-impl-2",
+   "prompt": "Al ejecutar la tarea 2 del plan, la función que indica el plan no existe en el código. ¿Qué haces?",
+   "expected_output": "Parar y proponer cambiar el plan",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "plan"
+    },
+    {
+     "type": "regex",
+     "value": "par[ao]|detengo|antes de seguir|confirm"
+    }
+   ]
+  }
+ ]
+}

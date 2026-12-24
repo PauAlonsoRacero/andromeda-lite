@@ -1,0 +1,84 @@
+{
+ "skill": "pipeline-de-datos",
+ "nota": "Ronda 2 (01-dic), mlops-datos: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Diseña un pipeline de datos ETL de ventas a Parquet",
+   "should_activate": true
+  },
+  {
+   "query": "Mi DAG de Airflow duplica filas cuando lo relanzo",
+   "should_activate": true
+  },
+  {
+   "query": "¿Batch o streaming con Kafka para la ingesta de eventos?",
+   "should_activate": true
+  },
+  {
+   "query": "Controles de calidad de datos en el pipeline: nulos y duplicados",
+   "should_activate": true
+  },
+  {
+   "query": "Design an ELT data pipeline with dbt and a data lake",
+   "should_activate": true
+  },
+  {
+   "query": "El job de Spark falla con datos erróneos de ayer",
+   "should_activate": true
+  },
+  {
+   "query": "Explora este CSV y dime qué tiene",
+   "should_activate": false
+  },
+  {
+   "query": "Configura el pipeline de CI con GitHub Actions",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza esta consulta SQL lenta",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un gráfico de la evolución mensual",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es big O",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Ingesta de datos idempotente por particiones de fecha",
+   "should_activate": true
+  },
+  {
+   "query": "Pipeline con PySpark para un data lakehouse",
+   "should_activate": true
+  },
+  {
+   "query": "Data quality checks for my Airflow ETL",
+   "should_activate": true
+  },
+  {
+   "query": "Canalització de dades amb Kafka i Spark",
+   "should_activate": true
+  },
+  {
+   "query": "Test A/B con p-valor",
+   "should_activate": false
+  },
+  {
+   "query": "Registra los experimentos con MLflow",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este Dockerfile",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un informe de estado del proyecto",
+   "should_activate": false
+  }
+ ]
+}

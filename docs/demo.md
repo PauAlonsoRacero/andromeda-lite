@@ -3,7 +3,7 @@
 ## Preparación (5 min antes)
 
 ```bash
-bash scripts/demo.sh   # arranca servicios, warmup de modelos, verifica health
+bash scripts/dev/demo.sh   # arranca servicios, warmup de modelos, verifica health
 ```
 
 Verifica que ves en el terminal:
@@ -61,7 +61,7 @@ El trace viewer se expande automáticamente debajo del mensaje. Señalar:
 En otra terminal:
 ```bash
 # Simular que el hardware está al límite
-curl -X PUT http://localhost:8000/api/health/simulate-t1 2>/dev/null || true
+curl -X PUT http://localhost:8000/api/health/simulate-t1
 ```
 
 O mostrar directamente via `config/hardware_policies.yaml` que T1 limita a 1 especialista.

@@ -1,0 +1,84 @@
+{
+ "skill": "interrogar-un-plan",
+ "nota": "Ronda 5 (15-dic), adaptadas de GitHub: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Ponme a prueba el plan de migración, hazme preguntas difíciles",
+   "should_activate": true
+  },
+  {
+   "query": "Interrógame sobre esta decisión de arquitectura",
+   "should_activate": true
+  },
+  {
+   "query": "Busca huecos en mi plan de lanzamiento",
+   "should_activate": true
+  },
+  {
+   "query": "Haz de abogado del diablo con mi idea de negocio",
+   "should_activate": true
+  },
+  {
+   "query": "Grill me hard about this plan",
+   "should_activate": true
+  },
+  {
+   "query": "Cuestiona la decisión de cambiar de proveedor antes de seguir",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un plan de proyecto con Gantt",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe el plan de implementación",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este código",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es Kubernetes",
+   "should_activate": false
+  },
+  {
+   "query": "Resume esta reunión",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Stress test my plan with hard questions",
+   "should_activate": true
+  },
+  {
+   "query": "Pregúntame todo lo que falte en el plan de mudanza de servidores",
+   "should_activate": true
+  },
+  {
+   "query": "Qüestiona el pla de llançament",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa mi idea a fondo con preguntas",
+   "should_activate": true
+  },
+  {
+   "query": "Planifica mi semana",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un plan de estudio para el examen",
+   "should_activate": false
+  },
+  {
+   "query": "Crea una propuesta comercial",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige este error",
+   "should_activate": false
+  }
+ ]
+}

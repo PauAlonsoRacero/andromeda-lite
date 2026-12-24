@@ -1,0 +1,11 @@
+{
+ "source": "claude-plugins-official",
+ "modes": [
+  "chat",
+  "code"
+ ],
+ "category": "pull-requests",
+ "license": "Apache-2.0",
+ "author": "GitHub",
+ "upstream": "https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/github"
+}

@@ -1,0 +1,32 @@
+{
+ "skill_name": "arte-generativo",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "arte-generativo-1",
+   "prompt": "Hazme arte generativo con un campo de flujo",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)semilla"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)canvas"
+    }
+   ]
+  },
+  {
+   "id": "arte-generativo-2",
+   "prompt": "Arte algorítmico con partículas: primero la idea",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)par[aá]metro"
+    }
+   ]
+  }
+ ]
+}

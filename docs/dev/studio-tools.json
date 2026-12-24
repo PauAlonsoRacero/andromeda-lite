@@ -1,0 +1,1215 @@
+[
+  {
+    "tool": "apply_patch",
+    "category": "files",
+    "risk": "destructive",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "deny",
+    "required": [
+      "path",
+      "patch"
+    ],
+    "parameters": [
+      "patch",
+      "path"
+    ]
+  },
+  {
+    "tool": "artifact_check",
+    "category": "artifact",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "id"
+    ],
+    "parameters": [
+      "id"
+    ]
+  },
+  {
+    "tool": "artifact_create",
+    "category": "artifact",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "deny",
+    "required": [
+      "type"
+    ],
+    "parameters": [
+      "content",
+      "ideas",
+      "markdown",
+      "outline",
+      "template",
+      "title",
+      "type"
+    ]
+  },
+  {
+    "tool": "artifact_export",
+    "category": "artifact",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "deny",
+    "required": [
+      "id",
+      "format"
+    ],
+    "parameters": [
+      "format",
+      "id",
+      "path"
+    ]
+  },
+  {
+    "tool": "artifact_patch",
+    "category": "artifact",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "deny",
+    "required": [
+      "id",
+      "base_revision",
+      "ops"
+    ],
+    "parameters": [
+      "base_revision",
+      "id",
+      "ops"
+    ]
+  },
+  {
+    "tool": "artifact_read",
+    "category": "artifact",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "id"
+    ],
+    "parameters": [
+      "id"
+    ]
+  },
+  {
+    "tool": "artifact_templates",
+    "category": "artifact",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [],
+    "parameters": [
+      "type"
+    ]
+  },
+  {
+    "tool": "buscar_en_documentos",
+    "category": "documents",
+    "risk": "read",
+    "read_only": true,
+    "external": true,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "consulta"
+    ],
+    "parameters": [
+      "consulta"
+    ]
+  },
+  {
+    "tool": "cli",
+    "category": "cli",
+    "risk": "network",
+    "read_only": false,
+    "external": true,
+    "ask": "deny",
+    "accept_edits": "deny",
+    "auto": "deny",
+    "plan": "deny",
+    "required": [
+      "command"
+    ],
+    "parameters": [
+      "command"
+    ]
+  },
+  {
+    "tool": "command_output",
+    "category": "exec",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [],
+    "parameters": [
+      "id"
+    ]
+  },
+  {
+    "tool": "command_stop",
+    "category": "exec",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "deny",
+    "required": [
+      "id"
+    ],
+    "parameters": [
+      "id"
+    ]
+  },
+  {
+    "tool": "context_stats",
+    "category": "files",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [],
+    "parameters": []
+  },
+  {
+    "tool": "copy",
+    "category": "files",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "deny",
+    "required": [
+      "src",
+      "dst"
+    ],
+    "parameters": [
+      "dst",
+      "overwrite",
+      "src"
+    ]
+  },
+  {
+    "tool": "create_document",
+    "category": "files",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "deny",
+    "required": [
+      "path",
+      "spec"
+    ],
+    "parameters": [
+      "path",
+      "replace_external",
+      "spec"
+    ]
+  },
+  {
+    "tool": "create_presentation",
+    "category": "files",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "deny",
+    "required": [
+      "path",
+      "content"
+    ],
+    "parameters": [
+      "content",
+      "path"
+    ]
+  },
+  {
+    "tool": "current_time",
+    "category": "files",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [],
+    "parameters": []
+  },
+  {
+    "tool": "delete",
+    "category": "files",
+    "risk": "destructive",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "deny",
+    "required": [
+      "path"
+    ],
+    "parameters": [
+      "path"
+    ]
+  },
+  {
+    "tool": "edit_document",
+    "category": "files",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "deny",
+    "required": [
+      "path"
+    ],
+    "parameters": [
+      "action",
+      "ops",
+      "path"
+    ]
+  },
+  {
+    "tool": "edit_file",
+    "category": "files",
+    "risk": "destructive",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "deny",
+    "required": [
+      "path",
+      "find",
+      "replace"
+    ],
+    "parameters": [
+      "after",
+      "all",
+      "before",
+      "find",
+      "path",
+      "replace",
+      "to_utf8"
+    ]
+  },
+  {
+    "tool": "edit_memory",
+    "category": "memory",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "deny",
+    "required": [
+      "label"
+    ],
+    "parameters": [
+      "label",
+      "op",
+      "texto"
+    ]
+  },
+  {
+    "tool": "env_create_blueprint",
+    "category": "artifact",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "deny",
+    "required": [
+      "env_type",
+      "title",
+      "sections"
+    ],
+    "parameters": [
+      "brand",
+      "dry_run",
+      "env_type",
+      "lang",
+      "sections",
+      "source",
+      "theme",
+      "title"
+    ]
+  },
+  {
+    "tool": "env_inspect",
+    "category": "artifact",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "id"
+    ],
+    "parameters": [
+      "id",
+      "section"
+    ]
+  },
+  {
+    "tool": "env_patch_section",
+    "category": "artifact",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "deny",
+    "required": [
+      "id",
+      "section",
+      "content"
+    ],
+    "parameters": [
+      "base_revision",
+      "content",
+      "id",
+      "section"
+    ]
+  },
+  {
+    "tool": "env_visual_check",
+    "category": "artifact",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "id"
+    ],
+    "parameters": [
+      "compare_to",
+      "id",
+      "section"
+    ]
+  },
+  {
+    "tool": "fetch_url",
+    "category": "web",
+    "risk": "network",
+    "read_only": true,
+    "external": true,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "ask",
+    "required": [
+      "url"
+    ],
+    "parameters": [
+      "query",
+      "url"
+    ]
+  },
+  {
+    "tool": "find_files",
+    "category": "files",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "pattern"
+    ],
+    "parameters": [
+      "path",
+      "pattern"
+    ]
+  },
+  {
+    "tool": "find_symbol",
+    "category": "code",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "name"
+    ],
+    "parameters": [
+      "name",
+      "path"
+    ]
+  },
+  {
+    "tool": "generate_image",
+    "category": "files",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "deny",
+    "required": [
+      "prompt"
+    ],
+    "parameters": [
+      "prompt",
+      "seed",
+      "size"
+    ]
+  },
+  {
+    "tool": "grafo_proyecto",
+    "category": "code",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [],
+    "parameters": [
+      "accion",
+      "desde",
+      "hasta",
+      "nombre",
+      "pregunta",
+      "presupuesto"
+    ]
+  },
+  {
+    "tool": "grep_en_documentos",
+    "category": "documents",
+    "risk": "read",
+    "read_only": true,
+    "external": true,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "patron"
+    ],
+    "parameters": [
+      "patron"
+    ]
+  },
+  {
+    "tool": "leer_documento",
+    "category": "documents",
+    "risk": "read",
+    "read_only": true,
+    "external": true,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "archivo"
+    ],
+    "parameters": [
+      "archivo",
+      "desde",
+      "hasta"
+    ]
+  },
+  {
+    "tool": "list_dir",
+    "category": "files",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [],
+    "parameters": [
+      "path"
+    ]
+  },
+  {
+    "tool": "memory_create",
+    "category": "memory",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "deny",
+    "required": [
+      "path",
+      "file_text"
+    ],
+    "parameters": [
+      "file_text",
+      "path"
+    ]
+  },
+  {
+    "tool": "memory_edit",
+    "category": "memory",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "deny",
+    "required": [
+      "old",
+      "new"
+    ],
+    "parameters": [
+      "new",
+      "old"
+    ]
+  },
+  {
+    "tool": "memory_forget",
+    "category": "memory",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "deny",
+    "required": [
+      "query"
+    ],
+    "parameters": [
+      "query"
+    ]
+  },
+  {
+    "tool": "memory_read",
+    "category": "memory",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [],
+    "parameters": [
+      "path"
+    ]
+  },
+  {
+    "tool": "memory_replace",
+    "category": "memory",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "deny",
+    "required": [
+      "path",
+      "old_str",
+      "new_str"
+    ],
+    "parameters": [
+      "new_str",
+      "old_str",
+      "path"
+    ]
+  },
+  {
+    "tool": "memory_search",
+    "category": "memory",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "query"
+    ],
+    "parameters": [
+      "k",
+      "query"
+    ]
+  },
+  {
+    "tool": "memory_view",
+    "category": "memory",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [],
+    "parameters": [
+      "path",
+      "view_range"
+    ]
+  },
+  {
+    "tool": "memory_write",
+    "category": "memory",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "deny",
+    "required": [
+      "line"
+    ],
+    "parameters": [
+      "line",
+      "path"
+    ]
+  },
+  {
+    "tool": "move",
+    "category": "files",
+    "risk": "destructive",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "deny",
+    "required": [
+      "src",
+      "dst"
+    ],
+    "parameters": [
+      "dst",
+      "overwrite",
+      "src"
+    ]
+  },
+  {
+    "tool": "query_data",
+    "category": "data",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "path",
+      "sql"
+    ],
+    "parameters": [
+      "path",
+      "sheet",
+      "sql"
+    ]
+  },
+  {
+    "tool": "read_doc_chunk",
+    "category": "documents",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "id"
+    ],
+    "parameters": [
+      "id",
+      "max_tokens"
+    ]
+  },
+  {
+    "tool": "read_document",
+    "category": "documents",
+    "risk": "read",
+    "read_only": true,
+    "external": true,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "path"
+    ],
+    "parameters": [
+      "path"
+    ]
+  },
+  {
+    "tool": "read_file",
+    "category": "files",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "path"
+    ],
+    "parameters": [
+      "limit",
+      "offset",
+      "path"
+    ]
+  },
+  {
+    "tool": "read_image",
+    "category": "files",
+    "risk": "read",
+    "read_only": true,
+    "external": true,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "path"
+    ],
+    "parameters": [
+      "path"
+    ]
+  },
+  {
+    "tool": "read_symbol",
+    "category": "code",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "path",
+      "name"
+    ],
+    "parameters": [
+      "name",
+      "path"
+    ]
+  },
+  {
+    "tool": "read_tool_result",
+    "category": "files",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "id"
+    ],
+    "parameters": [
+      "id",
+      "limit",
+      "offset"
+    ]
+  },
+  {
+    "tool": "run_analysis",
+    "category": "exec",
+    "risk": "execute",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "deny",
+    "required": [
+      "script"
+    ],
+    "parameters": [
+      "check",
+      "inputs",
+      "script"
+    ]
+  },
+  {
+    "tool": "run_command",
+    "category": "exec",
+    "risk": "execute",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "allow",
+    "plan": "deny",
+    "required": [
+      "command"
+    ],
+    "parameters": [
+      "background",
+      "command",
+      "port",
+      "raw"
+    ]
+  },
+  {
+    "tool": "search_chats",
+    "category": "chats",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "query"
+    ],
+    "parameters": [
+      "k",
+      "query",
+      "since",
+      "until"
+    ]
+  },
+  {
+    "tool": "search_docs",
+    "category": "documents",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "query"
+    ],
+    "parameters": [
+      "k",
+      "max_tokens",
+      "query"
+    ]
+  },
+  {
+    "tool": "search_files",
+    "category": "files",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "query"
+    ],
+    "parameters": [
+      "k",
+      "path",
+      "query"
+    ]
+  },
+  {
+    "tool": "subagent_run",
+    "category": "subagent",
+    "risk": "execute",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "deny",
+    "required": [
+      "name",
+      "task"
+    ],
+    "parameters": [
+      "context",
+      "name",
+      "task"
+    ]
+  },
+  {
+    "tool": "thread_checklist",
+    "category": "threads",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "text"
+    ],
+    "parameters": [
+      "text"
+    ]
+  },
+  {
+    "tool": "thread_decision",
+    "category": "threads",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "question",
+      "options",
+      "recommended"
+    ],
+    "parameters": [
+      "options",
+      "question",
+      "reason",
+      "recommended"
+    ]
+  },
+  {
+    "tool": "thread_inbox",
+    "category": "threads",
+    "risk": "read",
+    "read_only": true,
+    "external": true,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [],
+    "parameters": []
+  },
+  {
+    "tool": "thread_list",
+    "category": "threads",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [],
+    "parameters": [
+      "include_resolved"
+    ]
+  },
+  {
+    "tool": "thread_read",
+    "category": "threads",
+    "risk": "read",
+    "read_only": true,
+    "external": true,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "thread_id"
+    ],
+    "parameters": [
+      "last",
+      "thread_id"
+    ]
+  },
+  {
+    "tool": "thread_rename",
+    "category": "threads",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "title"
+    ],
+    "parameters": [
+      "title"
+    ]
+  },
+  {
+    "tool": "thread_spawn",
+    "category": "threads",
+    "risk": "modify",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "deny",
+    "required": [
+      "title",
+      "task"
+    ],
+    "parameters": [
+      "task",
+      "title"
+    ]
+  },
+  {
+    "tool": "thread_status",
+    "category": "threads",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "state"
+    ],
+    "parameters": [
+      "note",
+      "state"
+    ]
+  },
+  {
+    "tool": "thread_tell",
+    "category": "threads",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "to",
+      "text"
+    ],
+    "parameters": [
+      "text",
+      "to"
+    ]
+  },
+  {
+    "tool": "update_plan",
+    "category": "plan",
+    "risk": "read",
+    "read_only": true,
+    "external": false,
+    "ask": "allow",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "allow",
+    "required": [
+      "items"
+    ],
+    "parameters": [
+      "items"
+    ]
+  },
+  {
+    "tool": "web_search",
+    "category": "web",
+    "risk": "network",
+    "read_only": true,
+    "external": true,
+    "ask": "ask",
+    "accept_edits": "ask",
+    "auto": "ask",
+    "plan": "ask",
+    "required": [
+      "query"
+    ],
+    "parameters": [
+      "query"
+    ]
+  },
+  {
+    "tool": "write_file",
+    "category": "files",
+    "risk": "destructive",
+    "read_only": false,
+    "external": false,
+    "ask": "ask",
+    "accept_edits": "allow",
+    "auto": "allow",
+    "plan": "deny",
+    "required": [
+      "path",
+      "content"
+    ],
+    "parameters": [
+      "content",
+      "path",
+      "to_utf8"
+    ]
+  }
+]

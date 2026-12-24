@@ -4,6 +4,7 @@
  * Usa axios con base URL /api (el proxy de Vite lo redirige al backend).
  */
 
+import './session.js'   // fija X-Andromeda-Token en axios antes de crear la instancia
 import axios from 'axios'
 
 const api = axios.create({
@@ -18,7 +19,7 @@ const api = axios.create({
  * Envía un prompt al orquestador (modo no-streaming).
  * Para streaming, usar sse.js directamente.
  */
-export const sendChat = (prompt, strategy = 'auto', specialists = [], temperature = 0.7, maxTokens = 2048) =>
+export const sendChat = (prompt, strategy = 'auto', specialists = [], temperature = null, maxTokens = null) =>
   api.post('/chat', { prompt, strategy, specialists, temperature, max_tokens: maxTokens, stream: false })
     .then(r => r.data)
 
@@ -61,6 +62,10 @@ export const getHealth = () =>
 /** Hardware detectado completo */
 export const getHardware = () =>
   api.get('/health/hardware').then(r => r.data)
+
+/** P70: autoridad efectiva de una ejecución (solo lectura) */
+export const getRunInspector = (runId) =>
+  api.get(`/runs/${encodeURIComponent(runId)}/inspector`).then(r => r.data)
 
 /** Política de hardware activa */
 export const getPolicy = () =>

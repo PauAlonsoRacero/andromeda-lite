@@ -1,0 +1,6 @@
+{
+ "_leeme": "Fecha de corte de entrenamiento de cada modelo local (AAAA-MM-DD), de su ficha oficial. La usa LiveCodeBench para quedarse solo con problemas POSTERIORES (sin contaminación). Vacío = desconocido (se avisa).",
+ "modelos": {
+  "qwen3:8b": {"corte": "", "fuente": ""}
+ }
+}

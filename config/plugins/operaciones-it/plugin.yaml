@@ -1,0 +1,19 @@
+id: operaciones-it
+name: Operaciones de TI (ITIL)
+category: cloud
+description: "Para equipos de operaciones y service desk: gestión de incidencias, cambios con CAB, postmortem sin culpables, SLA y OLA, continuidad de negocio y recuperación ante desastres. Procesos con aprobación, segregación de funciones y evidencias para auditoría."
+version: 1.0.0
+modes:
+- chat
+- code
+connectors: []
+cli: []
+default_enabled: false
+runtimes:
+- none
+license: MIT
+origin: local
+requires:
+  tools: [read_file, write_file]
+# 1.2: solo aporta plantillas de texto (ni conectores, ni CLI, ni herramientas propias). No se ofrece; quien lo tenga activo lo conserva.
+retired: true

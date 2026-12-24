@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Explora una tabla con dos filas iguales y una vacía",
+    "invoke": true,
+    "expected": "conteos antes y después sin modificar la fuente"
+  },
+  {
+    "prompt": "Redacta un mensaje",
+    "invoke": false
+  }
+]

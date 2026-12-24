@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Especifica cómo recuperar un borrador",
+    "invoke": true,
+    "expected": "cubre guardado, restauración, conflicto y descarte explícito"
+  },
+  {
+    "prompt": "Dibuja un logotipo",
+    "invoke": false
+  }
+]

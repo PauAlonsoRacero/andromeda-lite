@@ -1,3 +1,5 @@
+import { t as t17 } from './../stores/i18n.js'
+import { toast } from './Toaster.jsx'
 /**
  * DiagnosticsPanel.jsx — Consola de diagnóstico.
  *
@@ -14,6 +16,7 @@
 import { createSignal, For, Show, onCleanup, onMount } from 'solid-js'
 import axios from 'axios'
 import { t } from '../stores/i18n.js'
+import SelfTestCard from './SelfTestCard.jsx'
 
 const COLOR = {
   success: 'var(--green)',
@@ -34,13 +37,16 @@ export default function DiagnosticsPanel() {
   const [filtro, setFiltro] = createSignal('')
   const [abierto, setAbierto] = createSignal(null)
   const [foto, setFoto] = createSignal(null)
-  const [aviso, setAviso] = createSignal('')
+  const [conContenido, setConContenido] = createSignal(false)
+  const [hasta, setHasta] = createSignal(null)          // N-06: el registro con contenido caduca solo; se enseña la hora
   let timer
 
   onMount(async () => {
     try {
       const r = await axios.get('/api/diagnostics')
       setActivo(r.data.enabled)
+      setConContenido(!!r.data.content_logging)
+      setHasta(r.data.content_until || null)
       if (r.data.enabled) arrancarSondeo()
     } catch { /* el panel no es crítico: si falla, se muestra apagado */ }
     cargarFoto()
@@ -59,7 +65,7 @@ export default function DiagnosticsPanel() {
         const r = await axios.get('/api/diagnostics/events', { params: { since: ultimoSeq() } })
         if (r.data.events?.length) {
           cargarFoto()       // el estado del sistema cambia mientras se usa
-          setEventos(prev => [...prev, ...r.data.events].slice(-800))
+          setEventos(prev => [...prev, ...r.data.events].slice(-60000))
           setUltimoSeq(r.data.last_seq)
         }
       } catch { /* sondeo de fondo */ }
@@ -76,6 +82,23 @@ export default function DiagnosticsPanel() {
     } catch { setActivo(!nuevo) }
   }
 
+  async function alternarContenido() {
+    const nuevo = !conContenido()
+    setConContenido(nuevo)
+    try {
+      await axios.put('/api/diagnostics', { enabled: true, content: nuevo })
+      setHasta((await axios.get('/api/diagnostics')).data.content_until || null)
+    } catch { setConContenido(!nuevo) }
+  }
+
+  async function borrarArchivos() {
+    try {
+      await axios.delete('/api/diagnostics/files')
+      setEventos([]); setUltimoSeq(0)
+      toast.success(t('dg.files_deleted'))
+    } catch { toast.error(t('dg.copy_error')) }
+  }
+
   async function limpiar() {
     try {
       await axios.delete('/api/diagnostics/events')
@@ -87,8 +110,8 @@ export default function DiagnosticsPanel() {
     try {
       const r = await axios.get('/api/diagnostics/export')
       await navigator.clipboard.writeText(r.data)
-      setAviso(t('dg.copied')); setTimeout(() => setAviso(''), 2500)
-    } catch { setAviso(t('dg.copy_error')); setTimeout(() => setAviso(''), 2500) }
+      toast.success(t('dg.copied'))
+    } catch { toast.error(t('dg.copy_error')) }
   }
 
   async function descargar() {
@@ -96,15 +119,18 @@ export default function DiagnosticsPanel() {
       const r = await axios.get('/api/diagnostics/export')
       const { saveTextFile } = await import('../services/download.js')
       const res = await saveTextFile('andromeda-diagnostico.txt', r.data, 'text/plain')
-      setAviso(res.ok ? t('dg.saved') : t('dg.copy_error'))
-      setTimeout(() => setAviso(''), 2500)
-    } catch { setAviso(t('dg.copy_error')); setTimeout(() => setAviso(''), 2500) }
+      if (res.ok) toast.success(t('dg.saved'))
+      else toast.error(t('dg.copy_error'))
+
+    } catch { toast.error(t('dg.copy_error')) }
   }
 
-  const visibles = () => {
+  const [tope, setTope] = createSignal(2000)      // filas dibujadas (el registro completo sigue en memoria y en la exportación)
+  const filtrados = () => {
     const f = filtro()
     return f ? eventos().filter(e => e.category === f) : eventos()
   }
+  const visibles = () => filtrados().slice(-tope())
 
   const categorias = () => [...new Set(eventos().map(e => e.category))].sort()
 
@@ -121,7 +147,7 @@ export default function DiagnosticsPanel() {
 
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
         <div>
-          <h3 class="section-title">{t('dg.title')}</h3>
+          <h1 class="section-title">{t('dg.title')}</h1>
           <p class="section-sub" style="margin-bottom:0">{t('dg.desc')}</p>
         </div>
         <div style="display:flex;align-items:center;gap:8px">
@@ -132,6 +158,8 @@ export default function DiagnosticsPanel() {
           </button>
         </div>
       </div>
+
+      <SelfTestCard />
 
       {/* Estado del sistema: responde a "¿está esto encendido?" de un vistazo,
           sin necesidad de activar el registro. */}
@@ -151,7 +179,7 @@ export default function DiagnosticsPanel() {
             </For>
           </div>
           <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--glass-border);font-size:var(--fs-micro);color:var(--text-3);line-height:1.75;font-family:var(--mono)">
-            <div>modelos: {foto().ollama.modelos.join(', ') || '(ninguno)'} · keep_alive: {foto().ollama.keep_alive}</div>
+            <div>{t17('diagnostics.models_ui')} {foto().ollama.modelos.join(', ') || '(ninguno)'} · keep_alive: {foto().ollama.keep_alive}</div>
             <div>mcp: {foto().mcp.conectados.join(', ') || '(ninguno)'}</div>
             <div>searxng: {foto().buscador.instancia_activa || foto().buscador.searxng_propio || '(instancias públicas)'}</div>
             <div>workspace: {foto().entorno.workspace || '(sin configurar)'}</div>
@@ -160,7 +188,7 @@ export default function DiagnosticsPanel() {
                 generación va como va, sin tener que suponerlo. */}
             <Show when={foto().hardware?.cpu}>
               <div style="margin-top:8px;color:var(--text-2)">
-                hw: {foto().hardware.cpu} · {foto().hardware.nucleos} núcleos ·
+                hw: {foto().hardware.cpu} · {foto().hardware.nucleos} {t17('diagnostics.cores_ui')}
                 {' '}{foto().hardware.ram_gb}GB RAM · {foto().hardware.vram_gb}GB VRAM ·
                 {' '}{foto().hardware.aceleracion}
               </div>
@@ -169,31 +197,31 @@ export default function DiagnosticsPanel() {
               </Show>
               <Show when={Object.keys(foto().hardware.recomendado_en_ollama || {}).length}>
                 <div style="color:var(--amber)">
-                  ⚠ conviene activar: {Object.entries(foto().hardware.recomendado_en_ollama).map(([k, v]) => `${k}=${v}`).join(' ')}
+                  {t17('diagnostics.consider_enabling_ui')} {Object.entries(foto().hardware.recomendado_en_ollama).map(([k, v]) => `${k}=${v}`).join(' ')}
                 </div>
               </Show>
             </Show>
 
             <Show when={foto().recursos?.memoria_proceso_mb}>
               <div style="margin-top:8px">
-                recursos: {foto().recursos.memoria_proceso_mb}MB ·
+                {t17('diagnostics.resources_ui')} {foto().recursos.memoria_proceso_mb}MB ·
                 {' '}cpu {foto().recursos.cpu_proceso_pct}% ·
-                {' '}{foto().recursos.hilos} hilos ·
-                {' '}sistema {foto().recursos.memoria_sistema_pct}% ram
+                {' '}{foto().recursos.hilos} {t17('diagnostics.threads_ui')}
+                {' '}{t17('diagnostics.system_ui')} {foto().recursos.memoria_sistema_pct}% ram
               </div>
             </Show>
 
             <Show when={Object.keys(foto().entorno.variables || {}).length}>
               <details style="margin-top:8px">
                 <summary style="cursor:pointer;color:var(--text-2)">
-                  {Object.keys(foto().entorno.variables).length} variables de entorno
-                </summary>
+                  {Object.keys(foto().entorno.variables).length} {t17('diagnostics.environment_variables_ui')}
+                </summary><div class="disclosure-grid"><div>
                 <div style="padding-left:12px;padding-top:4px">
                   <For each={Object.entries(foto().entorno.variables)}>
                     {([k, v]) => <div>{k}={String(v).slice(0, 70)}</div>}
                   </For>
                 </div>
-              </details>
+              </div></div></details>
             </Show>
           </div>
         </div>
@@ -210,6 +238,17 @@ export default function DiagnosticsPanel() {
           <button class="btn btn-glass" style="font-size:var(--fs-xs);padding:5px 11px" onClick={limpiar}>
             {t('dg.clear')}
           </button>
+          <button class="btn btn-glass" style="font-size:var(--fs-xs);padding:5px 11px" onClick={alternarContenido} title={t('dg.content_note')}>
+            {conContenido() ? t('dg.content_on') : t('dg.content_off')}
+          </button>
+          <Show when={conContenido() && hasta()}>
+            <span role="status" style="font-size:var(--fs-xs);color:var(--warn, #f7821b)">
+              ● {t('dg.content_until')} {new Date(hasta() * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+            </span>
+          </Show>
+          <button class="btn btn-glass" style="font-size:var(--fs-xs);padding:5px 11px" onClick={borrarArchivos}>
+            {t('dg.delete_files')}
+          </button>
           <span style="flex:1" />
           <select value={filtro()} onChange={e => setFiltro(e.target.value)}
                   aria-label={t('dg.filter')}
@@ -217,12 +256,10 @@ export default function DiagnosticsPanel() {
             <option value="">{t('dg.all')} ({eventos().length})</option>
             <For each={categorias()}>{c => <option value={c}>{c}</option>}</For>
           </select>
-          <Show when={aviso()}>
-            <span style="font-size:var(--fs-xs);color:var(--green)">{aviso()}</span>
-          </Show>
+
         </div>
 
-        <div class="card" style="padding:0;margin-top:10px;max-height:60vh;overflow-y:auto">
+        <div class="card" style="padding:0;margin-top:10px;max-height:calc(60 * var(--vh));overflow-y:auto">
           <Show when={visibles().length} fallback={
             <div class="empty-state">
               <div class="empty-state-icon">📡</div>
@@ -230,6 +267,11 @@ export default function DiagnosticsPanel() {
               <div class="empty-state-desc">{t('dg.waiting_d')}</div>
             </div>
           }>
+            <Show when={filtrados().length > tope()}>
+              <button class="btn btn-glass" style="margin:8px 13px;font-size:var(--fs-xs)" onClick={() => setTope(tope() + 4000)}>
+                ↑ {t('dg.more')} ({filtrados().length - tope()})
+              </button>
+            </Show>
             <For each={visibles()}>
               {(e) => (
                 <div style="border-bottom:1px solid var(--glass-border)">

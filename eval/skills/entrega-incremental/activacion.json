@@ -1,0 +1,84 @@
+{
+ "skill": "entrega-incremental",
+ "nota": "Ronda 6 (15-dic), a partir de los zips de Pau: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Implementa esto por incrementos, probando cada paso",
+   "should_activate": true
+  },
+  {
+   "query": "No escribas todo de golpe: hazlo poco a poco verificando",
+   "should_activate": true
+  },
+  {
+   "query": "Cambio grande en varios archivos: impleméntalo por partes",
+   "should_activate": true
+  },
+  {
+   "query": "Implement this incrementally in thin slices",
+   "should_activate": true
+  },
+  {
+   "query": "Añade las etiquetas a las notas paso a paso verificando",
+   "should_activate": true
+  },
+  {
+   "query": "Mete la funcionalidad tras un feature flag por incrementos",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe el plan de implementación",
+   "should_activate": false
+  },
+  {
+   "query": "Divide el plan en tickets",
+   "should_activate": false
+  },
+  {
+   "query": "Refactoriza esta función",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests primero en rojo",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el documento",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Incremental implementation of the export feature",
+   "should_activate": true
+  },
+  {
+   "query": "Implementa i prova cada pas",
+   "should_activate": true
+  },
+  {
+   "query": "Hazlo por incrementos pequeños sin tocar nada fuera",
+   "should_activate": true
+  },
+  {
+   "query": "Poco a poco: implementa la búsqueda verificando cada paso",
+   "should_activate": true
+  },
+  {
+   "query": "Explícame qué es agile",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un diagrama",
+   "should_activate": false
+  },
+  {
+   "query": "Planifica el sprint",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige la ortografía",
+   "should_activate": false
+  }
+ ]
+}

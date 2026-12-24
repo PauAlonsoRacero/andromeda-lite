@@ -1,0 +1,4 @@
+{
+ "_nota": "UX-014: techo de border-radius literales que no encajan en la escala --rad-*; solo puede bajar.",
+ "techo_huerfanos": 103
+}

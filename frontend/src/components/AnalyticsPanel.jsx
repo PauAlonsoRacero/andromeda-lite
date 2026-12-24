@@ -1,234 +1,168 @@
 /**
- * AnalyticsPanel.jsx — Observabilidad de Andromeda Lite.
+ * AnalyticsPanel.jsx — Analíticas de Andromeda: qué se ha usado, cómo va y en qué estado está el equipo.
  *
- * Hace visible todo lo que el backend ya mide:
- *   - Memoria: total, categorías, tamaño medio, hit rate de búsqueda
- *   - Herramientas MCP: uso por herramienta, latencia, error rate
- *   - Rendimiento: latencias p50/p95/p99, success rate
- *   - Errores recientes
- *
- * Datos desde /api/traces/metrics (realtime + tools) y /api/memory/stats.
- * Charts SVG nativos reutilizados de ./charts/Charts.jsx (sin dependencias).
+ * Un solo periodo y una sola navegación para toda la página. Las cifras salen de /api/metrics/summary, que lee lo guardado en disco
+ * (chat y agente): no se ponen a cero al reiniciar. Se refresca sola cada 30 s mientras la ventana está a la vista.
  */
-import { createSignal, onMount, onCleanup, For, Show, createMemo } from 'solid-js'
-import ComponentsHealth from './ComponentsHealth.jsx'
+import { createMemo, createResource, createSignal, onCleanup, onMount, For, Match, Show, Suspense, Switch } from 'solid-js'
 import axios from 'axios'
-import { on, SYSTEM_CHANGED } from '../stores/events.js'
-import { BarSeries, Donut, GaugeRing, LineChart } from './charts/Charts.jsx'
+import '../styles/analytics.css'
+import ComponentsHealth from './ComponentsHealth.jsx'
+import AnalyticsOverview, { BarList, Delta, Figures } from './AnalyticsOverview.jsx'
+import AgentWaterfall from './AgentWaterfall.jsx'
+import EvalMatrix from './EvalMatrix.jsx'
+import HardwareLive, { hwAvailable } from './HardwareLive.jsx'
 import InfoButton from './InfoButton.jsx'
+import MetricsBoard from './MetricsBoard.jsx'
+import QualityPanel from './QualityPanel.jsx'
+import ReportButton from './ReportButton.jsx'
+import SystemLive from './SystemLive.jsx'
+import { TimeLines } from './charts/TimeChart.jsx'
+import { on, SYSTEM_CHANGED } from '../stores/events.js'
+import { metricsRange, setMetricsRange } from '../stores/settings.js'
+import { RANGES, formatValue } from '../widgets/registry.js'
 import { t } from '../stores/i18n.js'
 
-const CAT_COLORS = ['#5b9cf6', '#34d399', '#a78bfa', '#fbbf24', '#f472b6', '#94a3b8']
+const TABS = [['summary', 'mx.t.resumen'], ['perf', 'an.perf'], ['agent', 'mx.t.agente'], ['quality', 'mx.t.calidad'], ['memory', 'an.tab_memory'], ['system', 'an.tab_system']]
+const CATS = ['fact', 'preference', 'general']                      // las que crea Andromeda; las demás se enseñan con su nombre
+const REFRESH_MS = 30_000
+
+/** Pide `url` al abrir y en cada refresco; conserva lo anterior mientras llega lo nuevo. `null` = falló. */
+function useData(url, tick) {
+  const [d] = createResource(() => [url(), tick()], async ([u]) => { try { return (await axios.get(u)).data } catch { return null } })
+  return () => d.latest
+}
 
 export default function AnalyticsPanel() {
-  const [rt, setRt]         = createSignal(null)   // realtime metrics
-  const [tools, setTools]   = createSignal(null)   // tool analytics
-  const [mem, setMem]       = createSignal(null)   // memory stats
-  // Solo la PRIMERA carga muestra el estado de carga. Los refrescos periódicos
-  // actualizan los valores en su sitio: si se desmonta el árbol cada 5 s, la
-  // vista salta y hace imposible leer nada.
-  const [firstLoad, setFirstLoad] = createSignal(true)
-  const [err, setErr]       = createSignal(false)
-  let timer
+  const [tab, setTab] = createSignal('summary')
+  const [tick, setTick] = createSignal(0)
+  const refresh = () => setTick(n => n + 1)
+  let tabs
+  onMount(() => {
+    if (!RANGES.includes(metricsRange())) setMetricsRange('24h')       // antes también había 1 h y 6 h
+    const timer = setInterval(() => { if (!document.hidden) refresh() }, REFRESH_MS)
+    onCleanup(() => clearInterval(timer))
+  })
+  onCleanup(on(SYSTEM_CHANGED, refresh))
+  const range = () => (RANGES.includes(metricsRange()) ? metricsRange() : '24h')
+  const data = useData(() => `/api/metrics/summary?range=${range()}`, tick)
 
-  onMount(() => { loadAll(); timer = setInterval(loadAll, 5000) })
-  onCleanup(() => timer && clearInterval(timer))
-  // Refresco inmediato cuando cambia algo del sistema, sin esperar al sondeo.
-  onCleanup(on(SYSTEM_CHANGED, () => loadAll()))
-
-  async function loadAll() {
-    try {
-      const [m, mem2] = await Promise.allSettled([
-        axios.get('/api/traces/metrics').then(x => x.data),
-        axios.get('/api/memory/stats').then(x => x.data),
-      ])
-      if (m.status === 'fulfilled') {
-        setRt(m.value?.realtime || {})
-        setTools(m.value?.tools || { total_calls: 0, by_tool: {} })
-      }
-      if (mem2.status === 'fulfilled') setMem(mem2.value || {})
-      setErr(false)
-    } catch {
-      setErr(true)
-    } finally {
-      setFirstLoad(false)
-    }
+  function onKey(e) {
+    const i = TABS.findIndex(([id]) => id === tab()), n = TABS.length
+    const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key]
+    if (next === undefined) return
+    e.preventDefault()
+    setTab(TABS[next][0])
+    tabs.children[next].focus()
   }
-
-  const fmtMs = (ms) => ms == null ? '—' : ms < 1000 ? `${Math.round(ms)}ms` : `${(ms / 1000).toFixed(1)}s`
-  const pct = (v) => v == null ? '—' : `${Math.round(v * 100)}%`
-
-  // ── Derivados ──────────────────────────────────────────────────────────
-  const memCategories = createMemo(() => {
-    const by = mem()?.by_category || {}
-    return Object.entries(by).map(([label, value], i) => ({
-      label, value, color: CAT_COLORS[i % CAT_COLORS.length],
-    }))
-  })
-
-  const toolBars = createMemo(() => {
-    const by = tools()?.by_tool || {}
-    return Object.entries(by).map(([name, d], i) => ({
-      label: name,
-      value: d.calls,
-      display: `${d.calls}  ·  ${fmtMs(d.avg_latency_ms)}  ·  ${pct(d.error_rate)} ${t('an.err')}`,
-      color: d.error_rate > 0 ? 'var(--amber, #fbbf24)' : 'var(--grad-primary)',
-    }))
-  })
-
-  const recentTools = createMemo(() => (tools()?.recent || []).slice().reverse())
+  const usesRange = () => tab() !== 'memory' && tab() !== 'system'
 
   return (
-    <div style="max-width:920px;margin:0 auto;padding:26px 22px 60px">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-        <div style="display:flex;align-items:center;gap:10px">
-          <h2 style="font-size:21px;font-weight:800;color:var(--text-1);margin:0">{t('an.title')}</h2>
-          <InfoButton title={t('an.title')} intro={t('info.an.intro')} tip={t('info.an.tip')} items={[
-            { h: t('info.an.1h'), d: t('info.an.1d') },
-            { h: t('info.an.2h'), d: t('info.an.2d') },
-            { h: t('info.an.3h'), d: t('info.an.3d') },
-            { h: t('info.an.4h'), d: t('info.an.4d') },
-            { h: t('info.an.5h'), d: t('info.an.5d') },
-          ]} />
+    <div class="analytics18">
+      <h1 class="sr-only">{t('an.title')}</h1>{/* a la vista ya está en la barra superior */}
+      <header class="an-head">
+        <div class="an-tabs" role="tablist" aria-label={t('an.title')} ref={tabs} onKeyDown={onKey}>
+          <For each={TABS}>{([id, key]) => (
+            <button role="tab" aria-selected={tab() === id} tabindex={tab() === id ? 0 : -1} onClick={e => { setTab(id); e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }}>{t(key)}</button>
+          )}</For>
         </div>
-        <span style="font-size:var(--fs-xs);color:var(--text-3);font-family:var(--mono)">
-          {t('an.refresh')}
-        </span>
+        <div class="an-actions">
+          <Show when={usesRange()}>
+            <div class="an-range" role="group" aria-label={t('mx.range')}>
+              <For each={RANGES}>{r => (
+                <button aria-pressed={metricsRange() === r} onClick={() => setMetricsRange(r)}>{t(`an.r.${r}`)}</button>
+              )}</For>
+            </div>
+          </Show>
+          <ReportButton range={range()} />
+        </div>
+      </header>
+      <div class="an-body" role="tabpanel">
+        {/* Aquí y no más arriba: si no, cada sección que carga por primera vez desmontaba también la cabecera */}
+        <Suspense fallback={<div class="mx-skel" aria-busy="true" />}><Switch>
+          <Match when={tab() === 'summary'}><Loaded data={data()}>{d => <AnalyticsOverview data={d()} />}</Loaded></Match>
+          <Match when={tab() === 'perf'}>
+            <Loaded data={data()}>{d => <Latency totals={d().totals} previous={d().previous} />}</Loaded>
+            <MetricsBoard template="salud" tick={tick()} />
+          </Match>
+          <Match when={tab() === 'agent'}><div class="mx-grid"><AgentWaterfall /></div><RecentTools tick={tick()} /></Match>
+          <Match when={tab() === 'quality'}>
+            <div class="mx-grid"><QualityPanel /></div>
+            <QualitySLO />
+            <details class="an-more an-card"><summary>{t('mx.ev.title')}</summary><EvalMatrix /></details>
+          </Match>
+          <Match when={tab() === 'memory'}><MemoryStats tick={tick()} /></Match>
+          <Match when={tab() === 'system'}>
+            <div class="mx-grid"><SystemLive /><HardwareLive /></div>
+            <Show when={hwAvailable()}><MetricsBoard template="hardware" tick={tick()} /></Show>
+            <ComponentsHealth />
+          </Match>
+        </Switch></Suspense>
       </div>
-      <p style="color:var(--text-2);font-size:var(--fs-base);margin:0 0 22px">
-        {t('an.subtitle')}
-      </p>
-
-      <Show when={!firstLoad()} fallback={
-        <div style="display:flex;flex-direction:column;gap:10px;padding:8px 0">
-          <For each={Array(4)}>{() => <div class="skeleton" style="height:76px;border-radius:14px" />}</For>
-        </div>
-      }>
-
-        {/* ── KPIs principales ───────────────────────────────────────── */}
-        <div style="display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-bottom:26px;background:var(--surface-1,rgba(255,255,255,.02));border:1px solid var(--hairline,rgba(255,255,255,.07));border-radius:20px;padding:22px 24px">
-          <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
-            <GaugeRing value={(rt()?.total_requests ?? 0) > 0 ? (rt()?.success_rate_pct ?? null) : null} max={100} sublabel={t("an.success")} />
-          </div>
-          <div class="stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px">
-            <Kpi label={t("an.requests")} value={rt()?.total_requests ?? 0} sub={`${rt()?.requests_last_hour ?? 0} · ${t('an.req_hour')}`} />
-            <Kpi label={t("an.lat_p50")} value={fmtMs(rt()?.p50_latency_ms)}
-                 info={{ title: t('info.pct.title'), intro: t('info.pct.intro'), items: [
-                   { h: t('info.pct.p50h'), d: t('info.pct.p50d') },
-                   { h: t('info.pct.p95h'), d: t('info.pct.p95d') },
-                   { h: t('info.pct.p99h'), d: t('info.pct.p99d') },
-                   { h: t('info.pct.whyh'), d: t('info.pct.whyd') },
-                 ] }} />
-            <Kpi label={t("an.lat_p95")} value={fmtMs(rt()?.p95_latency_ms)}
-                 info={{ title: t('info.pct.title'), intro: t('info.pct.intro'), items: [
-                   { h: t('info.pct.p50h'), d: t('info.pct.p50d') },
-                   { h: t('info.pct.p95h'), d: t('info.pct.p95d') },
-                   { h: t('info.pct.p99h'), d: t('info.pct.p99d') },
-                   { h: t('info.pct.whyh'), d: t('info.pct.whyd') },
-                 ] }} />
-            <Kpi label={t("an.ttft")} value={fmtMs(rt()?.avg_ttft_ms)} />
-          </div>
-        </div>
-
-        {/* ── Perfil de latencia ─────────────────────────────────────── */}
-        <Show when={(rt()?.total_requests ?? 0) > 0}>
-          <Section title={t("an.perf")}>
-            <div style="font-size:var(--fs-sm);color:var(--text-3);margin-bottom:10px">{t('an.lat_profile')}</div>
-            <BarSeries items={[
-              { label: 'p50', value: rt()?.p50_latency_ms ?? 0, display: fmtMs(rt()?.p50_latency_ms), color: 'var(--green)' },
-              { label: 'p95', value: rt()?.p95_latency_ms ?? 0, display: fmtMs(rt()?.p95_latency_ms), color: 'var(--blue)' },
-              { label: 'p99', value: rt()?.p99_latency_ms ?? 0, display: fmtMs(rt()?.p99_latency_ms), color: 'var(--purple)' },
-              { label: t('an.avg'), value: rt()?.avg_latency_ms ?? 0, display: fmtMs(rt()?.avg_latency_ms), color: 'var(--amber,#f0a35f)' },
-            ]} />
-          </Section>
-        </Show>
-
-        {/* ── Memoria ────────────────────────────────────────────────── */}
-        <Section title={t("an.memory")}>
-          <div class="stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px">
-            <Kpi label={t("an.memories")} value={mem()?.total ?? 0} small />
-            <Kpi label={t("an.avg_size")} value={mem()?.avg_content_chars ? `${Math.round(mem().avg_content_chars)} ${t('an.chars')}` : '—'} small />
-            <Kpi label={t("an.hit_rate")} value={pct(mem()?.search_hit_rate)} small
-                 sub={`${mem()?.search_count ?? 0} ${t('an.searches')}`} />
-            <Kpi label={t("an.db_disk")} value={mem()?.db_size_kb ? `${mem().db_size_kb} KB` : '—'} small />
-          </div>
-          <Show when={memCategories().length > 0}
-                fallback={<Empty text={t("an.mem_empty")} />}>
-            <div style="font-size:var(--fs-sm);color:var(--text-3);margin-bottom:8px">{t('an.by_category')}</div>
-            <Donut segments={memCategories()} />
-          </Show>
-        </Section>
-
-        {/* ── Herramientas MCP ───────────────────────────────────────── */}
-        <Section title={t("an.tools")}>
-          <Show when={(tools()?.total_calls ?? 0) > 0}
-                fallback={<Empty text={t("an.tools_empty")} />}>
-            <div style="font-size:var(--fs-sm);color:var(--text-3);margin-bottom:10px">
-              {tools().total_calls} {t('an.tools_legend')}
-            </div>
-            <BarSeries items={toolBars()} />
-
-            <div style="font-size:var(--fs-sm);color:var(--text-3);margin:20px 0 8px">{t('an.recent')}</div>
-            <div style="display:flex;flex-direction:column;gap:6px">
-              <For each={recentTools()}>
-                {(t) => (
-                  <div style="display:flex;align-items:center;gap:10px;font-size:var(--fs-sm);font-family:var(--mono);padding:7px 10px;background:var(--surface-2,rgba(255,255,255,.03));border-radius:10px">
-                    <span style={`width:7px;height:7px;border-radius:50%;flex-shrink:0;background:${t.success ? 'var(--green,#34d399)' : 'var(--red,#f87171)'}`} />
-                    <span style="color:var(--text-1);font-weight:600">{t.tool}</span>
-                    <span style="color:var(--text-3)">{fmtMs(t.latency_ms)}</span>
-                    <Show when={t.error}>
-                      <span style="color:var(--red,#f87171);margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px" title={t.error}>{t.error}</span>
-                    </Show>
-                  </div>
-                )}
-              </For>
-            </div>
-          </Show>
-        </Section>
-
-      </Show>
-
-      {/* Monitorización de calidad en el tiempo: SLO + drift */}
-      <QualitySLO />
-
-      {/* Estado de los componentes: al final, porque responde a "¿por qué no
-          funciona algo?", una pregunta que surge tras mirar las métricas. */}
-      <div style="height:var(--sp-6)" />
-      <ComponentsHealth />
     </div>
   )
 }
 
 // ── Subcomponentes ─────────────────────────────────────────────────────────
 
-function Kpi(props) {
+/** Hueco mientras llega la primera respuesta, aviso si falla, y después el contenido. */
+function Loaded(props) {
   return (
-    <div style="background:var(--surface-2,rgba(255,255,255,.03));border:1px solid var(--hairline,rgba(255,255,255,.07));border-radius:14px;padding:14px 16px">
-      <div style="display:flex;align-items:center;gap:5px;margin-bottom:7px">
-        <span style="font-size:var(--fs-micro);color:var(--text-3);text-transform:uppercase;letter-spacing:.05em">{props.label}</span>
-        <Show when={props.info}>
-          <InfoButton title={props.info.title} intro={props.info.intro} items={props.info.items} />
-        </Show>
-      </div>
-      <div style={`font-size:${props.small ? '20px' : '26px'};font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;color:${props.color || 'var(--text-1)'}`}>{props.value}</div>
-      <Show when={props.sub}>
-        <div style="font-size:var(--fs-micro);color:var(--text-3);margin-top:3px">{props.sub}</div>
-      </Show>
-    </div>
-  )
-}
-
-function Section(props) {
-  return (
-    <div style="background:var(--surface-1,rgba(255,255,255,.02));border:1px solid var(--hairline,rgba(255,255,255,.07));border-radius:14px;padding:20px 22px;margin-bottom:18px">
-      <h3 style="font-size:var(--fs-md);font-weight:700;color:var(--text-1);margin:0 0 16px">{props.title}</h3>
+    <Show when={props.data} fallback={<Show when={props.data === null} fallback={<div class="mx-skel" aria-busy="true" />}><p class="mx-empty">{t('mx.error')}</p></Show>}>
       {props.children}
-    </div>
+    </Show>
   )
 }
 
-function Empty(props) {
-  return <div style="color:var(--text-3);font-size:var(--fs-base);padding:18px 0;text-align:center">{props.text}</div>
+function Latency(props) {
+  const f = () => props.totals
+  const d = (k, better) => <Delta now={f()[k]} before={props.previous?.[k]} better={better} />
+  const help = <InfoButton title={t('info.pct.title')} intro={t('info.pct.intro')} items={['p50', 'p95', 'p99', 'why'].map(k => ({ h: t(`info.pct.${k}h`), d: t(`info.pct.${k}d`) }))} />
+  return (
+    <Figures items={[
+      { id: 'lat-p50', label: t('an.lat_p50'), value: formatValue(f().p50_ms, 'ms'), delta: d('p50_ms', -1) },
+      { id: 'lat-p95', label: t('an.lat_p95'), value: formatValue(f().p95_ms, 'ms'), delta: d('p95_ms', -1), help },
+      { id: 'ttft', label: t('an.ttft'), value: formatValue(f().ttft_p50_ms, 'ms'), delta: d('ttft_p50_ms', -1) },
+      { id: 'tokens', label: t('an.tokens_out'), value: formatValue(f().tokens_out, 'tokens'), delta: d('tokens_out', 0) },
+    ]} />
+  )
+}
+
+/** Últimas herramientas que ha usado el chat por MCP en esta sesión, con el motivo si alguna falló. */
+function RecentTools(props) {
+  const data = useData(() => '/api/traces/metrics', () => props.tick)
+  const rows = () => (data()?.tools?.recent || []).slice().reverse()
+  return (
+    <Show when={rows().length}>
+      <section class="an-block an-card">
+        <h2>{t('an.recent')}</h2>
+        <ul class="an-rows">
+          <For each={rows()}>{r => (
+            <li><span class="an-name">{r.tool}</span>
+              <span class="an-val" title={r.error || undefined}>{r.success ? formatValue(r.latency_ms, 'ms') : `■ ${r.error || t('mx.wf.s.error')}`}</span></li>
+          )}</For>
+        </ul>
+      </section>
+    </Show>
+  )
+}
+
+function MemoryStats(props) {
+  const mem = useData(() => '/api/memory/stats', () => props.tick)
+  const cats = createMemo(() => Object.entries(mem()?.by_category || {}).map(([k, value]) => ({ name: CATS.includes(k) ? t(`an.cat.${k}`) : k, value, detail: String(value) })))
+  return (
+    <Loaded data={mem()}>{m => (
+      <>
+        <Figures items={[
+          { id: 'mem', label: t('an.memories'), value: m().total ?? 0 },
+          { id: 'mem-size', label: t('an.avg_size'), value: m().avg_content_chars ? `${Math.round(m().avg_content_chars)} ${t('an.chars')}` : '—' },
+          { id: 'mem-hit', label: t('an.hit_rate'), value: m().search_count ? formatValue(m().search_hit_rate * 100, '%') : '—' },
+          { id: 'mem-db', label: t('an.db_disk'), value: m().db_size_kb ? (m().db_size_kb >= 1024 ? `${(m().db_size_kb / 1024).toFixed(1)} MB` : `${Math.round(m().db_size_kb)} KB`) : '—' },
+        ]} />
+        <Show when={cats().length} fallback={<p class="mx-empty">{t('an.mem_empty')}</p>}><BarList title={t('an.by_category')} rows={cats()} /></Show>
+      </>
+    )}</Loaded>
+  )
 }
 
 // ── Monitorización de calidad: SLO + drift en el tiempo ─────────────────────
@@ -254,35 +188,32 @@ function QualitySLO() {
   const asmt = () => data()?.assessment || {}
   const status = () => asmt().status || {}
   const trend = () => asmt().trend || {}
+  const line = k => points().filter(p => p[k] != null).map(p => ({ t: p.t, v: p[k] }))
 
   return (
     <Show when={points().length > 0 && !asmt().insufficient} fallback={
-      <Section title={t('slo.title')}>
-        <Empty text={asmt().insufficient
+      <section class="an-block an-card">
+        <h2>{t('slo.title')}</h2>
+        <p class="mx-empty">{asmt().insufficient
           ? t('slo.insufficient').replace('{n}', asmt().requests ?? 0).replace('{min}', asmt().min_requests ?? 20)
-          : t('slo.empty')} />
-      </Section>
+          : t('slo.empty')}</p>
+      </section>
     }>
-      <Section title={t('slo.title')}>
-        {/* Tarjetas de estado SLO */}
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px">
+      <section class="an-block an-card">
+        <h2>{t('slo.title')}</h2>
+        <div class="an-figs">
           <SloCard label={t('slo.success')} s={status().success_rate} unit="%" tr={trend().success_rate} />
-          <SloCard label={t('slo.p95')} s={status().p95_latency} unit="ms" tr={trend().p95} invert />
+          <SloCard label={t('slo.p95')} s={status().p95_latency} unit="ms" tr={trend().p95} />
           <SloCard label={t('slo.satisfaction')} s={status().satisfaction} unit="%" tr={trend().satisfaction} />
         </div>
-
-        {/* Gráficas de tendencia */}
-        <div style="font-size:var(--fs-xs);color:var(--text-3);margin-bottom:6px">{t('slo.satisfaction')} · {t('slo.over_time')}</div>
-        <LineChart values={points().map(p => p.satisfaction).filter(v => v != null)} height={120} empty={t('slo.empty')} />
-        <div style="font-size:var(--fs-xs);color:var(--text-3);margin:14px 0 6px">{t('slo.p95')} · {t('slo.over_time')}</div>
-        <LineChart values={points().map(p => p.p95).filter(v => v != null)} height={120} empty={t('slo.empty')} />
-
-        <Show when={asmt().breaching}>
-          <div style="margin-top:14px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb, var(--red) 12%, transparent);border:1px solid color-mix(in srgb, var(--red) 30%, transparent);font-size:var(--fs-sm);color:var(--red)">
-            ⚠ {t('slo.breach_warn')}
-          </div>
-        </Show>
-      </Section>
+        <For each={[['satisfaction', 'slo.satisfaction', '%'], ['p95', 'slo.p95', 'ms']]}>{([k, label, unit]) => (
+          <Show when={line(k).length > 1}>
+            <h3 class="an-sub">{t(label)} · {t('slo.over_time')}</h3>
+            <TimeLines height={96} label={t(label)} format={v => formatValue(v, unit)} series={[{ label: t(label), points: line(k) }]} />
+          </Show>
+        )}</For>
+        <Show when={asmt().breaching}><p class="an-warn">⚠ {t('slo.breach_warn')}</p></Show>
+      </section>
     </Show>
   )
 }
@@ -292,27 +223,24 @@ function SloCard(props) {
   const val = () => props.s?.value
   const color = () => ok() === false ? 'var(--red)' : ok() === true ? 'var(--green)' : 'var(--text-3)'
   return (
-    <div style="background:var(--surface-2,rgba(255,255,255,.03));border:1px solid var(--hairline,rgba(255,255,255,.07));border-radius:14px;padding:14px 16px">
-      <div style="font-size:var(--fs-micro);color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px">{props.label}</div>
-      <div style={`font-size:var(--fs-xl);font-weight:700;font-variant-numeric:tabular-nums;color:${color()}`}>
+    <div>
+      <div class="an-dt">{props.label}</div>
+      <div class="an-dd">
         {val() == null ? '—'
           /* Las latencias grandes en milisegundos son ilegibles: "107683ms" no
              se lee de un vistazo, "107.7s" sí. */
-          : props.unit === 'ms' && val() >= 1000 ? `${(val() / 1000).toFixed(1)}s`
-          : Math.round(val()) + props.unit}
+          : props.unit === 'ms' && val() >= 1000 ? `${(val() / 1000).toFixed(1)} s`
+          : `${Math.round(val())} ${props.unit}`}
       </div>
-      <div style="display:flex;align-items:center;gap:8px;margin-top:5px">
-        <span style={`font-size:var(--fs-xs);font-weight:600;color:${color()}`}>
-          {ok() === false ? t('slo.breach') : ok() === true ? t('slo.ok') : '—'}
-        </span>
+      <div class="an-slo">
+        <span style={{ color: color() }}>{ok() === false ? `■ ${t('slo.breach')}` : ok() === true ? `● ${t('slo.ok')}` : '—'}</span>
         <Show when={props.tr}>
-          <span style={`font-size:var(--fs-xs);color:${DIR_COLOR[props.tr.direction]}`}>
+          <span style={{ color: DIR_COLOR[props.tr.direction] }}>
             {/* Las métricas que ya son porcentaje se comparan en PUNTOS
                 porcentuales ("pp"): "+33 pp" es legible, "+510 %" era absurdo. */}
-            {DIR_ICON[props.tr.direction]} {Math.abs(props.tr.change_pct)}{props.tr.unit === 'pp' ? ' pp' : '%'}
+            {DIR_ICON[props.tr.direction]} {Math.abs(props.tr.change_pct)}{props.tr.unit === 'pp' ? ' pp' : ' %'}
           </span>
         </Show>
-
       </div>
     </div>
   )

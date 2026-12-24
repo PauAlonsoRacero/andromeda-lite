@@ -1,0 +1,27 @@
+id: diseno
+name: Diseño
+category: design
+description: Crítica de diseño, accesibilidad y sistemas de diseño.
+modes:
+- chat
+- code
+connectors:
+- figma-remote
+- canva
+cli: []
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+requires:
+  tools:
+  - read_document
+  - read_file
+permissions:
+  read: []
+  write: []
+  network:
+  - mcp.canva.com
+  - mcp.figma.com
+  commands: []
+smoke_test:
+- activates: critica-de-diseno
+  prompt: 'Haz una crítica de diseño de esta interfaz: jerarquía visual y usabilidad'

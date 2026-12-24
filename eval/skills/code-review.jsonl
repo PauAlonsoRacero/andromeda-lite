@@ -1,0 +1,3 @@
+{"query": "Revisa este diff antes de hacer merge del pull request", "files": [], "should_activate": true, "expected_behavior": ["Vincula cada hallazgo a evidencia del cambio, su impacto y un caso de reproducción."]}
+{"query": "Can you review my pull request for bugs and security issues before I merge?", "files": [], "should_activate": true, "expected_behavior": ["Vincula cada hallazgo a evidencia del cambio, su impacto y un caso de reproducción."]}
+{"query": "Gracias, eso es todo", "files": [], "should_activate": false, "expected_behavior": ["responde sin activar la skill"]}

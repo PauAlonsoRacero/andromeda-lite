@@ -1,0 +1,26 @@
+{
+  "waivers": [
+    {
+      "id": "W-1.2.0-firmados",
+      "check": "firmados",
+      "version": "1.2.0",
+      "reason": "La primera release se publica sin firma de código: no hay certificado de Windows (Authenticode) ni cuenta de Apple Developer (Developer ID y notarización), y la clave de firma de SHA256SUMS aún no está creada en GitHub Actions. Los instaladores salen sin firmar y la release lo dice en sus notas.",
+      "owner": "mantenedor",
+      "created": "2026-11-18",
+      "expires": "2027-03-31",
+      "expires_at_version": "1.3.0",
+      "removal_condition": "Retirar esta exención cuando existan los secretos de firma descritos en docs/releases/CHECKLIST-primera-release.md (clave de SHA256SUMS y certificados de Windows y macOS) y una release de prueba pase el chequeo «firmados» sin ella. No se renueva: la 1.3.0 ya no la admite."
+    },
+    {
+      "id": "W-1.2.0-ollama",
+      "check": "ollama",
+      "version": "1.2.0",
+      "reason": "El chequeo «ollama» (calidad con juez y tool calling con modelos reales) necesita un Ollama real con modelos descargados; el runner de GitHub Actions no lo tiene. La evidencia de modelos reales queda pendiente y la release lo dice en sus notas.",
+      "owner": "mantenedor",
+      "created": "2026-11-18",
+      "expires": "2027-03-31",
+      "expires_at_version": "1.3.0",
+      "removal_condition": "Retirar esta exención cuando la puerta pueda ejecutar la evaluación con modelos reales (Ollama en un runner propio o evidencia firmada subida por el mantenedor desde su equipo, ver docs/PRUEBA-MODELOS-REALES.md) y el chequeo «ollama» pase. No se renueva: la 1.3.0 ya no la admite."
+    }
+  ]
+}

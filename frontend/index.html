@@ -8,29 +8,67 @@
   <!-- build:20260601171759 -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
   <script>
-    // Capturador global: si la app crashea, mostrar el error en vez de pantalla negra
+    // Capturador global de fallos de ARRANQUE: si la app no llega a montarse, se muestra el error en vez de pantalla negra.
+    // Una vez montada (window.__andromedaMounted, lo fija index.jsx) los errores sueltos NO tapan la UI: los recoge el
+    // ErrorBoundary o la consola. El overlay se puede cerrar y permite recargar. Sin claves i18n: texto bilingue neutro.
     (function () {
+      var BENIGN = /ResizeObserver loop|Failed to fetch|Load failed|NetworkError|Network Error|Network request failed|AbortError|The operation was aborted|The user aborted|signal is aborted/i
+      function isBenign(e) {
+        try {
+          var r = e && (e.reason !== undefined ? e.reason : e.error)
+          var msg = String((e && e.message) || (r && r.message) || (typeof r === 'string' ? r : '') || '')
+          var name = String((r && r.name) || '')
+          if (name === 'AbortError' || name === 'CanceledError') return true
+          if (r && (r.isAxiosError || r.code === 'ERR_NETWORK' || r.code === 'ECONNABORTED')) return true
+          if (e && e.type === 'unhandledrejection' && r instanceof TypeError && /fetch|network|load/i.test(msg)) return true
+          return BENIGN.test(msg)
+        } catch (_) { return true }
+      }
       function showFatal(msg) {
-        if (document.getElementById('fatal-err')) return
-        var d = document.createElement('div')
+        if (window.__andromedaMounted) return
+        var old = document.getElementById('fatal-err')
+        var d = old || document.createElement('div')
         d.id = 'fatal-err'
+        d.setAttribute('role', 'alert')
         d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0a0a0f;color:#eee;' +
           'font-family:Segoe UI,sans-serif;padding:34px;overflow:auto'
-        d.innerHTML = '<h2 style="color:#f87171;margin:0 0 10px">Error en la interfaz</h2>' +
-          '<p style="color:#a8a8b2;font-size:13px">Haz una captura de esto y compártela para diagnóstico:</p>' +
-          '<pre style="background:#16161d;padding:14px;border-radius:10px;font-size:11.5px;' +
-          'white-space:pre-wrap;color:#fca5a5">' + msg.replace(/</g,'&lt;') + '</pre>'
-        document.body.appendChild(d)
+        d.textContent = ''
+        var h = document.createElement('h2')
+        h.style.cssText = 'color:#f87171;margin:0 0 10px'
+        h.textContent = 'Error / Error en la interfaz'
+        var p = document.createElement('p')
+        p.style.cssText = 'color:#a8a8b2;font-size:13px'
+        p.textContent = 'Andromeda did not start correctly. / Andromeda no arranco correctamente.'
+        var pre = document.createElement('pre')
+        pre.style.cssText = 'background:#16161d;padding:14px;border-radius:10px;font-size:11.5px;white-space:pre-wrap;color:#fca5a5'
+        pre.textContent = String(msg)
+        var bar = document.createElement('div')
+        bar.style.cssText = 'display:flex;gap:10px;margin:0 0 14px'
+        function btn(label, fn) {
+          var b = document.createElement('button')
+          b.type = 'button'
+          b.textContent = label
+          b.style.cssText = 'background:#2a2a36;color:#eee;border:1px solid #3a3a48;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:13px'
+          b.addEventListener('click', fn)
+          return b
+        }
+        bar.appendChild(btn('Reload / Recargar', function () { location.reload() }))
+        bar.appendChild(btn('Close / Cerrar', function () { if (d.parentNode) d.parentNode.removeChild(d) }))
+        d.appendChild(h); d.appendChild(bar); d.appendChild(p); d.appendChild(pre)
+        if (!old) document.body.appendChild(d)
+      }
+      window.__andromedaFatal = function (err) {
+        showFatal((err && (err.stack || err.message)) || String(err))
       }
       window.addEventListener('error', function (e) {
+        if (window.__andromedaMounted || isBenign(e)) return
         showFatal((e.message || 'Error') + '\n' + (e.filename || '') + ':' + (e.lineno || '') +
           (e.error && e.error.stack ? '\n\n' + e.error.stack : ''))
       })
       window.addEventListener('unhandledrejection', function (e) {
+        if (window.__andromedaMounted || isBenign(e)) return
         var r = e.reason || {}
-        // Los fallos de red de axios son normales (Ollama offline): no son fatales
-        if (r.isAxiosError || (r.message || '').indexOf('Network') >= 0) return
-        showFatal('Promesa sin capturar: ' + (r.stack || r.message || String(r)))
+        showFatal('Unhandled rejection: ' + (r.stack || r.message || String(r)))
       })
     })()
   </script>

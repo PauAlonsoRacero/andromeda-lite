@@ -1,0 +1,47 @@
+{
+ "_leeme": "Órdenes de los harness OFICIALES que se lanzan tal cual (no se reimplementan). {modelo}, {usuario}, {n}, {salida}, {fecha} se sustituyen. NO VERIFICADO en el Mac: las opciones de cada CLI cambian entre versiones; compruébalas con «<cli> --help» y ajusta aquí. 'resultado' dice dónde leer la cifra.",
+ "tau2": {
+  "nombre": "τ²-bench (airline + retail)",
+  "cli": "tau2", "docker": false,
+  "instalar": "pip install -e <datos>/tau2/repo (repositorio oficial descargado con descargar-benchmarks, id tau2)",
+  "usuario": "mismo",
+  "pasos": [
+   ["tau2", "run", "--domain", "airline", "--agent-llm", "ollama_chat/{modelo}", "--user-llm", "ollama_chat/{usuario}", "--num-trials", "1", "--num-tasks", "{n}", "--save-to", "{salida}/airline"],
+   ["tau2", "run", "--domain", "retail", "--agent-llm", "ollama_chat/{modelo}", "--user-llm", "ollama_chat/{usuario}", "--num-trials", "1", "--num-tasks", "{n}", "--save-to", "{salida}/retail"]
+  ],
+  "resultado": {"tipo": "tau2_simulaciones", "glob": "**/*.json"},
+  "verificado": false
+ },
+ "bfcl_multi_turn": {
+  "nombre": "BFCL v3 multi-turn (base)",
+  "cli": "bfcl", "docker": false,
+  "instalar": "pip install bfcl-eval y registrar un handler compatible con OpenAI que apunte a Ollama (http://127.0.0.1:11434/v1)",
+  "pasos": [
+   ["bfcl", "generate", "--model", "{modelo}", "--test-category", "multi_turn_base", "--result-dir", "{salida}/result"],
+   ["bfcl", "evaluate", "--model", "{modelo}", "--test-category", "multi_turn_base", "--result-dir", "{salida}/result", "--score-dir", "{salida}/score"]
+  ],
+  "resultado": {"tipo": "clave_json", "glob": "score/**/*multi_turn_base*score*.json", "clave": "accuracy"},
+  "verificado": false
+ },
+ "terminal_bench": {
+  "nombre": "Terminal-Bench 2.x",
+  "cli": "harbor", "docker": true,
+  "instalar": "harness oficial de Terminal-Bench 2 (ver tbench.ai) + Docker Desktop en marcha",
+  "pasos": [
+   ["harbor", "run", "-d", "terminal-bench@2.0", "-a", "terminus-2", "-m", "ollama/{modelo}", "-n", "1", "--n-tasks", "{n}", "-o", "{salida}"]
+  ],
+  "resultado": {"tipo": "clave_json", "glob": "**/result*.json", "clave": "accuracy"},
+  "verificado": false
+ },
+ "swe_bench_verified": {
+  "nombre": "SWE-bench Verified (mini)",
+  "cli": "mini-extra", "docker": true,
+  "instalar": "pip install mini-swe-agent swebench + Docker Desktop (las imágenes de cada tarea ocupan varios GB)",
+  "pasos": [
+   ["mini-extra", "swebench", "--model", "ollama/{modelo}", "--subset", "verified", "--split", "test", "--slice", "0:{n}", "-o", "{salida}"],
+   ["python", "-m", "swebench.harness.run_evaluation", "--dataset_name", "princeton-nlp/SWE-bench_Verified", "--predictions_path", "{salida}/preds.json", "--max_workers", "1", "--run_id", "andromeda-{fecha}", "--report_dir", "{salida}"]
+  ],
+  "resultado": {"tipo": "swebench_informe", "glob": "**/*andromeda-*.json"},
+  "verificado": false
+ }
+}

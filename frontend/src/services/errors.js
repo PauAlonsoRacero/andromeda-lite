@@ -18,7 +18,9 @@ import { t } from '../stores/i18n.js'
  * @param {string} [fallbackKey]  clave i18n a usar si no hay información útil
  */
 export function errorMessage(err, fallbackKey = 'err.generic') {
-  const data = err?.response?.data
+  const raw = err?.response?.data
+  // UI-B: HTTPException con detalle estructurado ({detail: {error_key}}) se trata igual que la respuesta plana
+  const data = raw?.detail && typeof raw.detail === 'object' && !raw.error_key ? { ...raw.detail } : raw
 
   // Preferente: clave i18n enviada por el backend
   if (data?.error_key) {

@@ -1,0 +1,84 @@
+{
+ "skill": "contrato-de-calidad",
+ "nota": "Ronda 6 (15-dic), a partir de los zips de Pau: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Define los estándares de calidad del proyecto",
+   "should_activate": true
+  },
+  {
+   "query": "Pon puertas de calidad para que el agente no rebaje el listón",
+   "should_activate": true
+  },
+  {
+   "query": "Que el agente no haga trampas saltándose tests",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe el contrato de calidad con umbrales de cobertura",
+   "should_activate": true
+  },
+  {
+   "query": "Set up quality gates and constraints for this repo",
+   "should_activate": true
+  },
+  {
+   "query": "Vigila que no se añadan noqa ni tests saltados",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa este PR",
+   "should_activate": false
+  },
+  {
+   "query": "Configura el pipeline de CI",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para esta función",
+   "should_activate": false
+  },
+  {
+   "query": "Audita las dependencias",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el documento",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Quality bar with a ratchet on coverage",
+   "should_activate": true
+  },
+  {
+   "query": "Criteris de qualitat del projecte",
+   "should_activate": true
+  },
+  {
+   "query": "Listón de calidad: umbrales y comandos",
+   "should_activate": true
+  },
+  {
+   "query": "Contrato de calidad para el repositorio",
+   "should_activate": true
+  },
+  {
+   "query": "Explícame qué es la cobertura de código",
+   "should_activate": false
+  },
+  {
+   "query": "Haz una presentación",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza la consulta",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo",
+   "should_activate": false
+  }
+ ]
+}

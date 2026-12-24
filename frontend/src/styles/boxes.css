@@ -1,0 +1,43 @@
+/* boxes.css — UN solo estilo de caja en toda la app. Se importa la última.
+   Todas las tarjetas y bloques de contenido usan estas variables: mismo tinte sobre el fondo que haya detrás, misma línea y
+   mismo radio, sin sombra, desenfoque ni degradado. Una caja nueva se añade a la lista de abajo; no se le da color propio.
+   Quedan fuera a propósito: menús y diálogos (opacos, van por encima), y las miniaturas de fondos y temas (enseñan su color). */
+body {
+  --box: oklch(1 0 0 / .05); --box-line: oklch(1 0 0 / .085); --box-hover: oklch(1 0 0 / .085); --box-in: oklch(0 0 0 / .16);
+  --box-r: 14px;
+}
+body.theme-light { --box: oklch(.35 .02 285 / .045); --box-line: oklch(.25 .02 285 / .1); --box-hover: oklch(.35 .02 285 / .085); --box-in: oklch(1 0 0 / .55); }
+
+body.design-12.design-12.design-12.design-12 :is(
+  .card, .sheet-card, .kpi-card, .settings-fold, .mcp-tile, .cli-try-box, .u4-scout,
+  .pj-card, .pj-create, .an-card, .mx-card, .ch-card, .sch-card, .sch-form, .cust-card, .cat-tile, .cust-note,
+  .ios-model-card, .ios-metric, .ios-note, .ios-search, .emb-status, .power-pack, .vs-voice, .a2-bgopt,
+  .settingspanel-div-background-8, .settingspanel-div-margin-top-16, .cat-review
+) {
+  background: var(--box) !important; border: 1px solid var(--box-line) !important; border-radius: var(--box-r) !important;
+  box-shadow: none !important; backdrop-filter: none !important;
+}
+/* Las que se pulsan */
+body.design-12.design-12.design-12.design-12 :is(.pj-card, .cat-tile, .cust-card[role=button], .a2-bgopt, button.an-card, .mcp-tile:not(.expanded)):hover { background: var(--box-hover) !important; }
+body.design-12.design-12.design-12.design-12 .a2-bgopt:is(.on, [aria-checked=true], [aria-pressed=true]) { border-color: var(--text-1) !important; }
+/* Una caja dentro de otra no repite el tinte: queda hundida */
+body.design-12.design-12.design-12.design-12 :is(.card, .sheet-card, .an-card, .mx-card, .settings-fold, .mcp-tile, .power-pack, .ios-model-card)
+  :is(.card, .sheet-card, .settings-fold, .power-pack-level, .ios-metric, .ch-card, [data-mcp-ui=command]) { background: var(--box-in) !important; border-color: transparent !important; border-radius: var(--rad-base) !important; }
+/* Dentro de un desplegable las cajas van al mismo nivel que fuera: el desplegable es solo el título */
+body.design-12.design-12.design-12.design-12 .ch-card.ch-card { box-shadow: none !important; }
+/* Pestañas y miniaturas */
+body.design-12.design-12.design-12.design-12 :is(.cust-subtabs, .exp-tabs) { background: var(--box) !important; border: 1px solid var(--box-line) !important; box-shadow: none !important; }
+body.design-12.design-12.design-12.design-12 :is(.art2-thumb, .art-create-ic) { background: var(--box) !important; }
+
+/* Títulos de sección: sin la barra azul */
+body.design-12 .section-title::before { content: none; }
+/* Brillos superpuestos de tarjetas antiguas, y cifras de un solo color */
+body.design-12.design-12.design-12.design-12 :is(.card, .kpi-card, .cust-card, .mx-card, .an-card)::before { background: none !important; }
+body.design-12.design-12 .kpi-card { padding: 14px 16px; transition: none; }
+body.design-12.design-12 .kpi-card:hover { transform: none; }
+body.design-12.design-12 .kpi-val { font-size: 22px; font-weight: var(--fw-semibold); color: var(--text-1) !important; overflow-wrap: anywhere; }
+body.design-12.design-12 .kpi-label { font-size: 12px; font-weight: var(--fw-medium); letter-spacing: 0; text-transform: none; }
+body.design-12.design-12 .conn-settings .panel-page { padding-inline: 0; }
+/* Campos dentro de Configuración: mismo tinte que las cajas */
+body.design-12.design-12.design-12 .settings19 :is(.cfg-search, .cfg-search input, .mcp-tile input, .cli-input) { background: var(--box) !important; border-color: var(--box-line) !important; }
+body.design-12.design-12.design-12 .settings19 .cfg-search input { background: none !important; }

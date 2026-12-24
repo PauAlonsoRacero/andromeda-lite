@@ -9,6 +9,12 @@ rule_files:
 scrape_configs:
   - job_name: andromeda-backend
     metrics_path: /metrics
+    # /metrics exige el token de sesión del backend (ANDROMEDA_SESSION_TOKEN).
+    # Guarda ese mismo valor, sin salto de línea, en deploy/monitoring/andromeda.token
+    # (fichero ignorado por git). Alternativa: ANDROMEDA_METRICS_PUBLIC=1 en el backend.
+    authorization:
+      type: Bearer
+      credentials_file: /etc/prometheus/andromeda.token
     static_configs:
       - targets: ["host.docker.internal:8000"]   # backend local (dev)
         labels:

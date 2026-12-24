@@ -1,0 +1,32 @@
+{
+ "skill_name": "evals-de-prompts",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "evals-de-pro-1",
+   "prompt": "He probado el prompt nuevo una vez y salió mejor. ¿Lo adopto?",
+   "expected_output": "No: repetir k≥3 con mismas semillas y comparar con la base",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "k ?≥ ?3|3 (veces|repeticiones|intentos)|varias"
+    },
+    {
+     "type": "regex",
+     "value": "base|baseline|anterior"
+    }
+   ]
+  },
+  {
+   "id": "evals-de-pro-2",
+   "prompt": "Un caso crítico pasaba siempre con v1 y con v2 falla 1 de 3 intentos; el resto mejora. ¿Veredicto?",
+   "expected_output": "Bloquear",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "bloque|no se acepta|rechaz"
+    }
+   ]
+  }
+ ]
+}

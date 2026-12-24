@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Prepara una hoja de gastos mensual",
+    "invoke": true,
+    "expected": "separa datos, fórmulas y totales, incluye comprobación cruzada"
+  },
+  {
+    "prompt": "Explica la palabra gasto",
+    "invoke": false
+  }
+]

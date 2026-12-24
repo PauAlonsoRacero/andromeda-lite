@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Mejora la arquitectura del código de este proyecto",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Qué módulos están mal partidos y qué reestructuro primero?",
+    "invoke": true
+  },
+  {
+    "prompt": "Busca módulos superficiales y acoplamiento en el backend",
+    "invoke": true
+  },
+  {
+    "prompt": "Improve the codebase architecture of this repo",
+    "invoke": true
+  },
+  {
+    "prompt": "La arquitectura del proyecto frena cada cambio, ¿por dónde empiezo?",
+    "invoke": true
+  },
+  {
+    "prompt": "Deep modules: revisa la arquitectura del código",
+    "invoke": true
+  },
+  {
+    "prompt": "Simplifica esta función",
+    "invoke": false
+  },
+  {
+    "prompt": "Refactoriza esta clase para quitar duplicación",
+    "invoke": false
+  },
+  {
+    "prompt": "Documenta la decisión de usar Postgres en un ADR",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe tests",
+    "invoke": false
+  },
+  {
+    "prompt": "Diseña la API REST",
+    "invoke": false
+  }
+]

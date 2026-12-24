@@ -1,0 +1,36 @@
+{
+ "skill_name": "informe-ejecutivo",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "informe-ejec-1",
+   "prompt": "Cambio de proveedor de copias de 38.000 euros al año, ¿cómo empiezo el informe?",
+   "expected_output": "Decisión solicitada y recomendación primero",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)decisi[oó]n"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)recomendaci[oó]n"
+    }
+   ]
+  },
+  {
+   "id": "informe-ejec-2",
+   "prompt": "¿Qué incluyo en las opciones del informe ejecutivo?",
+   "expected_output": "Coste, plazo, riesgo y beneficio; no hacer nada",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)coste"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)riesgo"
+    }
+   ]
+  }
+ ]
+}

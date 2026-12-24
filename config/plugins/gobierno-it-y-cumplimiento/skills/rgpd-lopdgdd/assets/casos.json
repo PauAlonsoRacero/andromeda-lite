@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "¿Cumple mi app con el RGPD? Guarda emails y fechas de nacimiento",
+    "invoke": true
+  },
+  {
+    "prompt": "Redacta la cláusula informativa de protección de datos del formulario",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Necesito una EIPD para la videovigilancia del centro?",
+    "invoke": true
+  },
+  {
+    "prompt": "Registro de actividades de tratamiento para la academia",
+    "invoke": true
+  },
+  {
+    "prompt": "GDPR compliance checklist for my web shop",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa la protecció de dades d'aquesta aplicació segons la LOPDGDD",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa este contrato de alquiler",
+    "invoke": false
+  },
+  {
+    "prompt": "Hemos sufrido ransomware en el servidor",
+    "invoke": false
+  },
+  {
+    "prompt": "Adecuación al Esquema Nacional de Seguridad",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe la política de contraseñas del dominio",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este artículo de prensa",
+    "invoke": false
+  }
+]

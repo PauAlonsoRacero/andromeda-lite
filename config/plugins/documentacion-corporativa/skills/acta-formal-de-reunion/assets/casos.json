@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Redacta el acta formal del comité de seguridad de hoy",
+    "invoke": true
+  },
+  {
+    "prompt": "Acta de la junta con orden del día, asistentes y acuerdos adoptados",
+    "invoke": true
+  },
+  {
+    "prompt": "Registra los acuerdos y las acciones con responsable y fecha de la reunión de dirección",
+    "invoke": true
+  },
+  {
+    "prompt": "Pasa mis notas a un acta formal del comité con los acuerdos para firmar",
+    "invoke": true
+  },
+  {
+    "prompt": "Plantilla de acta de comité de cambios con quórum y votación",
+    "invoke": true
+  },
+  {
+    "prompt": "Acta con asistentes y ausentes y aprobación en la siguiente sesión",
+    "invoke": true
+  },
+  {
+    "prompt": "Resume esta llamada con el cliente",
+    "invoke": false
+  },
+  {
+    "prompt": "Resúmeme la transcripción de la reunión",
+    "invoke": false
+  },
+  {
+    "prompt": "Informe de estado del proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Informe ejecutivo para la dirección",
+    "invoke": false
+  },
+  {
+    "prompt": "Redacta un correo de seguimiento",
+    "invoke": false
+  }
+]

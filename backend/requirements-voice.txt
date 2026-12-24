@@ -1,0 +1,5 @@
+# Dictado local (Configuración → Voz). Añade ~100 MB al empaquetado (ctranslate2, onnxruntime, av, tokenizers).
+# Desde el código fuente:  pip install -r backend/requirements-voice.txt
+# El instalable de escritorio ya lo incluye (requirements-desktop.txt); ANDROMEDA_NO_VOICE=1 lo excluye al compilar.
+# El modelo de voz NO va aquí: se descarga desde la app, con consentimiento.
+faster-whisper~=1.2

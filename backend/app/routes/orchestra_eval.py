@@ -40,7 +40,8 @@ async def routing_eval() -> JSONResponse:
         })
     except Exception as exc:
         logger.exception("Error corriendo el eval de enrutamiento")
-        return JSONResponse(status_code=500, content={"error": str(exc)})
+        from app.security.errors import public_error
+        return public_error(exc, status=500, context="orchestra_eval")  # CORE-06
 
 
 @router.post("/explain")
@@ -91,4 +92,5 @@ async def explain_plan(request: Request) -> JSONResponse:
         })
     except Exception as exc:
         logger.exception("Error explicando el plan")
-        return JSONResponse(status_code=500, content={"error": str(exc)})
+        from app.security.errors import public_error
+        return public_error(exc, status=500, context="orchestra_eval")  # CORE-06

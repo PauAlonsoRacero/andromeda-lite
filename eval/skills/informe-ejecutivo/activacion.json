@@ -1,0 +1,84 @@
+{
+ "skill": "informe-ejecutivo",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Convierte este análisis de 20 páginas en un informe ejecutivo de una página",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta la nota de decisión para el comité sobre el cambio de proveedor",
+   "should_activate": true
+  },
+  {
+   "query": "Resumen ejecutivo con recomendación, opciones y riesgos para la dirección",
+   "should_activate": true
+  },
+  {
+   "query": "Briefing ejecutivo para el director general con la recomendación y la decisión solicitada",
+   "should_activate": true
+  },
+  {
+   "query": "Necesito una página para que la dirección decida: opciones con coste y riesgo",
+   "should_activate": true
+  },
+  {
+   "query": "Cómo empiezo un informe ejecutivo con la decisión solicitada",
+   "should_activate": true
+  },
+  {
+   "query": "Informe de estado semanal del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Informe mensual de negocio con KPI",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este documento en tres líneas",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta el acta de la reunión",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe la propuesta comercial",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Write an executive summary and decision memo for the board",
+   "should_activate": true
+  },
+  {
+   "query": "Informe ejecutivo del análisis de riesgos con la recomendación",
+   "should_activate": true
+  },
+  {
+   "query": "Nota para la dirección con tres opciones y la recomendación",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta un informe executiu amb la recomanació i la decisió sol·licitada",
+   "should_activate": true
+  },
+  {
+   "query": "Haz una presentación de PowerPoint",
+   "should_activate": false
+  },
+  {
+   "query": "Informe de auditoría interna",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un correo al cliente",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta el informe técnico de la implantación",
+   "should_activate": false
+  }
+ ]
+}

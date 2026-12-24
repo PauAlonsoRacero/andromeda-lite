@@ -1,0 +1,84 @@
+{
+ "skill": "politica-corporativa",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Redacta la política de uso aceptable de los equipos de la empresa",
+   "should_activate": true
+  },
+  {
+   "query": "Necesito una política de contraseñas para toda la plantilla",
+   "should_activate": true
+  },
+  {
+   "query": "Actualiza la política de teletrabajo y seguridad de la información",
+   "should_activate": true
+  },
+  {
+   "query": "Normativa interna sobre copias de seguridad con roles y excepciones",
+   "should_activate": true
+  },
+  {
+   "query": "Estructura formal de una política corporativa con propósito y alcance",
+   "should_activate": true
+  },
+  {
+   "query": "Cómo redacto los requisitos de la política para que sean verificables",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe el procedimiento paso a paso de alta de usuarios",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara la certificación ISO 27001",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa el RGPD de la web",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo de agradecimiento",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un correo a la plantilla",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Write a corporate acceptable use policy with scope, roles and exceptions",
+   "should_activate": true
+  },
+  {
+   "query": "Política de dispositivos personales con excepciones y consecuencias",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa esta política interna: ¿falta alcance, roles o fecha de revisión?",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta la política corporativa d'ús acceptable dels equips",
+   "should_activate": true
+  },
+  {
+   "query": "Informe ejecutivo para el consejo",
+   "should_activate": false
+  },
+  {
+   "query": "Bastiona el servidor",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el documento",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un aviso legal para la web",
+   "should_activate": false
+  }
+ ]
+}

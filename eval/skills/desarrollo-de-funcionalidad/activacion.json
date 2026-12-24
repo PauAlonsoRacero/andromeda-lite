@@ -1,0 +1,84 @@
+{
+ "skill": "desarrollo-de-funcionalidad",
+ "nota": "Ronda 4 (15-dic), metodos-de-trabajo: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Añade una nueva funcionalidad de exportar facturas a CSV al proyecto",
+   "should_activate": true
+  },
+  {
+   "query": "Implementa la feature de login con Google en este repositorio",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero añadir funcionalidad de búsqueda al código existente",
+   "should_activate": true
+  },
+  {
+   "query": "Desarrolla una nueva característica: notificaciones por correo",
+   "should_activate": true
+  },
+  {
+   "query": "Add a feature to filter orders by date in this project",
+   "should_activate": true
+  },
+  {
+   "query": "Integra en el código existente una opción de modo oscuro",
+   "should_activate": true
+  },
+  {
+   "query": "La app lanza un TypeError al guardar",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este PR",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para esta función",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña el esquema de la base de datos",
+   "should_activate": false
+  },
+  {
+   "query": "Simplifica este código",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Implementa una nueva funcionalidad para subir avatares",
+   "should_activate": true
+  },
+  {
+   "query": "Build a feature for exporting reports in this repo",
+   "should_activate": true
+  },
+  {
+   "query": "Añade al proyecto la funcionalidad de favoritos",
+   "should_activate": true
+  },
+  {
+   "query": "Afegeix una nova funcionalitat d'exportació",
+   "should_activate": true
+  },
+  {
+   "query": "Explícame qué es una API REST",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta el mensaje de commit",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este acta",
+   "should_activate": false
+  },
+  {
+   "query": "¿Qué modelo uso para programar?",
+   "should_activate": false
+  }
+ ]
+}

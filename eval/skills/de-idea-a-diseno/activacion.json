@@ -1,0 +1,84 @@
+{
+ "skill": "de-idea-a-diseno",
+ "nota": "Ronda 2 (01-dic), adaptadas: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Hagamos una lluvia de ideas para la app de reservas del gimnasio",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero añadir notificaciones pero no sé cómo plantearlo",
+   "should_activate": true
+  },
+  {
+   "query": "Hagamos brainstorming de cómo sincronizar notas entre dispositivos",
+   "should_activate": true
+  },
+  {
+   "query": "Antes de programar nada, plantéame enfoques para el panel de administración",
+   "should_activate": true
+  },
+  {
+   "query": "Fem una pluja d'idees per al projecte de la botiga",
+   "should_activate": true
+  },
+  {
+   "query": "Let's have a design discussion about approaches before building the importer",
+   "should_activate": true
+  },
+  {
+   "query": "Cambia el color del botón de enviar a azul",
+   "should_activate": false
+  },
+  {
+   "query": "Este test falla con un KeyError, ¿por qué?",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este diff antes de hacer merge",
+   "should_activate": false
+  },
+  {
+   "query": "Escríbeme el mensaje de commit para estos cambios",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es una API REST",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Tengo una idea nueva para el bot de Discord: ayúdame a plantearla",
+   "should_activate": true
+  },
+  {
+   "query": "¿Qué enfoques alternativos hay para guardar el historial antes de programar?",
+   "should_activate": true
+  },
+  {
+   "query": "Brainstorm approaches for an offline mode",
+   "should_activate": true
+  },
+  {
+   "query": "Lluvia de ideas sobre cómo debería funcionar el modo invitado",
+   "should_activate": true
+  },
+  {
+   "query": "Resume este PDF en cinco puntos",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza esta consulta SQL que tarda 8 segundos",
+   "should_activate": false
+  },
+  {
+   "query": "Crea un Dockerfile para esta API",
+   "should_activate": false
+  },
+  {
+   "query": "Tradúceme este párrafo al inglés",
+   "should_activate": false
+  }
+ ]
+}

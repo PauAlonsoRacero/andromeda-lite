@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Diseña las tablas para una app de reservas de salas",
+    "invoke": true
+  },
+  {
+    "prompt": "Hazme el diagrama entidad-relación de una tienda online",
+    "invoke": true
+  },
+  {
+    "prompt": "Normaliza este modelo de datos hasta tercera forma normal",
+    "invoke": true
+  },
+  {
+    "prompt": "Crea el DDL con claves foráneas para usuarios y pedidos",
+    "invoke": true
+  },
+  {
+    "prompt": "Design a database schema for a library system",
+    "invoke": true
+  },
+  {
+    "prompt": "Disseny de base de dades per a una escola",
+    "invoke": true
+  },
+  {
+    "prompt": "Esta consulta SQL tarda mucho, optimízala",
+    "invoke": false
+  },
+  {
+    "prompt": "Diseña los endpoints REST de la API",
+    "invoke": false
+  },
+  {
+    "prompt": "Analiza este CSV de ventas",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es una base de datos",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe un poema",
+    "invoke": false
+  }
+]

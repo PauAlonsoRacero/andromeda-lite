@@ -1,0 +1,36 @@
+{
+ "skill_name": "entorno-de-preproduccion",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "entorno-de-p-1",
+   "prompt": "Entorno con dos VM para validar Samba, ¿qué documento y qué pruebas preparas?",
+   "expected_output": "Topología, pruebas con esperado y real, destrucción",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)topolog"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)esperado"
+    }
+   ]
+  },
+  {
+   "id": "entorno-de-p-2",
+   "prompt": "¿Por qué no usar datos reales en el entorno de pruebas?",
+   "expected_output": "Aislamiento y datos sintéticos o anonimizados",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)anonimiz|sint[ée]tic"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)producci[oó]n"
+    }
+   ]
+  }
+ ]
+}

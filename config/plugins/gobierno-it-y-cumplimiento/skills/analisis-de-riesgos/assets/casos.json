@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Haz un análisis de riesgos de nuestro CPD",
+    "invoke": true
+  },
+  {
+    "prompt": "Necesito un mapa de calor con los riesgos de seguridad de la empresa",
+    "invoke": true
+  },
+  {
+    "prompt": "Valora las amenazas sobre los activos de información de este departamento",
+    "invoke": true
+  },
+  {
+    "prompt": "Calcula el riesgo inherente y residual de estos activos",
+    "invoke": true
+  },
+  {
+    "prompt": "Monta la matriz de riesgos de TI con probabilidad e impacto",
+    "invoke": true
+  },
+  {
+    "prompt": "Plan de tratamiento del riesgo residual de los activos de información",
+    "invoke": true
+  },
+  {
+    "prompt": "Registro de riesgos del proyecto de migración",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe el informe de estado del proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Hazme una auditoría interna",
+    "invoke": false
+  },
+  {
+    "prompt": "Bastiona el servidor",
+    "invoke": false
+  },
+  {
+    "prompt": "Calcula la desviación del presupuesto",
+    "invoke": false
+  }
+]

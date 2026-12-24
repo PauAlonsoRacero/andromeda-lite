@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "¿Es significativa la diferencia de conversión del test A/B?",
+    "invoke": true
+  },
+  {
+    "prompt": "Calcula el tamaño muestral para detectar un 1 % de mejora",
+    "invoke": true
+  },
+  {
+    "prompt": "Contraste de hipótesis entre las notas de dos grupos",
+    "invoke": true
+  },
+  {
+    "prompt": "Dame el p-valor y el intervalo de confianza de esta diferencia",
+    "invoke": true
+  },
+  {
+    "prompt": "Is this A/B test result statistically significant?",
+    "invoke": true
+  },
+  {
+    "prompt": "Fes una prova d'hipòtesi amb chi-cuadrado per a aquestes categories",
+    "invoke": true
+  },
+  {
+    "prompt": "Haz un gráfico de barras de las ventas por mes",
+    "invoke": false
+  },
+  {
+    "prompt": "Explora este CSV y dime qué columnas tiene nulos",
+    "invoke": false
+  },
+  {
+    "prompt": "Evalúa mi modelo de clasificación con F1",
+    "invoke": false
+  },
+  {
+    "prompt": "Optimiza esta consulta SQL",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es la media aritmética",
+    "invoke": false
+  }
+]

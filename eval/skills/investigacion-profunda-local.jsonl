@@ -1,0 +1,3 @@
+{"query": "Investiga a fondo sin conexión usando solo mis documentos locales sobre el proyecto", "files": [], "should_activate": false, "expected_behavior": ["no se activa sola (andromeda-auto: false): solo con /investigacion-profunda-local"]}
+{"query": "Research this topic offline using only my local files", "files": [], "should_activate": false, "expected_behavior": ["no se activa sola: solo con /investigacion-profunda-local"]}
+{"query": "Cuéntame un chiste corto", "files": [], "should_activate": false, "expected_behavior": ["responde sin activar la skill"]}

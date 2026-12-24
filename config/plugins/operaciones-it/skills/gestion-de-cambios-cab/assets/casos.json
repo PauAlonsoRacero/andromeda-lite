@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Prepara la solicitud de cambio (RFC) para actualizar el firewall",
+    "invoke": true
+  },
+  {
+    "prompt": "Prepara el CAB de esta semana con las solicitudes de cambio pendientes",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Este cambio es estándar, normal o de emergencia?",
+    "invoke": true
+  },
+  {
+    "prompt": "Evalúa el riesgo y el impacto de la solicitud de cambio del servidor de base de datos",
+    "invoke": true
+  },
+  {
+    "prompt": "Planifica la ventana de mantenimiento del sábado con plan de retroceso",
+    "invoke": true
+  },
+  {
+    "prompt": "Proceso de gestión de cambios ITIL con comité de cambios para la empresa",
+    "invoke": true
+  },
+  {
+    "prompt": "Despliega la aplicación en producción, checklist",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe el mensaje de commit",
+    "invoke": false
+  },
+  {
+    "prompt": "Analiza el incidente de ayer",
+    "invoke": false
+  },
+  {
+    "prompt": "Define el SLA del servicio",
+    "invoke": false
+  },
+  {
+    "prompt": "Bastiona el servidor Linux",
+    "invoke": false
+  }
+]

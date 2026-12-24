@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Clasifica etiquetas repetidas por lote",
+    "invoke": true,
+    "expected": "cada id aparece exactamente una vez"
+  },
+  {
+    "prompt": "Elige una estrategia con requisitos ambiguos",
+    "invoke": false
+  }
+]

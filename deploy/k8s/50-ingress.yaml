@@ -5,7 +5,8 @@ metadata:
   name: andromeda
   namespace: andromeda
   annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
+    # Sin `rewrite-target`: el backend ya sirve bajo /api; reescribir a «/» rompía todas las llamadas.
+    nginx.ingress.kubernetes.io/proxy-body-size: "16m"
 spec:
   ingressClassName: nginx
   rules:

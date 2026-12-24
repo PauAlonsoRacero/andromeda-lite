@@ -1,0 +1,84 @@
+{
+ "skill": "notas-de-version",
+ "nota": "Skill adaptada (config/skills/adaptadas): train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Genera el changelog desde la última etiqueta",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe las release notes de la versión 1.4",
+   "should_activate": true
+  },
+  {
+   "query": "¿Qué versión semver toca con estos commits?",
+   "should_activate": true
+  },
+  {
+   "query": "Qué ha cambiado desde la última versión, en notas de versión",
+   "should_activate": true
+  },
+  {
+   "query": "Update CHANGELOG.md using keep a changelog format",
+   "should_activate": true
+  },
+  {
+   "query": "Fes les notes de versió del registre de canvis",
+   "should_activate": true
+  },
+  {
+   "query": "Escríbeme el mensaje de commit de estos cambios",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe el README de este proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este diff antes del merge",
+   "should_activate": false
+  },
+  {
+   "query": "Resume esta reunión",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es semántica en lingüística",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Prepara las notas de la versión para publicar la release",
+   "should_activate": true
+  },
+  {
+   "query": "What changed since the last tag? Draft release notes",
+   "should_activate": true
+  },
+  {
+   "query": "Calcula la siguiente versión y redacta la entrada del changelog",
+   "should_activate": true
+  },
+  {
+   "query": "Novedades de esta versión para los usuarios a partir de los commits",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta un correo de bienvenida",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un gráfico de barras con estas ventas",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña las tablas para una app de reservas",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige este TypeError",
+   "should_activate": false
+  }
+ ]
+}

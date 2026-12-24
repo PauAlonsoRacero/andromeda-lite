@@ -1,0 +1,19 @@
+id: oficina-de-proyectos
+name: Oficina de proyectos (PMO)
+category: product
+description: "Para directores de proyecto y PMO: acta de constitución, informe de estado a dirección con semáforos y decisiones, y registro de riesgos del proyecto. Entregables con formato corporativo, responsables y fechas."
+version: 1.0.0
+modes:
+- chat
+- code
+connectors: []
+cli: []
+default_enabled: false
+runtimes:
+- none
+license: MIT
+origin: local
+requires:
+  tools: [read_file, write_file]
+# 1.2: solo aporta plantillas de texto (ni conectores, ni CLI, ni herramientas propias). No se ofrece; quien lo tenga activo lo conserva.
+retired: true

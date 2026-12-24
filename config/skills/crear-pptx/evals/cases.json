@@ -1,0 +1,54 @@
+{
+ "skill": "crear-pptx",
+ "version": 1,
+ "cases": [
+  {
+   "id": "con-grafico",
+   "prompt": "Hazme un archivo PowerPoint .pptx de 4 diapositivas sobre las ventas de 2025: T1 120, T2 135, T3 128 y T4 160 (miles de €). Incluye un gráfico.",
+   "should_activate": true,
+   "assertions": [
+    {
+     "type": "script",
+     "value": "scripts/validar_pptx.py"
+    },
+    {
+     "type": "contains",
+     "value": "\"chart\""
+    },
+    {
+     "type": "contains",
+     "value": "160"
+    }
+   ]
+  },
+  {
+   "id": "kickoff-en",
+   "prompt": "Create a PowerPoint .pptx file with 3 slides to kick off the project \"Atlas\": goals, two-column scope (in / out) and next steps, with speaker notes.",
+   "should_activate": true,
+   "assertions": [
+    {
+     "type": "script",
+     "value": "scripts/validar_pptx.py"
+    },
+    {
+     "type": "contains",
+     "value": "\"two_columns\""
+    },
+    {
+     "type": "contains",
+     "value": "\"notes\""
+    }
+   ]
+  },
+  {
+   "id": "neg-leer",
+   "prompt": "Extrae el texto del pptx que te adjunto",
+   "should_activate": false
+  },
+  {
+   "id": "neg-despedida",
+   "prompt": "Gracias por todo",
+   "should_activate": false
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+{"query": "Redacta un correo a mi jefe pidiendo un día libre el viernes", "files": [], "should_activate": true, "expected_behavior": ["sigue los pasos de la skill"]}
+{"query": "Escribe un correo formal al proveedor reclamando el retraso del pedido", "files": [], "should_activate": true, "expected_behavior": ["sigue los pasos de la skill"]}
+{"query": "Gracias, eso es todo", "files": [], "should_activate": false, "expected_behavior": ["responde sin activar la skill"]}

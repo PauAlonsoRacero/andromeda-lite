@@ -1,0 +1,36 @@
+{
+ "skill_name": "informe-de-estado-a-direccion",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "informe-de-e-1",
+   "prompt": "Proyecto con 8 días de retraso por licencias y coste en plan, ¿qué semáforo y qué decisión pido?",
+   "expected_output": "Ámbar con decisión requerida y fecha",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)[áa]mbar"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)decisi[oó]n"
+    }
+   ]
+  },
+  {
+   "id": "informe-de-e-2",
+   "prompt": "¿Qué dimensiones lleva el informe de estado?",
+   "expected_output": "Alcance, plazo, coste, calidad y riesgos",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)plazo"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)coste"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+.cust-page .cust-clear { color:var(--text-1); text-decoration:underline; text-underline-offset:3px; }
+.mods15 { container-type:inline-size; }
+.mods15 .cust-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.mods15 section:first-child .cust-grid { grid-template-columns:1fr; }
+.mods15 .cust-ico { width:32px; height:32px; }
+.mods15 .cust-sec { display:flex; align-items:center; justify-content:space-between; }
+.mods15 section { margin-bottom:22px; }
+@container (max-width:620px) { .mods15 .cust-grid { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:no-preference) {
+ .mods15 section { animation:mods15-in 180ms ease-out backwards; }
+ .mods15 section:nth-child(2) { animation-delay:30ms }
+ .mods15 section:nth-child(3) { animation-delay:60ms }
+ .mods15 section:nth-child(4) { animation-delay:90ms }
+ .mods15 section:nth-child(5) { animation-delay:120ms }
+ .mods15 .cust-card:hover { transform:translateY(-2px); }
+}
+@keyframes mods15-in { from { opacity:0; transform:translateY(4px); } }
+.mod-import16 {margin:16px 0;padding:16px;border:1px solid var(--glass-border);border-radius:var(--rad-xl);background:var(--surface-1)}
+.mod-import16 > button {float:right}
+.mod-import16 label:has(input[type=file]) {position:relative}
+.mod-import16 label:focus-within {outline:2px solid var(--blue);outline-offset:3px}
+.mod-import16 input[type=file] {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+::view-transition-group(mod-detail) {animation-duration:240ms}

@@ -1,0 +1,36 @@
+{
+ "skill_name": "politica-corporativa",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "politica-cor-1",
+   "prompt": "Redacta el requisito de dispositivos personales y su excepción",
+   "expected_output": "Con «debe», excepción aprobada, plazo y medida compensatoria",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)excepci[oó]n"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)debe"
+    }
+   ]
+  },
+  {
+   "id": "politica-cor-2",
+   "prompt": "¿Qué secciones tiene una política corporativa?",
+   "expected_output": "Propósito, alcance, roles, requisitos, excepciones, revisión",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)alcance"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)revisi[oó]n"
+    }
+   ]
+  }
+ ]
+}

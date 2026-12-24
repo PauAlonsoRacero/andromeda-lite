@@ -6,9 +6,9 @@
  */
 import { createSignal } from 'solid-js'
 
-export const [previewFile, setPreviewFile] = createSignal(null)   // { path, projectId? }
+export const [previewFile, setPreviewFile] = createSignal(null)   // { path, projectId?, folder? }
 
-export function openPreview(path, projectId = null) {
-  if (path) setPreviewFile({ path, projectId, t: Date.now() })
+export function openPreview(path, projectId = null, siblings = [], folder = '') {
+  if (path) setPreviewFile({ path, projectId, siblings, folder, t: Date.now() })
 }
 export function closePreview() { setPreviewFile(null) }

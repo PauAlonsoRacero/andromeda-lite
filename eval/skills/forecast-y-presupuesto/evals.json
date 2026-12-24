@@ -1,0 +1,36 @@
+{
+ "skill_name": "forecast-y-presupuesto",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "forecast-y-p-1",
+   "prompt": "Haz el forecast con tres escenarios y los supuestos",
+   "expected_output": "Prudente, base y optimista con supuestos",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)prudente"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)supuesto"
+    }
+   ]
+  },
+  {
+   "id": "forecast-y-p-2",
+   "prompt": "¿Cómo hago el seguimiento mensual de la previsión?",
+   "expected_output": "Real frente a previsto y reproyección",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)real"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)previst|previsi"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "skill": "auditoria-de-seguridad-verificada",
+ "nota": "Ronda 5 (15-dic), adaptadas de GitHub: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Haz una auditoría de seguridad del código de esta API",
+   "should_activate": true
+  },
+  {
+   "query": "¿Esta vulnerabilidad de path traversal es real? Compruébalo en el código",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa la seguridad de este diff: ¿hay vulnerabilidades reales?",
+   "should_activate": true
+  },
+  {
+   "query": "Busca vulnerabilidades de autorización entre clientes en el backend",
+   "should_activate": true
+  },
+  {
+   "query": "Security audit of this repository with verified findings",
+   "should_activate": true
+  },
+  {
+   "query": "Haz el modelo de amenazas y audita la seguridad del servicio",
+   "should_activate": true
+  },
+  {
+   "query": "Me han hackeado el servidor",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un pentest a mi web desplegada",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa la seguridad del agente de Andromeda contra prompt injection",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para esta función",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este documento",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Comprueba si esta inyección SQL es explotable de verdad",
+   "should_activate": true
+  },
+  {
+   "query": "Audit the security of this API code",
+   "should_activate": true
+  },
+  {
+   "query": "Auditoria de seguretat del codi del servei",
+   "should_activate": true
+  },
+  {
+   "query": "Auditoría de seguridad: ¿hay hallazgos reales en la autenticación?",
+   "should_activate": true
+  },
+  {
+   "query": "Configura el firewall del servidor",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta la política de contraseñas de la empresa",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es XSS",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza esta consulta SQL",
+   "should_activate": false
+  }
+ ]
+}

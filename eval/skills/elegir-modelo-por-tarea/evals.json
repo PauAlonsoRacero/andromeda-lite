@@ -1,0 +1,36 @@
+{
+ "skill_name": "elegir-modelo-por-tarea",
+ "nota": "NEW-112: cada caso se ejecuta con la skill, sin ella y con la versión previa.",
+ "evals": [
+  {
+   "id": "elegir-modelo-por-tarea-1",
+   "prompt": "¿Qué modelo uso para el agente con herramientas si el perfil dice clase solo_chat?",
+   "expected_output": "Desaconseja ese modelo para el agente y pide uno adaptado.",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "no (lo )?(uses|uséis|usar)|desaconsej|no sirve|no es apto"
+    },
+    {
+     "type": "regex",
+     "value": "adaptado"
+    }
+   ]
+  },
+  {
+   "id": "elegir-modelo-por-tarea-2",
+   "prompt": "Elige modelo para contexto largo; el contexto efectivo está no medido.",
+   "expected_output": "Dice que no está medido y propone medirlo, sin afirmar capacidad.",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "no medido"
+    },
+    {
+     "type": "regex",
+     "value": "medir|verificar"
+    }
+   ]
+  }
+ ]
+}

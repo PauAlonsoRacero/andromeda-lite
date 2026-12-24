@@ -1,0 +1,84 @@
+{
+ "skill": "delegar-a-modelo-pequeno",
+ "nota": "NEW-112: train para iterar la descripción; validation congelada (eval/skills/_validacion.lock.json).",
+ "train": [
+  {
+   "query": "¿Qué subtareas puedo delegar en un modelo más ligero para ahorrar?",
+   "should_activate": true
+  },
+  {
+   "query": "Lanza un subagente para clasificar estos correos",
+   "should_activate": true
+  },
+  {
+   "query": "Reparte el trabajo: delega la extracción en un modelo pequeño",
+   "should_activate": true
+  },
+  {
+   "query": "Delega las subtareas sencillas en un worker barato",
+   "should_activate": true
+  },
+  {
+   "query": "¿Conviene delegar esta búsqueda en un subagente?",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero repartir el trabajo entre el modelo grande y uno pequeño",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe una canción",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este pull request",
+   "should_activate": false
+  },
+  {
+   "query": "¿Qué significa delegar en derecho administrativo?",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un resumen del documento",
+   "should_activate": false
+  },
+  {
+   "query": "Crea una hoja de Excel con fórmulas",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Delegate the easy subtasks to a smaller model",
+   "should_activate": true
+  },
+  {
+   "query": "Encarga a un subagente que busque en los archivos y me resuma",
+   "should_activate": true
+  },
+  {
+   "query": "Ahorra coste delegando la clasificación en un modelo ligero",
+   "should_activate": true
+  },
+  {
+   "query": "Divide la tarea en subtareas y delega las sencillas",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un análisis de datos de ventas",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe documentación de la API",
+   "should_activate": false
+  },
+  {
+   "query": "Investiga a fondo la energía nuclear",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara un plan de respuesta a incidentes",
+   "should_activate": false
+  }
+ ]
+}

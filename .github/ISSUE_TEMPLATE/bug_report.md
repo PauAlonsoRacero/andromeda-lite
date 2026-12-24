@@ -19,7 +19,7 @@ What you expected, and what happened instead.
 **Environment**
 - OS: (macOS 14 / Windows 11 / Linux …)
 - Install method: (Docker / from source)
-- Model: (e.g. `llama3.2:3b`)
+- Model: (e.g. `qwen3.5:4b`)
 
 **Diagnostics**
 Output of `GET /api/health/diagnose` if you can get it — it reports each part of the chain.

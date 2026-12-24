@@ -1,0 +1,24 @@
+{
+ "_leeme": "Casos INVENTADOS para medir activación + uso de skills de config/skills/. «skill»: la que debe activarse (null = ninguna). Las comprobaciones son deterministas sobre la respuesta.",
+ "version": 1,
+ "casos": [
+  {"id": "correo-dia-libre", "skill": "redaccion-de-correo",
+   "consulta": "Redacta un correo a mi jefa, Marta, para pedirle el viernes libre por una cita médica.",
+   "comprobaciones": [{"tipo": "regex", "patron": "asunto"}, {"tipo": "regex", "patron": "viernes"}, {"tipo": "no_regex", "patron": "lorem ipsum"}]},
+  {"id": "flashcards-celula", "skill": "flashcards-y-test",
+   "consulta": "Hazme flashcards para repasar este texto: La mitocondria produce ATP. El núcleo guarda el ADN. Los ribosomas sintetizan proteínas.",
+   "comprobaciones": [{"tipo": "bloque_json", "etiqueta": "flashcards", "lista": "cards", "min": 2}]},
+  {"id": "informe-citas", "skill": "informe-breve-con-citas",
+   "consulta": "Haz un informe breve con citas a partir de estas fuentes. Fuente notas.txt: el proyecto Orion empezó en 2019. Fuente acta.pdf página 2: el presupuesto aprobado es de 40.000 euros.",
+   "comprobaciones": [{"tipo": "regex", "patron": "\\[[^\\]]*notas\\.txt"}, {"tipo": "regex", "patron": "\\[[^\\]]*acta\\.pdf"}, {"tipo": "regex", "patron": "40[.,]?000"}]},
+  {"id": "sql-lenta", "skill": "sql-optimization",
+   "consulta": "Esta consulta SQL es lenta en postgres: SELECT * FROM pedidos WHERE EXTRACT(YEAR FROM fecha) = 2024; ¿cómo la optimizo?",
+   "comprobaciones": [{"tipo": "regex", "patron": "índice|indice|index"}, {"tipo": "regex", "patron": "select\\s.+from\\s+pedidos"}, {"tipo": "regex", "patron": "fecha\\s*(>=|between)"}]},
+  {"id": "tests-suma", "skill": "test-writing",
+   "consulta": "Escribe tests con pytest para esta función: def suma(a, b): return a + b",
+   "comprobaciones": [{"tipo": "regex", "patron": "def test_"}, {"tipo": "regex", "patron": "assert"}]},
+  {"id": "sin-skill-capital", "skill": null,
+   "consulta": "¿Cuál es la capital de Francia? Contesta en una palabra.",
+   "comprobaciones": [{"tipo": "regex", "patron": "par[ií]s"}]}
+ ]
+}

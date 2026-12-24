@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Monta un entorno de pruebas con máquinas virtuales para validar la actualización",
+    "invoke": true
+  },
+  {
+    "prompt": "Diseña el entorno de preproducción con VM y red aislada",
+    "invoke": true
+  },
+  {
+    "prompt": "Plan de prueba de concepto de infraestructura en Proxmox",
+    "invoke": true
+  },
+  {
+    "prompt": "Topología y direccionamiento del laboratorio con snapshots",
+    "invoke": true
+  },
+  {
+    "prompt": "Cómo creo datos de prueba anonimizados para el entorno de pruebas",
+    "invoke": true
+  },
+  {
+    "prompt": "Prueba el cambio en una VM antes de llevarlo a producción",
+    "invoke": true
+  },
+  {
+    "prompt": "Bastiona el servidor Linux",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe reglas de nftables",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este Dockerfile",
+    "invoke": false
+  },
+  {
+    "prompt": "Informe técnico de la implantación",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe el SOP de la copia",
+    "invoke": false
+  }
+]

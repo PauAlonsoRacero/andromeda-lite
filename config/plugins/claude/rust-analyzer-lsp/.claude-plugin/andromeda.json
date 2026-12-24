@@ -1,0 +1,10 @@
+{
+ "source": "claude-plugins-official",
+ "modes": [
+  "code"
+ ],
+ "category": "code",
+ "license": "Apache-2.0",
+ "author": "Anthropic",
+ "upstream": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/rust-analyzer-lsp"
+}

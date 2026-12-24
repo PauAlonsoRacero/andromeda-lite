@@ -1,0 +1,17 @@
+{
+  "tasks": [
+    {"id": "doc_md", "tab": "chat", "needs": "none", "prompt": true, "tools": ["write_file"], "check": [{"tool": "write_file", "args": {"path": "guia-backup.md", "content": "# Guía de copias\n\n1. Elegir carpeta.\n"}}]},
+    {"id": "slides", "tab": "chat", "needs": "none", "prompt": true, "tools": ["create_presentation"], "check": [{"tool": "create_presentation", "args": {"path": "demo.pptx", "content": "# Título\n\n- primer punto\n- segundo punto\n"}}]},
+    {"id": "pdf_summary", "tab": "chat", "needs": "file", "prompt": false, "tools": ["read_document"], "check": [{"tool": "read_document", "args": {"path": "informe.md"}}]},
+    {"id": "project_docs", "tab": "projects", "needs": "project", "prompt": false, "tools": ["search_docs"], "check": []},
+    {"id": "data_panel", "tab": "artifacts", "needs": "file", "prompt": false, "tools": ["query_data"], "check": [{"tool": "query_data", "args": {"path": "ventas.csv", "sql": "SELECT SUM(importe) AS total FROM data"}}]},
+    {"id": "design_card", "tab": "artifacts", "needs": "none", "prompt": true, "tools": ["artifact_create"], "check": [{"tool": "artifact_create", "args": {"type": "design", "title": "Tarjeta", "template": "tarjeta"}}]},
+    {"id": "whiteboard_flow", "tab": "artifacts", "needs": "none", "prompt": true, "tools": ["artifact_create"], "check": [{"tool": "artifact_create", "args": {"type": "whiteboard", "title": "Flujo", "ideas": ["Idea", "Borrador", "Revisión", "Entrega"]}}]},
+    {"id": "doc_versions", "tab": "artifacts", "needs": "none", "prompt": true, "tools": ["artifact_create", "artifact_export"], "check": [{"tool": "artifact_create", "args": {"type": "docs", "title": "Informe", "markdown": "# Informe\n\nTexto."}}, {"tool": "artifact_export", "args": {"id": "$LAST_ID", "format": "docx", "path": "informe.docx"}}]},
+    {"id": "web", "tab": "chat", "needs": "net", "prompt": true, "tools": ["web_search"], "check": []},
+    {"id": "memory", "tab": "chat", "needs": "none", "prompt": true, "tools": ["memory_write"], "check": [{"tool": "memory_write", "args": {"line": "Prefiere respuestas cortas."}}]},
+    {"id": "edit_file", "tab": "chat", "needs": "file", "prompt": false, "tools": ["edit_file"], "check": [{"tool": "edit_file", "args": {"path": "informe.md", "find": "plazo", "replace": "fecha límite"}}]},
+    {"id": "plan", "tab": "chat", "needs": "none", "prompt": true, "tools": ["update_plan"], "check": [{"tool": "update_plan", "args": {"items": [{"text": "Reunir datos", "status": "in_progress"}, {"text": "Escribir informe", "status": "pending"}]}}]},
+    {"id": "find_files", "tab": "chat", "needs": "file", "prompt": true, "tools": ["find_files"], "check": [{"tool": "find_files", "args": {"pattern": "*.md"}}]}
+  ]
+}

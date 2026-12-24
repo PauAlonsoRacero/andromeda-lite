@@ -1,0 +1,12 @@
+# Proveedores de modelos (P21). Por defecto solo Ollama local (no hace falta declararlo).
+# Un proveedor remoto necesita `confirmed_remote: true`: tus prompts saldrán de tu máquina.
+providers: []
+#  - id: lmstudio
+#    type: openai_compat
+#    base_url: http://127.0.0.1:1234
+#    models: [qwen2.5-coder-7b-instruct]
+#  - id: vllm-casa
+#    type: openai_compat
+#    base_url: http://192.168.1.20:8000
+#    api_key_name: VLLM_API_KEY      # se guarda en Conectores (llavero), nunca aquí
+#    confirmed_remote: true

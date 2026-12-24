@@ -1,0 +1,84 @@
+{
+ "skill": "salida-estructurada",
+ "nota": "NEW-112: train para iterar la descripción; validation congelada (eval/skills/_validacion.lock.json).",
+ "train": [
+  {
+   "query": "Devuélveme los campos de estas facturas en JSON con este esquema",
+   "should_activate": true
+  },
+  {
+   "query": "El modelo devuelve JSON roto, ¿cómo lo hago fiable?",
+   "should_activate": true
+  },
+  {
+   "query": "Extrae nombre, fecha e importe a un formato fijo YAML",
+   "should_activate": true
+  },
+  {
+   "query": "Necesito salida estructurada parseable para otra herramienta",
+   "should_activate": true
+  },
+  {
+   "query": "Rellena este schema JSON con los datos del texto",
+   "should_activate": true
+  },
+  {
+   "query": "Convierte la respuesta en JSON válido que cumpla el esquema",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe un relato corto",
+   "should_activate": false
+  },
+  {
+   "query": "¿Qué es JSON? Explícamelo para principiantes",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige la ortografía de este párrafo",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un gráfico de barras con estos datos",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara la agenda de la semana",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Extract these fields into structured output JSON with a schema",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero que el modelo devuelva siempre un objeto JSON válido con estos campos",
+   "should_activate": true
+  },
+  {
+   "query": "Parsear la salida falla porque el JSON viene roto",
+   "should_activate": true
+  },
+  {
+   "query": "Pasa estos datos a YAML con campos fijos y tipos",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta un correo de bienvenida",
+   "should_activate": false
+  },
+  {
+   "query": "Refactoriza esta clase enorme",
+   "should_activate": false
+  },
+  {
+   "query": "Analiza los datos de este CSV y saca conclusiones",
+   "should_activate": false
+  },
+  {
+   "query": "Haz una página web de portfolio",
+   "should_activate": false
+  }
+ ]
+}

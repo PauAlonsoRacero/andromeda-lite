@@ -1,31 +1,30 @@
-# ── Core framework ────────────────────────────────────────────────────────────
-# Usamos límites de versión flexibles (>=) en los paquetes con código nativo
-# (pydantic-core, uvloop, httptools, etc.) para que pip descargue WHEELS
-# precompilados según tu versión de Python — sin compilar con Rust/C.
-# Pin exacto solo donde no hay riesgo de compilación.
-fastapi>=0.115.0,<1.0        # ASGI framework — SSE, Pydantic v2, OpenAPI
-uvicorn[standard]>=0.30.6    # ASGI server — event loop, WebSockets
+# ── Servidor (Docker, CLI, tests de backend) ──────────────────────────────────
+# Rangos COMPATIBLES (~=): aceptan correcciones y menores, no el siguiente major. Lo que se instala de verdad en CI,
+# Docker y PyInstaller sale de los locks con hashes de backend/locks/ (scripts/regen_locks.sh). F63/F65.
+# Escritorio (pywebview, pyinstaller): requirements-desktop.txt · Desarrollo y CI: requirements-dev.txt ·
+# Licencias de Andromeda Cloud (pyjwt): requirements-extras.txt (opcional).
+fastapi~=0.149
+uvicorn[standard]~=0.54        # uvloop y httptools aceleran fuera de Windows: no quitar sin medir (F65)
+httpx~=0.28
 
-# ── HTTP async client ────────────────────────────────────────────────────────
-httpx>=0.27.2                # HTTP async — llamadas a Ollama sin bloquear
+pydantic~=2.14
+pydantic-settings~=2.16
+python-dotenv~=1.2
 
-# ── Validación y configuración ────────────────────────────────────────────────
-pydantic>=2.12        # >=2.12 garantiza pydantic-core>=2.41 con wheels para Python 3.14
-pydantic-settings>=2.7   # Carga .env en la clase Settings
-python-dotenv>=1.0.1        # Lee el archivo .env
+pyyaml~=6.0
+psutil~=7.2
+colorlog~=6.12
+colorama~=0.4; sys_platform == "win32"   # colores de consola en Windows
+cryptography~=50.0            # copias cifradas, verificación de actualizaciones y firmas de skills (antes solo llegaba indirecta)
 
-# ── Config y utilidades ───────────────────────────────────────────────────────
-pyyaml>=6.0.2               # Lee specialists.yaml y hardware_policies.yaml
-psutil>=6.0.0               # Detecta CPU, RAM (HardwareDetector)
+python-docx~=1.2
+openpyxl~=3.1
+reportlab~=5.0
+pypdf~=7.4                     # BSD-3. NO PyMuPDF: AGPL
+pdfplumber~=0.11               # tablas de PDF a petición (MIT)
+pypdfium2~=5.14                # PDF escaneado → imágenes para el modelo de visión
+trafilatura~=2.3               # texto principal de páginas web para fetch_url
 
-# ── Observabilidad ────────────────────────────────────────────────────────────
-colorlog>=6.8.2             # Logs con colores en consola
-python-docx>=1.1.0
-openpyxl>=3.1.0
-reportlab>=4.0.0
-pyjwt>=2.8                  # validación de licencias firmadas (Andromeda Cloud)
-cryptography>=42.0          # criptografía para licencias RS256
-
-# ── Necesarias en runtime ─────────────────────────────────────────────────────
-python-multipart>=0.0.9     # FastAPI: subida de archivos / form-data
-colorama>=0.4.6             # colores de consola en Windows
+keyring~=25.7                  # F46: llavero del sistema; con respaldo a archivo
+python-multipart~=0.0.32       # subida de archivos / form-data
+lxml-html-clean~=0.4.7          # CVE-2026-141555 (transitiva de trafilatura/python-docx); suelo de seguridad

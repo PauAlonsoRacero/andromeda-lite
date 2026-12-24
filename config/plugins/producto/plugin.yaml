@@ -1,0 +1,29 @@
+id: producto
+name: Producto
+category: product
+description: Especificaciones, priorización y hojas de ruta.
+modes:
+- chat
+- code
+connectors:
+- linear
+- atlassian
+- notion-remote
+cli: []
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+requires:
+  tools:
+  - write_file
+  - read_document
+permissions:
+  read: []
+  write: []
+  network:
+  - mcp.atlassian.com
+  - mcp.linear.app
+  - mcp.notion.com
+  commands: []
+smoke_test:
+- activates: priorizacion
+  prompt: Prioriza este backlog de funcionalidades con RICE

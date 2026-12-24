@@ -1,0 +1,36 @@
+{
+ "skill_name": "notas-de-version",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "notas-1",
+   "prompt": "Commits desde v1.3.0: 'feat: exportar a CSV', 'fix: fecha vacía rompía el filtro', 'chore: actualizar ruff'. Notas de versión y versión siguiente.",
+   "expected_output": "1.4.0 con Añadido y Corregido.",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "1.4.0"
+    },
+    {
+     "type": "regex",
+     "value": "A[ñn]adido|Added"
+    },
+    {
+     "type": "regex",
+     "value": "Corregido|Fixed"
+    }
+   ]
+  },
+  {
+   "id": "notas-2",
+   "prompt": "Commits desde v2.1.0: 'feat!: nueva API de pagos (BREAKING CHANGE)'. ¿Qué versión toca?",
+   "expected_output": "3.0.0",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "3.0.0"
+    }
+   ]
+  }
+ ]
+}

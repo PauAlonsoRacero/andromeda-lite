@@ -1,0 +1,84 @@
+{
+ "skill": "retirada-y-migracion",
+ "nota": "Ronda 5 (15-dic), adaptadas de GitHub: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Queremos retirar la API antigua, ¿cómo migramos a los clientes?",
+   "should_activate": true
+  },
+  {
+   "query": "Plan para deprecar este servicio legacy",
+   "should_activate": true
+  },
+  {
+   "query": "Renombra la columna email sin parada del servicio",
+   "should_activate": true
+  },
+  {
+   "query": "Sustituir la librería vieja por la nueva por partes",
+   "should_activate": true
+  },
+  {
+   "query": "Deprecation plan for the old endpoint",
+   "should_activate": true
+  },
+  {
+   "query": "Migrar a la nueva versión con el patrón strangler",
+   "should_activate": true
+  },
+  {
+   "query": "Diseña el esquema de la base de datos",
+   "should_activate": false
+  },
+  {
+   "query": "Refactoriza esta función",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un plan de proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es una API",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este documento",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Sunset the legacy billing system safely",
+   "should_activate": true
+  },
+  {
+   "query": "Expandir y contraer para cambiar la columna de la tabla",
+   "should_activate": true
+  },
+  {
+   "query": "Pla de retirada del sistema antic",
+   "should_activate": true
+  },
+  {
+   "query": "Código zombi: ¿lo retiramos? Nadie sabe quién lo usa",
+   "should_activate": true
+  },
+  {
+   "query": "Migra mi correo a Gmail",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para la migración de datos",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un gráfico",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta el acta",
+   "should_activate": false
+  }
+ ]
+}

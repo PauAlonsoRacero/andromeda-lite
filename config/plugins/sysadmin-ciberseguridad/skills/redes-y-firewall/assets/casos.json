@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Calcula las subredes para tres departamentos de 50 equipos",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe reglas de nftables: solo web y SSH desde la red de gestión",
+    "invoke": true
+  },
+  {
+    "prompt": "No hace ping entre las dos VLAN, ¿cómo lo diagnostico?",
+    "invoke": true
+  },
+  {
+    "prompt": "Configura ufw para un servidor con Apache",
+    "invoke": true
+  },
+  {
+    "prompt": "Subnetting: split 10.0.0.0/22 into four networks",
+    "invoke": true
+  },
+  {
+    "prompt": "Com configuro el tallafocs amb iptables?",
+    "invoke": true
+  },
+  {
+    "prompt": "Bastiona el servidor SSH entero",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe un docker-compose",
+    "invoke": false
+  },
+  {
+    "prompt": "Me han hackeado la web",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame el modelo OSI desde cero",
+    "invoke": false
+  },
+  {
+    "prompt": "Monta un servidor DNS con bind9 en VirtualBox",
+    "invoke": false
+  }
+]

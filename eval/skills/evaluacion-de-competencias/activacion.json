@@ -1,0 +1,84 @@
+{
+ "skill": "evaluacion-de-competencias",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Hazme una prueba técnica de redes para evaluar el nivel del candidato",
+   "should_activate": true
+  },
+  {
+   "query": "Evalúa las competencias del equipo de sistemas frente al perfil del puesto",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara un diagnóstico de competencias con corrección y plan de desarrollo",
+   "should_activate": true
+  },
+  {
+   "query": "Matriz de competencias del puesto de administrador de sistemas",
+   "should_activate": true
+  },
+  {
+   "query": "Entrevista técnica con preguntas una a una y rúbrica de puntuación",
+   "should_activate": true
+  },
+  {
+   "query": "Evaluar el nivel de un técnico nuevo en Linux con casos prácticos",
+   "should_activate": true
+  },
+  {
+   "query": "Hazme tarjetas flashcards para memorizar",
+   "should_activate": false
+  },
+  {
+   "query": "Crea un plan de estudio para el examen",
+   "should_activate": false
+  },
+  {
+   "query": "Dame la lista de cursos disponibles en la plataforma",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige este texto",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame TCP desde cero",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Run a technical skills assessment for a sysadmin candidate",
+   "should_activate": true
+  },
+  {
+   "query": "Brecha de competencias del equipo y acciones de formación",
+   "should_activate": true
+  },
+  {
+   "query": "Prueba de nivel para el equipo de soporte, una pregunta cada vez",
+   "should_activate": true
+  },
+  {
+   "query": "Fes una avaluació de competències tècniques del candidat",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un cuestionario de satisfacción para clientes",
+   "should_activate": false
+  },
+  {
+   "query": "Define los KPI del equipo",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el documento",
+   "should_activate": false
+  },
+  {
+   "query": "Reserva una sala para el jueves",
+   "should_activate": false
+  }
+ ]
+}

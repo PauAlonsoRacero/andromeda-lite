@@ -1,0 +1,26 @@
+id: marketing-y-contenido
+name: Marketing y contenido
+category: marketing
+description: Contenido, campañas y posicionamiento con un tono coherente.
+modes:
+- chat
+connectors:
+- canva
+- webflow
+cli: []
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+requires:
+  tools:
+  - write_file
+  - web_search
+permissions:
+  read: []
+  write: []
+  network:
+  - mcp.canva.com
+  - mcp.webflow.com
+  commands: []
+smoke_test:
+- activates: seo-basico
+  prompt: 'Mejora el SEO de esta página: título, meta descripción y palabras clave'

@@ -1,0 +1,9 @@
+{
+ "name": "anthropic-skills",
+ "displayName": "Skills de Anthropic",
+ "version": "1.0.0",
+ "description": "Las skills de referencia de Anthropic: documentos Word, Excel, PowerPoint y PDF, diseño frontend, creación de skills y de servidores MCP, arte generativo, comunicación interna y más.",
+ "author": {
+  "name": "Anthropic"
+ }
+}

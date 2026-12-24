@@ -1,0 +1,54 @@
+{
+ "skill": "crear-xlsx",
+ "version": 1,
+ "cases": [
+  {
+   "id": "gastos-con-total",
+   "prompt": "Crea una hoja de cálculo Excel con los gastos de octubre: comida 220 €, transporte 45,50 € y ocio 80 €, con el total en una fórmula.",
+   "should_activate": true,
+   "assertions": [
+    {
+     "type": "script",
+     "value": "scripts/validar_xlsx.py"
+    },
+    {
+     "type": "regex",
+     "value": "=SUM\\(B2:B4\\)"
+    },
+    {
+     "type": "contains",
+     "value": "45.5"
+    }
+   ]
+  },
+  {
+   "id": "presupuesto-en",
+   "prompt": "Create an Excel spreadsheet workbook with units per product (Pen 42, Paper 10, Ink 7), a total row with a formula and a bar chart of the units.",
+   "should_activate": true,
+   "assertions": [
+    {
+     "type": "script",
+     "value": "scripts/validar_xlsx.py"
+    },
+    {
+     "type": "contains",
+     "value": "\"chart\""
+    },
+    {
+     "type": "contains",
+     "value": "\"formula\""
+    }
+   ]
+  },
+  {
+   "id": "neg-leer",
+   "prompt": "Extrae los datos del excel que te adjunto",
+   "should_activate": false
+  },
+  {
+   "id": "neg-despedida",
+   "prompt": "Gracias por todo",
+   "should_activate": false
+  }
+ ]
+}

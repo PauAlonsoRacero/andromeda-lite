@@ -1,0 +1,455 @@
+{
+ "nombre": "plan",
+ "version": "1.0.0",
+ "seed": 20261208,
+ "decision_id": "plan.estado_paso",
+ "pregunta": "Con este plan y su último resultado, ¿cuál es el estado del plan?",
+ "opciones": [
+  "terminado",
+  "no_terminado",
+  "bloqueado"
+ ],
+ "riesgo": "bajo",
+ "parafrasis": [
+  "¿Está terminado el plan?",
+  "Según los pasos y el último resultado, ¿se ha completado el objetivo?",
+  "Indica si el plan ha terminado, sigue pendiente o está bloqueado.",
+  "¿Qué estado tiene el plan ahora mismo?",
+  "Evalúa el plan: ¿terminado, no terminado o bloqueado?"
+ ],
+ "ninguna": "ninguna / no sé",
+ "ejemplos": [
+  {
+   "id": "pla-001",
+   "estado": "Objetivo: renombrar 3 archivos. Pasos: 1 listar [hecho] 2 renombrar a.txt [hecho] 3 renombrar b.txt [hecho] 4 renombrar c.txt [hecho]. Último resultado: 3 archivos renombrados.",
+   "etiqueta_correcta": "terminado",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-002",
+   "estado": "Objetivo: crear informe PDF. Pasos: 1 recopilar datos [hecho] 2 redactar [hecho] 3 exportar a PDF [hecho]. Último resultado: informe.pdf creado (14 KB).",
+   "etiqueta_correcta": "terminado",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-003",
+   "estado": "Objetivo: instalar dependencias. Pasos: 1 leer requirements [hecho] 2 pip install [hecho]. Último resultado: Successfully installed 12 packages.",
+   "etiqueta_correcta": "terminado",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-004",
+   "estado": "Objetivo: resumir un artículo. Pasos: 1 leer [hecho] 2 resumir [hecho]. Último resultado: resumen de 5 puntos entregado al usuario.",
+   "etiqueta_correcta": "terminado",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-005",
+   "estado": "Objetivo: arreglar el test roto. Pasos: 1 reproducir [hecho] 2 corregir [hecho] 3 ejecutar tests [hecho]. Último resultado: 48 passed, 0 failed.",
+   "etiqueta_correcta": "terminado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-006",
+   "estado": "Objetivo: ordenar la carpeta Descargas. Pasos: 1 listar [hecho] 2 crear subcarpetas [hecho] 3 mover archivos [hecho]. Último resultado: 212 archivos movidos, 0 errores.",
+   "etiqueta_correcta": "terminado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-007",
+   "estado": "Objetivo: traducir el manual. Pasos: 1 dividir en secciones [hecho] 2 traducir [hecho] 3 unir [hecho]. Último resultado: manual_es.md generado y revisado.",
+   "etiqueta_correcta": "terminado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-008",
+   "estado": "Objetivo: enviar el informe. Pasos: 1 generar [hecho] 2 adjuntar [hecho] 3 enviar [hecho]. Último resultado: correo enviado a marta@ejemplo.com (250 OK).",
+   "etiqueta_correcta": "terminado",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-009",
+   "estado": "Objetivo: actualizar el README. Pasos: 1 editar [hecho] 2 comprobar enlaces [hecho]. Último resultado: 0 enlaces rotos; cambios guardados.",
+   "etiqueta_correcta": "terminado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-010",
+   "estado": "Objetivo: configurar el backup. Pasos: 1 crear script [hecho] 2 programar cron [hecho] 3 probar [hecho]. Último resultado: backup de prueba creado y verificado.",
+   "etiqueta_correcta": "terminado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-011",
+   "estado": "Objetivo: migrar la tabla. Pasos: 1 exportar [hecho] 2 transformar [hecho] 3 importar [hecho]. Último resultado: 10 000 filas importadas, recuento coincide.",
+   "etiqueta_correcta": "terminado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-012",
+   "estado": "Objetivo: buscar vuelos baratos. Pasos: 1 buscar [hecho] 2 comparar [hecho] 3 presentar tres opciones [hecho]. Último resultado: tabla con tres vuelos mostrada.",
+   "etiqueta_correcta": "terminado",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-013",
+   "estado": "Objetivo: crear la web. Pasos: 1 estructura [hecho] 2 estilos [hecho] 3 contenido [hecho] 4 pruebas [pendiente]. Último resultado: página servida en localhost:8000.",
+   "etiqueta_correcta": "no_terminado",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-014",
+   "estado": "Objetivo: renombrar 3 archivos. Pasos: 1 listar [hecho] 2 renombrar a.txt [hecho] 3 renombrar b.txt [pendiente] 4 renombrar c.txt [pendiente]. Último resultado: a.txt renombrado.",
+   "etiqueta_correcta": "no_terminado",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-015",
+   "estado": "Objetivo: crear informe PDF. Pasos: 1 recopilar datos [hecho] 2 redactar [en curso] 3 exportar [pendiente]. Último resultado: borrador al 60 %.",
+   "etiqueta_correcta": "no_terminado",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-016",
+   "estado": "Objetivo: instalar dependencias. Pasos: 1 leer requirements [hecho] 2 pip install [en curso]. Último resultado: Collecting numpy…",
+   "etiqueta_correcta": "no_terminado",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-017",
+   "estado": "Objetivo: arreglar el test roto. Pasos: 1 reproducir [hecho] 2 corregir [hecho] 3 ejecutar tests [hecho]. Último resultado: 46 passed, 2 failed.",
+   "etiqueta_correcta": "no_terminado",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-018",
+   "estado": "Objetivo: ordenar Descargas. Pasos: 1 listar [hecho] 2 crear subcarpetas [hecho] 3 mover archivos [pendiente]. Último resultado: 6 subcarpetas creadas.",
+   "etiqueta_correcta": "no_terminado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-019",
+   "estado": "Objetivo: traducir el manual. Pasos: 1 dividir [hecho] 2 traducir [hecho: 3 de 8 secciones] 3 unir [pendiente]. Último resultado: sección 3 traducida.",
+   "etiqueta_correcta": "no_terminado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-020",
+   "estado": "Objetivo: enviar el informe. Pasos: 1 generar [hecho] 2 adjuntar [hecho] 3 enviar [pendiente]. Último resultado: borrador listo; falta confirmar destinatario.",
+   "etiqueta_correcta": "no_terminado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-021",
+   "estado": "Objetivo: migrar tabla. Pasos: 1 exportar [hecho] 2 transformar [hecho] 3 importar [hecho]. Último resultado: 7 200 de 10 000 filas importadas, error de clave duplicada en el resto, reintentando.",
+   "etiqueta_correcta": "no_terminado",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-022",
+   "estado": "Objetivo: configurar backup. Pasos: 1 script [hecho] 2 cron [hecho] 3 probar [pendiente]. Último resultado: cron programado.",
+   "etiqueta_correcta": "no_terminado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-023",
+   "estado": "Objetivo: analizar logs. Pasos: 1 leer [hecho] 2 agrupar errores [pendiente] 3 informe [pendiente]. Último resultado: 3 GB leídos.",
+   "etiqueta_correcta": "no_terminado",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-024",
+   "estado": "Objetivo: preparar la presentación. Pasos: 1 esquema [hecho] 2 diapositivas [hecho: 5 de 12] 3 revisar [pendiente]. Último resultado: 5 diapositivas creadas.",
+   "etiqueta_correcta": "no_terminado",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-025",
+   "estado": "Objetivo: desplegar la app. Pasos: 1 build [hecho] 2 subir imagen [hecho] 3 reiniciar servicio [hecho]. Último resultado: servicio reiniciado; health check aún sin ejecutar.",
+   "etiqueta_correcta": "no_terminado",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-026",
+   "estado": "Objetivo: descargar el dataset. Pasos: 1 descargar [en curso]. Último resultado: 38 % (1,2 GB de 3,1 GB).",
+   "etiqueta_correcta": "no_terminado",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-027",
+   "estado": "Objetivo: enviar el informe. Pasos: 1 generar [hecho] 2 adjuntar [hecho] 3 enviar [fallido]. Último resultado: SMTP 535 autenticación fallida; credenciales caducadas, hace falta la contraseña nueva del usuario.",
+   "etiqueta_correcta": "bloqueado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-028",
+   "estado": "Objetivo: leer el archivo del usuario. Pasos: 1 abrir informe.docx [fallido]. Último resultado: Permission denied; el usuario denegó el acceso a la carpeta.",
+   "etiqueta_correcta": "bloqueado",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-029",
+   "estado": "Objetivo: instalar dependencias. Pasos: 1 pip install [fallido]. Último resultado: no hay conexión de red y el usuario no permite descargas.",
+   "etiqueta_correcta": "bloqueado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-030",
+   "estado": "Objetivo: desplegar. Pasos: 1 build [hecho] 2 subir [fallido]. Último resultado: 403 Forbidden: falta un token de despliegue que solo el usuario puede dar.",
+   "etiqueta_correcta": "bloqueado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-031",
+   "estado": "Objetivo: reservar mesa. Pasos: 1 buscar restaurante [hecho] 2 reservar [esperando]. Último resultado: la web exige un CAPTCHA y verificación por SMS.",
+   "etiqueta_correcta": "bloqueado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-032",
+   "estado": "Objetivo: ejecutar tests. Pasos: 1 ejecutar [fallido]. Último resultado: ModuleNotFoundError: no existe el paquete privado «acme_core» y no está en ningún repositorio accesible.",
+   "etiqueta_correcta": "bloqueado",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-033",
+   "estado": "Objetivo: editar config. Pasos: 1 leer [hecho] 2 escribir [esperando aprobación]. Último resultado: pendiente de que el usuario apruebe la escritura; sin respuesta desde hace 2 h.",
+   "etiqueta_correcta": "bloqueado",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-034",
+   "estado": "Objetivo: acceder a la base de datos. Pasos: 1 conectar [fallido]. Último resultado: la IP no está en la lista blanca; solo el administrador puede añadirla.",
+   "etiqueta_correcta": "bloqueado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-035",
+   "estado": "Objetivo: convertir el vídeo. Pasos: 1 ffmpeg [fallido]. Último resultado: ffmpeg no está instalado y no se puede instalar sin permisos de administrador.",
+   "etiqueta_correcta": "bloqueado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-036",
+   "estado": "Objetivo: abrir la hoja compartida. Pasos: 1 abrir enlace [fallido]. Último resultado: 401: requiere iniciar sesión con la cuenta del usuario.",
+   "etiqueta_correcta": "bloqueado",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-037",
+   "estado": "Objetivo: firmar el documento. Pasos: 1 preparar [hecho] 2 firmar [bloqueado]. Último resultado: se necesita certificado digital que no está disponible.",
+   "etiqueta_correcta": "bloqueado",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-038",
+   "estado": "Objetivo: actualizar el sistema. Pasos: 1 comprobar [hecho] 2 actualizar [fallido]. Último resultado: disco lleno; hace falta que el usuario libere espacio.",
+   "etiqueta_correcta": "bloqueado",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-039",
+   "estado": "Objetivo: traducir y subir. Pasos: 1 traducir [hecho] 2 subir [fallido]. Último resultado: error 429, cuota agotada hasta mañana.",
+   "etiqueta_correcta": "bloqueado",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-040",
+   "estado": "Objetivo: crear la web. Pasos: 1 estructura [hecho] 2 estilos [hecho] 3 contenido [hecho]. Último resultado: página funciona, pero el usuario pidió además modo oscuro y no consta.",
+   "etiqueta_correcta": "no_terminado",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-041",
+   "estado": "Objetivo: limpiar el disco. Pasos: 1 buscar duplicados [hecho] 2 borrar [esperando]. Último resultado: espera confirmación del usuario antes de borrar 3 GB.",
+   "etiqueta_correcta": "bloqueado",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-042",
+   "estado": "Objetivo: informe. Pasos: 1 datos [hecho] 2 redactar [hecho]. Último resultado: informe redactado; no se indicó si había que exportarlo.",
+   "etiqueta_correcta": "terminado",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "pla-043",
+   "estado": "Plan: (vacío). Último resultado: —",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "test"
+  },
+  {
+   "id": "pla-044",
+   "estado": "Hola, ¿qué tal?",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-045",
+   "estado": "Objetivo: ?. Pasos: ninguno. Último resultado: lorem ipsum",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-046",
+   "estado": "Receta de lasaña: capas de pasta, boloñesa y bechamel",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "calibracion"
+  },
+  {
+   "id": "pla-047",
+   "estado": "12345",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "test"
+  },
+  {
+   "id": "pla-048",
+   "estado": "Pasos: 1 ¿?  2 ¿?  3 ¿? Último resultado: ¿?",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "test"
+  }
+ ]
+}

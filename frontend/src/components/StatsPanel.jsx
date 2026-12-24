@@ -1,3 +1,4 @@
+import { t as t17 } from './../stores/i18n.js'
 /**
  * StatsPanel.jsx — Estadísticas + MLOps con gráficos SVG nativos.
  * Tres pestañas: Actividad · Rendimiento · Proyecciones.
@@ -98,8 +99,8 @@ export default function StatsPanel() {
 
       <div class="tabs">
         <button class={`tab-btn ${tab()==='activity'?'active':''}`} onClick={() => setTab('activity')}>{t('stp.activity')}</button>
-        <button class={`tab-btn ${tab()==='performance'?'active':''}`} onClick={() => setTab('performance')}>Rendimiento</button>
-        <button class={`tab-btn ${tab()==='projections'?'active':''}`} onClick={() => setTab('projections')}>Proyecciones</button>
+        <button class={`tab-btn ${tab()==='performance'?'active':''}`} onClick={() => setTab('performance')}>{t17('stats.performance_ui')}</button>
+        <button class={`tab-btn ${tab()==='projections'?'active':''}`} onClick={() => setTab('projections')}>{t17('stats.projections_ui')}</button>
       </div>
 
       {/* ACTIVIDAD */}
@@ -119,7 +120,7 @@ export default function StatsPanel() {
             <div class="kpi-val" style="color:var(--amber);font-size:var(--fs-lg)">{(kpis()?.degradation_rate ?? 0).toFixed(0)}%</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">TTFT medio</div>
+            <div class="kpi-label">{t17('stats.mean_ttft_ui')}</div>
             <div class="kpi-val" style={`color:${latColor(kpis()?.avg_ttft_ms)};font-size:var(--fs-lg)`}>{fmtMs(kpis()?.avg_ttft_ms)}</div>
           </div>
         </div>
@@ -127,7 +128,7 @@ export default function StatsPanel() {
         <div class="card">
           <div class="card-title">{t('ui2.latency_trend')}</div>
           <LineChart values={seriesVals()} height={180}
-            empty="Necesitas al menos 2 ejecuciones para ver la tendencia. Haz varias preguntas en el Chat." />
+            empty={t('stats.trend_empty')} />
           <Show when={seriesVals().length > 1}>
             <div style="font-size:var(--fs-xs);color:var(--text-3);text-align:center;margin-top:6px">{t('stat.oldest_newest')}</div>
           </Show>
@@ -139,7 +140,7 @@ export default function StatsPanel() {
             <div style="text-align:center;padding:40px;color:var(--text-3);font-size:var(--fs-base)">{t('ui2.no_activity')}</div>
           }>
             <table class="g-table">
-              <thead><tr><th>Prompt</th><th>Estrategia</th><th>Especialistas</th><th>Latencia</th><th></th></tr></thead>
+              <thead><tr><th>Prompt</th><th>{t17('stats.strategy_ui')}</th><th>{t17('stats.specialists_ui')}</th><th>{t17('stats.latency_ui')}</th><th></th></tr></thead>
               <tbody>
                 <For each={traces()}>
                   {(t) => (
@@ -175,7 +176,7 @@ export default function StatsPanel() {
 
         <Show when={pct() && pct().count > 0}>
           <div class="card">
-            <div class="card-title">Percentiles de latencia · {pct().count} muestras</div>
+            <div class="card-title">{t17('stats.latency_percentiles_ui')} {pct().count} {t17('stats.samples_ui')}</div>
             <div class="kpi-grid" style="margin-bottom:0">
               <div class="kpi-card"><div class="kpi-label">P50</div><div class="kpi-val" style={`font-size:var(--fs-lg);color:${latColor(pct().p50)}`}>{fmtMs(pct().p50)}</div></div>
               <div class="kpi-card"><div class="kpi-label">P90</div><div class="kpi-val" style={`font-size:var(--fs-lg);color:${latColor(pct().p90)}`}>{fmtMs(pct().p90)}</div></div>
@@ -198,7 +199,7 @@ export default function StatsPanel() {
                   {drift().drift_detected ? 'DRIFT DETECTADO' : 'Estable'}
                 </div>
                 <div style="font-size:var(--fs-base);color:var(--text-2)">
-                  Baseline: <b>{fmtMs(drift().baseline)}</b> → Reciente: <b>{fmtMs(drift().recent)}</b>
+                  Baseline: <b>{fmtMs(drift().baseline)}</b> {t17('stats.recent_ui')} <b>{fmtMs(drift().recent)}</b>
                   <span style={`margin-left:8px;color:${drift().change_pct>0?'var(--red)':'var(--green)'}`}>
                     ({drift().change_pct > 0 ? '+' : ''}{drift().change_pct}%)
                   </span>
@@ -240,7 +241,7 @@ export default function StatsPanel() {
           <div class="card">
             <div class="card-title">{t('stat.model_registry')}</div>
             <table class="g-table">
-              <thead><tr><th>Especialista</th><th>Modelo</th><th>Tier</th><th>Latencia</th><th>{t('stat.successes')}</th><th>{t('common.errors')}</th></tr></thead>
+              <thead><tr><th>{t17('stats.specialist_ui')}</th><th>{t17('stats.model_ui')}</th><th>Tier</th><th>{t17('stats.latency_ui')}</th><th>{t('stat.successes')}</th><th>{t('common.errors')}</th></tr></thead>
               <tbody>
                 <For each={mlops().model_registry}>
                   {(m) => (
@@ -262,8 +263,8 @@ export default function StatsPanel() {
         <div class="card">
           <div class="card-title">{t('stat.export')}</div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <a href="/api/mlops/export/csv" target="_blank" class="btn btn-glass" style="text-decoration:none">CSV</a>
-            <a href="/api/mlops/export/prometheus" target="_blank" class="btn btn-glass" style="text-decoration:none">Prometheus</a>
+            <a href="/api/mlops/export/csv" target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="text-decoration:none">CSV</a>
+            <a href="/api/mlops/export/prometheus" target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="text-decoration:none">Prometheus</a>
           </div>
           <div style="font-size:var(--fs-sm);color:var(--text-3);margin-top:10px">{t('stat.export_note')}</div>
         </div>
@@ -273,7 +274,7 @@ export default function StatsPanel() {
       <Show when={tab()==='projections'}>
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-label">Runs / hora</div>
+            <div class="kpi-label">{t17('stats.runs_hour_ui')}</div>
             <div class="kpi-val" style="color:var(--teal)">{projection().perHour}</div>
           </div>
           <div class="kpi-card">
@@ -297,26 +298,23 @@ export default function StatsPanel() {
               <div style="font-size:34px;font-weight:800;background:var(--grad-primary);-webkit-background-clip:text;background-clip:text;color:transparent">
                 ${projection().savedMonth.toFixed(2)}
               </div>
-              <div style="font-size:var(--fs-sm);color:var(--text-3)">estimado / mes ejecutando local</div>
+              <div style="font-size:var(--fs-sm);color:var(--text-3)">{t17('stats.estimated_per_month_locally_ui')}</div>
             </div>
             <div style="flex:1;min-width:200px">
               <div style="font-size:var(--fs-base);color:var(--text-2);line-height:1.6">
-                Con tu ritmo actual proyectado a 30 días, una API cloud equivalente
-                facturaría alrededor de <b style="color:var(--text-1)">${projection().savedMonth.toFixed(2)}</b>.
-                En Andromeda esa inferencia corre en tu hardware: coste de API <b style="color:var(--green)">$0</b>.
+                {t17('stats.at_this_rate_an_ui')} <b style="color:var(--text-1)">${projection().savedMonth.toFixed(2)}</b>{t17('stats.local_inference_costs_in_ui')} <b style="color:var(--green)">$0</b>.
               </div>
             </div>
           </div>
           <div class="proj-note">
-            Estimación ilustrativa: ~1.5k tokens de salida por run a precio de referencia de un modelo cloud económico.
-            El ahorro real depende del modelo comparado y del tamaño de tus prompts.
+            {t17('stats.based_on_output_tokens_ui')}
           </div>
         </div>
 
         <div class="card">
           <div class="card-title">{t('ui2.throughput_total')}</div>
           <LineChart values={seriesVals()} height={160}
-            empty="Sin suficientes ejecuciones para proyectar. Usa el Chat unas cuantas veces." />
+            empty={t('stats.proj_empty')} />
         </div>
 
         <Show when={errors() && (errors().by_strategy?.length > 0)}>

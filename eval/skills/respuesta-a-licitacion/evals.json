@@ -1,0 +1,36 @@
+{
+ "skill_name": "respuesta-a-licitacion",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "respuesta-a--1",
+   "prompt": "Pliego con 60 puntos técnicos y 40 de precio, ¿cómo organizo la respuesta?",
+   "expected_output": "Matriz de cumplimiento, oferta técnica y económica",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)matriz|cumplimiento"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)oferta"
+    }
+   ]
+  },
+  {
+   "id": "respuesta-a--2",
+   "prompt": "¿Qué criterios uso para el go/no-go?",
+   "expected_output": "Encaje, requisitos, competencia, margen y capacidad",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)requisitos"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)margen|capacidad"
+    }
+   ]
+  }
+ ]
+}

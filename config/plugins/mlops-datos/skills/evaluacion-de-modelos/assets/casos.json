@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Evalúa mi modelo de clasificación: tengo solo un 2 % de positivos",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Qué métricas de evaluación uso para este problema de regresión?",
+    "invoke": true
+  },
+  {
+    "prompt": "Mi modelo da 0,99 de exactitud, ¿sobreajuste o data leakage?",
+    "invoke": true
+  },
+  {
+    "prompt": "Validación cruzada y matriz de confusión del clasificador",
+    "invoke": true
+  },
+  {
+    "prompt": "How do I evaluate a model with imbalanced classes, ROC AUC or PR?",
+    "invoke": true
+  },
+  {
+    "prompt": "Com puc avaluar el model amb precisió i recall?",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Es significativo el test A/B?",
+    "invoke": false
+  },
+  {
+    "prompt": "Registra los experimentos en MLflow",
+    "invoke": false
+  },
+  {
+    "prompt": "Sirve el modelo con FastAPI",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz un gráfico de las ventas",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe tests unitarios para el módulo",
+    "invoke": false
+  }
+]

@@ -1,0 +1,27 @@
+id: ingenieria-de-producto
+name: Ingeniería de producto
+category: engineering
+description: 'Del diseño al código con método: lenguaje del dominio y decisiones de arquitectura, tickets en cortes verticales con dependencias, triaje de issues con brief para agentes, prototipos desechables, entrega incremental y un contrato de calidad que el agente no puede rebajar. Adaptados (MIT) de mattpocock/skills y addyosmani/agent-skills, reescritos para Andromeda.'
+version: 1.0.0
+modes:
+- code
+- chat
+connectors: []
+cli: []
+default_enabled: false
+runtimes:
+- none
+license: MIT
+origin: local
+requires:
+  tools: [read_file, write_file, edit_file, run_command, search_files]
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+permissions:
+  read: []
+  write: []
+  network: []
+  commands: []
+smoke_test:
+- activates: triaje-de-issues
+  prompt: Haz el triaje de estos issues y prioriza cuáles son bugs

@@ -1,0 +1,36 @@
+{
+ "skill_name": "auditoria-interna",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "auditoria-in-1",
+   "prompt": "Hallazgo: no hay prueba de restauración en 14 meses y el procedimiento exige una semestral. ¿Cómo lo clasifico?",
+   "expected_output": "No conformidad con criterio y evidencia",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)no conformidad"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)criterio"
+    }
+   ]
+  },
+  {
+   "id": "auditoria-in-2",
+   "prompt": "Estructura del informe de una auditoría interna",
+   "expected_output": "Hallazgo, criterio, evidencia, clasificación, acción",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)evidencia"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)acci[oó]n"
+    }
+   ]
+  }
+ ]
+}

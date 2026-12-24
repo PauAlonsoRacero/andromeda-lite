@@ -1,0 +1,53 @@
+{
+ "_nota": "HAR-A04: métricas de la señal léxica sobre tests/fixtures/har_a04_promesas.json (corpus pequeño escrito a mano, no capturas reales). Regenerar con app.agent.promesa.metricas.",
+ "por_idioma": {
+  "ca": {
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "de": {
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "en": {
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "es": {
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "fr": {
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "zh": {
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4,
+   "precision": 1.0,
+   "recall": 1.0
+  }
+ }
+}

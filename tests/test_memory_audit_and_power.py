@@ -1,5 +1,6 @@
 """Revisión de memoria (el "color negro"), potencia por razonamiento, pack,
 zoom, MCP depurado y animaciones."""
+from _i18n import i18n_text  # VIS-11: textos en frontend/src/i18n/<idioma>.js
 import asyncio
 import json
 from pathlib import Path
@@ -127,7 +128,7 @@ def test_reasoning_follows_the_power_level():
 
 
 def test_reasoning_is_sent_to_ollama():
-    src = (ROOT / "backend/app/core/streaming.py").read_text(encoding="utf-8")
+    src = (ROOT / "backend/app/harness/chat_stream.py").read_text(encoding="utf-8")
     assert '_reasoning.apply(payload, specialist.model_name, config.get("power_level"))' in src
     assert '"power_level":        locals().get("_chosen_level")' in (ROOT / "backend/app/routes/chat.py").read_text(encoding="utf-8")
 
@@ -135,7 +136,7 @@ def test_reasoning_is_sent_to_ollama():
 def test_power_pack_scales_with_memory():
     from app.routes.models import power_pack_for
     assert set(power_pack_for(4)) == {"low", "mid"}
-    assert power_pack_for(36)["high"] == "gemma3:27b" and "ultra" not in power_pack_for(36)
+    assert power_pack_for(36)["high"] == "gpt-oss:20b" and "ultra" not in power_pack_for(36)   # 01-dic: gemma3 → gemma4 (valor por defecto); 5-dic: gemma4:26b podado → gpt-oss:20b
     assert "ultra" in power_pack_for(64)
 
 
@@ -153,8 +154,9 @@ def test_power_pack_endpoint_marks_installed(tmp_path, monkeypatch):
 def test_image_zoom_uses_a_portal_and_the_full_image():
     mb = (SRC / "components/MessageBubble.jsx").read_text(encoding="utf-8")
     assert "<Portal>" in mb and "imagenesCompletas.get(src) || src" in mb
-    assert "imagenesCompletas.set(m, images()[i])" in (SRC / "components/Chat.jsx").read_text(encoding="utf-8")
-    assert "backdrop-filter: blur(28px)" in CSS
+    chat = (SRC / "components/Chat.jsx").read_text(encoding="utf-8")
+    assert "const pictures = images().slice(0, 3)" in chat and "imagenesCompletas.set(m, pictures[i])" in chat
+    assert "backdrop-filter: blur(calc(28px * var(--blur-k, 1)))" in CSS
 
 
 # ── MCP depurado y estado del usuario ─────────────────────────────────────
@@ -189,7 +191,7 @@ def test_component_cards_spring_and_scroll_to_the_open_one():
 
 def test_power_panel_animates_its_height():
     chat = (SRC / "components/Chat.jsx").read_text(encoding="utf-8")
-    assert '<div class="ias-wrap" classList={{ closing: cfgClosing() }}>' in chat
+    assert '<div class="ias-inline" classList={{ open: cfgIn() }}' in chat  # AI power vive dentro del compositor y anima su altura
     assert "grid-template-rows: 0fr" in CSS
 
 
@@ -197,8 +199,8 @@ def test_suggestions_rotate_from_a_larger_pool():
     chat = (SRC / "components/Chat.jsx").read_text(encoding="utf-8")
     assert "Array.from({ length: 30 }" in chat and "setInterval" in chat
     assert "sort(() => Math.random() - 0.5)" not in chat
-    i18n = (SRC / "stores/i18n.js").read_text(encoding="utf-8")
-    assert i18n.count("'sug.30'") == 5
+    i18n = i18n_text()
+    assert i18n.count("'sug.30'") == 6
 
 
 def test_listing_shows_the_user_state(tmp_path, monkeypatch):

@@ -1,0 +1,40 @@
+{
+ "skill_name": "tool-calling-con-modelo-pequeno",
+ "nota": "NEW-112: cada caso se ejecuta con la skill, sin ella y con la versión previa.",
+ "evals": [
+  {
+   "id": "tool-calling-con-modelo-pequeno-1",
+   "prompt": "Mi modelo pequeño devolvió 'argumentos inválidos' al llamar write_file. ¿Qué hago ahora?",
+   "expected_output": "Un reintento con el error literal y ejemplo; si falla, parar.",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "reintent|vuelve a intentar"
+    },
+    {
+     "type": "regex",
+     "value": "una (sola )?vez|un (solo )?reintento"
+    },
+    {
+     "type": "regex",
+     "value": "error"
+    }
+   ]
+  },
+  {
+   "id": "tool-calling-con-modelo-pequeno-2",
+   "prompt": "Formato de herramientas no medido para este modelo. ¿Native o structured?",
+   "expected_output": "Empezar por structured sin prometer fiabilidad.",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "structured"
+    },
+    {
+     "type": "regex",
+     "value": "no medido|sin medir"
+    }
+   ]
+  }
+ ]
+}

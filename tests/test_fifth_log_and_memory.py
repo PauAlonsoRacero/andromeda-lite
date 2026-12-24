@@ -67,6 +67,7 @@ def test_tool_call_json_never_leaks(monkeypatch):
         async def aiter_lines(self):
             for p in self.partes:
                 yield json.dumps({"message": {"content": p}})
+            yield json.dumps({"done": True})      # N3-007: un stream completo termina con `done`
 
     class _Cli:
         def __init__(self, *a, **k):
@@ -246,4 +247,6 @@ def test_memory_settings_live_in_memory_section():
 def test_design_11_replaces_the_macos_theme():
     css = (SRC / "styles/index.css").read_text(encoding="utf-8")
     assert "body.design-11 .sidebar-anim" in css and "theme-macos" not in css
-    assert "S.setDesign('1.1')" in (SRC / "components/SettingsPanel.jsx").read_text(encoding="utf-8")
+    settings = (SRC / "stores/settings.js").read_text(encoding="utf-8")
+    assert "design = () => '1.2'" in settings and "['design-11', 'design-12']" in settings
+    assert "designClasses(design()).includes(c)" in (SRC / "App.jsx").read_text(encoding="utf-8")

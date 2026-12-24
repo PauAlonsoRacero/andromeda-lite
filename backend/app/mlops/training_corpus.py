@@ -20,6 +20,7 @@ PRIVACIDAD — decisiones deliberadas:
 """
 from __future__ import annotations
 
+from app.core.db import open_db
 import json
 import logging
 import random
@@ -63,14 +64,14 @@ class TrainingCorpus:
 
     def set_enabled(self, value: bool) -> None:
         try:
-            from app.core.fsutil import atomic_write_text
+            from app.platform_support.fsutil import atomic_write_text
             atomic_write_text(self.state_path, json.dumps({"enabled": bool(value)}))
         except OSError as exc:
             logger.warning(f"No se pudo guardar el estado del corpus: {exc}")
 
     # ── Almacenamiento ──────────────────────────────────────────────────────
     def _conn(self) -> sqlite3.Connection:
-        return sqlite3.connect(self.db_path, timeout=10)
+        return open_db(self.db_path, timeout=10)
 
     def _init_db(self) -> None:
         with self._lock, self._conn() as c:

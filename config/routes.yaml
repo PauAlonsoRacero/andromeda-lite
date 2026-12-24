@@ -1,0 +1,8 @@
+# Rutas declarativas (P25): primera que coincide gana. match = regex sobre el prompt; when = señales; prefer = nivel.
+routes: []
+#  - name: traducciones
+#    match: "\\b(traduce|translate)\\b"
+#    prefer: low
+#  - name: código
+#    when: {code: true}
+#    prefer: high

@@ -1,0 +1,84 @@
+{
+ "skill": "perfilado-de-rendimiento",
+ "nota": "Skill adaptada (config/skills/adaptadas): train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Mi script de Python va muy lento, ¿cómo lo perfilo?",
+   "should_activate": true
+  },
+  {
+   "query": "Tengo una fuga de memoria en Node, ayúdame",
+   "should_activate": true
+  },
+  {
+   "query": "Usa cProfile para encontrar el cuello de botella",
+   "should_activate": true
+  },
+  {
+   "query": "El programa consume mucha CPU, perfílalo",
+   "should_activate": true
+  },
+  {
+   "query": "Profile this Python code and find the bottleneck",
+   "should_activate": true
+  },
+  {
+   "query": "Perfilar codi lent amb py-spy",
+   "should_activate": true
+  },
+  {
+   "query": "Esta consulta SQL es lentísima, optimízala",
+   "should_activate": false
+  },
+  {
+   "query": "La web carga lenta, audita con lighthouse",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige este TypeError",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es la complejidad algorítmica",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un correo",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Memory leak in my Go service, how to use pprof?",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un flame graph de este proceso",
+   "should_activate": true
+  },
+  {
+   "query": "Benchmark antes y después de optimizar esta función",
+   "should_activate": true
+  },
+  {
+   "query": "Consumo de memoria creciente en el script, tracemalloc",
+   "should_activate": true
+  },
+  {
+   "query": "Resume este documento",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña las tablas",
+   "should_activate": false
+  },
+  {
+   "query": "Haz flashcards",
+   "should_activate": false
+  },
+  {
+   "query": "Genera el changelog",
+   "should_activate": false
+  }
+ ]
+}

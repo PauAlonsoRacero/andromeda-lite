@@ -1,0 +1,19 @@
+{
+  "initial": "open",
+  "actions": [
+    "close",
+    "close",
+    "reopen"
+  ],
+  "expected": {
+    "states": [
+      "closed",
+      "closed",
+      "open"
+    ],
+    "effects": [
+      "closed",
+      "opened"
+    ]
+  }
+}

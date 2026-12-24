@@ -1,0 +1,36 @@
+{
+ "skill_name": "revision-adversarial",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "revision-adv-1",
+   "prompt": "Revisión adversarial: renombrar columna email es seguro",
+   "expected_output": "Detecta lectores antiguos durante despliegue; expandir y contraer",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)despliegue|versi[oó]n antigua"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)expandir|contraer|columna nueva"
+    }
+   ]
+  },
+  {
+   "id": "revision-adv-2",
+   "prompt": "Cuestiona: el caché nunca devuelve datos viejos",
+   "expected_output": "Supuestos y casos que lo rompen",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)supuesto|caso"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)invalid|caduc|concurren"
+    }
+   ]
+  }
+ ]
+}

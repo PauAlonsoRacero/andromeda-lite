@@ -1,0 +1,84 @@
+{
+ "skill": "procedimiento-normalizado-sop",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Escribe el procedimiento normalizado (SOP) de alta de usuarios con RACI",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta un procedimiento normalizado de copias de seguridad con responsables y registros",
+   "should_activate": true
+  },
+  {
+   "query": "Convierte este proceso en una instrucción de trabajo paso a paso",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa este SOP: ¿falta propietario, versión o caducidad?",
+   "should_activate": true
+  },
+  {
+   "query": "Plantilla de procedimiento documentado para el sistema de calidad ISO 9001",
+   "should_activate": true
+  },
+  {
+   "query": "Procedimiento interno para la gestión de altas y bajas con control de versiones",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe el runbook de reinicio del servicio",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta la política de contraseñas",
+   "should_activate": false
+  },
+  {
+   "query": "Documenta este módulo de Python",
+   "should_activate": false
+  },
+  {
+   "query": "Haz el acta de la reunión",
+   "should_activate": false
+  },
+  {
+   "query": "Informe ejecutivo para la dirección",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Write a standard operating procedure with roles, steps and records",
+   "should_activate": true
+  },
+  {
+   "query": "Qué registros debe generar este procedimiento normalizado",
+   "should_activate": true
+  },
+  {
+   "query": "Manual de procedimientos normalizados del departamento con control de versiones",
+   "should_activate": true
+  },
+  {
+   "query": "Escriu el procediment normalitzat de treball amb responsables",
+   "should_activate": true
+  },
+  {
+   "query": "Plan de onboarding del empleado",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige las faltas de este texto",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un informe de auditoría",
+   "should_activate": false
+  }
+ ]
+}

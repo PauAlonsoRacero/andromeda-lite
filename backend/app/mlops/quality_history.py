@@ -14,12 +14,11 @@ Persiste en JSON (local-first), escritura atómica, thread-safe.
 """
 from __future__ import annotations
 
-import json
-import threading
 import time
 from pathlib import Path
 
-_lock = threading.Lock()
+from app.mlops.docstore import DocStore
+
 _MAX_POINTS = 500
 _BUCKET_SECONDS = 300   # 1 snapshot cada 5 min como máximo
 # Peticiones mínimas para evaluar el SLO con algo de sentido estadístico.
@@ -38,21 +37,15 @@ class QualityHistory:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.slo = {**DEFAULT_SLO, **(slo or {})}
+        self._doc = DocStore(self.path, lambda: {"points": []})   # SQLite con transacciones
+
+    def _write(self, data: dict) -> None:           # compatibilidad: sustituye el documento
+        self._doc.replace(data)
 
     def _read(self) -> dict:
-        if not self.path.exists():
-            return {"points": []}
-        try:
-            d = json.loads(self.path.read_text(encoding="utf-8"))
-            d.setdefault("points", [])
-            return d
-        except Exception:
-            return {"points": []}
-
-    def _write(self, data: dict) -> None:
-        tmp = self.path.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-        tmp.replace(self.path)
+        d = self._doc.read()
+        d.setdefault("points", [])
+        return d
 
     def snapshot(self, metrics: dict, satisfaction: float | None) -> bool:
         """Añade una foto si ha pasado el cubo de tiempo. Devuelve True si guardó.
@@ -64,8 +57,8 @@ class QualityHistory:
         if not total:
             return False
         now = time.time()
-        with _lock:
-            data = self._read()
+        with self._doc.tx() as data:
+            data.setdefault("points", [])
             pts = data["points"]
             if pts and (now - pts[-1]["t"]) < _BUCKET_SECONDS:
                 return False   # mismo cubo de tiempo: no duplicar
@@ -80,7 +73,6 @@ class QualityHistory:
                 "satisfaction": satisfaction,
             })
             data["points"] = pts[-_MAX_POINTS:]
-            self._write(data)
             return True
 
     def series(self) -> list[dict]:
@@ -119,6 +111,19 @@ class QualityHistory:
         # Tendencia (drift): media de la última mitad vs la mitad anterior.
         out["trend"] = self._trend(pts)
         out["breaching"] = any(s["ok"] is False for s in out["status"].values())
+        return out
+
+    def drift_alerts(self) -> list[dict]:
+        """Alertas listas para /api/alerts: SLO incumplido o métrica que se degrada (ENV-MLOPS-04). Sin muestra mínima, nada."""
+        a = self.assess_slo()
+        out: list[dict] = []
+        for k, st in (a.get("status") or {}).items():
+            if st.get("ok") is False:
+                out.append({"level": "warning", "kind": "slo", "metric": k, "value": st.get("value"), "title": f"SLO incumplido: {k}"})
+        for k, t in (a.get("trend") or {}).items():
+            if t.get("direction") == "degrading":
+                out.append({"level": "warning", "kind": "drift", "metric": k, "from": t["from"], "to": t["to"],
+                            "title": f"Calidad a la baja: {k}"})
         return out
 
     @staticmethod

@@ -7,16 +7,15 @@ runtimes externos: `npx` (Node.js) para los servidores en JavaScript y `uvx`
 atascado en instrucciones de terminal, que es justo lo contrario de plug and
 play.
 
-Este módulo detecta qué falta y lo instala sin intervención cuando es posible:
+Este módulo detecta qué falta y PROPONE el comando exacto para instalarlo.
 
-  • uv: instalador oficial de Astral, sin permisos de administrador. Se
-    descarga a ~/.local/bin. Es rápido (unos segundos) y seguro de automatizar.
-  • Node: NO se automatiza. Instalarlo requiere privilegios de administrador o
-    Homebrew, y hacerlo a espaldas del usuario sería intrusivo. En su lugar se
-    devuelve una instrucción concreta y copiable.
+F47 (la guía de MCP exige mostrar el comando literal y pedir consentimiento):
+nada se ejecuta sin que el usuario vea y confirme ese comando. Ya no se
+descargan ni ejecutan scripts remotos por tubería: se usa pip (--user),
+Homebrew o winget, que verifican su propio origen.
 
-Esa asimetría es deliberada: automatizamos lo que es reversible y contenido en
-el directorio del usuario, y pedimos permiso para lo que toca el sistema.
+  • uv: se propone `pip install --user uv` (o brew/winget).
+  • Node: no se automatiza; se devuelve una instrucción copiable.
 """
 from __future__ import annotations
 
@@ -28,24 +27,10 @@ import sys
 
 logger = logging.getLogger("andromeda.mcp.installer")
 
-# Mismo PATH ampliado que usa el cliente MCP: una app empaquetada arranca sin
-# el PATH del shell del usuario y no ve Homebrew ni ~/.local/bin.
-_EXTRA_PATHS = [
-    "/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin",
-    os.path.expanduser("~/.local/bin"),
-    os.path.expanduser("~/.cargo/bin"),
-    os.path.expanduser("~/.nvm/current/bin"),
-    os.path.expanduser("~/.volta/bin"),
-    os.path.expanduser("~/.bun/bin"),
-    "/usr/local/sbin",
-]
-
-
 def search_path() -> str:
-    """PATH ampliado para buscar y ejecutar herramientas externas."""
-    return os.pathsep.join(
-        [p for p in _EXTRA_PATHS if os.path.isdir(p)] + [os.environ.get("PATH", "")]
-    )
+    """PATH ampliado para buscar y ejecutar herramientas externas (CORE-01: definido en app/core/paths.py)."""
+    from app.platform_support import paths
+    return paths.search_path()
 
 
 def ensure_path_in_environ() -> None:
@@ -58,7 +43,8 @@ def ensure_path_in_environ() -> None:
 
 
 def which(tool: str) -> str | None:
-    return shutil.which(tool, path=search_path())
+    from app.platform_support import paths
+    return paths.path_search(tool)
 
 
 def runtime_for_command(command: list[str]) -> str | None:
@@ -88,10 +74,8 @@ async def _run(cmd: list[str], timeout: float = 240.0) -> tuple[bool, str]:
         # PyInstaller inyecta variables (_MEIPASS, LD_LIBRARY_PATH…) que apuntan
         # a las librerías embebidas del bundle. Si se heredan, los procesos hijo
         # cargan las librerías equivocadas o se comportan de forma extraña.
-        env = {k: v for k, v in os.environ.items()
-               if k not in ("_MEIPASS", "_MEIPASS2", "LD_LIBRARY_PATH",
-                            "DYLD_LIBRARY_PATH", "PYTHONHOME", "PYTHONPATH")}
-        env["PATH"] = search_path()
+        from app.platform_support.env import build_child_env
+        env = build_child_env("runtime_installer", network=True, extra={"PATH": search_path()})   # P51
         proc = await asyncio.create_subprocess_exec(
             *cmd,
             stdout=asyncio.subprocess.PIPE,
@@ -129,61 +113,67 @@ def _real_python() -> str | None:
     return None
 
 
-async def install_uv() -> tuple[bool, str]:
-    """Instala uv (que provee uvx) en el directorio del usuario.
+def proposed_install(runtime: str) -> dict | None:
+    """Comando EXACTO que se ejecutaría para instalar `runtime`, o None.
 
-    Se prueba primero con pip, que es la vía más predecible y no depende de
-    redes de terceros. Si no hay un Python utilizable o falla, se recurre al
-    instalador oficial.
+    Devuelve {"argv": [...], "display": "..."}: `display` es lo que ve y confirma
+    el usuario, y el servidor lo recompara antes de ejecutar `argv`.
     """
+    import shlex
+    if runtime != "uv":
+        return None
+    argv: list[str] | None = None
     py = _real_python()
     if py:
-        ok, out = await _run([py, "-m", "pip", "install", "--user", "-q", "uv"], 180)
-        if ok and which("uvx"):
-            ensure_path_in_environ()
-            return True, "uv instalado correctamente."
-    out = ""
+        argv = [py, "-m", "pip", "install", "--user", "uv"]
+    elif sys.platform == "darwin" and which("brew"):
+        argv = [which("brew") or "brew", "install", "uv"]
+    elif sys.platform == "win32" and which("winget"):
+        argv = ["winget", "install", "--id", "astral-sh.uv", "-e"]
+    if not argv:
+        return None
+    return {"argv": argv, "display": " ".join(shlex.quote(a) for a in argv)}
 
-    if sys.platform == "win32":
-        ok, out = await _run(
-            ["powershell", "-NoProfile", "-Command",
-             "irm https://astral.sh/uv/install.ps1 | iex"], 240)
-    else:
-        ok, out = await _run(
-            ["/bin/sh", "-c", "curl -LsSf https://astral.sh/uv/install.sh | sh"], 240)
 
-    ensure_path_in_environ()
-    if which("uvx"):
-        return True, "uv instalado correctamente."
-
-    # Si la instalación automática falla (sin red, proxy corporativo, permisos),
-    # el error crudo de curl no le dice nada al usuario. Se le da la instrucción
-    # concreta para hacerlo él.
+def _manual_hint_uv() -> str:
     if sys.platform == "darwin":
         manual = "brew install uv"
     elif sys.platform == "win32":
         manual = "winget install astral-sh.uv"
     else:
         manual = "pip install --user uv"
-    detail = f" (detalle: {out.splitlines()[-1][:120]})" if out else ""
-    return False, (f"No se pudo instalar uv automáticamente{detail}. "
-                   f"Puedes instalarlo tú con:\n    {manual}")
+    return f"No hay una forma automática de instalar uv aquí. Puedes hacerlo tú con:\n    {manual}"
 
 
-async def install_runtime(runtime: str) -> dict:
-    """Instala un runtime si es posible.
+async def install_runtime(runtime: str, confirm_command: str | None = None) -> dict:
+    """Instala un runtime SOLO si `confirm_command` coincide con el propuesto.
 
     Returns:
-        {"ok": bool, "message": str, "manual": bool}
-        `manual=True` significa que el usuario debe instalarlo él mismo y el
-        mensaje contiene la instrucción exacta.
+        {"ok", "message", "manual", "needs_confirmation", "command"}
+        - needs_confirmation=True: no se ha ejecutado nada; `command` es el
+          comando literal que hay que mostrar al usuario y devolver para confirmar.
+        - manual=True: el usuario debe instalarlo él mismo (mensaje con la orden).
     """
+    base = {"needs_confirmation": False, "command": None}
     if is_available(runtime):
-        return {"ok": True, "message": "Ya estaba disponible.", "manual": False}
+        return {**base, "ok": True, "message": "Ya estaba disponible.", "manual": False}
 
     if runtime == "uv":
-        ok, msg = await install_uv()
-        return {"ok": ok, "message": msg, "manual": False}
+        prop = proposed_install("uv")
+        if prop is None:
+            return {**base, "ok": False, "message": _manual_hint_uv(), "manual": True}
+        if confirm_command != prop["display"]:
+            return {"ok": False, "manual": False, "needs_confirmation": True,
+                    "command": prop["display"],
+                    "message": ("Para activar este conector hay que instalar uv. "
+                                f"Se ejecutará en tu equipo:\n    {prop['display']}")}
+        ok, out = await _run(prop["argv"], 240)
+        ensure_path_in_environ()
+        if which("uvx"):
+            return {**base, "ok": True, "message": "uv instalado correctamente.", "manual": False}
+        detail = f" (detalle: {out.splitlines()[-1][:120]})" if out else ""
+        return {**base, "ok": False, "manual": False,
+                "message": f"No se pudo instalar uv{detail}.\n    Prueba a mano: {prop['display']}"}
 
     if runtime == "node":
         # Node requiere privilegios de administrador o un gestor de paquetes:
@@ -200,6 +190,6 @@ async def install_runtime(runtime: str) -> dict:
             hint = ("Node.js hace falta para este conector. Instálalo con el gestor "
                     "de paquetes de tu sistema, p. ej.:\n"
                     "    sudo apt install nodejs npm")
-        return {"ok": False, "message": hint, "manual": True}
+        return {**base, "ok": False, "message": hint, "manual": True}
 
-    return {"ok": False, "message": f"Runtime desconocido: {runtime}", "manual": True}
+    return {**base, "ok": False, "message": f"Runtime desconocido: {runtime}", "manual": True}

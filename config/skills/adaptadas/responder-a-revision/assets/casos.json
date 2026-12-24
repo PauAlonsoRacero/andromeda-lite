@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Me han dejado comentarios de revisión en el PR, ¿cómo respondo?",
+    "invoke": true
+  },
+  {
+    "prompt": "El revisor pide cambios solicitados en tres archivos; ayúdame a gestionarlos",
+    "invoke": true
+  },
+  {
+    "prompt": "Creo que la sugerencia del revisor es incorrecta, ¿cómo la rebato?",
+    "invoke": true
+  },
+  {
+    "prompt": "Address these review comments on my pull request",
+    "invoke": true
+  },
+  {
+    "prompt": "Prepara una solicitud de revisión para la rama de exportación",
+    "invoke": true
+  },
+  {
+    "prompt": "He rebut comentaris de revisió, com responc al revisor?",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa este diff antes de hacer merge",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe el mensaje de commit",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa la redacción de este correo",
+    "invoke": false
+  },
+  {
+    "prompt": "¿Por qué falla el build en CI?",
+    "invoke": false
+  },
+  {
+    "prompt": "Hazme una crítica del diseño de esta pantalla",
+    "invoke": false
+  }
+]

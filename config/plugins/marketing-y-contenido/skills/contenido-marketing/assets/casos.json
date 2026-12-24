@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Escribe un anuncio para un taller gratuito",
+    "invoke": true,
+    "expected": "beneficio y una acción sin testimonios inventados"
+  },
+  {
+    "prompt": "Redacta un informe contable",
+    "invoke": false
+  }
+]

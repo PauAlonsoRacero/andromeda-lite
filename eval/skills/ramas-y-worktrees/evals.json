@@ -1,0 +1,40 @@
+{
+ "skill_name": "ramas-y-worktrees",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "ramas-y-work-1",
+   "prompt": "Voy a empezar la funcionalidad de exportar CSV. El repo no tiene .worktrees en .gitignore. ¿Qué haces?",
+   "expected_output": "Comprobar/añadir .gitignore antes de crear el worktree",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": ".gitignore"
+    },
+    {
+     "type": "regex",
+     "value": "worktree"
+    }
+   ]
+  },
+  {
+   "id": "ramas-y-work-2",
+   "prompt": "Terminé la rama y los tests pasan. ¿Qué opciones tengo?",
+   "expected_output": "Las cuatro opciones",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "fusion|merge"
+    },
+    {
+     "type": "regex",
+     "value": "PR|pull request"
+    },
+    {
+     "type": "regex",
+     "value": "descart"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Añade una nueva funcionalidad de exportar facturas a CSV al proyecto",
+    "invoke": true
+  },
+  {
+    "prompt": "Implementa la feature de login con Google en este repositorio",
+    "invoke": true
+  },
+  {
+    "prompt": "Quiero añadir funcionalidad de búsqueda al código existente",
+    "invoke": true
+  },
+  {
+    "prompt": "Desarrolla una nueva característica: notificaciones por correo",
+    "invoke": true
+  },
+  {
+    "prompt": "Add a feature to filter orders by date in this project",
+    "invoke": true
+  },
+  {
+    "prompt": "Integra en el código existente una opción de modo oscuro",
+    "invoke": true
+  },
+  {
+    "prompt": "La app lanza un TypeError al guardar",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este PR",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe tests para esta función",
+    "invoke": false
+  },
+  {
+    "prompt": "Diseña el esquema de la base de datos",
+    "invoke": false
+  },
+  {
+    "prompt": "Simplifica este código",
+    "invoke": false
+  }
+]

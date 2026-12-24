@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Andromeda · Bienvenida · animatic (BOOT-01, aprobado)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  html,body{margin:0;height:100%;background:#05060b;color:#eef0ff;font-family:-apple-system,"Segoe UI",Inter,system-ui,sans-serif;overflow:hidden}
+  canvas{position:fixed;inset:0;width:100%;height:100%}
+  #logo{position:fixed;left:50%;top:44%;width:140px;height:140px;transform:translate(-50%,-50%) scale(.86);opacity:0;filter:drop-shadow(0 0 28px rgba(143,140,255,.35));will-change:opacity,transform}
+  #sheen{position:fixed;left:50%;top:44%;width:140px;height:140px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%) no-repeat;background-size:300% 100%;mix-blend-mode:screen;
+    -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+  #veil{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}
+  #hello{position:fixed;left:0;right:0;top:64%;text-align:center;font-size:30px;font-weight:300;letter-spacing:.02em;opacity:0;filter:blur(8px)}
+  #app{position:fixed;inset:0;background:radial-gradient(120% 90% at 30% 20%,#1b1d2a,#101118);opacity:0;pointer-events:none}
+  #app .bar{position:absolute;left:0;top:0;bottom:0;width:240px;background:rgba(255,255,255,.04);border-right:1px solid rgba(255,255,255,.06)}
+  #app .box{position:absolute;left:calc(50% + 120px);bottom:48px;transform:translateX(-50%);width:min(640px,60%);height:54px;border-radius:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+  #hud{position:fixed;left:16px;bottom:12px;font:12px ui-monospace,Menlo,monospace;color:#8e90a8;opacity:.85;user-select:none}
+  #hud button{font:inherit;color:#cfd1ff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:3px 8px;margin-right:6px;cursor:pointer}
+  #start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:#05060b;z-index:5;cursor:pointer}
+  #start b{font-weight:500} #start small{color:#8e90a8}
+  @media (prefers-reduced-motion: reduce){ #hello{filter:none} }
+</style></head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<img id="logo" alt="Andromeda" src="__LOGO__">
+<div id="sheen" aria-hidden="true"></div>
+<div id="veil"></div>
+<div id="hello" role="status" aria-live="polite"></div>
+<div id="app" aria-hidden="true"><div class="bar"></div><div class="box"></div></div>
+<div id="start" role="button" tabindex="0"><b>Animatic de la Bienvenida · BOOT-01 (aprobado)</b><small>Clic para reproducir con la música definitiva (SND-02) · Esc/Intro/clic para saltar · «r» para repetir · «m» para movimiento reducido</small></div>
+<div id="hud"><button id="rm">movimiento reducido: no</button><button id="slow">backend lento: no</button><span id="t">0.00 s</span></div>
+<audio id="a" src="__AUDIO__" preload="auto"></audio>
+<script>
+(() => {
+  // Marcas del manifiesto (welcome_score.sync_points_s): la imagen sigue el RELOJ DEL AUDIO
+  const SYNC = __SYNC__, END = __END__
+  // Aprobado 15-nov: 6 saludos (el del idioma primero y último, sin repetir palabra), igual que la escena de producción
+  const SAL = [['es','Hola'],['en','Hello'],['fr','Bonjour'],['de','Hallo'],['zh','你好'],['ja','こんにちは'],['ar','مرحبا'],['ca','Hola']]
+  const sysLang = (navigator.language || 'es').slice(0, 2)
+  const first = SAL.find(s => s[0] === sysLang) || SAL[1], greets = [first]
+  for (const s of SAL) { if (greets.length >= 5) break; if (!greets.some(g => g[1] === s[1])) greets.push(s) }
+  greets.push(first)
+  const $ = (id) => document.getElementById(id), a = $('a'), c = $('c'), g = c.getContext('2d')
+  let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, slowBackend = false, started = false, done = false, t0 = 0, raf = 0
+  $('sheen').style.setProperty('--m', `url(${$('logo').src})`)
+  const now = () => (a.paused || a.ended || !isFinite(a.currentTime) || a.currentTime === 0) ? (performance.now() - t0) / 1000 : a.currentTime
+  const clamp = (x) => Math.max(0, Math.min(1, x)), ease = (x) => 1 - Math.pow(1 - clamp(x), 3)
+  const N = 1400, P = Array.from({ length: N }, (_, i) => { const arm = i % 2, r = Math.pow(Math.random(), .55), th = r * 7.2 + arm * Math.PI + (Math.random() - .5) * .5
+    return { r, th, z: Math.random(), s: .4 + Math.random() * 1.4, h: 230 + Math.random() * 40 } })
+  function size() { c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio }
+  addEventListener('resize', size); size()
+  function frame() {
+    const t = now(); $('t').textContent = t.toFixed(2) + ' s'
+    const W = c.width, H = c.height, cx = W / 2, cy = H * .44, R = Math.min(W, H) * .46
+    g.clearRect(0, 0, W, H)
+    const appear = ease((t - SYNC.aparicion) / 1.2), conv = ease((t - SYNC.formacion) / (SYNC.identidad - SYNC.formacion))
+    const out = ease((t - SYNC.entrada) / (END - SYNC.entrada))
+    if (!reduced) {
+      g.globalCompositeOperation = 'lighter'
+      for (const p of P) {
+        const rr = p.r * R * (1 - .9 * conv), ang = p.th + t * .12 * (1 + conv * 2)
+        const x = cx + Math.cos(ang) * rr, y = cy + Math.sin(ang) * rr * .55
+        g.fillStyle = `hsla(${p.h},80%,${70 + 20 * p.z}%,${(.12 + .5 * p.z) * appear * (1 - out) * (1 - .6 * conv)})`
+        g.beginPath(); g.arc(x, y, p.s * devicePixelRatio * (1 + conv), 0, 6.283); g.fill()
+      }
+      g.globalCompositeOperation = 'source-over'
+    }
+    const idT = (t - SYNC.identidad) / .8
+    $('logo').style.opacity = (reduced ? clamp(t / .6) : ease(idT)) * (1 - out)
+    $('logo').style.transform = `translate(-50%,-50%) scale(${reduced ? 1 : .86 + .14 * ease(idT)})`
+    const sh = clamp((t - SYNC.identidad - .5) / .9)
+    $('sheen').style.opacity = reduced ? 0 : (sh > 0 && sh < 1 ? .9 : 0); $('sheen').style.backgroundPosition = `${100 - sh * 100}% 0`
+    $('veil').style.opacity = .35 * ease((t - SYNC.saludos) / .5) * (1 - out)
+    // Saludos: reducido → tres con fundido; normal → todos, con fundido y desenfoque de entrada
+    const list = reduced ? [greets[0], greets[1], greets[greets.length - 1]] : greets
+    const span = (SYNC.entrada - SYNC.saludos) / list.length, k = Math.floor((t - SYNC.saludos) / span)
+    const h = $('hello')
+    if (t >= SYNC.saludos && k < list.length && !(slowBackend && t > SYNC.entrada)) {
+      const f = ((t - SYNC.saludos) % span) / span, op = Math.min(ease(f / .3), 1 - ease((f - .75) / .25))
+      h.textContent = list[k][1]; h.dir = list[k][0] === 'ar' ? 'rtl' : 'ltr'; h.lang = list[k][0]
+      h.style.opacity = op; h.style.filter = reduced ? 'none' : `blur(${(1 - ease(f / .35)) * 8}px)`
+    } else h.style.opacity = 0
+    // Backend lento: no se repiten saludos; se queda el logo con un estado de carga hasta que llegue
+    if (slowBackend && t > SYNC.entrada) { h.textContent = 'Preparando Andromeda…'; h.style.opacity = .75; h.style.filter = 'none'; $('app').style.opacity = 0; $('logo').style.opacity = 1 }
+    else $('app').style.opacity = out
+    if (t < END + .3 || slowBackend) raf = requestAnimationFrame(frame); else done = true
+  }
+  function play() {
+    if (started) return
+    started = true; done = false; $('start').style.display = 'none'; t0 = performance.now()
+    a.currentTime = 0; a.volume = 1; a.play().catch(() => {}); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame)
+  }
+  function skip() {   // fundido de audio de 300 ms y entrada directa
+    if (!started || done) return
+    const v0 = a.volume, s = performance.now()
+    const fade = () => { const x = (performance.now() - s) / 300; a.volume = Math.max(0, v0 * (1 - x)); if (x < 1) requestAnimationFrame(fade); else a.pause() }
+    fade(); slowBackend = false; t0 = performance.now() - (END + .05) * 1000; a.currentTime = END
+  }
+  $('start').onclick = play; $('start').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') play() }
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' || e.key === 'Enter') skip(); if (e.key === 'r') { started = false; play() } if (e.key === 'm') { reduced = !reduced; $('rm').textContent = 'movimiento reducido: ' + (reduced ? 'sí' : 'no') } })
+  addEventListener('pointerdown', (e) => { if (started && !e.target.closest('#hud')) skip() })
+  $('rm').onclick = (e) => { e.stopPropagation(); reduced = !reduced; e.target.textContent = 'movimiento reducido: ' + (reduced ? 'sí' : 'no') }
+  $('slow').onclick = (e) => { e.stopPropagation(); slowBackend = !slowBackend; e.target.textContent = 'backend lento: ' + (slowBackend ? 'sí' : 'no') }
+})()
+</script>
+</body></html>

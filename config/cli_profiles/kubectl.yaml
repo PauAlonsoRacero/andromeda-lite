@@ -1,0 +1,53 @@
+# Perfil CLI «kubectl» (solo lectura). DENY gana a ALLOW; lo que no está en ninguna lista se PIDE al usuario (ASK).
+binary: kubectl
+label: Kubernetes (kubectl)
+category: Infraestructura
+description: Consultar pods, servicios, despliegues y registros del clúster (solo
+  lectura).
+docs: https://kubernetes.io/docs/reference/kubectl/
+install: brew install kubectl
+deny:
+- sub:
+  - delete
+- sub:
+  - apply
+- sub:
+  - edit
+- sub:
+  - exec
+- sub:
+  - scale
+- sub:
+  - drain
+- sub:
+  - config
+  - set*
+- sub:
+  - create
+- flag: --server
+- flag: --token
+allow:
+- sub:
+  - get
+  - '*'
+- sub:
+  - describe
+  - '*'
+- sub:
+  - logs
+- sub:
+  - top
+  - '*'
+- sub:
+  - version
+- sub:
+  - config
+  - current-context
+- sub:
+  - api-resources
+env_allow:
+- PATH
+- LANG
+- HOME
+- KUBECONFIG
+creds: ['.kube']          # solo lectura dentro del sandbox de CLI (mcp/cli_runner.py)

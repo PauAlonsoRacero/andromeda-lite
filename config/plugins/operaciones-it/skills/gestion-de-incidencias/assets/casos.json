@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Clasifica este ticket de incidencia y dime su prioridad",
+    "invoke": true
+  },
+  {
+    "prompt": "Define los niveles de escalado de nuestro service desk",
+    "invoke": true
+  },
+  {
+    "prompt": "Redacta la comunicación a los usuarios de una incidencia P1 en curso",
+    "invoke": true
+  },
+  {
+    "prompt": "Matriz de impacto y urgencia para priorizar incidencias ITIL",
+    "invoke": true
+  },
+  {
+    "prompt": "Cuándo escalo una incidencia de la mesa de ayuda al segundo nivel",
+    "invoke": true
+  },
+  {
+    "prompt": "Proceso de gestión de incidencias para el helpdesk de la empresa",
+    "invoke": true
+  },
+  {
+    "prompt": "El servidor de producción está caído, diagnostica",
+    "invoke": false
+  },
+  {
+    "prompt": "Me han hackeado la cuenta",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe el postmortem del incidente de ayer",
+    "invoke": false
+  },
+  {
+    "prompt": "Planifica el cambio del firewall",
+    "invoke": false
+  },
+  {
+    "prompt": "Define el SLA con el cliente",
+    "invoke": false
+  }
+]

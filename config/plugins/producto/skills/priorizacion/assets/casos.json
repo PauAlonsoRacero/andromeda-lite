@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Ordena tres mejoras de producto",
+    "invoke": true,
+    "expected": "ranking y razón con incertidumbre"
+  },
+  {
+    "prompt": "Redacta una nota de prensa",
+    "invoke": false
+  }
+]

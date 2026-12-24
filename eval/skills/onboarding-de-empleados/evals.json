@@ -1,0 +1,36 @@
+{
+ "skill_name": "onboarding-de-empleados",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "onboarding-d-1",
+   "prompt": "Alta de un técnico el 3/6, ¿qué preparo antes y qué accesos le doy?",
+   "expected_output": "Cuentas con aprobación y mínimo privilegio",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)aprobaci"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)acceso"
+    }
+   ]
+  },
+  {
+   "id": "onboarding-d-2",
+   "prompt": "¿Qué incluye el checklist de bajas?",
+   "expected_output": "Revocar accesos, recoger equipo, traspaso y registro",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)revoc"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)equipo"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "skill_name": "coescribir-documento",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "coescribir-d-1",
+   "prompt": "Quiero redactar contigo una propuesta para cambiar de proveedor de correo",
+   "expected_output": "Preguntas de contexto: lector, objetivo, plazo; índice propuesto",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)qui[eé]n (lo )?va a leer|lector|destinatari"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)[íi]ndice|secciones"
+    }
+   ]
+  },
+  {
+   "id": "coescribir-d-2",
+   "prompt": "Escribe conmigo un documento de decisión sobre la base de datos",
+   "expected_output": "Estructura: contexto, opciones, recomendación, consecuencias",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)opciones"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)recomendaci"
+    }
+   ]
+  }
+ ]
+}

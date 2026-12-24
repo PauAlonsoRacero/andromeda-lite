@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="__LANG__"><head><meta charset="utf-8"><title>Andromeda</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- BOOT-01 · escena de producción de la Bienvenida — ronda 3 de la UI (16-dic). La genera desktop.py: logo, fuentes y música
+     (SND-02) embebidos en data:, sin red. desktop.py llama a welcomeBackendReady() y lee window.__welcome ('done' | 'skipped').
+     Dura ~10,8 s (la música, 6,8 s, acompaña la primera parte). Coreografía:
+       vacío      → la ventana es transparente y sin vibrancy (macOS): se ve el escritorio tal cual, nada más.
+       aparición  → solo el logo, de desenfocado a nítido, flotando sobre el escritorio.
+       oscurecer  → un velo oscuro cae sobre el escritorio y después amanece el degradado de Andromeda con grano de película.
+       identidad  → «Andromeda» letra a letra y la versión en monoespaciada; luego se van y el logo sube al tercio superior.
+       saludos    → «Hello» en el centro. Cada saludo siguiente NACE de una letra de uno ya escrito, en perpendicular, como un
+                    crucigrama: «Hola» sale de la H de «Hello», el siguiente de una letra de «Hola», el siguiente de otra letra
+                    de «Hello»… Cada palabra en otra tipografía; sus letras brotan una a una desde la letra compartida.
+                    La cámara reencuadra el conjunto con suavidad; lo anterior se atenúa para que mande la palabra nueva.
+       final      → el saludo del idioma de la app se ilumina en cobre (lo demás queda como textura) y todo se funde con el
+                    fondo de la app (el mismo degradado): la interfaz aparece sin costura. -->
+<style>
+  /*__FONTS__*/
+  html,body{margin:0;height:100%;background:transparent;color:#f6f1ea;font-family:Inter,-apple-system,"Segoe UI",system-ui,sans-serif;overflow:hidden;cursor:default;user-select:none}
+  #dim{position:fixed;inset:0;background:#06050a;opacity:0;pointer-events:none}
+  #bg{position:fixed;inset:0;opacity:0;will-change:opacity;
+    background:linear-gradient(180deg,#1c2a3c 0%,#221f33 30%,#2a2032 52%,#3d2a2c 76%,#5a3423 100%)}
+  @supports (background: linear-gradient(in oklch, red, blue)) {
+    #bg{background:linear-gradient(180deg in oklch, oklch(.30 .058 250) 0%, oklch(.262 .052 284) 25%, oklch(.285 .06 318) 50%, oklch(.33 .082 3) 75%, oklch(.415 .108 48) 100%)}
+  }
+  #flow{position:fixed;inset:-20%;opacity:0;pointer-events:none;will-change:transform,opacity;
+    background:radial-gradient(40% 36% at 24% 22%,rgba(88,120,190,.34),transparent 70%),radial-gradient(38% 34% at 72% 78%,rgba(214,120,72,.36),transparent 70%),
+      radial-gradient(30% 28% at 58% 46%,rgba(150,92,168,.24),transparent 70%)}
+  #grain{position:fixed;inset:-60px;opacity:0;pointer-events:none;mix-blend-mode:overlay;will-change:transform;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  #logo{position:fixed;left:50%;top:44%;height:120px;width:auto;transform:translate(-50%,-50%) scale(.9);opacity:0;will-change:opacity,transform,filter}
+  #name{position:fixed;left:0;right:0;top:calc(44% + 84px);text-align:center;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:42px;letter-spacing:.01em;opacity:0}
+  #name span{display:inline-block;opacity:0;will-change:opacity,transform,filter}
+  #ver{position:fixed;left:0;right:0;top:calc(44% + 142px);text-align:center;font:500 11px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,241,234,.56);opacity:0}
+  #board{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform,opacity}
+  .lt{position:absolute;display:grid;place-items:center;line-height:1;white-space:nowrap;will-change:transform,opacity,filter;opacity:0}
+  .lt.hot{color:#f4b98f;text-shadow:0 0 22px rgba(240,150,100,.35)}
+  #cap{position:fixed;left:0;right:0;bottom:12%;text-align:center;font:400 13px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.14em;color:rgba(246,241,234,.62);opacity:0;transition:opacity .6s}
+  #hello{position:fixed;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  #skip{position:fixed;right:18px;bottom:14px;font-size:12px;color:rgba(246,241,234,.5);opacity:0;transition:opacity .6s}
+  body.ready-hint #skip{opacity:.8}
+  @media (prefers-reduced-motion: reduce){ #logo,#name span,.lt{filter:none!important} }
+  :root{--welcome-accent:__ACCENT__}
+  #bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--welcome-accent) 46%,transparent),transparent 82%),linear-gradient(140deg,#17192399,#22263099)}
+  .lt.hot,#ver{color:color-mix(in srgb,var(--welcome-accent) 72%,white);text-shadow:0 0 18px color-mix(in srgb,var(--welcome-accent) 26%,transparent)}
+</style></head>
+<body>
+<div id="dim" aria-hidden="true"></div>
+<div id="bg" aria-hidden="true"></div>
+<div id="flow" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+<img id="logo" alt="Andromeda" src="__LOGO__">
+<div id="name" aria-hidden="true">Andromeda</div>
+<div id="ver" aria-hidden="true">v__VERSION__</div>
+<div id="board" aria-hidden="true"></div>
+<div id="cap" aria-hidden="true"></div>
+<div id="hello" role="status" aria-live="polite"></div>
+<div id="skip">__SKIP_HINT__</div>
+<audio id="a" src="__AUDIO__" preload="auto"></audio>
+<script>
+(() => {
+  const SYNC = __SYNC__, END = __END__, PREPARING = __PREPARING__, LANG = '__LANG__'
+  // Línea de tiempo de la escena (s). La música (END s) suena desde el principio; la escena sigue su propio reloj.
+  const T = { logo: .45, dim: Math.max(1.3, SYNC.formacion + .2), bg: Math.max(1.9, SYNC.formacion + .8), name: Math.max(2.6, SYNC.identidad + .2),
+              up: 3.95, greet: 4.4, step: .72, fin: 0, out: 0, end: 0 }
+  // Saludo del idioma de la app (el último, el que se ilumina) y fondo de palabras con letras para cruzarse
+  const MINE = { es: 'Hola', ca: 'Hola', en: 'Hello', de: 'Hallo', fr: 'Bonjour', zh: '你好' }[LANG] || 'Hello'
+  const POOL = ['Hola', 'Hallo', 'Bonjour', 'Ciao', 'Aloha', 'Olá', 'Salut', 'Ahoj', 'Merhaba']
+  // Una tipografía por palabra (del sistema, con respaldo en los tres SO; Playfair e Inter van embebidas)
+  const FACES = [
+    { f: "600 1em 'Playfair Display',Didot,Georgia,serif", ls: 0 },
+    { f: "200 .92em 'Helvetica Neue',Inter,'Segoe UI',system-ui,sans-serif", ls: 0 },
+    { f: "italic 400 .98em Didot,'Bodoni 72','Bodoni MT','Times New Roman',serif", ls: 0 },
+    { f: "400 .78em ui-monospace,'SF Mono',Menlo,Consolas,monospace", ls: 0 },
+    { f: "700 .86em 'Avenir Next Condensed',Futura,'Century Gothic','Arial Narrow',sans-serif", ls: 0, up: true },
+    { f: "400 1.02em 'Snell Roundhand','Apple Chancery','Segoe Script','URW Chancery L',cursive", ls: 0 },
+    { f: "400 .80em Copperplate,'Copperplate Gothic Light',Optima,'Gill Sans',serif", ls: 0, up: true },
+    { f: "300 .9em Optima,Candara,'Gill Sans','Trebuchet MS',sans-serif", ls: 0 },
+  ]
+  const $ = (id) => document.getElementById(id), a = $('a')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let backendReady = false, finished = false, t0 = performance.now(), offset = 0, raf = 0, skipped = false
+  let last = t0                                                  // último fotograma pintado
+  window.__welcome = ''
+  window.__welcomeHidden = () => document.hidden && performance.now() - last > 1000
+  window.welcomeBackendReady = () => {
+    if (now() > T.out) { offset = T.out; t0 = performance.now() }   // esperaba en la composición final: que se despida con su fundido, sin corte
+    backendReady = true
+  }
+  const now = () => offset + (performance.now() - t0) / 1000
+  const clamp = (x) => Math.max(0, Math.min(1, x))
+  const ease = (x) => 1 - Math.pow(1 - clamp(x), 3)
+  const expo = (x) => { x = clamp(x); return x === 1 ? 1 : 1 - Math.pow(2, -10 * x) }
+  const inout = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 }
+  const spring = (x) => { x = clamp(x); return 1 - Math.exp(-6.5 * x) * Math.cos(x * 9.5) }   // se pasa un poco y vuelve
+  const fold = (c) => c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+
+  // ── Crucigrama de saludos: cada palabra nace de una letra de otra ya escrita, en perpendicular ──
+  function build() {
+    const cells = new Map(), key = (x, y) => x + ',' + y, placed = []
+    const put = (w, x, y, dir, host, at) => {
+      const p = { w, x, y, dir, host, at, cells: [] }
+      ;[...w].forEach((ch, i) => { const cx = x + (dir ? 0 : i), cy = y + (dir ? i : 0); p.cells.push([cx, cy, ch])
+        if (!cells.has(key(cx, cy))) cells.set(key(cx, cy), { ch, owner: placed.length }) })
+      placed.push(p); return p
+    }
+    const fits = (w, x, y, dir) => {
+      const L = [...w]; let cross = 0
+      if (cells.has(key(x - (dir ? 0 : 1), y - (dir ? 1 : 0))) || cells.has(key(x + (dir ? 0 : L.length), y + (dir ? L.length : 0)))) return false
+      for (let i = 0; i < L.length; i++) {
+        const cx = x + (dir ? 0 : i), cy = y + (dir ? i : 0), c = cells.get(key(cx, cy))
+        if (c) { if (fold(c.ch) !== fold(L[i]) || placed[c.owner].dir === dir) return false; cross++; continue }
+        if (cells.has(dir ? key(cx - 1, cy) : key(cx, cy - 1)) || cells.has(dir ? key(cx + 1, cy) : key(cx, cy + 1))) return false
+      }
+      return cross === 1
+    }
+    put('Hello', 0, 0, 0, -1, null)
+    const pool = [...POOL]
+    if (MINE !== 'Hello' && pool.includes(MINE)) { pool.splice(pool.indexOf(MINE), 1); pool.splice(MINE === 'Hola' ? 0 : 2, 0, MINE) }
+    for (let step = 1; step < 6 && pool.length; step++) {
+      const pref = step % 2 ? 0 : placed.length - 1      // alterna: de una letra de «Hello» / de una letra de la anterior
+      const hosts = [pref, ...placed.map((_, i) => i).filter(i => i !== pref)]
+      let best = null
+      for (const h of hosts) {
+        const H = placed[h]
+        for (let pi = 0; pi < pool.length && !best; pi++) {
+          const L = [...pool[pi]]
+          for (const [hx, hy, hch] of H.cells) {
+            if (H.cells.length && step > 1 && placed.some(p => p.at && p.at[0] === hx && p.at[1] === hy)) continue   // otra letra cada vez
+            for (let k = 0; k < L.length && !best; k++) {
+              if (fold(L[k]) !== fold(hch)) continue
+              const dir = H.dir ? 0 : 1, x = dir ? hx : hx - k, y = dir ? hy - k : hy
+              if (fits(pool[pi], x, y, dir)) best = { w: pool[pi], x, y, dir, pi, h, at: [hx, hy], k }
+            }
+            if (best) break
+          }
+        }
+        if (best) break
+      }
+      if (!best) break
+      pool.splice(best.pi, 1)
+      const p = put(best.w, best.x, best.y, best.dir, best.h, best.at); p.k = best.k
+    }
+    return placed
+  }
+  const WORDS = build()
+  const mineIdx = WORDS.findIndex(p => p.w === MINE)
+  T.fin = T.greet + WORDS.length * T.step
+  T.out = T.fin + .95
+  T.end = Math.max(T.out + .9, END + 3.2)          // ≈10,5 s
+
+  // Letras (cada celda una vez; la de cruce pertenece a la primera palabra que la escribió)
+  const board = $('board'), letters = []
+  const seen = new Map()
+  WORDS.forEach((p, wi) => {
+    const face = FACES[wi % FACES.length]
+    p.cells.forEach(([cx, cy, ch], li) => {
+      const k = cx + ',' + cy
+      if (seen.has(k)) { letters[seen.get(k)].shared.push(wi); return }
+      const el = document.createElement('span'); el.className = 'lt'
+      el.textContent = face.up ? ch.toUpperCase() : ch
+      el.style.font = face.f; el.style.letterSpacing = face.ls
+      board.appendChild(el)
+      // el origen de cada letra: la celda compartida de su palabra (brota desde ahí, letra a letra)
+      const anchor = p.at ? p.at : [p.x, p.y]
+      const dist = p.at ? Math.abs(cx - anchor[0]) + Math.abs(cy - anchor[1]) : li
+      seen.set(k, letters.length)
+      letters.push({ el, final:el.textContent, cx, cy, wi, dist, ax: anchor[0], ay: anchor[1], shared: [] })
+    })
+  })
+
+  // Nombre letra a letra
+  const nameEl = $('name'), NAME = nameEl.textContent
+  nameEl.textContent = ''
+  const nameChars = [...NAME].map(ch => { const s = document.createElement('span'); s.textContent = ch; nameEl.appendChild(s); return s })
+  nameEl.style.opacity = 1
+
+  // Cámara del crucigrama: reencuadra lo escrito con suavidad (seguimiento con inercia)
+  const cam = { x: 0, y: 0, s: 1, init: false }
+  function frameBox(upto) {
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9
+    for (let i = 0; i <= Math.min(upto, WORDS.length - 1); i++) for (const [cx, cy] of WORDS[i].cells) { x0 = Math.min(x0, cx); x1 = Math.max(x1, cx); y0 = Math.min(y0, cy); y1 = Math.max(y1, cy) }
+    return { cx: (x0 + x1 + 1) / 2, cy: (y0 + y1 + 1) / 2, w: x1 - x0 + 1, h: y1 - y0 + 1 }
+  }
+  let lastT = 0
+  function drawBoard(t, waitHold) {
+    const C = Math.max(44, Math.min(78, Math.min(innerWidth / 12, innerHeight / 9.5)))
+    const CX = C * .7, CY = C * .9                                 // paso de crucigrama: estrecho en horizontal, se lee como palabra
+    const gt = t - T.greet
+    const cur = Math.floor(gt / T.step)                          // palabra que se está escribiendo
+    const box = frameBox(Math.max(0, Math.min(cur, WORDS.length - 1)))
+    const fit = Math.min(1, (innerWidth * .80) / (box.w * CX), (innerHeight * .52) / (box.h * CY))
+    const k = cam.init ? Math.min(1, (t - lastT) * 3.2) : 1
+    cam.x += (box.cx - cam.x) * k; cam.y += (box.cy - cam.y) * k; cam.s += (fit - cam.s) * k; cam.init = true; lastT = t
+    const fin = ease((t - T.fin) / .7), out = waitHold ? 0 : ease((t - T.out) / .9)
+    board.style.transform = `translate(${innerWidth / 2}px, ${innerHeight * .6}px) scale(${cam.s * (1 + .04 * out)}) translate(${-cam.x * CX}px, ${-cam.y * CY}px)`
+    board.style.opacity = 1 - out
+    for (const L of letters) {
+      const wStart = L.wi * T.step
+      const lt = gt - wStart - (L.wi ? L.dist * .055 : L.dist * .07)
+      const p = reduced ? (gt >= wStart ? 1 : 0) : clamp(lt / .62)
+      const sp = spring(p), e = expo(p)
+      if(!reduced){
+        const chars='AHÉLNØイΩΔス0123456789'
+        const glyph=p>0 && p<.58 ? chars[(Math.floor(lt*19)+Math.floor(L.dist*3)+L.wi*5)%chars.length] : L.final
+        if(L.el.textContent!==glyph) L.el.textContent=glyph
+        L.el.style.scale=(.52+.48*e)+' 1'
+      }
+      // de la celda de origen a la suya (las letras de una palabra salen de la letra compartida)
+      const ox = (L.ax - L.cx) * (1 - sp), oy = (L.ay - L.cy) * (1 - sp)
+      const age = gt - wStart - T.step                         // ya no es la palabra nueva: se atenúa (manda la siguiente)
+      const isMine = L.wi === mineIdx || L.shared.includes(mineIdx)
+      let al = e * (age > 0 ? 1 - .5 * ease(age / .8) : 1)
+      if (fin > 0) al = isMine ? Math.max(al, fin) : al * (1 - .55 * fin)
+      L.el.classList.toggle('hot', fin > .2 && isMine)
+      L.el.style.width = CX + 'px'; L.el.style.height = CY + 'px'
+      L.el.style.fontSize = (C * .78) + 'px'
+      L.el.style.left = (L.cx * CX) + 'px'; L.el.style.top = (L.cy * CY) + 'px'
+      L.el.style.opacity = al
+      L.el.style.transform = reduced ? 'none' : `translate(${ox * CX}px, ${oy * CY}px) scale(${.35 + .65 * sp})`
+      L.el.style.filter = reduced || e > .98 ? 'none' : `blur(${(1 - e) * 8}px)`
+    }
+    // la letra compartida «late» cuando una palabra nueva brota de ella (pulso para confirmar)
+    if (cur >= 1 && cur < WORDS.length && !reduced) {
+      const W = WORDS[cur], f = clamp((gt - cur * T.step) / .35)
+      const host = letters.find(L => L.cx === W.at[0] && L.cy === W.at[1])
+      if (host) { host.el.style.transform = `scale(${1 + .22 * Math.sin(f * Math.PI)})`; host.el.style.opacity = 1 }
+    }
+    return cur
+  }
+
+  const hello = $('hello')
+  let shown = ''
+  const say = (w, lang) => { if (shown !== w) { shown = w; hello.textContent = w; if (lang) hello.lang = lang } }
+  function finish() { if (finished) return; finished = true; window.__welcome = skipped ? 'skipped' : 'done' }
+  function frame() {
+    // Ventana tapada o pantalla bloqueada: el sistema deja de pintar. La escena espera ahí y sigue, no salta al final.
+    const gap = performance.now() - last
+    last += gap
+    if (gap > 400) t0 += gap
+    let t = now()
+    const waiting = t > T.out && !backendReady                    // backend lento: se queda en la composición final
+    if (waiting) t = Math.min(t, T.out)
+    const out = waiting ? 0 : ease((t - T.out) / (T.end - T.out))
+    // 1) aparición: solo el logo sobre el escritorio, de desenfocado a nítido
+    const ap = reduced ? clamp((t - T.logo) / .5) : expo((t - T.logo) / 1.1)
+    // 2) oscurecer y amanecer: primero un velo oscuro, después el degradado con grano
+    const dm = inout((t - T.dim) / .9)
+    const bg = inout((t - T.bg) / 1.4)
+    $('dim').style.opacity = .62 * dm * (1 - bg * .6)
+    $('bg').style.opacity = bg
+    const ph = t * .22
+    $('flow').style.opacity = bg * .9 * (1 - out)
+    $('flow').style.transform = reduced ? 'none' : `translate(${Math.sin(ph) * 3}%, ${Math.cos(ph * .8) * 2.4}%) rotate(${Math.sin(ph * .5) * 4}deg) scale(${1.02 + .03 * Math.sin(ph * .7)})`
+    $('grain').style.opacity = bg * .16
+    if (!reduced) $('grain').style.transform = `translate(${(Math.floor(t * 24) * 37) % 60 - 30}px, ${(Math.floor(t * 24) * 53) % 60 - 30}px)`
+    // 4) el logo sube al tercio superior y se encoge un poco
+    const up = reduced ? (t >= T.up ? 1 : 0) : inout((t - T.up) / .95)
+    const cyFrac = .44 - (.44 - .2) * up
+    const lg = $('logo')
+    lg.style.opacity = ap * (1 - out)
+    lg.style.top = (cyFrac * 100) + '%'
+    lg.style.transform = `translate(-50%,-50%) scale(${reduced ? 1 : (.9 + .1 * ap) * (1 - .38 * up)})`
+    lg.style.filter = reduced ? 'none' : `blur(${(1 - ap) * 18}px) drop-shadow(0 0 ${14 + 20 * bg}px rgba(224,137,91,${.12 + .22 * bg}))`
+    // 3) identidad
+    const gone = reduced ? (t >= T.up ? 1 : 0) : ease((t - T.up) / .45)
+    nameChars.forEach((s, i) => {
+      const x = reduced ? clamp((t - T.name) / .5) : expo((t - T.name - i * .055) / .75)
+      s.style.opacity = x * (1 - gone)
+      s.style.transform = reduced ? 'none' : `translateY(${(1 - x) * 16 - gone * 12}px)`
+      s.style.filter = reduced ? 'none' : `blur(${(1 - x) * 8 + gone * 6}px)`
+    })
+    const vv = ease((t - T.name - .6) / .6)
+    $('ver').style.opacity = vv * (1 - gone)
+    $('ver').style.letterSpacing = reduced ? '.3em' : `${.62 - .32 * vv}em`
+    // 5) saludos
+    if (t >= T.greet - .05) {
+      const cur = drawBoard(t, waiting)
+      if (waiting) say(PREPARING, LANG)
+      else if (t >= T.fin) say(MINE, LANG)
+      else if (cur >= 0 && cur < WORDS.length) say(WORDS[cur].w)
+    }
+    $('cap').textContent = waiting ? PREPARING : ''
+    $('cap').style.opacity = waiting ? 1 : 0
+    if (t >= .8) document.body.classList.add('ready-hint')
+    if (!waiting && t >= T.end) { finish(); return }
+    raf = requestAnimationFrame(frame)
+  }
+  function skip() {    // Esc, Intro, espacio o clic: fundido de audio de 300 ms y entrada directa (si el backend aún no está, espera)
+    if (finished || skipped) return
+    skipped = true
+    const v0 = a.volume, s = performance.now()
+    const fade = () => { const x = (performance.now() - s) / 300; a.volume = Math.max(0, v0 * (1 - x)); if (x < 1) requestAnimationFrame(fade); else a.pause() }
+    fade()
+    offset = Math.max(now(), T.out); t0 = performance.now()
+  }
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); skip() } })
+  addEventListener('pointerdown', skip)
+  document.addEventListener('visibilitychange', () => { if (document.hidden) a.pause(); else if (!finished && !skipped && !a.ended) a.play().catch(() => {}) })
+  a.volume = 1
+  a.play().catch(() => {})       // sin gesto puede no sonar: la imagen sigue su propio reloj
+  raf = requestAnimationFrame(frame)
+})()
+</script>
+</body></html>

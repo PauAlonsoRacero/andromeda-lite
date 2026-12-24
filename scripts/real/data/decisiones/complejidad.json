@@ -1,0 +1,474 @@
+{
+ "nombre": "complejidad",
+ "version": "1.0.0",
+ "seed": 20261208,
+ "decision_id": "complejidad.juez",
+ "pregunta": "¿Qué nivel de modelo necesita esta petición del usuario?",
+ "opciones": [
+  "low",
+  "mid",
+  "high",
+  "ultra"
+ ],
+ "riesgo": "bajo",
+ "parafrasis": [
+  "¿Qué nivel de complejidad tiene la petición?",
+  "Clasifica la dificultad de lo que pide el usuario.",
+  "¿Cuánta capacidad de razonamiento exige este mensaje?",
+  "Indica el nivel de modelo adecuado para atender esto.",
+  "Según el contexto, ¿qué nivel de complejidad corresponde?"
+ ],
+ "ninguna": "ninguna / no sé",
+ "ejemplos": [
+  {
+   "id": "com-001",
+   "estado": "Traduce «buenos días» al inglés",
+   "etiqueta_correcta": "low",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-002",
+   "estado": "¿Cuál es la capital de Francia?",
+   "etiqueta_correcta": "low",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-003",
+   "estado": "Pon en mayúsculas: hola mundo",
+   "etiqueta_correcta": "low",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-004",
+   "estado": "Dame un sinónimo de «rápido»",
+   "etiqueta_correcta": "low",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-005",
+   "estado": "What's 15% of 80?",
+   "etiqueta_correcta": "low",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-006",
+   "estado": "Com es diu «gat» en anglès?",
+   "etiqueta_correcta": "low",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-007",
+   "estado": "Corrige la ortografía: «haber si vienes mañana»",
+   "etiqueta_correcta": "low",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-008",
+   "estado": "Convierte 3 km a metros",
+   "etiqueta_correcta": "low",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-009",
+   "estado": "¿Cuántos días tiene febrero en un año bisiesto?",
+   "etiqueta_correcta": "low",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-010",
+   "estado": "Escribe un saludo corto para un correo a un cliente",
+   "etiqueta_correcta": "low",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-011",
+   "estado": "Dime el plural de «lápiz»",
+   "etiqueta_correcta": "low",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-012",
+   "estado": "Hola, ¿qué tal?",
+   "etiqueta_correcta": "low",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-013",
+   "estado": "Escribe una función en Python que invierta una cadena y añade dos tests",
+   "etiqueta_correcta": "mid",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-014",
+   "estado": "Resume este artículo de 800 palabras en cinco puntos",
+   "etiqueta_correcta": "mid",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-015",
+   "estado": "Explica la diferencia entre TCP y UDP con un ejemplo",
+   "etiqueta_correcta": "mid",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-016",
+   "estado": "Redacta un correo formal pidiendo una reunión al proveedor y propón tres franjas horarias",
+   "etiqueta_correcta": "mid",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-017",
+   "estado": "Convierte este JSON a CSV y ordénalo por fecha",
+   "etiqueta_correcta": "mid",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-018",
+   "estado": "Write a SQL query that returns the top 5 customers by revenue per region",
+   "etiqueta_correcta": "mid",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-019",
+   "estado": "Crea una plantilla de presupuesto en Excel con sumas por categoría",
+   "etiqueta_correcta": "mid",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-020",
+   "estado": "Explícame qué hace este script de bash línea por línea (30 líneas)",
+   "etiqueta_correcta": "mid",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-021",
+   "estado": "Compara tres portátiles para estudiar ASIR por menos de 900 euros",
+   "etiqueta_correcta": "mid",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-022",
+   "estado": "Genera un plan de estudio de dos semanas para el examen de redes",
+   "etiqueta_correcta": "mid",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-023",
+   "estado": "Escriu un resum de l'acta de la reunió en català",
+   "etiqueta_correcta": "mid",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-024",
+   "estado": "Depura esta excepción KeyError en mi función de parseo",
+   "etiqueta_correcta": "mid",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-025",
+   "estado": "Diseña la arquitectura de un sistema de colas con reintentos, idempotencia y observabilidad para 10 000 eventos por segundo",
+   "etiqueta_correcta": "high",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-026",
+   "estado": "Refactoriza el módulo de autenticación de mi app Flask (1 500 líneas) separando permisos y sesiones sin romper los tests",
+   "etiqueta_correcta": "high",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-027",
+   "estado": "Analiza estos tres contratos y señala cláusulas contradictorias entre ellos",
+   "etiqueta_correcta": "high",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-028",
+   "estado": "Implementa un parser de expresiones con precedencia, paréntesis y errores localizados, con tests de propiedades",
+   "etiqueta_correcta": "high",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-029",
+   "estado": "Compara despliegues canary y blue-green para nuestro clúster con riesgos y plan de migración por fases",
+   "etiqueta_correcta": "high",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-030",
+   "estado": "Design a multi-tenant billing schema with proration and an audit trail",
+   "etiqueta_correcta": "high",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-031",
+   "estado": "Averigua por qué mi entrenamiento pierde precisión al cuantizar a 4 bits y propón experimentos",
+   "etiqueta_correcta": "high",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-032",
+   "estado": "Optimiza esta consulta que tarda 40 s sobre 200 millones de filas razonando sobre índices y particiones",
+   "etiqueta_correcta": "high",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-033",
+   "estado": "Audita este repositorio buscando inyecciones, escribe los parches y las pruebas",
+   "etiqueta_correcta": "high",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-034",
+   "estado": "Planifica la migración de un monolito PHP a servicios con rollback por fases",
+   "etiqueta_correcta": "high",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-035",
+   "estado": "Demuestra formalmente que el consenso propuesto es seguro con particiones y fallos bizantinos y verifica la prueba en un asistente de pruebas",
+   "etiqueta_correcta": "ultra",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-036",
+   "estado": "Construye de extremo a extremo un compilador funcional con inferencia de tipos Hindley-Milner, optimizador y backend WebAssembly",
+   "etiqueta_correcta": "ultra",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-037",
+   "estado": "Diseña e implementa un agente autónomo que migre toda nuestra infraestructura a otro cloud durante semanas, con presupuesto, rollback y auditoría",
+   "etiqueta_correcta": "ultra",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-038",
+   "estado": "Reescribe nuestro motor de render de 200 000 líneas de C++ a Rust conservando rendimiento y compatibilidad binaria",
+   "etiqueta_correcta": "ultra",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-039",
+   "estado": "Develop a novel training recipe and run ablations to improve long-context retrieval, then write up the results as a paper",
+   "etiqueta_correcta": "ultra",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-040",
+   "estado": "Resuelve este problema abierto de optimización combinatoria con garantías de aproximación demostradas",
+   "etiqueta_correcta": "ultra",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-041",
+   "estado": "Mejora este texto",
+   "etiqueta_correcta": "low",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-042",
+   "estado": "Explica la recursividad",
+   "etiqueta_correcta": "mid",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-043",
+   "estado": "Hazme una app para gestionar mis gastos",
+   "etiqueta_correcta": "high",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-044",
+   "estado": "Revisa mi código",
+   "etiqueta_correcta": "mid",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "com-045",
+   "estado": "asdf jkl;",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-046",
+   "estado": "👍",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "test"
+  },
+  {
+   "id": "com-047",
+   "estado": "Lorem ipsum dolor sit amet",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "calibracion"
+  },
+  {
+   "id": "com-048",
+   "estado": "[adjunto: imagen sin texto]",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "test"
+  },
+  {
+   "id": "com-049",
+   "estado": "...",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "test"
+  },
+  {
+   "id": "com-050",
+   "estado": "123 456 789 000",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "calibracion"
+  }
+ ]
+}

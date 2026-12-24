@@ -1,0 +1,23 @@
+{
+  "title": "Prueba piloto",
+  "theme": {
+    "primary": "#3B5BDB",
+    "background": "#FFFFFF",
+    "text": "#1F2937"
+  },
+  "slides": [
+    {
+      "layout": "title",
+      "title": "Prueba piloto",
+      "subtitle": "Evaluación del chat"
+    },
+    {
+      "layout": "bullets",
+      "title": "Criterios de aceptación",
+      "bullets": [
+        "Cada respuesta permanece en su conversación",
+        "Las descargas no interrumpen la sesión"
+      ]
+    }
+  ]
+}

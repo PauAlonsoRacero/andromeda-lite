@@ -70,8 +70,7 @@ def test_components_panel_is_not_inside_a_repeated_element():
 
 def test_percentiles_are_explained():
     """p50/p95/p99 no significan nada para quien no los conoce."""
-    from pathlib import Path
-    i18n = (Path(__file__).resolve().parent.parent
-            / "frontend/src/stores/i18n.js").read_text(encoding="utf-8")
+    from _i18n import i18n_text                      # VIS-11
+    i18n = i18n_text()
     for k in ("info.pct.p50h", "info.pct.p95h", "info.pct.p99h"):
         assert f"'{k}'" in i18n, f"falta la explicación {k}"

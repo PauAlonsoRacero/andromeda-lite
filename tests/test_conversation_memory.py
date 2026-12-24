@@ -17,7 +17,7 @@ def test_frontend_sends_the_conversation_history():
     que un "búscalo, por favor" no tenía a qué referirse."""
     src = (ROOT / "frontend/src/services/sse.js").read_text(encoding="utf-8")
     # Debe enviarse en LOS DOS caminos: streaming y no-streaming
-    cuerpos = re.findall(r"body:\s*JSON\.stringify\(\{(.*?)\}\)", src, re.S)
+    cuerpos = re.findall(r"(?:body:\s*|\bbody\s*=\s*)JSON\.stringify\(\{(.*?)\}\)", src, re.S)
     assert len(cuerpos) >= 2, "no se encontraron ambos caminos"
     for i, cuerpo in enumerate(cuerpos[:2]):
         assert "conversation_history" in cuerpo, f"camino {i + 1} no envía el historial"

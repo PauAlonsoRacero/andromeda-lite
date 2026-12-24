@@ -1,0 +1,49 @@
+.messagebubble-div-display-0 { display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.4);border:1px solid var(--border);border-bottom:none;border-radius:var(--r-sm) var(--r-sm) 0 0;padding:5px 12px }
+.messagebubble-span-font-size-1 { font-size:var(--fs-micro);color:var(--text-3);font-family:var(--mono) }
+.messagebubble-div-display-2 { display:flex;align-items:center;gap:12px }
+.messagebubble-button-background-3 { background:none;border:none;color:var(--text-3);cursor:pointer;font-size:var(--fs-xs);display:flex;align-items:center;gap:4px;padding:2px 0;transition:color var(--motion-fast) }
+.messagebubble-svg-vertical-align-4 { vertical-align:-2px;margin-right:4px }
+.messagebubble-pre-background-5 { background:rgba(0,0,0,.5);border:1px solid var(--border);border-radius:0 0 var(--r-sm) var(--r-sm);padding:14px;margin:0;overflow-x:auto }
+.messagebubble-code-font-family-6 { font-family:var(--mono);font-size:var(--fs-sm);color:var(--text-1);line-height:var(--lh-body) }
+.messagebubble-div-display-7 { display:flex;align-items:center;gap:5px;padding:0 4px;flex-wrap:wrap }
+.messagebubble-span-white-space-8 { white-space:pre-wrap }
+.messagebubble-div-display-9 { display:flex;align-items:center;gap:10px;color:var(--text-3);font-size:var(--fs-base);padding:2px 0 }
+.messagebubble-span-width-10 { width:13px;height:13px;border-width:2px }
+.messagebubble-div-border-11 { 
+                  border:1px solid var(--warn,#e0a030)55;
+                  background:var(--warn,#e0a030)12;
+                  border-radius:var(--rad-xl);padding:13px 15px;margin:4px 0;
+                  display:flex;flex-direction:column;gap:7px }
+.messagebubble-div-display-12 { display:flex;align-items:center;gap:8px;font-weight:var(--fw-semibold);font-size:var(--fs-base);color:var(--text-1) }
+.messagebubble-div-font-size-13 { font-size:var(--fs-base);line-height:1.5;color:var(--text-2) }
+.messagebubble-div-display-14 { display:flex;gap:8px;margin-top:3px }
+.messagebubble-a-font-size-15 { font-size:var(--fs-sm);font-weight:var(--fw-semibold);padding:6px 12px;border-radius:var(--rad-base);
+                                background:var(--accent,#6c8cff);color:#fff;text-decoration:none }
+.messagebubble-div-margin-16 { margin:6px 4px 0;font-size:var(--fs-xs);color:var(--text-3) }
+.messagebubble-span-font-size-17 { font-size:var(--fs-xs);color:var(--green);font-weight:var(--fw-semibold) }
+.messagebubble-button-padding-18 { padding:2px 10px;font-size:var(--fs-xs) }
+.messagebubble-span-font-size-19 { font-size:var(--fs-xs);color:var(--text-3) }
+.messagebubble-details-margin-20 { margin:6px 4px 0;font-size:var(--fs-xs) }
+.messagebubble-summary-cursor-21 { cursor:pointer;color:var(--text-3);user-select:none }
+.messagebubble-div-margin-top-22 { margin-top:8px;padding:10px 12px;border-radius:var(--rad-base);background:var(--hover-surface);border:1px solid var(--glass-border);white-space:pre-wrap;color:var(--text-3);font-size:var(--fs-sm);line-height:1.5 }
+.messagebubble-span-font-size-23 { font-size:var(--fs-micro);color:var(--purple, #a78bfa);font-weight:var(--fw-semibold) }
+.messagebubble-span-font-size-24 { font-size:var(--fs-micro);color:var(--text-3);display:inline-flex;align-items:center;gap:3px }
+.messagebubble-button-background-25 { background:none;border:none;color:var(--text-3);cursor:pointer;font-size:var(--fs-xs);padding:0 2px }
+.messagebubble-button-background-26 { background:none;border:none;color:var(--text-3);cursor:pointer;font-size:var(--fs-micro);padding:0 2px }
+.messagebubble-button-background-27 { background:none;border:none;color:var(--text-3);cursor:pointer;font-size:var(--fs-micro);padding:0 2px;transition:color var(--motion-fast) }
+.messagebubble-button-background-28 { background:none;border:none;cursor:pointer;font-size:var(--fs-xs);padding:0 2px;color:var(--text-3) }
+.messagebubble-button-background-29 { background:none;border:none;color:var(--text-3);cursor:pointer;font-size:var(--fs-micro);padding:0 4px }
+.messagebubble-span-position-30 { position:relative;display:inline-block }
+.messagebubble-div-position-31 { position:fixed;inset:0;z-index:var(--layer-message-backdrop) }
+.messagebubble-div-position-32 { position:absolute;bottom:100%;left:0;margin-bottom:4px;background:var(--surface-2,#1a1a22);border:1px solid var(--glass-border);border-radius:var(--rad-base);padding:4px;z-index:var(--layer-message-menu);min-width:120px;box-shadow:0 4px 16px rgba(0,0,0,.4) }
+.messagebubble-button-display-33 { display:block;width:100%;text-align:left;background:none;border:none;color:var(--text-2);cursor:pointer;font-size:var(--fs-sm);padding:6px 10px;border-radius:var(--rad-sm) }
+
+[data-view="messagebubble-0"] { min-height:var(--messagebubble-0-min-height) }
+[data-view="messagebubble-1"] { font-size:var(--fs-micro); font-weight:var(--fw-semibold); padding:2px 7px; border-radius:var(--rad-base); background:var(--messagebubble-1-background); border:var(--messagebubble-1-border); color:var(--messagebubble-1-color); font-family:var(--mono); display:inline-flex; align-items:center; gap:5px }
+[data-view="messagebubble-2"] { font-size:var(--fs-micro); font-weight:var(--fw-medium); padding:1px 5px; border-radius:var(--rad-sm); background:color-mix(in srgb,var(--accent,#6C8CFF) 13%,transparent); color:var(--accent,#6C8CFF); font-family:var(--mono) }
+[data-view="messagebubble-3"] { color:var(--messagebubble-3-color) }
+[data-view="messagebubble-4"] { display:flex; align-items:center; gap:9px; padding:9px 12px; border-radius:var(--rad-base); border:1px solid var(--glass-border); font-size:var(--fs-base); background:var(--messagebubble-4-background) }
+[data-view="messagebubble-5"] { color:var(--messagebubble-5-color); flex:1 }
+[data-view="messagebubble-6"] { font-size:var(--fs-micro); color:var(--messagebubble-6-color) }
+[data-view="messagebubble-7"] { background:none; border:none; cursor:pointer; font-size:var(--fs-xs); padding:0 2px; transition:color var(--motion-fast); color:var(--messagebubble-7-color) }
+[data-view="messagebubble-8"] { background:none; border:none; cursor:pointer; font-size:var(--fs-xs); padding:0 2px; transition:color var(--motion-fast); color:var(--messagebubble-8-color) }

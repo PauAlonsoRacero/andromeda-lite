@@ -43,7 +43,7 @@ if not exist "frontend\dist\index.html" (
 REM --- Instalar dependencias del backend ---
 echo  [2/3] Instalando dependencias de Python...
 python -m pip install --quiet --upgrade pip
-python -m pip install --quiet -r backend\requirements.txt "pywebview>=5.0" pythonnet
+python -m pip install --quiet --require-hashes -r backend\locks\desktop-windows.txt
 
 REM --- Arrancar la app ---
 echo  [3/3] Abriendo Andromeda...

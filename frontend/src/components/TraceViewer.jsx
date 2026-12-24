@@ -1,3 +1,4 @@
+import { t as t17 } from './../stores/i18n.js'
 import { createSignal, Show } from 'solid-js'
 import { chatState } from '../stores/chat.js'
 import { t } from '../stores/i18n.js'
@@ -41,15 +42,15 @@ export default function TraceViewer() {
       <Show when={open() && trace()}>
         <div class="trace-body">
           <div class="trace-row">
-            <span class="trace-k">Estrategia</span>
+            <span class="trace-k">{t17('traceviewer.strategy_ui')}</span>
             <span class="trace-v">{trace().strategy_used || '—'}</span>
           </div>
           <div class="trace-row">
-            <span class="trace-k">Especialistas</span>
+            <span class="trace-k">{t17('traceviewer.specialists_ui')}</span>
             <span class="trace-v">{trace().specialists_used?.join(', ') || '—'}</span>
           </div>
           <div class="trace-row">
-            <span class="trace-k">Latencia</span>
+            <span class="trace-k">{t17('traceviewer.latency_ui')}</span>
             <span class={`trace-v ${trace().latency_ms > 20000 ? 'trace-warn' : 'trace-ok'}`}>
               {fmtMs(trace().latency_ms)}
             </span>

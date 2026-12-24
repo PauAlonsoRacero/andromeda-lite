@@ -1,0 +1,10 @@
+{
+ "name": "notas",
+ "version": "1.0.0",
+ "description": "Resúmenes y notas de reunión",
+ "author": "Ejemplo",
+ "license": "MIT",
+ "requires": {"andromeda_min": "1.2.0"},
+ "permissions": {"sandbox": "workspace", "network": "off", "tools": ["read_file", "write_file"]},
+ "components": {"skills": ["resumir"], "mcp": "mcp.yaml"}
+}

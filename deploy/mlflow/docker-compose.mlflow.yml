@@ -5,10 +5,10 @@
 #                     ANDROMEDA_MLFLOW_TRACKING_URI=http://localhost:5001
 services:
   mlflow:
-    image: ghcr.io/mlflow/mlflow:latest
+    image: ghcr.io/mlflow/mlflow:v3.5.1   # versión fijada; TODO: digest
     container_name: andromeda-mlflow
     ports:
-      - "5001:5000"
+      - "127.0.0.1:5001:5000"
     command: >
       mlflow server
       --host 0.0.0.0

@@ -1,3 +1,5 @@
+import { t as t17 } from './../stores/i18n.js'
+import { toast } from './Toaster.jsx'
 /**
  * LabPanel.jsx — Laboratorio de IA (modo avanzado).
  * Fine-tuning ligero real vía Ollama Modelfile: parámetros, system prompt
@@ -83,7 +85,7 @@ export default function LabPanel() {
       const imported = r.data.examples || []
       if (imported.length) {
         setExamples([...examples().filter(e => e.user || e.assistant), ...imported])
-        setNote({ ok: true, text: `✓ ${imported.length} ejemplos importados del dataset` })
+        toast.success(`✓ ${imported.length} ejemplos importados del dataset`)
         setRawDataset('')
       } else {
         setNote({ ok: false, text: 'No se detectaron ejemplos. Formato esperado: JSONL con {"prompt","response"} por línea.' })
@@ -108,17 +110,17 @@ export default function LabPanel() {
         stop: stops().split(',').map(s => s.trim()).filter(Boolean),
         examples: examples().filter(e => e.user.trim() && e.assistant.trim()),
       })
-      setNote({ ok: true, text: r.data.message })
+      toast.success(r.data.message)
       await refreshJobs()
     } catch (e) {
-      setNote({ ok: false, text: 'Error: ' + (errorMessage(e)) })
+      setNote({ ok: false, text: errorMessage(e) })
     }
     setTraining(false)
   }
 
   async function deleteVariant(name) {
     try { await axios.delete(`/api/lab/variant/${encodeURIComponent(name)}`); await refreshJobs()
-      setNote({ ok: true, text: `Variante ${name} eliminada` })
+      toast.success(`Variante ${name} eliminada`)
     } catch (e) { setNote({ ok: false, text: 'Error al eliminar: ' + e.message }) }
   }
 
@@ -139,7 +141,7 @@ export default function LabPanel() {
     if (!sid) return
     try {
       const r = await axios.post('/api/lab/assign', { variant: name, specialist_id: sid })
-      setNote({ ok: true, text: r.data.message })
+      toast.success(r.data.message)
       const rs = await axios.get('/api/lab/specialists')
       setSpecialists(rs.data.specialists || [])
     } catch (e) {
@@ -161,7 +163,7 @@ export default function LabPanel() {
     <div class="panel-page" style="max-width:860px">
       <div class="panel-page-header">
         <div>
-          <div class="panel-page-title">🧪 Lab de IA</div>
+          <div class="panel-page-title">{t17('lab.ai_lab_ui')}</div>
           <div class="panel-page-sub">{t('lab.create_variants')}</div>
         </div>
       </div>
@@ -172,7 +174,7 @@ export default function LabPanel() {
 
       {/* 1. Modelo base */}
       <div class="card stagger">
-        <div class="card-title">1 · Modelo base</div>
+        <div class="card-title">{t17('lab.base_model_ui')}</div>
         <Show when={models().length > 0} fallback={
           <div style="font-size:var(--fs-base);color:var(--text-3)">{t('ui2.lab_no_ollama')}</div>
         }>
@@ -180,7 +182,7 @@ export default function LabPanel() {
             <For each={models()}>
               {(m) => (
                 <button class="anim-spring" onClick={() => setBaseModel(m)}
-                  style={`padding:8px 14px;border-radius:14px;font-size:var(--fs-sm);font-family:var(--mono);cursor:pointer;transition:all 0.2s;border:1.5px solid ${baseModel()===m?'var(--blue)':'var(--glass-border)'};background:${baseModel()===m?'rgba(123,140,240,0.12)':'transparent'};color:${baseModel()===m?'var(--text-1)':'var(--text-3)'}`}>
+                  style={`padding:8px 14px;border-radius:14px;font-size:var(--fs-sm);font-family:var(--mono);cursor:pointer;transition:var(--control-transition);border:1.5px solid ${baseModel()===m?'var(--blue)':'var(--glass-border)'};background:${baseModel()===m?'rgba(123,140,240,0.12)':'transparent'};color:${baseModel()===m?'var(--text-1)':'var(--text-3)'}`}>
                   {m}
                 </button>
               )}
@@ -202,7 +204,7 @@ export default function LabPanel() {
           <For each={PRESETS}>
             {(pr) => (
               <button class="anim-spring" onClick={() => applyPreset(pr)} title={pr.desc}
-                style="padding:8px 14px;border-radius:14px;font-size:var(--fs-sm);cursor:pointer;border:1.5px solid var(--glass-border);background:transparent;color:var(--text-2);transition:all 0.2s">
+                style="padding:8px 14px;border-radius:14px;font-size:var(--fs-sm);cursor:pointer;border:1.5px solid var(--glass-border);background:transparent;color:var(--text-2);transition:var(--control-transition)">
                 {pr.name}
               </button>
             )}
@@ -220,7 +222,7 @@ export default function LabPanel() {
         <button onClick={() => setShowAdv(!showAdv())}
           style="margin-top:16px;background:none;border:none;color:var(--text-3);font-size:var(--fs-sm);cursor:pointer;padding:0;display:flex;align-items:center;gap:6px">
           <span style={`display:inline-block;transition:transform 0.25s;transform:rotate(${showAdv() ? 90 : 0}deg)`}>▸</span>
-          Parámetros avanzados
+          {t17('lab.advanced_parameters_ui')}
         </button>
         <Show when={showAdv()}>
           <div class="anim-slide" style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
@@ -240,7 +242,7 @@ export default function LabPanel() {
                 onInput={e => setRepeatLastN(e.target.value)} style="width:100%" />
             </div>
             <div>
-              <div style="font-size:var(--fs-xs);color:var(--text-3);margin-bottom:4px">Seed (reproducibilidad)</div>
+              <div style="font-size:var(--fs-xs);color:var(--text-3);margin-bottom:4px">{t17('lab.seed_reproducibility_ui')}</div>
               <input aria-label={t('lab.ph_random')} class="g-input" type="number" placeholder={t('lab.ph_random')} value={seed()}
                 onInput={e => setSeed(e.target.value)} style="width:100%" />
             </div>
@@ -255,9 +257,9 @@ export default function LabPanel() {
 
       {/* 3. Entrenamiento con ejemplos */}
       <div class="card stagger">
-        <div class="card-title">3 · Entrenamiento con ejemplos (few-shot)</div>
+        <div class="card-title">{t17('lab.few_shot_examples_ui')}</div>
         <div style="font-size:var(--fs-sm);color:var(--text-3);margin-bottom:14px">
-          Los ejemplos se hornean en el modelo: aprenderá a responder siguiendo estos patrones.
+          {t17('lab.the_model_uses_these_ui')}
         </div>
         <For each={examples()}>
           {(ex, i) => (
@@ -276,19 +278,19 @@ export default function LabPanel() {
         <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--glass-border)">
           <div style="font-size:var(--fs-sm);font-weight:700;margin-bottom:8px">{t('ui2.import_dataset')}</div>
           <div style="font-size:var(--fs-xs);color:var(--text-3);margin-bottom:8px">
-            Pega un dataset de internet (HuggingFace, Kaggle...) con una línea JSON por ejemplo: {`{"prompt": "...", "response": "..."}`}
+            {t17('lab.paste_a_dataset_with_ui')} {`{"prompt": "...", "response": "..."}`}
           </div>
           <textarea value={rawDataset()} onInput={e => setRawDataset(e.target.value)}
             placeholder={'{"prompt": "¿Qué es Docker?", "response": "Docker es..."}\n{"prompt": "...", "response": "..."}'}
             class="g-input" style="width:100%;min-height:70px;resize:vertical;font-family:var(--mono);font-size:var(--fs-xs)" />
-          <button class="btn btn-glass" onClick={importDataset} style="margin-top:8px">↓ Importar ejemplos</button>
+          <button class="btn btn-glass" onClick={importDataset} style="margin-top:8px">{t17('lab.import_examples_ui')}</button>
         </div>
       </div>
 
       {/* 4. Entrenar */}
       <div class="card stagger" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
         <div style="font-size:var(--fs-sm);color:var(--text-3)">
-          {examples().filter(e => e.user.trim() && e.assistant.trim()).length} ejemplos válidos · modelo: <span style="font-family:var(--mono);color:var(--text-2)">{baseModel() || '—'}</span>
+          {examples().filter(e => e.user.trim() && e.assistant.trim()).length} {t17('lab.valid_examples_model_ui')} <span style="font-family:var(--mono);color:var(--text-2)">{baseModel() || '—'}</span>
         </div>
         <button class="btn btn-primary anim-spring" onClick={train} disabled={training() || !baseModel()}>
           {training() ? 'Entrenando...' : '⚗ Entrenar variante'}
@@ -306,7 +308,7 @@ export default function LabPanel() {
               <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:12px">
                 <div style="min-width:0">
                   <div style="font-family:var(--mono);font-size:var(--fs-sm);color:var(--text-1);overflow:hidden;text-overflow:ellipsis">{j.variant}</div>
-                  <div style="font-size:var(--fs-xs);color:var(--text-3)">{j.base_model} · {j.n_examples} ejemplos · {j.progress}</div>
+                  <div style="font-size:var(--fs-xs);color:var(--text-3)">{j.base_model} · {j.n_examples} {t17('lab.examples_ui')} {j.progress}</div>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
                   <span style={`font-size:var(--fs-xs);font-weight:700;padding:4px 10px;border-radius:10px;${j.status==='finished'?'background:rgba(52,211,153,0.15);color:var(--green)':j.status==='failed'?'background:rgba(248,113,113,0.15);color:var(--red)':'background:rgba(251,191,36,0.15);color:var(--amber)'}`}>
@@ -351,14 +353,14 @@ export default function LabPanel() {
                     <select class="g-input" style="font-size:var(--fs-sm);flex:1;min-width:160px"
                       value={assignTo()[j.variant] || ''}
                       onChange={e => setAssignTo(p => ({ ...p, [j.variant]: e.target.value }))}>
-                      <option value="">— elegir especialista —</option>
+                      <option value="">{t17('lab.choose_specialist_ui')}</option>
                       <For each={specialists()}>
                         {(s) => <option value={s.id}>{s.name}{s.override === j.variant ? ' (asignado ✓)' : ''}</option>}
                       </For>
                     </select>
                     <button class="btn btn-primary" style="font-size:var(--fs-sm);padding:8px 16px"
                       disabled={!assignTo()[j.variant]}
-                      onClick={() => assignVariant(j.variant)}>Asignar</button>
+                      onClick={() => assignVariant(j.variant)}>{t17('lab.assign_ui')}</button>
                   </div>
                 </div>
               </Show>
@@ -366,7 +368,7 @@ export default function LabPanel() {
             </>)}
           </For>
           <div style="font-size:var(--fs-xs);color:var(--text-3);margin-top:12px">
-            Las variantes terminadas aparecen en IAs → Asignación para usarlas como especialistas.
+            {t17('lab.assign_finished_variants_as_ui')}
           </div>
         </Show>
       </div>

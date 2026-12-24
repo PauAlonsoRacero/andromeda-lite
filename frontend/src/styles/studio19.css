@@ -1,0 +1,86 @@
+/* Superficies compartidas por el editor y Ajustes. */
+.settings19,.studio19 {
+ --s-line:var(--u4-line,var(--glass-border)); --s-panel:var(--u4-surface,var(--hover-surface));
+ --s-tint:color-mix(in srgb,var(--accent) 12%,transparent);
+ --s-ink:var(--text-1); color:var(--s-ink);
+}
+body.design-12 .cfg-modal:has(.settings19) { width:min(1060px,95vw); height:min(800px,92dvh); max-width:95vw; max-height:92dvh; overflow:hidden }
+.settings19 { display:grid; height:100%; min-height:0; grid-template-columns:235px minmax(0,1fr); grid-template-rows:minmax(0,1fr); overflow:hidden }
+body.design-12 .settings19 .cfg-nav { display:block; min-width:0; width:auto; padding:0 12px 20px; box-sizing:border-box; scrollbar-width:thin }
+.settings19 .cfg-search { margin:16px 0 12px; min-height:35px; border:1px solid var(--s-line); border-radius:var(--rad-lg); background:var(--s-panel) }
+.settings19 .cfg-search:focus-within { outline:2px solid var(--accent) }
+.settings19 .cfg-group+.cfg-group { border-top:1px solid var(--s-line); margin-top:12px }
+.cfg-group-name,.studio19 .code-start-cap { padding:14px 10px 6px; font-size:11px; font-weight:var(--fw-semibold); color:var(--text-3); letter-spacing:.025em }
+body.design-12 .settings19 .cfg-item { width:100%; height:auto; min-height:35px; margin:1px 0; gap:10px; padding:7px 10px; font-size:13px }
+.settings19 .cfg-label { white-space:normal; overflow-wrap:anywhere; line-height:1.3 }
+.settings19 .cfg-ico { flex:none; display:grid; place-items:center; width:20px; height:20px }
+.settings19 .cfg-work { min-width:0; display:grid; grid-template-rows:auto minmax(0,1fr); overflow:hidden; background:color-mix(in srgb,var(--bg-1) 34%,transparent) }
+.settings19 .cfg-current { display:flex; align-items:center; gap:10px; padding:0 50px 0 28px; min-height:59px; border-bottom:1px solid var(--s-line) }
+.settings19 .cfg-current h2 { font-size:17px; font-weight:var(--fw-semibold); letter-spacing:-.025em; margin:0 }
+.settings19 .cfg-current .cfg-ico { color:var(--accent) }
+.settings19 .cfg-content { min-height:0; overflow:auto; container:preferences / inline-size; padding:0 0 32px }
+body.design-12 .settings19 .cfg-content > :is(div,section) { box-sizing:border-box; margin-inline:auto; max-width:850px; padding:22px clamp(14px,4cqw,34px); min-width:0 }
+.settings19 .cfg-content :is(p,h2,h3,.set-row-text,.set-row-title,.set-row-desc) { overflow-wrap:anywhere; min-width:0 }
+body.design-12 .settings19 .set-row { padding:15px 16px; gap:18px; display:flex; align-items:center; justify-content:space-between; border:1px solid var(--s-line); border-radius:var(--rad-2xl); background:var(--s-panel); margin-block:7px; box-sizing:border-box }
+.settings19 .set-row-title { font-weight:550; letter-spacing:-.012em; line-height:1.4 }
+.settings19 .set-row-desc { line-height:var(--lh-snug); color:var(--text-2); font-size:12px; margin-top:3px }
+.settings19 .set-row-ctl { max-width:55%; min-width:0; display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:flex-end }
+.settings19 .cfg-content :is(select,input,textarea,.g-input) { max-width:100%; box-sizing:border-box; min-width:0 }
+.settings19 .cfg-content :is(.set-cap,.cfg-subhead) { font-weight:var(--fw-semibold); color:var(--text-2); letter-spacing:.015em }
+.settings19 .cfg-content :is(.seg,.exp-tabs,.sheet-actions) { max-width:100%; overflow-x:auto; scrollbar-width:thin }
+.settings19 .cfg-content .seg > * { flex-shrink:0 }
+@container preferences (max-width:510px) {
+  body.design-12 .settings19 .set-row { flex-wrap:wrap; gap:10px }
+  .settings19 .set-row-ctl { max-width:100% }
+  .settings19 .set-row-text { flex:1 1 190px }
+}
+@media(max-width:760px) {
+ .settings19 { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) }
+ body.design-12 .settings19 .cfg-nav { display:flex; align-items:center; gap:6px; padding:8px 48px 8px 10px; overflow-x:auto; border-bottom:1px solid var(--s-line) }
+ .settings19 .cfg-search { margin:0; flex:0 0 160px }
+ .settings19 .cfg-group { display:contents }
+ .settings19 .cfg-group-name { display:none }
+ body.design-12 .settings19 .cfg-item { flex:none; width:auto; white-space:nowrap }
+ .settings19 .cfg-current { min-height:45px; padding-inline:16px }
+}
+.studio19 { position:relative }
+.studio19 .code-side-head { min-height:48px; gap:4px; padding-inline:12px; background:var(--s-panel); border-bottom:1px solid var(--s-line) }
+.studio19 .code-body { min-width:0; min-height:0 }
+.studio19 .code-tabs { scrollbar-width:thin }
+.studio19 .code-side :is(.code-cp,.code-file,.code-changes) { min-width:0; box-sizing:border-box }
+.studio19 .code-file summary { gap:8px; flex-wrap:wrap; padding:10px; cursor:pointer }
+.studio19 .code-file-n { min-width:0; overflow-wrap:anywhere; flex:1 1 100px }
+.studio19 .code-cp-t { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0 }
+.studio19 .code-start { height:auto; min-height:100%; width:100%; padding:24px clamp(16px,5cqw,48px) }
+.studio19 .code-start-card { width:min(560px,100%); min-width:0; text-align:start; align-items:stretch; gap:12px; padding:0; border:none; background:none; box-shadow:none }
+.studio19 .code-start-card h2 { font-size:clamp(23px,4cqw,31px); letter-spacing:-.035em; font-weight:var(--fw-semibold); line-height:1.15; overflow-wrap:anywhere }
+.studio19 .code-start-card p { max-width:100%; text-align:start; overflow-wrap:anywhere; justify-content:flex-start }
+.workspace-mark { display:grid; place-items:center; width:46px; height:46px; background:var(--s-tint); color:var(--accent); border-radius:var(--rad-2xl); margin-bottom:5px }
+.studio19 .code-start-cap { padding:8px 0 0 }
+.studio19 .code-start-list { width:100%; max-height:none; border:0; overflow:visible; background:transparent }
+.studio19 .code-start-list li { min-width:0; border:0 }
+.studio19 .code-start-list button,.studio19 .code-start-row { height:100%; min-height:48px; padding:12px 14px; border:1px solid var(--s-line); border-radius:var(--rad-xl); background:var(--s-panel); gap:10px; box-sizing:border-box }
+.studio19 .code-start-list button:hover,.studio19 .code-start-row:hover { background:var(--s-tint) }
+.studio19 .code-start-list svg { flex:none; color:var(--text-2) }
+:is(.studio19,.settings19) :focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+@media(prefers-reduced-motion:no-preference) {
+ body:not(.no-anim) .studio19 .code-start-card { animation:u4-enter .22s var(--u4-ease) backwards }
+ body:not(.no-anim) :is(.studio19 .code-start-list button) { transition:background .16s ease,color .16s ease }
+}
+
+.settings19 .cfg-current h2 { font-size:14px; color:var(--text-2) }
+.settings19 .cfg-current h2 span { padding:0 6px; opacity:.6 }
+@media(min-width:761px) {
+  body.design-12 .settings19 .cfg-search { position:sticky; top:0; z-index:2; background:var(--bg-1); backdrop-filter:blur(24px) }
+}
+.draft-history19 { max-height:175px; flex:none; overflow:auto; border-top:1px solid var(--glass-border); font-size:13px; padding:8px 14px }
+.draft-history19 summary { cursor:pointer; padding:4px 0 }
+.draft-history19 > .disclosure-grid > div > div { display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding-block:5px }
+.draft-history19 span { flex:1 1 140px; overflow-wrap:anywhere }
+@media(prefers-reduced-motion:no-preference) {
+ body:not(.no-anim) :is(.md-live,.msg-attachments,.draft-history19[open] > div) { animation:u4-enter .18s ease-out backwards }
+}
+.memory-log19 { margin:12px 0; padding:16px; border:1px solid var(--s-line); border-radius:var(--rad-xl); background:var(--s-panel); overflow-wrap:anywhere }
+.memory-log19 ol { margin:10px 0 0; list-style:none; max-height:190px; overflow:auto; padding:0 }
+.memory-log19 li { padding:5px 0; border-top:1px solid var(--s-line) }
+.memory-log19 li span { display:inline-block; min-width:56px; color:var(--text-2); font-variant-numeric:tabular-nums }

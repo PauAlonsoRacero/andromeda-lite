@@ -1,5 +1,24 @@
-# ── Secretos y entorno ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+node_modules/
+dist/
+build/
+*.log
 .env
+*.env
+/models/
+/data/models/
+checkpoints/
+*.gguf
+*.safetensors
+*.bin
+*.zip
+
+# Restaurado 10/11: patrones de secretos y datos que se habían perdido (test_data_protection, F17)
+# ── Secretos y entorno ──────────────────────────────────────────────
 *.key
 keys/private.pem
 backend/app/cloud/cloud_session.json
@@ -13,25 +32,17 @@ GRABAR-VARIANTES-ESPECIALIZADAS.ps1
 BORRAR-IDENTIDAD-MODELOS.ps1
 
 # ── Python ──────────────────────────────────────────────────────────
-__pycache__/
-*.py[cod]
 *.egg-info/
-.venv/
-venv/
 .pytest_cache/
 
 # ── Node / frontend ─────────────────────────────────────────────────
-node_modules/
 frontend/dist/
 .vite/
 
 # ── Datos locales y build ───────────────────────────────────────────
 data/*
 !data/.gitkeep
-*.log
 logs/
-dist/
-build/
 Andromeda.app/
 *.dmg
 *.exe
@@ -54,3 +65,49 @@ mcp_secrets.json
 **/memory_profile.json
 **/ui_state.json
 **/user_skills/
+
+# Índice de skills (se reconstruye en memoria; ya no se escribe en disco)
+.skills_index.json
+eval/results/*
+# MOD-03: fuentes que cita config/models_default_calibrated.json (sin datos personales). Sin ellas los tests de calibración
+# fallan en una copia limpia y en CI. Guardián: tests/test_gitignore_no_oculta_codigo.py
+!eval/results/kvcache-qwen3_8b-20261030-*.json
+!eval/results/tools-live-qwen3_8b-*.json
+!eval/results/mediciones-07nov-transcritas.json
+!eval/results/inference-live-lfm2.5_24b-20261130-133306.json
+!eval/results/inference-live-nemotron-3.5-lightning_30b-20261214-145136.json
+!eval/results/inference-live-nemotron-3.5-lightning_30b-20261215-121524.json
+!eval/results/inference-live-phi3.5_3.8b-20261215-121429.json
+# Perfiles por modelo (config/skills/llm/perfiles-modelos.json) se generan desde este archivo
+!eval/results/telemetria-rapido-20261126.json
+.venv-build/
+
+# Cobertura local y cachés de herramientas (CI las genera; nunca en el repositorio)
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+pytest-output.txt
+
+# Copias locales en la raíz de los lanzadores de scripts/mac/ (la versión de referencia es scripts/mac/*.command;
+# docs/dev/lote-telemetria.md propone copiarlos a la raíz para el doble clic). Mismo contenido, no se versionan dos veces.
+/banco-modelos.command
+/descargar-benchmarks.command
+/diagnostico-completo.command
+/evaluar-modelos.command
+# Sondas de sistema de archivos de backend/app/core/version_store.py (quedan si no se pueden borrar) y papelera local de limpieza
+.andromeda-probe-*
+/_to_delete/
+# PERF-ARCH (1 dic): entregas descargadas de chats (zips de lotes, cuadernos viejos) y cachés de cuadernos; no son código
+/Claude outputs/
+.ipynb_checkpoints/
+
+# Restos de pruebas de escritura Unicode en la raíz (S-11)
+.andromeda-probe-*
+
+# token de scrape de Prometheus (secreto)
+deploy/monitoring/andromeda.token
+
+graphify-out/

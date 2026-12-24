@@ -1,4 +1,5 @@
 """Evitar invención de datos actuales, y textos/métricas correctos en la interfaz."""
+from _i18n import i18n_text  # VIS-11: textos en frontend/src/i18n/<idioma>.js
 import logging
 import re
 from pathlib import Path
@@ -83,6 +84,6 @@ def test_no_spanish_leaks_in_the_interface():
 
 
 def test_download_labels_are_translated():
-    i18n = (ROOT / "frontend/src/stores/i18n.js").read_text(encoding="utf-8")
+    i18n = i18n_text()
     for k in ("mb.download", "mb.copy", "mb.copied", "mb.export"):
         assert f"'{k}'" in i18n, f"falta {k}"

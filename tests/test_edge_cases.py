@@ -95,7 +95,9 @@ def test_everything_persists_across_restart(tmp_path, monkeypatch):
         assert "p.md" in {d["id"] for d in c2.get("/api/rag/documents").json()["documents"]}
         assert any(s["id"] == "mia" for s in c2.get("/api/skills").json()["skills"])
         assert "PERSIST_TEST" in c2.get("/api/mcp/keys").json()["configured"]
-        assert os.environ.get("PERSIST_TEST") == "secreto"
+        from app.mcp import secrets_store
+        assert secrets_store.get("PERSIST_TEST") == "secreto"
+        assert "PERSIST_TEST" not in os.environ   # F45
 
 
 # ── Entradas hostiles: nada puede devolver 500 ─────────────────────────────

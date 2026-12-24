@@ -1,0 +1,84 @@
+{
+ "skill": "cortes-verticales",
+ "nota": "Ronda 6 (15-dic), a partir de los zips de Pau: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Divide este plan en tickets con dependencias",
+   "should_activate": true
+  },
+  {
+   "query": "Crea los tickets del proyecto en cortes verticales",
+   "should_activate": true
+  },
+  {
+   "query": "Parte la especificación en issues que se puedan bloquear entre sí",
+   "should_activate": true
+  },
+  {
+   "query": "Tracer bullet tickets for this feature",
+   "should_activate": true
+  },
+  {
+   "query": "Haz los tickets de la exportación a CSV, cada uno de punta a punta",
+   "should_activate": true
+  },
+  {
+   "query": "Break this spec into tickets with blocking edges",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe el plan de implementación paso a paso",
+   "should_activate": false
+  },
+  {
+   "query": "Prioriza el backlog",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta la especificación funcional",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests",
+   "should_activate": false
+  },
+  {
+   "query": "Resume la reunión",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Cortes verticales para la nueva funcionalidad",
+   "should_activate": true
+  },
+  {
+   "query": "Tiquets amb dependències per al projecte",
+   "should_activate": true
+  },
+  {
+   "query": "Vertical slices for the billing feature",
+   "should_activate": true
+  },
+  {
+   "query": "Dividir en tickets: qué bloquea a qué",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un diagrama de Gantt",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es Scrum",
+   "should_activate": false
+  },
+  {
+   "query": "Planifica mi semana",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige este error",
+   "should_activate": false
+  }
+ ]
+}

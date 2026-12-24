@@ -1,0 +1,84 @@
+{
+ "skill": "analisis-de-riesgos",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Haz un análisis de riesgos de nuestro CPD",
+   "should_activate": true
+  },
+  {
+   "query": "Necesito un mapa de calor con los riesgos de seguridad de la empresa",
+   "should_activate": true
+  },
+  {
+   "query": "Valora las amenazas sobre los activos de información de este departamento",
+   "should_activate": true
+  },
+  {
+   "query": "Calcula el riesgo inherente y residual de estos activos",
+   "should_activate": true
+  },
+  {
+   "query": "Monta la matriz de riesgos de TI con probabilidad e impacto",
+   "should_activate": true
+  },
+  {
+   "query": "Plan de tratamiento del riesgo residual de los activos de información",
+   "should_activate": true
+  },
+  {
+   "query": "Registro de riesgos del proyecto de migración",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe el informe de estado del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Hazme una auditoría interna",
+   "should_activate": false
+  },
+  {
+   "query": "Bastiona el servidor",
+   "should_activate": false
+  },
+  {
+   "query": "Calcula la desviación del presupuesto",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Perform an IT risk assessment following ISO 27005",
+   "should_activate": true
+  },
+  {
+   "query": "Análisis de riesgos MAGERIT del servicio de correo",
+   "should_activate": true
+  },
+  {
+   "query": "Quién es el propietario del riesgo y cómo lo aceptamos formalmente",
+   "should_activate": true
+  },
+  {
+   "query": "Fes un anàlisi de riscos dels actius de la xarxa corporativa",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta la política de seguridad",
+   "should_activate": false
+  },
+  {
+   "query": "¿Qué exige NIS2?",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un resumen de la reunión",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este código",
+   "should_activate": false
+  }
+ ]
+}

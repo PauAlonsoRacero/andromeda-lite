@@ -1,11 +1,12 @@
 # ── Etapa 1: Build con Node ───────────────────────────────────────────────────
-FROM node:20-alpine AS builder
+# Misma versión que docker-compose.dev.yml. TODO: fijar por digest.
+FROM node:22.21.0-alpine AS builder
 
 WORKDIR /app
 
 # Copiar package.json primero — cachea esta capa si no cambian las dependencias
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 
 # Copiar el resto del código y compilar
 COPY . .
@@ -16,14 +17,15 @@ RUN echo "build: $CACHE_BUST" && npm run build
 # Resultado en /app/dist
 
 # ── Etapa 2: Servir con nginx ─────────────────────────────────────────────────
-FROM nginx:alpine
+# Sin root y con versión fija (F25/F66). Escucha en 8080: un usuario normal no puede abrir el 80.
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24
 
 # Copiar los archivos compilados
-COPY --from=builder /app/dist /usr/share/nginx/html
+COPY --from=builder --chown=101:101 /app/dist /usr/share/nginx/html
 
 # Copiar la configuración de nginx (proxy + SSE + SPA fallback)
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-EXPOSE 80
+EXPOSE 8080
 
 # nginx arranca automáticamente con el CMD por defecto de la imagen

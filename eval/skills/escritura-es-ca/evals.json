@@ -1,0 +1,28 @@
+{
+ "skill_name": "escritura-es-ca",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "escritura-es-1",
+   "prompt": "Corrige: «Se procederá a realizar la implementación en fecha 12/03»",
+   "expected_output": "Voz activa y fecha completa, mismo sentido",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)implantaremos|implementaremos|12 de marzo"
+    }
+   ]
+  },
+  {
+   "id": "escritura-es-2",
+   "prompt": "¿Qué no debes cambiar al corregir un informe?",
+   "expected_output": "Cifras, nombres y decisiones",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)cifras"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Estructura un informe para Word",
+    "invoke": true,
+    "expected": "estilos de título, índice y secciones sin saltos manuales repetidos"
+  },
+  {
+    "prompt": "Resume una frase",
+    "invoke": false
+  }
+]

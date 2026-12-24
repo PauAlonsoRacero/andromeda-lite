@@ -1,0 +1,10 @@
+{
+ "source": "knowledge-work-plugins",
+ "modes": [
+  "chat"
+ ],
+ "category": "contacts",
+ "license": "Apache-2.0",
+ "author": "Common Room",
+ "upstream": "https://github.com/anthropics/knowledge-work-plugins/tree/main/partner-built/common-room"
+}

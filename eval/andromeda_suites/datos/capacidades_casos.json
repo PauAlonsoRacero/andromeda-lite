@@ -1,0 +1,1277 @@
+{
+ "_leeme": "Banco de enrutado de capacidades (skills reales de config/skills). expected=null → no debe enrutarse nada. Las 28 skills pendientes de gate solo cuentan en el registro «todas»; en «produccion» se espera null para ellas. Frases escritas a mano, fijas y versionadas: cambia el banco = sube version.",
+ "version": 1,
+ "casos": [
+  {
+   "id": "api-design-1",
+   "query": "Diseña la API REST de un servicio de reservas: rutas, códigos de estado y paginación",
+   "expected": "skill:api-design",
+   "group": "api-design",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "api-design-2",
+   "query": "como organizo los endpoints de mi api, versionado y errores?",
+   "expected": "skill:api-design",
+   "group": "api-design",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "aprendizaje-guiado-1",
+   "query": "No me des la solución, guíame con preguntas para que yo llegue a entender la recursión",
+   "expected": "skill:aprendizaje-guiado",
+   "group": "aprendizaje-guiado",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "aprendizaje-guiado-2",
+   "query": "quiero descubrirlo yo solo, ayudame con pistas paso a paso sin decirme la respuesta",
+   "expected": "skill:aprendizaje-guiado",
+   "group": "aprendizaje-guiado",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "auditoria-de-dependencias-1",
+   "query": "Audita las dependencias del proyecto en busca de vulnerabilidades conocidas y licencias",
+   "expected": "skill:auditoria-de-dependencias",
+   "group": "auditoria-de-dependencias",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "auditoria-de-dependencias-2",
+   "query": "mira si alguna libreria de mi package.json tiene un CVE",
+   "expected": "skill:auditoria-de-dependencias",
+   "group": "auditoria-de-dependencias",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "auditoria-de-documentacion-1",
+   "query": "Audita en solo lectura la documentación del repositorio: cobertura y comentarios obsoletos",
+   "expected": "skill:auditoria-de-documentacion",
+   "group": "auditoria-de-documentacion",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "auditoria-de-documentacion-2",
+   "query": "revisa si los docs del repo estan al dia con el codigo",
+   "expected": "skill:auditoria-de-documentacion",
+   "group": "auditoria-de-documentacion",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "caza-de-amenazas-en-logs-1",
+   "query": "Analiza estos logs de SSH en busca de fuerza bruta y accesos sospechosos",
+   "expected": "skill:caza-de-amenazas-en-logs",
+   "group": "caza-de-amenazas-en-logs",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "caza-de-amenazas-en-logs-2",
+   "query": "creo que alguien ha entrado en mi servidor, mira el auth.log",
+   "expected": "skill:caza-de-amenazas-en-logs",
+   "group": "caza-de-amenazas-en-logs",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "code-review-1",
+   "query": "Revisa este diff antes de hacer merge: busca bugs, fallos de seguridad y problemas de estilo",
+   "expected": "skill:code-review",
+   "group": "code-review",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "code-review-2",
+   "query": "review my pull request please, anything wrong?",
+   "expected": "skill:code-review",
+   "group": "code-review",
+   "partition": "test",
+   "source": "curated",
+   "lang": "en",
+   "variante": "ingles"
+  },
+  {
+   "id": "crear-docx-1",
+   "query": "Genera un documento Word con portada, tres secciones y una tabla de precios",
+   "expected": "skill:crear-docx",
+   "group": "crear-docx",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "crear-docx-2",
+   "query": "necesito un .docx con el informe para mandarlo al cliente",
+   "expected": "skill:crear-docx",
+   "group": "crear-docx",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "crear-pagina-web-1",
+   "query": "Crea una página web estática accesible para mi cafetería, con menú y contacto",
+   "expected": "skill:crear-pagina-web",
+   "group": "crear-pagina-web",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "crear-pagina-web-2",
+   "query": "hazme una web sencilla en html para mi portfolio",
+   "expected": "skill:crear-pagina-web",
+   "group": "crear-pagina-web",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "crear-pptx-1",
+   "query": "Prepara una presentación en PowerPoint de 8 diapositivas con notas del orador",
+   "expected": "skill:crear-pptx",
+   "group": "crear-pptx",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "crear-pptx-2",
+   "query": "quiero unas slides para la reunion del lunes, en pptx",
+   "expected": "skill:crear-pptx",
+   "group": "crear-pptx",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "crear-skill-1",
+   "query": "Convierte lo que acabamos de hacer en una skill reutilizable",
+   "expected": "skill:crear-skill",
+   "group": "crear-skill",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "crear-skill-2",
+   "query": "guarda este procedimiento como skill para usarlo otra vez",
+   "expected": "skill:crear-skill",
+   "group": "crear-skill",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "crear-xlsx-1",
+   "query": "Crea una hoja de cálculo de Excel con mis gastos mensuales y fórmulas de totales",
+   "expected": "skill:crear-xlsx",
+   "group": "crear-xlsx",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "crear-xlsx-2",
+   "query": "hazme un excel con filas congeladas y suma por categoria",
+   "expected": "skill:crear-xlsx",
+   "group": "crear-xlsx",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "data-analysis-1",
+   "query": "Analiza este CSV de ventas, interpreta las estadísticas y dime qué conclusiones salen",
+   "expected": "skill:data-analysis",
+   "group": "data-analysis",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "data-analysis-2",
+   "query": "tengo unos datos y no se que grafico usar ni que significan los numeros",
+   "expected": "skill:data-analysis",
+   "group": "data-analysis",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "de-idea-a-diseno-1",
+   "query": "Tengo una idea vaga para una app; ayúdame a convertirla en un diseño acordado antes de construir",
+   "expected": "skill:de-idea-a-diseno",
+   "group": "de-idea-a-diseno",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "de-idea-a-diseno-2",
+   "query": "quiero hacer una app pero aun no se bien que, ayudame a definirla",
+   "expected": "skill:de-idea-a-diseno",
+   "group": "de-idea-a-diseno",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "debugging-1",
+   "query": "El programa lanza una excepción KeyError y no sé por qué falla",
+   "expected": "skill:debugging",
+   "group": "debugging",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "debugging-2",
+   "query": "mi script da un resultado raro, ayudame a encontrar el bug",
+   "expected": "skill:debugging",
+   "group": "debugging",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "delegar-a-modelo-pequeno-1",
+   "query": "Decide qué subtareas puedo delegar en un modelo pequeño o subagente",
+   "expected": "skill:delegar-a-modelo-pequeno",
+   "group": "delegar-a-modelo-pequeno",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "delegar-a-modelo-pequeno-2",
+   "query": "que partes de esta tarea le paso a un modelo ligero?",
+   "expected": "skill:delegar-a-modelo-pequeno",
+   "group": "delegar-a-modelo-pequeno",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "despliegue-modelo-ml-1",
+   "query": "Lleva este modelo de ML a producción de forma reproducible con una API y monitorización",
+   "expected": "skill:despliegue-modelo-ml",
+   "group": "despliegue-modelo-ml",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "despliegue-modelo-ml-2",
+   "query": "como despliego mi modelo entrenado en un servicio con versionado?",
+   "expected": "skill:despliegue-modelo-ml",
+   "group": "despliegue-modelo-ml",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "diseno-esquema-bd-1",
+   "query": "Diseña el esquema de la base de datos relacional: entidades, relaciones y normalización",
+   "expected": "skill:diseno-esquema-bd",
+   "group": "diseno-esquema-bd",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "diseno-esquema-bd-2",
+   "query": "como modelo las tablas para una tienda online?",
+   "expected": "skill:diseno-esquema-bd",
+   "group": "diseno-esquema-bd",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "diseno-rag-1",
+   "query": "Diseña y evalúa un sistema RAG local: troceado, embeddings y búsqueda híbrida",
+   "expected": "skill:diseno-rag",
+   "group": "diseno-rag",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "diseno-rag-2",
+   "query": "quiero montar un rag con mis documentos en local, por donde empiezo?",
+   "expected": "skill:diseno-rag",
+   "group": "diseno-rag",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "elegir-modelo-por-tarea-1",
+   "query": "Elige qué modelo local usar para esta tarea según su perfil medido",
+   "expected": "skill:elegir-modelo-por-tarea",
+   "group": "elegir-modelo-por-tarea",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "elegir-modelo-por-tarea-2",
+   "query": "cual de mis modelos instalados va mejor para programar?",
+   "expected": "skill:elegir-modelo-por-tarea",
+   "group": "elegir-modelo-por-tarea",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "flashcards-y-test-1",
+   "query": "Convierte este tema en flashcards y en un test de opción múltiple con solucionario",
+   "expected": "skill:flashcards-y-test",
+   "group": "flashcards-y-test",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "flashcards-y-test-2",
+   "query": "hazme tarjetas para memorizar los verbos irregulares y un examen tipo test",
+   "expected": "skill:flashcards-y-test",
+   "group": "flashcards-y-test",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "graficos-en-la-respuesta-1",
+   "query": "Dibuja un gráfico de barras con las ventas por trimestre dentro de la respuesta",
+   "expected": "skill:graficos-en-la-respuesta",
+   "group": "graficos-en-la-respuesta",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "graficos-en-la-respuesta-2",
+   "query": "muestrame en un grafico circular el reparto del presupuesto",
+   "expected": "skill:graficos-en-la-respuesta",
+   "group": "graficos-en-la-respuesta",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "incident-response-1",
+   "query": "El servicio está caído en producción y hay muchos errores 500, ayúdame a diagnosticarlo",
+   "expected": "skill:incident-response",
+   "group": "incident-response",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "incident-response-2",
+   "query": "se ha caido la web de repente, que miro primero?",
+   "expected": "skill:incident-response",
+   "group": "incident-response",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "informe-breve-con-citas-1",
+   "query": "Escribe un informe breve donde cada afirmación cite su fuente",
+   "expected": "skill:informe-breve-con-citas",
+   "group": "informe-breve-con-citas",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "informe-breve-con-citas-2",
+   "query": "hazme un resumen corto con referencias a los documentos que te paso",
+   "expected": "skill:informe-breve-con-citas",
+   "group": "informe-breve-con-citas",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "investigacion-profunda-1",
+   "query": "Investiga en varias fuentes el estado actual de las baterías de sodio antes de responder",
+   "expected": "skill:investigacion-profunda",
+   "group": "investigacion-profunda",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "investigacion-profunda-2",
+   "query": "do a deep research on the pros and cons of heat pumps",
+   "expected": "skill:investigacion-profunda",
+   "group": "investigacion-profunda",
+   "partition": "test",
+   "source": "curated",
+   "lang": "en",
+   "variante": "ingles"
+  },
+  {
+   "id": "investigacion-profunda-local-1",
+   "query": "Haz una investigación profunda con el motor local en modo Investigar sobre RAG en español",
+   "expected": "skill:investigacion-profunda-local",
+   "group": "investigacion-profunda-local",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "investigacion-profunda-local-2",
+   "query": "investiga a fondo y en local, sin salir a internet, este tema para mi trabajo",
+   "expected": "skill:investigacion-profunda-local",
+   "group": "investigacion-profunda-local",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "learning-1",
+   "query": "Explícame desde cero cómo funciona un hash y para qué sirve",
+   "expected": "skill:learning",
+   "group": "learning",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "learning-2",
+   "query": "soy nuevo en esto, que es una API y como funciona?",
+   "expected": "skill:learning",
+   "group": "learning",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "mensaje-de-commit-1",
+   "query": "Agrupa estos cambios en commits pequeños y redacta los mensajes",
+   "expected": "skill:mensaje-de-commit",
+   "group": "mensaje-de-commit",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "mensaje-de-commit-2",
+   "query": "escribe el mensaje de commit de lo que he cambiado",
+   "expected": "skill:mensaje-de-commit",
+   "group": "mensaje-de-commit",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "notas-de-version-1",
+   "query": "Convierte el historial de git en notas de versión y entrada de CHANGELOG",
+   "expected": "skill:notas-de-version",
+   "group": "notas-de-version",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "notas-de-version-2",
+   "query": "prepara el changelog de la version 1.3",
+   "expected": "skill:notas-de-version",
+   "group": "notas-de-version",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "onboarding-de-repositorio-1",
+   "query": "Explica este repositorio desconocido y prepara una guía de incorporación",
+   "expected": "skill:onboarding-de-repositorio",
+   "group": "onboarding-de-repositorio",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "onboarding-de-repositorio-2",
+   "query": "acabo de entrar al proyecto, explicame como esta organizado el repo",
+   "expected": "skill:onboarding-de-repositorio",
+   "group": "onboarding-de-repositorio",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "perfilado-de-rendimiento-1",
+   "query": "Mide antes de optimizar: perfila la CPU y la memoria de este script Python",
+   "expected": "skill:perfilado-de-rendimiento",
+   "group": "perfilado-de-rendimiento",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "perfilado-de-rendimiento-2",
+   "query": "mi programa va lento, averigua donde gasta el tiempo",
+   "expected": "skill:perfilado-de-rendimiento",
+   "group": "perfilado-de-rendimiento",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "pipeline-ci-1",
+   "query": "Crea un pipeline de integración continua con GitHub Actions para este repo",
+   "expected": "skill:pipeline-ci",
+   "group": "pipeline-ci",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "pipeline-ci-2",
+   "query": "quiero que los tests se ejecuten solos en cada push",
+   "expected": "skill:pipeline-ci",
+   "group": "pipeline-ci",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "plan-de-estudio-1",
+   "query": "Crea un plan de estudio de 8 semanas con sesiones y repasos para el examen de redes",
+   "expected": "skill:plan-de-estudio",
+   "group": "plan-de-estudio",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "plan-de-estudio-2",
+   "query": "organizame como estudiar AWS en dos meses con tiempo limitado",
+   "expected": "skill:plan-de-estudio",
+   "group": "plan-de-estudio",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "plan-de-implementacion-1",
+   "query": "Convierte el diseño aprobado en un plan de implementación por tareas pequeñas",
+   "expected": "skill:plan-de-implementacion",
+   "group": "plan-de-implementacion",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "plan-de-implementacion-2",
+   "query": "ya tengo el diseño, ahora desglosalo en tareas para programar",
+   "expected": "skill:plan-de-implementacion",
+   "group": "plan-de-implementacion",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "plan-de-proyecto-1",
+   "query": "Planifica el proyecto autorizado: EDT, cronograma con hitos y dependencias",
+   "expected": "skill:plan-de-proyecto",
+   "group": "plan-de-proyecto",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "plan-de-proyecto-2",
+   "query": "necesito un cronograma con hitos y paquetes de trabajo para el proyecto",
+   "expected": "skill:plan-de-proyecto",
+   "group": "plan-de-proyecto",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "plan-en-archivos-1",
+   "query": "Mantén el plan de esta tarea larga en archivos Markdown con hallazgos y progreso",
+   "expected": "skill:plan-en-archivos",
+   "group": "plan-en-archivos",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "plan-en-archivos-2",
+   "query": "lleva el seguimiento de la tarea en ficheros del proyecto para no perder el hilo",
+   "expected": "skill:plan-en-archivos",
+   "group": "plan-en-archivos",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "preparar-contexto-largo-1",
+   "query": "Prepara este documento largo para que quepa en el contexto del modelo",
+   "expected": "skill:preparar-contexto-largo",
+   "group": "preparar-contexto-largo",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "preparar-contexto-largo-2",
+   "query": "el texto es enorme para mi modelo, troceado y preparalo",
+   "expected": "skill:preparar-contexto-largo",
+   "group": "preparar-contexto-largo",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "ramas-y-worktrees-1",
+   "query": "Aísla este trabajo en una rama y un git worktree propio",
+   "expected": "skill:ramas-y-worktrees",
+   "group": "ramas-y-worktrees",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "ramas-y-worktrees-2",
+   "query": "quiero probar un cambio sin tocar mi rama principal, con worktree",
+   "expected": "skill:ramas-y-worktrees",
+   "group": "ramas-y-worktrees",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "razonamiento-con-verificador-1",
+   "query": "Resuelve este problema de varios pasos generando la respuesta y verificándola aparte",
+   "expected": "skill:razonamiento-con-verificador",
+   "group": "razonamiento-con-verificador",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "razonamiento-con-verificador-2",
+   "query": "calcula esto y comprueba el resultado con una segunda pasada",
+   "expected": "skill:razonamiento-con-verificador",
+   "group": "razonamiento-con-verificador",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "redaccion-de-correo-1",
+   "query": "Redacta un correo profesional a mi jefa pidiendo el viernes libre",
+   "expected": "skill:redaccion-de-correo",
+   "group": "redaccion-de-correo",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "redaccion-de-correo-2",
+   "query": "escribe un mail amable para reclamar un pedido que no ha llegado",
+   "expected": "skill:redaccion-de-correo",
+   "group": "redaccion-de-correo",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "refactoring-1",
+   "query": "Refactoriza esta clase para reducir duplicación sin cambiar su comportamiento",
+   "expected": "skill:refactoring",
+   "group": "refactoring",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "refactoring-2",
+   "query": "limpia este codigo que esta hecho un lio pero que siga haciendo lo mismo",
+   "expected": "skill:refactoring",
+   "group": "refactoring",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "responder-a-revision-1",
+   "query": "Gestiona los comentarios que me han dejado en la revisión de mi código",
+   "expected": "skill:responder-a-revision",
+   "group": "responder-a-revision",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "responder-a-revision-2",
+   "query": "me han puesto 12 comentarios en el PR, como los respondo?",
+   "expected": "skill:responder-a-revision",
+   "group": "responder-a-revision",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "resumen-de-documento-1",
+   "query": "Resume este documento largo conservando lo importante y marcando lo que falta",
+   "expected": "skill:resumen-de-documento",
+   "group": "resumen-de-documento",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "resumen-de-documento-2",
+   "query": "dame el resumen de este pdf de 40 paginas",
+   "expected": "skill:resumen-de-documento",
+   "group": "resumen-de-documento",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "resumir-sin-perder-estado-1",
+   "query": "Compacta esta conversación larga sin perder decisiones, archivos tocados ni pendientes",
+   "expected": "skill:resumir-sin-perder-estado",
+   "group": "resumir-sin-perder-estado",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "resumir-sin-perder-estado-2",
+   "query": "resume lo que llevamos para continuar en otro chat sin perder nada",
+   "expected": "skill:resumir-sin-perder-estado",
+   "group": "resumir-sin-perder-estado",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "revision-seguridad-agente-1",
+   "query": "Audita la seguridad de agente de este cambio: inyección de prompt y herramientas que actúan sin permiso",
+   "expected": "skill:revision-seguridad-agente",
+   "group": "revision-seguridad-agente",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "revision-seguridad-agente-2",
+   "query": "revisa si mi agente es vulnerable a prompt injection antes de publicarlo",
+   "expected": "skill:revision-seguridad-agente",
+   "group": "revision-seguridad-agente",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "salida-estructurada-1",
+   "query": "Obtén una salida en JSON válido con este esquema explícito de un modelo local",
+   "expected": "skill:salida-estructurada",
+   "group": "salida-estructurada",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "salida-estructurada-2",
+   "query": "necesito que el modelo me devuelva siempre un json con campos fijos",
+   "expected": "skill:salida-estructurada",
+   "group": "salida-estructurada",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "secretos-y-env-1",
+   "query": "Audita secretos y variables de entorno: credenciales en el código o en el historial de git",
+   "expected": "skill:secretos-y-env",
+   "group": "secretos-y-env",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "secretos-y-env-2",
+   "query": "creo que subí una api key al repo, buscala",
+   "expected": "skill:secretos-y-env",
+   "group": "secretos-y-env",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "slo-y-alertas-1",
+   "query": "Define SLI y SLO del servicio, presupuesto de error y alertas por burn rate",
+   "expected": "skill:slo-y-alertas",
+   "group": "slo-y-alertas",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "slo-y-alertas-2",
+   "query": "que alertas pongo para el servicio sin que sean ruido constante?",
+   "expected": "skill:slo-y-alertas",
+   "group": "slo-y-alertas",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "sql-optimization-1",
+   "query": "Esta consulta SQL tarda 30 segundos en postgres, optimízala y sugiere índices",
+   "expected": "skill:sql-optimization",
+   "group": "sql-optimization",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "sql-optimization-2",
+   "query": "my sql query is slow, how do I add the right index?",
+   "expected": "skill:sql-optimization",
+   "group": "sql-optimization",
+   "partition": "test",
+   "source": "curated",
+   "lang": "en",
+   "variante": "ingles"
+  },
+  {
+   "id": "tdd-rojo-verde-1",
+   "query": "Hazlo con TDD: primero un test que falle por el motivo correcto y luego el código mínimo",
+   "expected": "skill:tdd-rojo-verde",
+   "group": "tdd-rojo-verde",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "tdd-rojo-verde-2",
+   "query": "reproduce este bug con un test rojo antes de arreglarlo",
+   "expected": "skill:tdd-rojo-verde",
+   "group": "tdd-rojo-verde",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "technical-writing-1",
+   "query": "Escribe el README y la guía de instalación de este proyecto",
+   "expected": "skill:technical-writing",
+   "group": "technical-writing",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "technical-writing-2",
+   "query": "mejora la documentacion tecnica de mi libreria, esta muy confusa",
+   "expected": "skill:technical-writing",
+   "group": "technical-writing",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "test-writing-1",
+   "query": "Escribe tests unitarios con pytest para esta función y decide qué casos cubrir",
+   "expected": "skill:test-writing",
+   "group": "test-writing",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "test-writing-2",
+   "query": "necesito tests de regresion para este modulo",
+   "expected": "skill:test-writing",
+   "group": "test-writing",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "sin_tildes"
+  },
+  {
+   "id": "tool-calling-con-modelo-pequeno-1",
+   "query": "Dame la pauta para que un modelo pequeño llame herramientas sin errores",
+   "expected": "skill:tool-calling-con-modelo-pequeno",
+   "group": "tool-calling-con-modelo-pequeno",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "tool-calling-con-modelo-pequeno-2",
+   "query": "mi modelo pequeño falla al llamar herramientas, como lo ajusto?",
+   "expected": "skill:tool-calling-con-modelo-pequeno",
+   "group": "tool-calling-con-modelo-pequeno",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "verificar-antes-de-terminar-1",
+   "query": "Antes de decir que está hecho, exige evidencia reciente de que los tests están en verde",
+   "expected": "skill:verificar-antes-de-terminar",
+   "group": "verificar-antes-de-terminar",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "formal"
+  },
+  {
+   "id": "verificar-antes-de-terminar-2",
+   "query": "comprueba de verdad que esta arreglado antes de darlo por terminado",
+   "expected": "skill:verificar-antes-de-terminar",
+   "group": "verificar-antes-de-terminar",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "coloquial"
+  },
+  {
+   "id": "neg-1",
+   "query": "cuéntame un chiste sobre gatos",
+   "expected": null,
+   "group": "neg-0",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "negativo"
+  },
+  {
+   "id": "neg-2",
+   "query": "qué hora es en Tokio ahora mismo",
+   "expected": null,
+   "group": "neg-1",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "negativo"
+  },
+  {
+   "id": "neg-3",
+   "query": "gracias, hasta luego",
+   "expected": null,
+   "group": "neg-2",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "negativo"
+  },
+  {
+   "id": "neg-4",
+   "query": "¿cuál es la capital de Perú?",
+   "expected": null,
+   "group": "neg-3",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "negativo"
+  },
+  {
+   "id": "neg-5",
+   "query": "cuánto es 17 por 23",
+   "expected": null,
+   "group": "neg-0",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "negativo"
+  },
+  {
+   "id": "neg-6",
+   "query": "traduce 'good morning' al catalán",
+   "expected": null,
+   "group": "neg-1",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "negativo"
+  },
+  {
+   "id": "neg-7",
+   "query": "dame una receta de tortilla de patatas",
+   "expected": null,
+   "group": "neg-2",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "negativo"
+  },
+  {
+   "id": "neg-8",
+   "query": "hola, ¿qué tal estás?",
+   "expected": null,
+   "group": "neg-3",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "negativo"
+  },
+  {
+   "id": "neg-9",
+   "query": "escribe un poema corto sobre el otoño",
+   "expected": null,
+   "group": "neg-0",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "negativo"
+  },
+  {
+   "id": "neg-10",
+   "query": "¿quién ganó el mundial de 2010?",
+   "expected": null,
+   "group": "neg-1",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "negativo"
+  },
+  {
+   "id": "neg-11",
+   "query": "recomiéndame una serie de ciencia ficción",
+   "expected": null,
+   "group": "neg-2",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "negativo"
+  },
+  {
+   "id": "neg-12",
+   "query": "me han cobrado dos veces el recibo del gimnasio",
+   "expected": null,
+   "group": "neg-3",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "negativo"
+  },
+  {
+   "id": "neg-13",
+   "query": "qué significa la palabra efímero",
+   "expected": null,
+   "group": "neg-0",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "negativo"
+  },
+  {
+   "id": "neg-14",
+   "query": "cuéntame algo curioso sobre los pulpos",
+   "expected": null,
+   "group": "neg-1",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "negativo"
+  },
+  {
+   "id": "neg-15",
+   "query": "tell me a fun fact about space",
+   "expected": null,
+   "group": "neg-2",
+   "partition": "test",
+   "source": "curated",
+   "lang": "en",
+   "variante": "negativo"
+  },
+  {
+   "id": "neg-16",
+   "query": "ponme música relajante para estudiar",
+   "expected": null,
+   "group": "neg-3",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "negativo"
+  },
+  {
+   "id": "amb-1",
+   "query": "ayúdame con esto",
+   "expected": null,
+   "group": "amb-0",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "ambigua"
+  },
+  {
+   "id": "amb-2",
+   "query": "mejóralo",
+   "expected": null,
+   "group": "amb-1",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "ambigua"
+  },
+  {
+   "id": "amb-3",
+   "query": "tengo un problema con mi proyecto",
+   "expected": null,
+   "group": "amb-0",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "ambigua"
+  },
+  {
+   "id": "amb-4",
+   "query": "necesito algo para el lunes",
+   "expected": null,
+   "group": "amb-1",
+   "partition": "test",
+   "source": "curated",
+   "lang": "es",
+   "variante": "ambigua"
+  },
+  {
+   "id": "amb-5",
+   "query": "arréglalo",
+   "expected": null,
+   "group": "amb-0",
+   "partition": "calibration",
+   "source": "curated",
+   "lang": "es",
+   "variante": "ambigua"
+  }
+ ],
+ "huella": "023407de4948ea50"
+}

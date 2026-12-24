@@ -15,8 +15,11 @@ Uso:
     stats = await store.get_stats()       # métricas agregadas
 """
 
+from app.core.db import open_db
+import functools
 import json
 import logging
+import re
 import sqlite3
 from pathlib import Path
 
@@ -24,6 +27,90 @@ from pathlib import Path
 from app.models.schemas import TraceRecord
 
 logger = logging.getLogger("andromeda.store")
+
+
+# ── HAR-06: política de trazas ──────────────────────────────────────────────
+# Por defecto se guarda la ESTRUCTURA (tiempos, estrategia, especialistas, éxito) y no el CONTENIDO. Los atributos
+# de spans cuyo nombre sugiere texto del usuario o del modelo se quitan; los errores pasan por el saneador de rutas y
+# secretos siempre, con o sin contenido.
+_CONTENT_KEYS = ("prompt", "content", "text", "message", "messages", "query", "input", "output", "answer", "response",
+                 "body", "args", "arguments", "result", "snippet", "preview", "title", "path", "url")
+
+
+def trace_policy() -> dict:
+    try:
+        from app.config import current
+        from app.platform_support.flags import get_flag
+        s = current()
+        from app.platform_support import flags as _fl
+        from app.data import retention as _rt
+        permitido, motivo = _rt.trace_content_allowed(_fl._load(s), _rt.load_policy())      # RET-04: el consentimiento caduca
+        return {"content": bool(permitido), "content_reason": motivo,
+                "limit": max(1, int(getattr(s, "trace_history_limit", 200) or 200)),
+                "days": max(0, int(getattr(s, "trace_retention_days", 30) or 0))}
+    except Exception:                                       # noqa: BLE001 — falla en seguro: sin contenido
+        return {"content": False, "limit": 200, "days": 30}
+
+
+def _is_content_key(k: str) -> bool:
+    k = str(k).lower()
+    return any(c == k or k.endswith("_" + c) or k.startswith(c + "_") for c in _CONTENT_KEYS)
+
+
+# V2-PERF-02: claves cuyo VALOR es secreto aunque no tenga «forma» de clave (una contraseña corta, una cabecera): se omiten siempre,
+# también con el contenido activado. Los valores numéricos (p. ej. `tokens`) se conservan: son métricas, no secretos.
+_SECRET_KEY = re.compile(r"(^|[_\-.])(password|passwd|pwd|secret|token|authorization|api[_-]?key|apikey|cookie|credential|bearer|"
+                         r"private[_-]?key|session)s?($|[_\-.])", re.IGNORECASE)
+
+
+def _is_secret_key(k: str) -> bool:
+    return bool(_SECRET_KEY.search(str(k)))
+
+
+def _clean_text(s: str) -> str:
+    try:
+        from app.security.errors import scrub_text
+        from app.security.redact import redact_secrets
+        return redact_secrets(scrub_text(s))[0]
+    except Exception:                                       # noqa: BLE001 — si el saneador falla, no se guarda
+        return "[omitido]"
+
+
+def _clean_attrs(v, keep: bool):
+    if isinstance(v, dict):
+        return {k: ("[omitido]" if (isinstance(x, (str, list, dict)) and (_is_secret_key(k) or (not keep and _is_content_key(k))))
+                    else _clean_attrs(x, keep))
+                for k, x in v.items()}
+    if isinstance(v, list):
+        return [_clean_attrs(x, keep) for x in v]
+    if isinstance(v, str):
+        return _clean_text(v)
+    return v
+
+
+def sanitize(rec: dict, *, keep_content: bool = False) -> dict:
+    """Devuelve una copia apta para guardar o exportar. Nunca lanza."""
+    out = dict(rec)
+    out["prompt_preview"] = _clean_text(str(rec.get("prompt_preview") or "")[:100]) if keep_content else ""
+    out["error"] = _clean_text(str(rec["error"]))[:500] if rec.get("error") else rec.get("error")
+    out["routing_reasoning"] = _clean_text(str(rec.get("routing_reasoning") or ""))[:300] if keep_content else ""
+    spans = rec.get("spans") or []
+    if isinstance(spans, str):
+        try:
+            spans = json.loads(spans)
+        except (json.JSONDecodeError, TypeError):
+            spans = []
+    out["spans"] = _clean_attrs(spans, keep_content)
+    return out
+
+
+def _apply_retention(conn, *, limit: int, days: int) -> None:
+    if days:
+        from datetime import datetime, timedelta, timezone
+        corte = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+        conn.execute("DELETE FROM traces WHERE timestamp < ?", (corte,))
+    conn.execute("DELETE FROM traces WHERE trace_id NOT IN (SELECT trace_id FROM traces ORDER BY timestamp DESC LIMIT ?)",
+                 (int(limit),))
 
 
 class TraceStore:
@@ -58,7 +145,7 @@ class TraceStore:
 
     def _create_tables(self) -> None:
         """Crea el schema de la base de datos."""
-        conn = sqlite3.connect(self.db_path)
+        conn = open_db(self.db_path)
         conn.execute("PRAGMA journal_mode=WAL")  # WAL: mejor rendimiento en concurrent writes
         conn.execute("""
             CREATE TABLE IF NOT EXISTS traces (
@@ -103,14 +190,18 @@ class TraceStore:
         import asyncio
         loop = asyncio.get_event_loop()
         try:
-            await loop.run_in_executor(None, self._insert_trace, trace)
+            from app.observability import diagnostics as _dg
+            # Incógnito (contextvar de la petición): se lee AQUÍ, en el contexto de la petición, porque el hilo del executor no lo hereda.
+            await loop.run_in_executor(None, functools.partial(self._insert_trace, trace, incognito=_dg._incognito.get()))
         except Exception as exc:
             # La observabilidad falla silenciosamente — el sistema sigue operando
             logger.error(f"Error al guardar trace {trace.trace_id}: {exc}")
 
-    def _insert_trace(self, trace: TraceRecord) -> None:
-        """Inserción síncrona en SQLite (ejecutada en thread pool)."""
-        conn = sqlite3.connect(self.db_path)
+    def _insert_trace(self, trace: TraceRecord, *, incognito: bool = False) -> None:
+        """Inserción síncrona en SQLite (ejecutada en thread pool). HAR-06: saneada antes de tocar el disco; en incógnito, sin contenido."""
+        pol = trace_policy()
+        rec = sanitize(trace.model_dump(), keep_content=pol["content"] and not incognito)
+        conn = open_db(self.db_path)
         try:
             conn.execute("""
                 INSERT OR REPLACE INTO traces (
@@ -125,12 +216,12 @@ class TraceStore:
                 trace.trace_id,
                 trace.request_id,
                 trace.timestamp,
-                trace.prompt_preview[:100],  # Máx 100 chars por privacidad
-                trace.strategy,
-                trace.strategy_effective,
-                json.dumps(trace.specialists_used),
+                rec["prompt_preview"],
+                _clean_text(str(trace.strategy or "")),
+                _clean_text(str(trace.strategy_effective or "")),
+                json.dumps([_clean_text(str(x)) for x in (trace.specialists_used or [])]),
                 int(trace.degraded),
-                trace.degradation_reason,
+                _clean_text(str(trace.degradation_reason or ""))[:300],
                 trace.latency_ms,
                 trace.ttft_ms,
                 trace.hardware_tier,
@@ -138,22 +229,15 @@ class TraceStore:
                 trace.policy_applied,
                 trace.classifier_source,
                 trace.classifier_confidence,
-                trace.routing_reasoning,
+                rec["routing_reasoning"],
                 int(trace.success),
-                trace.error,
-                json.dumps(trace.spans),
+                rec["error"],
+                json.dumps(rec["spans"]),
             ))
             conn.commit()
 
             # Mantener solo los últimos N traces (rotación automática)
-            conn.execute("""
-                DELETE FROM traces
-                WHERE trace_id NOT IN (
-                    SELECT trace_id FROM traces
-                    ORDER BY timestamp DESC
-                    LIMIT 200
-                )
-            """)
+            _apply_retention(conn, limit=pol["limit"], days=pol["days"])
             conn.commit()
         finally:
             conn.close()
@@ -174,7 +258,7 @@ class TraceStore:
 
     def _fetch_recent(self, limit: int) -> list[dict]:
         """Consulta síncrona a SQLite."""
-        conn = sqlite3.connect(self.db_path)
+        conn = open_db(self.db_path)
         conn.row_factory = sqlite3.Row  # Permite acceder por nombre de columna
         try:
             cursor = conn.execute("""
@@ -199,7 +283,7 @@ class TraceStore:
         return await loop.run_in_executor(None, self._fetch_by_request, request_id)
 
     def _fetch_by_request(self, request_id: str) -> dict | None:
-        conn = sqlite3.connect(self.db_path)
+        conn = open_db(self.db_path)
         conn.row_factory = sqlite3.Row
         try:
             cursor = conn.execute(
@@ -225,7 +309,7 @@ class TraceStore:
         return await loop.run_in_executor(None, self._calculate_stats)
 
     def _calculate_stats(self) -> dict:
-        conn = sqlite3.connect(self.db_path)
+        conn = open_db(self.db_path)
         try:
             # Total y success rate
             total = conn.execute("SELECT COUNT(*) FROM traces").fetchone()[0]
@@ -305,7 +389,7 @@ class TraceStore:
 
     async def search_traces(self, query: str, limit: int = 20) -> list[dict]:
         """Busca traces por texto en prompt_preview o specialist."""
-        conn = sqlite3.connect(self.db_path)
+        conn = open_db(self.db_path)
         conn.row_factory = sqlite3.Row
         try:
             q = f"%{query.lower()}%"

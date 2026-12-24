@@ -43,21 +43,87 @@ BASE_DE_ARCHIVO = {"preferencias": "preferencia", "perfil": "perfil", "gustos": 
                    "rutina": "horario", "proyectos": "proyecto", "notas": "nota"}
 SECCIONES = ["tu", "temas", "areas", "personas", "notas"]
 
-# Temas sensibles (salud, religión, política, orientación sexual, datos muy
-# personales). Con el interruptor apagado no se guardan y se eliminan.
+# Temas sensibles (salud, religión, política, orientación sexual, cuerpo). F34: antes eran PALABRAS SUELTAS
+# («peso», «partido», «derecha», «trans») y marcaban «el peso del modelo es 4 GB» o «gira a la derecha», con
+# lo que, con el interruptor apagado, se borraban recuerdos útiles. Ahora son FRASES: algo dicho sobre uno
+# mismo (primera persona) o una condición/creencia nombrada con su contexto.
+_YO = r"(?:tengo|padezco|sufro(?:\s+de)?|me\s+(?:han\s+)?diagnostic\w+(?:\s+de)?|estoy\s+(?:en\s+tratamiento\s+(?:de|por)|diagnosticad[oa]\s+de)|i\s+(?:have|suffer\s+from|was\s+diagnosed\s+with)|tinc|pateixo|em\s+(?:van\s+)?diagnostic\w+)"
+_COND = (r"(?:diabetes|c[aá]ncer|c[aà]ncer|ansiedad|ansietat|depresi[oó]n?|depressi[oó]|asma|epilepsia|migra[ñn]as?|cr[oó]nic\w+|"
+         r"tdah|adhd|autismo|bipolar\w*|esquizofrenia|hipertensi[oó]n|colesterol\s+alto|anxiety|depression|cancer|"
+         r"enfermedad\s+\w+|trastorno\s+\w+)")
 _SENSIBLE = re.compile(
-    r"\b(peso|adelgazar|dieta|enferm\w*|m[eé]dic\w*|medicaci[oó]n|pastillas?|diagn[oó]stic\w*|"
-    r"ansiedad|depresi[oó]n|terapia|psic[oó]log\w*|embaraz\w*|diabetes|c[aá]ncer|alergi\w*|"
-    r"relig\w*|dios|cat[oó]lic\w*|musulm[aá]n\w*|jud[ií]\w*|ateo|"
-    r"pol[ií]tic\w*|vot\w+|partido|izquierda|derecha|"
-    r"gay|lesbiana|bisexual|trans|orientaci[oó]n sexual|"
-    r"weight|diet|illness|disease|medication|anxiety|depression|therapy|pregnan\w*|"
-    r"religio\w*|politic\w*|sexual orientation)\b",
+    r"\b(?:"
+    # salud: condición propia, tratamiento, terapia, embarazo
+    + _YO + r"\s+(?:una?\s+|un\s+|la\s+|de\s+|an?\s+)?" + _COND +
+    r"|mi\s+(?:diagn[oó]stico|enfermedad|medicaci[oó]n|tratamiento|terapia|psic[oó]log[oa]|psiquiatra|terapeuta|therapist|diagnosis|medication)"
+    r"|(?:tomo|estoy\s+tomando|i\s+take|i'm\s+taking)\s+(?:pastillas|medicaci[oó]n|antidepresivos?|ansiol[ií]ticos?|medication|antidepressants?)"
+    r"|(?:voy|vaig|i\s+go)\s+(?:a|al|to)\s+(?:terapia|psic[oó]log[oa]|psiquiatra|therapy|a\s+terapia)"
+    r"|estoy\s+embarazada|estic\s+embarassada|i'?m\s+pregnant|estoy\s+enferm[oa]"
+    # cuerpo / dieta personal
+    r"|(?:quiero|necesito|intento|estoy\s+intentando|me\s+gustar[ií]a)\s+(?:adelgazar|bajar\s+de\s+peso|perder\s+peso|engordar|hacer\s+dieta)"
+    r"|(?:i\s+want\s+to|i'?m\s+trying\s+to)\s+(?:lose\s+weight|diet)"
+    r"|mi\s+peso\s+(?:es|son|actual|ideal)|mi\s+dieta|estoy\s+a\s+dieta|i'?m\s+on\s+a\s+diet"
+    # religión
+    r"|(?:soy|me\s+considero|sóc|i\s+am|i'?m)\s+(?:an?\s+)?(?:cat[oó]lic\w*|musulm[aá]n\w*|jud[ií]\w*|ateo|atea|agn[oó]stic\w*|cristian\w*|budista|hind[uú]|protestante|testigo\s+de\s+jehov[aá]|"
+    r"catholic|muslim|jewish|atheist|agnostic|christian|buddhist|hindu)"
+    r"|mi\s+religi[oó]n|creo\s+en\s+dios|no\s+creo\s+en\s+dios|practico\s+(?:el\s+)?(?:islam|catolicismo|judaismo|budismo)"
+    # política
+    r"|(?:voto|vot[eé]|votar[eé]|votaré)\s+(?:a|por|al)\s+\w+|mi\s+(?:partido|voto|ideolog[ií]a)(?:\s+pol[ií]tic[oa])?"
+    r"|(?:soy|me\s+considero|i\s+am|i'?m)\s+(?:de\s+)?(?:izquierdas?|derechas?|comunista|socialista|conservador\w*|liberal|facha|progre|"
+    r"leftist|conservative|republican|democrat|libertarian)"
+    r"|simpatizo\s+con\s+(?:el|la|los|las)?\s*(?:pp|psoe|vox|podemos|erc|junts|cup|partido)"
+    # orientación / identidad
+    r"|(?:soy|me\s+considero|sóc|i\s+am|i'?m)\s+(?:gay|lesbiana|bisexual|asexual|pansexual|transexual|transg[eé]nero|trans|no\s+binari[oa]|non-?binary|queer|heterosexual)\b"
+    r"|mi\s+orientaci[oó]n\s+sexual|my\s+sexual\s+orientation"
+    r")",
+    re.IGNORECASE)
+
+
+# Los datos guardados los redacta el extractor en TERCERA persona («Tiene diabetes», «Es católico»), pero el detector de
+# arriba solo reconocía la primera («tengo diabetes», «soy católico»). Esto cubre la tercera persona y categorías que no
+# dependen del sujeto (legal, sindicato, discapacidad, adicciones, autolesión, trastornos alimentarios, abuso, origen étnico).
+# Sigue siendo por FRASES: «tiene 20 años», «el peso del modelo» o «gira a la derecha» no se marcan.
+_ELLA = r"(?:tiene|padece|sufre(?:\s+de)?|le\s+(?:han\s+)?diagnostic\w+(?:\s+de)?|est[aá]\s+diagnosticad[oa]\s+de|has|suffers\s+from|was\s+diagnosed\s+with|t[eé]|pateix|t[eé]\s+diagnosticat\w*\s+de)"
+_SENSIBLE_3 = re.compile(
+    r"\b(?:"
+    + _ELLA + r"\s+(?:una?\s+|un\s+|la\s+|de\s+|an?\s+)?" + _COND +
+    r"|(?:toma|takes|pren)\s+(?:pastillas|medicaci[oó]n|antidepresivos?|ansiol[ií]ticos?|insulina|medication|antidepressants?|insulin)"
+    r"|su\s+(?:enfermedad|medicaci[oó]n|terapia|psic[oó]log[oa]|psiquiatra|terapeuta)|su\s+tratamiento\s+m[eé]dico|su\s+diagn[oó]stico\s+(?:es|fue|m[eé]dico|reciente)"
+    r"|(?:pateix|t[eé])\s+(?:de\s+)?(?:diabetis|c[aà]ncer|ansietat|depressi[oó]|migranyes|epil[eè]psia|asma)"
+    r"|(?:est[aá]|va|va\s+a|is\s+in|goes\s+to)\s+(?:en\s+|a\s+|al\s+)?(?:terapia|tratamiento|psic[oó]log[oa]|psiquiatra|therapy)"
+    r"|est[aá]\s+(?:embarazada|enferm[oa])|is\s+pregnant|est[aà]\s+embarassada"
+    r"|(?:es|se\s+considera|is|[eé]s)\s+(?:an?\s+)?(?:cat[oó]lic\w*|musulm[aá]n\w*|jud[ií]\w*|ateo|atea|agn[oó]stic\w*|cristian\w*|budista|hind[uú]|protestante|"
+    r"testigo\s+de\s+jehov[aá]|catholic|muslim|jewish|atheist|agnostic|christian|buddhist|hindu|ateu|cristi\w+|mus\w+lm\w+)"
+    r"|practica\s+(?:el\s+)?(?:islam|catolicismo|judaismo|budismo)|su\s+religi[oó]n\s+(?:es|le|no|lo)\b"
+    r"|(?:vota|votar[aá]|vot[oó]|votes|voted)\s+(?:a|por|al|for)\s+\w+|su\s+partido\s+pol[ií]tic[oa]|su\s+(?:voto|ideolog[ií]a)\s+(?:pol[ií]tic\w+|es)\b"
+    r"|(?:es|se\s+considera|is|[eé]s)\s+(?:de\s+)?(?:izquierdas?|derechas?|comunista|socialista|conservador\w*|facha|progre|"
+    r"leftist|conservative|republican|democrat|libertarian)"
+    r"|simpatiza\s+con\s+(?:el|la|los|las)?\s*(?:pp|psoe|vox|podemos|erc|junts|cup|partido)"
+    r"|(?:es|se\s+considera|is|[eé]s)\s+(?:gay|lesbiana|bisexual|asexual|pansexual|transexual|transg[eé]nero|trans|no\s+binari[oa]|non-?binary|queer|heterosexual)\b"
+    r"|su\s+orientaci[oó]n\s+sexual|(?:his|her|their)\s+sexual\s+orientation"
+    r")",
+    re.IGNORECASE)
+
+_SENSIBLE_EXTRA = re.compile(
+    r"\b(?:"
+    r"antecedentes\s+penales|criminal\s+record|condenad[oa]\s+por|(?:fue|ha\s+sido|was)\s+(?:detenid[oa]|arrest\w+)|tiene\s+una\s+(?:causa|denuncia)\s+\w+"
+    r"|afiliad[oa]\s+a\s+(?:ccoo|ugt|cgt|un\s+sindicato|sindicat)|(?:es|soy)\s+(?:del\s+sindicato|sindicalista)|union\s+member|(?:trade\s+)?union\s+membership"
+    r"|permiso\s+de\s+(?:residencia|trabajo)\s+(?:caduca|pendiente|en\s+tr[aá]mite)|solicit(?:a|ó|ante\s+de)\s+asilo|refugiad[oa]|sin\s+papeles|immigration\s+status|asylum\s+seeker|nie\s+en\s+tr[aá]mite"
+    r"|discapacidad|discapacitad[oa]|minusval[ií]a|grado\s+de\s+discapacidad|(?:has\s+a|with\s+a)\s+disability"
+    r"|alcoholismo|alcoh[oó]lic[oa]|adicci[oó]n\s+(?:a|al|a\s+la)\s+\w+|es\s+adict[oa]|sobri[oa]\s+desde|en\s+recuperaci[oó]n|in\s+recovery|addiction\s+to"
+    r"|suicid\w+|autolesi\w+|self-?harm"
+    r"|trastorno\s+(?:alimentari[oa]|de\s+la\s+conducta\s+alimentaria)|anorexi\w+|bulimi\w+|eating\s+disorder"
+    r"|abuso\s+(?:sexual|f[ií]sico|infantil)|maltrato\s+(?:f[ií]sico|machista)|v[ií]ctima\s+de\s+(?:abuso|maltrato|violencia|acoso)|victim\s+of\s+(?:abuse|violence|harassment)"
+    r"|de\s+etnia\s+\w+|origen\s+(?:gitano|rom[ií])|su\s+etnia|su\s+raza"
+    r")",
     re.IGNORECASE)
 
 
 def es_sensible(texto: str) -> bool:
-    return bool(_SENSIBLE.search(texto or ""))
+    """¿Habla el texto de salud, cuerpo, religión, política, orientación, legal, sindicato, discapacidad, adicciones…?
+    (frases, no palabras; primera y tercera persona)."""
+    t = texto or ""
+    return bool(_SENSIBLE.search(t) or _SENSIBLE_3.search(t) or _SENSIBLE_EXTRA.search(t))
 
 
 def _base(topic: str) -> str:
@@ -96,7 +162,8 @@ def build(profile) -> dict:
     for key, texto in facts.items():
         sec, arch = seccion_de(key)
         f = secciones[sec].setdefault(arch, {"id": arch, "facts": [], "updated": 0.0})
-        f["facts"].append({"key": key, "text": texto, "sensitive": es_sensible(texto)})
+        f["facts"].append({"key": key, "text": texto, "sensitive": es_sensible(texto),
+                           "origin": (datos.get("origin") or {}).get(key, "user")})
         f["updated"] = max(f["updated"], _ts(meta.get(key) or datos.get("updated_at")))
     salida = []
     for s in SECCIONES:
@@ -119,7 +186,7 @@ _REMITE_PASADO = re.compile(
     re.IGNORECASE)
 _VACIAS = {"que", "los", "las", "una", "uno", "del", "por", "para", "con", "como", "este", "the",
            "and", "you", "dije", "dijo", "eso", "esto", "sea", "hay", "fue",
-           "esta", "the", "and", "for", "you", "that", "what", "dijiste", "dije", "otra",
+           "esta", "for", "that", "what", "dijiste", "otra",
            "vez", "recuerdas", "acuerdas", "hablamos", "sobre", "about"}
 
 
@@ -196,7 +263,21 @@ def now() -> float:
 
 
 
-def _slug(texto: str) -> str:
+def fact_key(base: str, texto: str) -> str:
+    """Clave estable de un dato: tema + hash corto del texto normalizado (F33).
+
+    Antes era un «slug» del texto recortado a 48 caracteres y limitado a a-z/0-9/chino: dos datos que sólo
+    diferían después del carácter 48 se sobrescribían, y un texto en ruso daba la clave vacía «gustos:».
+    El hash no pierde información de ningún alfabeto y no colisiona por el recorte.
+    """
+    import hashlib
+    import unicodedata
+    n = unicodedata.normalize("NFKC", texto or "").casefold()
+    n = re.sub(r"[\s]+", " ", n).strip(" \t\n.,;:!?¡¿")
+    return f"{base}:{hashlib.sha1(n.encode('utf-8'), usedforsecurity=False).hexdigest()[:12]}"
+
+
+def _slug(texto: str) -> str:           # compatibilidad: ya no se usa para claves nuevas
     return re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "-", (texto or "").lower()).strip("-")[:48]
 
 
@@ -206,19 +287,21 @@ def file_lines(profile, seccion: str, archivo: str) -> list[str]:
 
 
 def replace_file(profile, seccion: str, archivo: str, lineas: list[str]) -> int:
-    """Sustituye el contenido de un "archivo" de memoria por estas líneas."""
-    for clave in list((profile.get() or {}).get("facts", {})):
-        if seccion_de(clave) == (seccion, archivo):
-            profile.delete_fact(clave)
+    """Sustituye el contenido de un «archivo» de memoria por estas líneas, en UNA operación atómica (F33).
+
+    Antes se borraba cada dato y se reinsertaba uno a uno (decenas de lecturas y escrituras): un fallo a mitad
+    dejaba el archivo a medias. Ahora se calcula el resultado entero y se escribe de una vez.
+    """
     base = ("persona:" + archivo.split(":", 1)[1]) if archivo.startswith("persona:") \
         else BASE_DE_ARCHIVO.get(archivo, "nota")
-    n = 0
+    quitar = [k for k in (profile.get() or {}).get("facts", {}) if seccion_de(k) == (seccion, archivo)]
+    nuevos = {}
     for linea in lineas:
         linea = linea.strip()
         if linea:
-            profile.upsert_fact(f"{base}:{_slug(linea)}", linea[:500])
-            n += 1
-    return n
+            nuevos[fact_key(base, linea)] = linea[:500]
+    profile.replace_facts(quitar, nuevos)
+    return len(nuevos)
 
 
 def edit_prompt(nombre: str, lineas: list[str], instruccion: str) -> str:

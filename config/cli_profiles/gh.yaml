@@ -1,0 +1,66 @@
+# Perfil CLI «gh» (solo lectura). DENY gana a ALLOW; lo que no está en ninguna lista se PIDE al usuario (ASK).
+binary: gh
+label: GitHub CLI
+category: Código
+description: Ver repositorios, issues, pull requests y ejecuciones de CI (solo lectura).
+docs: https://cli.github.com/manual/
+install: brew install gh
+deny:
+- sub:
+  - repo
+  - delete
+- sub:
+  - repo
+  - create
+- sub:
+  - pr
+  - merge
+- sub:
+  - release
+  - '*'
+- sub:
+  - auth
+  - '*'
+- sub:
+  - secret
+  - '*'
+- sub:
+  - api
+- flag: --hostname
+allow:
+- sub:
+  - repo
+  - view
+- sub:
+  - repo
+  - list
+- sub:
+  - issue
+  - list
+- sub:
+  - issue
+  - view
+- sub:
+  - pr
+  - list
+- sub:
+  - pr
+  - view
+- sub:
+  - pr
+  - diff
+- sub:
+  - pr
+  - checks
+- sub:
+  - run
+  - list
+- sub:
+  - run
+  - view
+env_allow:
+- PATH
+- LANG
+- HOME
+- GH_HOST
+creds: ['.config/gh']          # solo lectura dentro del sandbox de CLI (mcp/cli_runner.py)

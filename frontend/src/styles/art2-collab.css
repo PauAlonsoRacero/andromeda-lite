@@ -1,0 +1,16 @@
+/* art2-collab.css — ART2-007/008/010/026: columna co-presente, aviso «Deshacer este cambio», resaltado temporal, comentarios y atajos. */
+.art2-hl { outline: 2px solid var(--accent, #6aa8ff); outline-offset: 2px; background: color-mix(in srgb, var(--accent, #6aa8ff) 14%, transparent); transition: background .4s, outline-color .4s; }
+@media (prefers-reduced-motion: reduce) { .art2-hl { transition: none; } }
+.art2-undo { display: flex; gap: var(--sp-2, 8px); align-items: center; flex-wrap: wrap; padding: var(--sp-2, 8px) var(--sp-3, 12px); border-bottom: var(--line, 1px solid #333); font-size: var(--fs-sm, 13px); }
+.art2-conv { max-height: 38%; overflow: auto; padding: 0 var(--sp-3, 12px); display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-sm, 13px); }
+.art2-msg.user { opacity: .85; }
+.art2-chip { display: flex; align-items: center; gap: 6px; margin: 0; font-size: var(--fs-xs, 12px); opacity: .85; }
+.art2-chip.ctx { opacity: .6; }
+.art2-comments { width: min(320px, 32%); flex: none; overflow: auto; padding: var(--sp-3, 12px); border-left: var(--line, 1px solid #333); display: flex; flex-direction: column; gap: var(--sp-2, 8px); }
+.art2-thread { list-style: none; padding: var(--sp-2, 8px); border: var(--line, 1px solid #333); border-radius: var(--rad-md); }
+.art2-thread.orphan { opacity: .6; }
+.art2-dialog-wrap { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(0, 0, 0, .45); }
+.art2-dialog { min-width: 320px; max-width: 520px; padding: var(--sp-4, 16px); border-radius: var(--rad-lg); background: var(--bg-2, #1b1d22); border: var(--line, 1px solid #333); outline: none; }
+.art2-dialog dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin: 0 0 12px; }
+.art2-dialog dd { margin: 0; } .art2-dialog kbd { padding: 1px 6px; border: var(--line, 1px solid #444); border-radius: var(--rad-xs); margin-left: 4px; }
+.ax-top:focus-within, .ax-chat:focus-within, .ax-canvas:focus-within { scroll-margin: 8px; }

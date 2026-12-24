@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Diseña cuatro sesiones de 25 minutos",
+    "invoke": true,
+    "expected": "100 minutos totales, criterio de progreso"
+  },
+  {
+    "prompt": "Dame la solución directa",
+    "invoke": false
+  }
+]

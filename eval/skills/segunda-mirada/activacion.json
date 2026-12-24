@@ -1,0 +1,84 @@
+{
+ "skill": "segunda-mirada",
+ "nota": "Ronda 6 (15-dic), a partir de los zips de Pau: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Antes de decidir, ¿qué supuestos de esta estimación debería comprobar?",
+   "should_activate": true
+  },
+  {
+   "query": "¿En qué me puedo equivocar con esta recomendación?",
+   "should_activate": true
+  },
+  {
+   "query": "Dame una segunda mirada antes de actuar con este plan",
+   "should_activate": true
+  },
+  {
+   "query": "¿Qué cifras de este análisis debería verificar antes de presentarlo?",
+   "should_activate": true
+  },
+  {
+   "query": "Double check: what should I verify before acting on this?",
+   "should_activate": true
+  },
+  {
+   "query": "Riesgos de esta recomendación antes de decidir",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa este código",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un poema",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este documento",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es la inflación",
+   "should_activate": false
+  },
+  {
+   "query": "Haz una revisión adversarial del cambio",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Second look before I decide on this plan",
+   "should_activate": true
+  },
+  {
+   "query": "Pensamiento crítico: qué supuestos tiene la estimación",
+   "should_activate": true
+  },
+  {
+   "query": "Què hauria de comprovar abans de decidir?",
+   "should_activate": true
+  },
+  {
+   "query": "Supuestos de la estimación: ¿cuáles debería revisar antes de actuar?",
+   "should_activate": true
+  },
+  {
+   "query": "Haz una presentación",
+   "should_activate": false
+  },
+  {
+   "query": "Traduce al inglés",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige la ortografía",
+   "should_activate": false
+  },
+  {
+   "query": "Planifica mi semana",
+   "should_activate": false
+  }
+ ]
+}

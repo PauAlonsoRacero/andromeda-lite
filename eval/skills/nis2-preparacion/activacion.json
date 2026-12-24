@@ -1,0 +1,84 @@
+{
+ "skill": "nis2-preparacion",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "¿Somos entidad esencial o importante según NIS2?",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara el procedimiento de notificación de incidentes para NIS2",
+   "should_activate": true
+  },
+  {
+   "query": "¿Qué exige el artículo 21 de la directiva NIS2 a nuestra empresa?",
+   "should_activate": true
+  },
+  {
+   "query": "Qué medidas de la directiva NIS2 nos faltan y qué evidencia tenemos",
+   "should_activate": true
+  },
+  {
+   "query": "Plazos de alerta temprana y notificación de incidentes significativos de la directiva NIS2",
+   "should_activate": true
+  },
+  {
+   "query": "Informe para el consejo sobre la responsabilidad de la dirección en NIS2",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara la certificación ISO 27001",
+   "should_activate": false
+  },
+  {
+   "query": "Un ransomware ha cifrado los servidores, ayuda",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa el RGPD de esta aplicación",
+   "should_activate": false
+  },
+  {
+   "query": "Bastiona el servidor",
+   "should_activate": false
+  },
+  {
+   "query": "Evalúa a este proveedor de hosting",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Are we in scope of the NIS2 directive as an important entity?",
+   "should_activate": true
+  },
+  {
+   "query": "Cómo afecta NIS2 a la cadena de suministro de nuestros proveedores",
+   "should_activate": true
+  },
+  {
+   "query": "Plan de cumplimiento de la directiva NIS2 para una entidad esencial de infraestructura digital",
+   "should_activate": true
+  },
+  {
+   "query": "Som entitat essencial segons la directiva NIS2?",
+   "should_activate": true
+  },
+  {
+   "query": "Resume este documento",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta una política de contraseñas",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un plan de continuidad de negocio",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para esta función",
+   "should_activate": false
+  }
+ ]
+}

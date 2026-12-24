@@ -13,19 +13,20 @@ import axios from 'axios'
 import { t } from '../stores/i18n.js'
 import InfoButton from './InfoButton.jsx'
 import { on, SYSTEM_CHANGED } from '../stores/events.js'
+import Icon from './Icon'
 
 const META = {
-  ollama:      { icon: '🧠', key: 'ollama' },
-  specialists: { icon: '🎭', key: 'specialists' },
-  memory:      { icon: '💭', key: 'memory' },
-  rag:         { icon: '📚', key: 'rag' },
-  skills:      { icon: '⚡', key: 'skills' },
-  mcp:         { icon: '🔌', key: 'mcp' },
-  web_search:  { icon: '🌐', key: 'web' },
-  registry:    { icon: '📦', key: 'registry' },
-  ab_testing:  { icon: '🔬', key: 'ab' },
-  feedback:    { icon: '👍', key: 'feedback' },
-  workspace:   { icon: '📁', key: 'workspace' },
+  ollama:      { icon: 'sparkle', key: 'ollama' },      // UX-014: nombres del set de Icon.jsx, no emojis
+  specialists: { icon: 'bolt', key: 'specialists' },
+  memory:      { icon: 'book', key: 'memory' },
+  rag:         { icon: 'book', key: 'rag' },
+  skills:      { icon: 'bolt', key: 'skills' },
+  mcp:         { icon: 'plug', key: 'mcp' },
+  web_search:  { icon: 'globe', key: 'web' },
+  registry:    { icon: 'folder', key: 'registry' },
+  ab_testing:  { icon: 'eye', key: 'ab' },
+  feedback:    { icon: 'thumbsUp', key: 'feedback' },
+  workspace:   { icon: 'folder', key: 'workspace' },
 }
 
 /** Traduce el detalle que envía el backend, sustituyendo sus parámetros. */
@@ -109,7 +110,6 @@ export default function ComponentsHealth() {
                   onClick={() => refetch()}>{t('ch.refresh')}</button>
         </div>
       </div>
-      <p class="section-sub">{t('ch.desc')}</p>
 
       <Show when={data()} fallback={
         <div class="ch-grid">
@@ -136,14 +136,14 @@ export default function ComponentsHealth() {
                   <div class="ch-card-glow" />
 
                   <div class="ch-card-top">
-                    <span class="ch-icon-wrap"><span class="ch-icon">{META[id]?.icon || '•'}</span></span>
+                    <span class="ch-icon-wrap"><span class="ch-icon"><Icon name={META[id]?.icon || 'dot'} size={16} /></span></span>
                     <div style="display:flex;align-items:center;gap:6px">
                       <span class="ch-status-pill" data-status={c.status}>
                         <span class="ch-dot" />
                         {t('ch.s_' + c.status)}
                       </span>
                       <Show when={isOpen()}>
-                        <button class="ch-close" aria-label="close"
+                        <button class="ch-close" aria-label={t("common.close")}
                                 onClick={(e) => { e.stopPropagation(); setExpanded(null) }}>×</button>
                       </Show>
                     </div>

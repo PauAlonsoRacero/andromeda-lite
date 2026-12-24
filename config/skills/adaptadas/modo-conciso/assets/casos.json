@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Sé breve, ve al grano",
+    "invoke": true
+  },
+  {
+    "prompt": "Respuestas más cortas, por favor, menos tokens",
+    "invoke": true
+  },
+  {
+    "prompt": "Activa el modo conciso",
+    "invoke": true
+  },
+  {
+    "prompt": "Contesta sin rodeos y con menos palabras",
+    "invoke": true
+  },
+  {
+    "prompt": "Be brief, fewer tokens",
+    "invoke": true
+  },
+  {
+    "prompt": "Caveman mode: short answers",
+    "invoke": true
+  },
+  {
+    "prompt": "Resume este documento",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame la fotosíntesis desde cero",
+    "invoke": false
+  },
+  {
+    "prompt": "Redacta un correo formal",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz un informe ejecutivo",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe tests",
+    "invoke": false
+  }
+]

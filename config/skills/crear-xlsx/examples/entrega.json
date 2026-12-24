@@ -1,0 +1,43 @@
+{
+  "sheets": [
+    {
+      "name": "Ventas",
+      "header": [
+        "Producto",
+        "Unidades",
+        "Precio"
+      ],
+      "freeze_header": true,
+      "rows": [
+        [
+          "Lápiz",
+          42,
+          1.5
+        ],
+        [
+          "Papel",
+          10,
+          2
+        ],
+        [
+          "Total",
+          {
+            "formula": "=SUM(B2:B3)"
+          },
+          null
+        ]
+      ],
+      "formats": {
+        "C": "#,##0.00 €"
+      },
+      "chart": {
+        "kind": "bar",
+        "title": "Unidades",
+        "x_col": 1,
+        "y_cols": [
+          2
+        ]
+      }
+    }
+  ]
+}

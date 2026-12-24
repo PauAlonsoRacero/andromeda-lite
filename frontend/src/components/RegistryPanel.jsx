@@ -83,7 +83,7 @@ export default function RegistryPanel() {
           <div style="font-size:var(--fs-base);font-weight:600;color:var(--text-1)">{t('reg.serve_prod')}</div>
           <div style="font-size:var(--fs-sm);color:var(--text-3);margin-top:2px">{t('reg.serve_prod_desc')}</div>
         </div>
-        <button onClick={() => setServeProduction(!serveProduction())}
+        <button role="switch" aria-checked={serveProduction()} aria-label={t('reg.serve_prod')} onClick={() => setServeProduction(!serveProduction())}
           style={`position:relative;width:44px;height:25px;border-radius:14px;border:none;cursor:pointer;flex-shrink:0;transition:background .2s;background:${serveProduction() ? 'var(--green)' : 'var(--surface-2,rgba(150,150,158,0.3))'}`}>
           <span style={`position:absolute;top:2px;left:${serveProduction() ? '21px' : '2px'};width:21px;height:21px;border-radius:50%;background:#fff;transition:left .2s`} />
         </button>

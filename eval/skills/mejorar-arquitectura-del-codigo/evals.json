@@ -1,0 +1,32 @@
+{
+ "skill_name": "mejorar-arquitectura-del-codigo",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "mejorar-arqu-1",
+   "prompt": "Mejora la arquitectura: pedidos repartidos en 7 archivos pequeños que cambian juntos",
+   "expected_output": "Candidato de módulo profundo con beneficio",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)profund|interfaz"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)test"
+    }
+   ]
+  },
+  {
+   "id": "mejorar-arqu-2",
+   "prompt": "¿Qué reestructuro primero en el backend?",
+   "expected_output": "Mirar zonas que más cambian",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)cambi|git log|historial"
+    }
+   ]
+  }
+ ]
+}

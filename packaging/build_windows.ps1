@@ -36,9 +36,8 @@ if (-not (Test-Path "frontend\dist\index.html")) {
 
 Write-Host "==> [2/5] Dependencias backend + PyInstaller + pywebview (WebView2)" -ForegroundColor Cyan
 python -m pip install --upgrade pip
-python -m pip install -r backend\requirements.txt
-# pywebview en Windows necesita pythonnet (clr) para el motor EdgeChromium/WebView2.
-python -m pip install pyinstaller "pywebview>=5.0" pythonnet
+# El lock de escritorio incluye pywebview, pyinstaller y pythonnet (clr, necesario para EdgeChromium/WebView2).
+python -m pip install --require-hashes -r backend\locks\desktop-windows.txt
 
 Write-Host "==> [3/5] Empaquetado con PyInstaller (--clean)" -ForegroundColor Cyan
 pyinstaller build_desktop.spec --noconfirm --clean
@@ -48,9 +47,12 @@ if (-not (Test-Path "dist\Andromeda\Andromeda.exe")) {
 }
 
 if (-not (Test-Path "packaging\redist\OllamaSetup.exe")) {
-    Write-Host "    Aviso: packaging\redist\OllamaSetup.exe no esta. El instalador se creara" -ForegroundColor Yellow
-    Write-Host "    SIN Ollama incluido (Andromeda guiara al usuario al abrirse)." -ForegroundColor Yellow
-    Write-Host "    Para incluirlo: descarga https://ollama.com/download/OllamaSetup.exe a packaging\redist\" -ForegroundColor Yellow
+    Write-Host "    Descargando OllamaSetup.exe fijado en packaging\ollama.lock.json (se verifica su SHA-256)..." -ForegroundColor Cyan
+    python scripts\fetch_redist.py packaging\ollama.lock.json windows packaging\redist
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "    Aviso: no se pudo descargar/verificar Ollama (hash vacío o distinto, o sin red). El instalador se creara" -ForegroundColor Yellow
+        Write-Host "    SIN Ollama incluido (Andromeda guiara al usuario al abrirse). Para fijar el hash: python scripts\pin_redist_hash.py packaging\ollama.lock.json" -ForegroundColor Yellow
+    }
 }
 Write-Host "==> [4/5] Instalador con Inno Setup" -ForegroundColor Cyan
 $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"

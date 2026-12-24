@@ -8,6 +8,7 @@ que sobreviva a reinicios.
 """
 from __future__ import annotations
 
+from app.platform_support import paths as _paths
 import json
 import logging
 import os
@@ -19,11 +20,11 @@ from fastapi.responses import JSONResponse
 logger = logging.getLogger("andromeda.settings")
 router = APIRouter()
 
-VALID_LANGS = {"es", "en", "de", "zh", "fr"}
+VALID_LANGS = {"es", "en", "de", "zh", "fr", "ca"}
 
 
 def _prefs_path() -> Path:
-    base = os.environ.get("ANDROMEDA_DATA_DIR") or str(Path.home() / ".andromeda")
+    base = str(_paths.data_dir())
     p = Path(base)
     p.mkdir(parents=True, exist_ok=True)
     return p / "preferences.json"
@@ -38,7 +39,7 @@ def _load_prefs() -> dict:
 
 def _save_prefs(prefs: dict) -> None:
     try:
-        from app.core.fsutil import atomic_write_text
+        from app.platform_support.fsutil import atomic_write_text
         atomic_write_text(_prefs_path(), json.dumps(prefs, indent=2))
     except Exception as exc:
         logger.warning(f"No se pudieron guardar las preferencias: {exc}")
@@ -61,6 +62,11 @@ def apply_saved_language() -> str:
     ka = (_load_prefs().get("keep_alive") or "").strip()
     if ka:
         os.environ["ANDROMEDA_KEEP_ALIVE"] = ka
+    # Límite de generación por respuesta y por llamada (lote HARNESS-RONDA2).
+    for clave, env in (("num_predict", "ANDROMEDA_NUM_PREDICT"), ("max_call_seconds", "ANDROMEDA_MAX_CALL_SECONDS")):
+        v = _load_prefs().get(clave)
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            os.environ[env] = str(v)
 
     return lang
 
@@ -94,13 +100,30 @@ async def get_searxng() -> JSONResponse:
         # Cuál está respondiendo ahora mismo, para que el usuario sepa si su
         # instancia se está usando de verdad o se cayó a una pública.
         "active": web_search._searxng_working or "",
-        "public_fallbacks": len(web_search._SEARXNG_PUBLIC),
     })
+
+
+@router.get("/web-search-info")
+async def web_search_info() -> JSONResponse:
+    """A qué servicios sale una consulta de búsqueda web (F81).
+
+    La UI lo muestra al activar la búsqueda. Solo sale el texto de la consulta;
+    nunca la conversación ni la memoria.
+    """
+    import os
+    propia = (os.environ.get("ANDROMEDA_SEARXNG_URL") or "").strip()
+    servicios = [
+        {"host": "duckduckgo.com", "name": "DuckDuckGo"},
+        {"host": "wikipedia.org", "name": "Wikipedia"},
+    ]
+    if propia:
+        servicios.insert(0, {"host": propia, "name": "Tu instancia de SearXNG"})
+    return JSONResponse({"services": servicios, "sends": "solo el texto de la consulta"})
 
 
 @router.put("/searxng")
 async def set_searxng(request: Request) -> JSONResponse:
-    """Configura una instancia propia de SearXNG (o la borra para usar públicas)."""
+    """Configura una instancia propia de SearXNG (o la borra: sin instancia propia no se usa SearXNG)."""
     import os
     from app.core import web_search
 
@@ -135,7 +158,11 @@ async def set_searxng(request: Request) -> JSONResponse:
 async def get_keep_alive() -> JSONResponse:
     """Cuánto tiempo se mantiene el modelo cargado en memoria."""
     import os
-    return JSONResponse({"keep_alive": os.environ.get("ANDROMEDA_KEEP_ALIVE", "30m")})
+
+    from app.providers import gen_limits
+    lim = gen_limits.settings_values()          # HARNESS-RONDA2: tope de tokens por respuesta y de tiempo por llamada (0 = sin límite)
+    return JSONResponse({"keep_alive": os.environ.get("ANDROMEDA_KEEP_ALIVE", "30m"), "num_predict": lim["num_predict"],
+                         "max_call_seconds": lim["max_call_seconds"]})
 
 
 @router.put("/keep-alive")
@@ -149,15 +176,29 @@ async def set_keep_alive(request: Request) -> JSONResponse:
     import os
     import re as _re
 
-    body = await request.json()
-    valor = str(body.get("keep_alive") or "").strip()
-    # Formato de Ollama: "30m", "1h", "-1" (indefinido), "0" (descargar ya)
-    if not _re.fullmatch(r"-?\d+[smh]?", valor):
-        return JSONResponse(status_code=400, content={
-            "error": "Formato inválido. Usa por ejemplo 30m, 1h, 0 o -1."})
+    from app.providers import gen_limits
 
+    body = await request.json()
+    if not isinstance(body, dict):
+        body = {}
+    limites = {k: body[k] for k in ("num_predict", "max_call_seconds") if k in body}
+    if limites and not gen_limits.validate(**limites):
+        return JSONResponse(status_code=400, content={"error_key": "err.gen_limit_invalid"})
     prefs = _load_prefs()
-    prefs["keep_alive"] = valor
+    if "keep_alive" in body or not limites:
+        valor = str(body.get("keep_alive") or "").strip()
+        # Formato de Ollama: "30m", "1h", "-1" (indefinido), "0" (descargar ya)
+        if not _re.fullmatch(r"-?\d+[smh]?", valor):
+            return JSONResponse(status_code=400, content={
+                "error": "Formato inválido. Usa por ejemplo 30m, 1h, 0 o -1."})
+        prefs["keep_alive"] = valor
+        os.environ["ANDROMEDA_KEEP_ALIVE"] = valor
+    for clave, env in (("num_predict", "ANDROMEDA_NUM_PREDICT"), ("max_call_seconds", "ANDROMEDA_MAX_CALL_SECONDS")):
+        if clave in limites:
+            v = int(float(limites[clave]))
+            prefs[clave] = v
+            os.environ[env] = str(v)
     _save_prefs(prefs)
-    os.environ["ANDROMEDA_KEEP_ALIVE"] = valor
-    return JSONResponse({"saved": True, "keep_alive": valor})
+    lim = gen_limits.settings_values()
+    return JSONResponse({"saved": True, "keep_alive": os.environ.get("ANDROMEDA_KEEP_ALIVE", "30m"),
+                         "num_predict": lim["num_predict"], "max_call_seconds": lim["max_call_seconds"]})

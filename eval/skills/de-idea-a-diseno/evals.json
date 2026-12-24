@@ -1,0 +1,36 @@
+{
+ "skill_name": "de-idea-a-diseno",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "de-idea-a-di-1",
+   "prompt": "Quiero una web para el club de ajedrez del instituto. ¿Por dónde empezamos?",
+   "expected_output": "Una pregunta abierta sobre el propósito antes de proponer nada",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "\\?"
+    },
+    {
+     "type": "regex",
+     "value": "para (qué|quién)|objetivo|quieres que"
+    }
+   ]
+  },
+  {
+   "id": "de-idea-a-di-2",
+   "prompt": "Ya sé lo que quiero: exportar a CSV la lista de alumnos, para el tutor. Proponme cómo hacerlo.",
+   "expected_output": "Enfoques con coste y una recomendación",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "enfoque|opci[oó]n|alternativa"
+    },
+    {
+     "type": "regex",
+     "value": "recomiend|elegir[ií]a|propongo"
+    }
+   ]
+  }
+ ]
+}

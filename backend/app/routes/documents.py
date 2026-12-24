@@ -11,12 +11,13 @@ POST /api/documents/generate
 """
 from __future__ import annotations
 
+import asyncio
 import io
 import logging
 import re
 
 from fastapi import APIRouter, Request
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import JSONResponse, Response
 
 logger = logging.getLogger("andromeda.documents")
 router = APIRouter()
@@ -32,10 +33,18 @@ MIME = {
 
 @router.post("/generate", response_model=None)
 async def generate_document(request: Request):
-    body = await request.json()
-    content = (body.get("content") or "").strip()
-    fmt = (body.get("format") or "docx").lower()
+    try:
+        body = await request.json()
+    except ValueError:
+        return JSONResponse({"error_key": "err.invalid_input"}, status_code=400)
+    if not isinstance(body, dict):
+        return JSONResponse({"error_key": "err.invalid_input"}, status_code=400)
+    content = body.get("content") or ""
+    fmt = body.get("format") or "docx"
     title = body.get("title") or "Documento Andromeda"
+    if not all(isinstance(value, str) for value in (content, fmt, title)):
+        return JSONResponse({"error_key": "err.invalid_input"}, status_code=400)
+    content, fmt = content.strip(), fmt.lower()
 
     if not content:
         return JSONResponse(status_code=400, content={"error_key": "err.empty_content"})
@@ -43,17 +52,11 @@ async def generate_document(request: Request):
         return JSONResponse(status_code=400, content={"error": f"Formato no soportado: {fmt}"})
 
     try:
-        if fmt == "docx":
-            data = _make_docx(content, title)
-        elif fmt == "xlsx":
-            data = _make_xlsx(content, title)
-        elif fmt == "pdf":
-            data = _make_pdf(content, title)
-        else:  # md / txt
-            data = content.encode("utf-8")
-    except Exception as exc:
+        render = {"docx": _make_docx, "xlsx": _make_xlsx, "pdf": _make_pdf}.get(fmt)
+        data = await asyncio.to_thread(render, content, title) if render else content.encode("utf-8")
+    except Exception:
         logger.exception("Error generando documento")
-        return JSONResponse(status_code=500, content={"error": f"No se pudo generar: {exc}"})
+        return JSONResponse(status_code=500, content={"error": "No se pudo generar el documento."})
 
     safe_title = re.sub(r"[^\w\-]", "_", title)[:40] or "documento"
     filename = f"{safe_title}.{fmt}"
@@ -62,20 +65,20 @@ async def generate_document(request: Request):
     # que la ventana navegue al contenido y el usuario quede atrapado. Con
     # save_to_disk el backend lo escribe en Descargas y devuelve la ruta.
     if body.get("save_to_disk"):
-        from app.routes.save_file import _downloads_dir, _unique_path
+        from app.routes.save_file import _downloads_dir
+        from app.execution.downloads import write_bytes
         try:
-            target = _unique_path(_downloads_dir(), filename)
-            target.write_bytes(data)
+            target = await asyncio.to_thread(write_bytes, _downloads_dir(), filename, data)
         except OSError as exc:
             logger.warning(f"No se pudo guardar el documento: {exc}")
             return JSONResponse(status_code=500,
-                                content={"error": f"No se pudo guardar: {exc}"})
+                                content={"error": "No se pudo guardar el documento."})
         logger.info(f"Documento guardado: {target}")
         return JSONResponse(content={"saved": True, "path": str(target),
                                      "name": target.name})
 
-    return StreamingResponse(
-        io.BytesIO(data),
+    return Response(
+        data,
         media_type=MIME[fmt],
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )

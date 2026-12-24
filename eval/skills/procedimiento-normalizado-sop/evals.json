@@ -1,0 +1,36 @@
+{
+ "skill_name": "procedimiento-normalizado-sop",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "procedimient-1",
+   "prompt": "Escribe el SOP de alta de usuario con un paso de ejemplo",
+   "expected_output": "Cabecera, RACI, pasos con resultado y registro",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)RACI|responsable"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)registro"
+    }
+   ]
+  },
+  {
+   "id": "procedimient-2",
+   "prompt": "¿Qué lleva la cabecera de un procedimiento normalizado?",
+   "expected_output": "Código, versión, propietario, aprobador y revisión",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)versi[oó]n"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)propietario"
+    }
+   ]
+  }
+ ]
+}

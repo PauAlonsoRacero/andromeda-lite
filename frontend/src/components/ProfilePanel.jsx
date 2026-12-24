@@ -1,3 +1,6 @@
+import { t as t17 } from './../stores/i18n.js'
+import { toast } from './Toaster.jsx'
+import { ask } from '../services/dialog.js'
 /**
  * ProfilePanel.jsx — Perfil de la cuenta. Permite completar/editar datos
  * (nombre visible, email, ubicación, organización) y cambiar la contraseña.
@@ -33,7 +36,7 @@ export default function ProfilePanel(props) {
   async function exportData() {
     setGdprBusy(true); setGdprMsg(null)
     try {
-      const r = await axios.get('/api/cloud/export')
+      const r = await axios.get('/api/cloud/export', { params: { confirm: 'EXPORT' } })   // SEC-08: segundo paso
       const blob = new Blob([JSON.stringify(r.data, null, 2)], { type: 'application/json' })
       await saveTextFile('andromeda-mis-datos.json', await blob.text(), 'application/json')
       setGdprMsg('✓ ' + t('prof.data_downloaded'))
@@ -44,14 +47,14 @@ export default function ProfilePanel(props) {
   }
 
   async function deleteAccount() {
-    if (!confirm('¿Eliminar tu cuenta y todos tus datos? Esta acción es permanente y no se puede deshacer.')) return
-    if (!confirm('Confirmación final: tu cuenta, suscripción y licencias se eliminarán para siempre. ¿Continuar?')) return
+    if (!await ask(t('ui2.delete_account') + '?')) return
+    if (!await ask(t('ui2.delete_account') + ' (2/2)?')) return
     setGdprBusy(true); setGdprMsg(null)
     try {
-      await axios.delete('/api/cloud/account')
+      await axios.delete('/api/cloud/account', { data: { confirm: 'DELETE' } })   // SEC-08: segundo paso explícito
       logout()
     } catch (e) {
-      setGdprMsg('No se pudo eliminar la cuenta')
+      setGdprMsg(t('ui2.delete_account') + ': ' + t('err.generic'))
       setGdprBusy(false)
     }
   }
@@ -76,10 +79,9 @@ export default function ProfilePanel(props) {
       await axios.put('/api/auth/profile', {
         display_name: name(), email: email(), location: location(), organization: org(),
       })
-      setMsg('✓ Datos guardados')
-      setTimeout(() => setMsg(null), 3000)
+      toast.success(t17('sess.saved'))
     } catch (e) {
-      setMsg('Error: ' + (errorMessage(e)))
+      setMsg(errorMessage(e))
     }
     setSaving(false)
   }
@@ -93,7 +95,7 @@ export default function ProfilePanel(props) {
       setCurPw(''); setNewPw('')
       setTimeout(() => setPwMsg(null), 3000)
     } catch (e) {
-      setPwMsg('Error: ' + (e.response?.data?.error || 'No se pudo cambiar'))
+      setPwMsg(errorMessage(e, 'err.password_change_failed'))
     }
     setPwBusy(false)
   }
@@ -116,7 +118,7 @@ export default function ProfilePanel(props) {
 
       <Show when={!loading()}>
         {/* Datos de la cuenta */}
-        <div style="font-size:var(--fs-sm);font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:0.06em;margin:24px 0 12px">{t('ui2.account_data')}</div>
+        <div class="set-cap" style="margin:24px 0 12px">{t('ui2.account_data')}</div>
         <div style="display:flex;flex-direction:column;gap:14px">
           <Field label={t('prof.display_name')} value={name()} onInput={setName} placeholder={t('prof.ph_yourname')} />
           <Field label="Email" value={email()} onInput={setEmail} placeholder={t('prof.ph_email')} type="email" />
@@ -131,7 +133,7 @@ export default function ProfilePanel(props) {
         </div>
 
         {/* Cambiar contraseña */}
-        <div style="font-size:var(--fs-sm);font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:0.06em;margin:32px 0 12px">{t('prof.security')}</div>
+        <div class="set-cap" style="margin:32px 0 12px">{t('prof.security')}</div>
         <div style="display:flex;flex-direction:column;gap:14px;max-width:420px">
           <Field label={t('prof.cur_pw')} value={curPw()} onInput={setCurPw} type="password" placeholder="••••••••" />
           <Field label={t('prof.new_pw')} value={newPw()} onInput={setNewPw} type="password" placeholder={t('prof.ph_min8')} />
@@ -148,7 +150,7 @@ export default function ProfilePanel(props) {
           <div style="margin-top:32px;padding:16px;border-radius:14px;background:var(--inset-surface);border:1px solid var(--glass-border)">
             <div style="font-size:var(--fs-base);font-weight:700;margin-bottom:4px">{t('prof.want_more')}</div>
             <div style="font-size:var(--fs-sm);color:var(--text-3);line-height:1.6">
-              Andromeda Pro añade orquestación multi-IA, MLOps, fine-tuning y multiusuario. La suscripción estará disponible próximamente.
+              {t17('profile.pro_adds_multi_ai_ui')}
             </div>
           </div>
         </Show>
@@ -158,9 +160,9 @@ export default function ProfilePanel(props) {
         </div>
 
         {/* Privacidad / RGPD */}
-        <div style="font-size:var(--fs-sm);font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:0.06em;margin:32px 0 12px">{t('ui2.privacy_data')}</div>
+        <div class="set-cap" style="margin:32px 0 12px">{t('ui2.privacy_data')}</div>
         <div style="font-size:var(--fs-sm);color:var(--text-3);line-height:1.6;margin-bottom:14px">
-          Puedes descargar todos tus datos o eliminar tu cuenta en cualquier momento. Tus conversaciones y modelos nunca salen de tu equipo; solo tu cuenta se guarda en la nube.
+          {t17('profile.download_your_data_or_ui')}
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap">
           <button class="btn btn-glass" onClick={exportData} disabled={gdprBusy()}>{t('ui2.download_data')}</button>

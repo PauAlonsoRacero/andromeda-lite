@@ -1,0 +1,84 @@
+{
+ "skill": "diseno-esquema-bd",
+ "nota": "Skill adaptada (config/skills/adaptadas): train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Diseña las tablas para una app de reservas de salas",
+   "should_activate": true
+  },
+  {
+   "query": "Hazme el diagrama entidad-relación de una tienda online",
+   "should_activate": true
+  },
+  {
+   "query": "Normaliza este modelo de datos hasta tercera forma normal",
+   "should_activate": true
+  },
+  {
+   "query": "Crea el DDL con claves foráneas para usuarios y pedidos",
+   "should_activate": true
+  },
+  {
+   "query": "Design a database schema for a library system",
+   "should_activate": true
+  },
+  {
+   "query": "Disseny de base de dades per a una escola",
+   "should_activate": true
+  },
+  {
+   "query": "Esta consulta SQL tarda mucho, optimízala",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña los endpoints REST de la API",
+   "should_activate": false
+  },
+  {
+   "query": "Analiza este CSV de ventas",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es una base de datos",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un poema",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Modelo de datos para gestionar alumnos, cursos y matrículas",
+   "should_activate": true
+  },
+  {
+   "query": "Plan de migración de esquema para añadir una columna obligatoria",
+   "should_activate": true
+  },
+  {
+   "query": "ERD and create table statements for a blog",
+   "should_activate": true
+  },
+  {
+   "query": "¿Cómo relaciono estas entidades con claves foráneas?",
+   "should_activate": true
+  },
+  {
+   "query": "Haz una presentación de ventas",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa la seguridad del login",
+   "should_activate": false
+  },
+  {
+   "query": "Genera notas de versión",
+   "should_activate": false
+  },
+  {
+   "query": "Calcula el presupuesto mensual",
+   "should_activate": false
+  }
+ ]
+}

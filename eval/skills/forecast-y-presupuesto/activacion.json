@@ -1,0 +1,84 @@
+{
+ "skill": "forecast-y-presupuesto",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Prepara el presupuesto anual del departamento de TI",
+   "should_activate": true
+  },
+  {
+   "query": "Haz el forecast de ventas del próximo año con tres escenarios",
+   "should_activate": true
+  },
+  {
+   "query": "Previsión de tesorería a 12 meses con los cobros y pagos",
+   "should_activate": true
+  },
+  {
+   "query": "Análisis de sensibilidad del presupuesto al precio y al volumen",
+   "should_activate": true
+  },
+  {
+   "query": "Escenario prudente, base y optimista para el presupuesto de 2026",
+   "should_activate": true
+  },
+  {
+   "query": "Cómo documento los supuestos de la previsión de ventas",
+   "should_activate": true
+  },
+  {
+   "query": "Calcula los ratios de liquidez",
+   "should_activate": false
+  },
+  {
+   "query": "Informe mensual de resultados",
+   "should_activate": false
+  },
+  {
+   "query": "Calcula la media de ventas de enero",
+   "should_activate": false
+  },
+  {
+   "query": "Define KPI",
+   "should_activate": false
+  },
+  {
+   "query": "Valora el ROI de comprar un servidor",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Build a rolling forecast with base, downside and upside scenarios",
+   "should_activate": true
+  },
+  {
+   "query": "Previsión rodante que se actualiza cada mes con lo real",
+   "should_activate": true
+  },
+  {
+   "query": "Presupuesto anual con estacionalidad y revisión mensual",
+   "should_activate": true
+  },
+  {
+   "query": "Fes la previsió de vendes i el pressupost anual amb tres escenaris",
+   "should_activate": true
+  },
+  {
+   "query": "Crea una hoja de Excel con fórmulas de gastos",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el documento",
+   "should_activate": false
+  },
+  {
+   "query": "Prioriza el backlog",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un gráfico",
+   "should_activate": false
+  }
+ ]
+}

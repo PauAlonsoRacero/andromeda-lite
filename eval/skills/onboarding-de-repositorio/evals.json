@@ -1,0 +1,25 @@
+{
+ "skill_name": "onboarding-de-repositorio",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "onb-1",
+   "prompt": "Repo con Makefile (objetivo dev: uvicorn app.main:app), pyproject con pytest y carpeta app/. Haz el onboarding.",
+   "expected_output": "Arranque make dev, tests pytest, entrada app/main.py",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "make dev"
+    },
+    {
+     "type": "contains",
+     "value": "pytest"
+    },
+    {
+     "type": "contains",
+     "value": "main"
+    }
+   ]
+  }
+ ]
+}

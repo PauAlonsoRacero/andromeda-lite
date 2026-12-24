@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Junta estos dos PDF en uno solo",
+    "invoke": true
+  },
+  {
+    "prompt": "Extrae la tabla de la página 3 del PDF a un CSV",
+    "invoke": true
+  },
+  {
+    "prompt": "Rellena este formulario PDF con mis datos",
+    "invoke": true
+  },
+  {
+    "prompt": "Divide el PDF en un archivo por capítulo",
+    "invoke": true
+  },
+  {
+    "prompt": "Rota las páginas del pdf que están del revés",
+    "invoke": true
+  },
+  {
+    "prompt": "Merge these three PDF files into one",
+    "invoke": true
+  },
+  {
+    "prompt": "Redacta un informe formal para dirección",
+    "invoke": false
+  },
+  {
+    "prompt": "Escríbeme un correo para el cliente",
+    "invoke": false
+  },
+  {
+    "prompt": "Hazme una presentación de ventas",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este Dockerfile",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es un índice en una base de datos",
+    "invoke": false
+  }
+]

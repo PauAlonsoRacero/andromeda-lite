@@ -47,6 +47,8 @@ class PowerDecision:
     score: float          # 0..1 complejidad estimada
     reason: str           # explicación legible
     forced: bool          # True si lo fijó el usuario
+    no_viable: object | None = None   # AME-011: NoViable tipado (level == "") si ningún nivel cumple los requisitos duros
+    shadow: dict | None = None        # AME-010: registro del modo sombra (v2 junto a v1)
 
 
 def _complexity_score(prompt: str) -> float:
@@ -97,10 +99,21 @@ def _complexity_score(prompt: str) -> float:
     questions = p.count("?") + p.count("¿")
     score += min(questions / 5.0, 1.0) * 0.10
 
+    # 6b. 15-dic: problemas de VARIOS PASOS o VARIAS CONDICIONES (datos + restricciones + relaciones + secuencia). Antes un
+    #     enunciado de 3 cajas con «el doble», «5 menos» y «si en total hay 45» puntuaba 0,11 → «low» (modelo pequeño, sin pensar).
+    from app.providers.multistep import THRESHOLD as _MS_T, signals as _ms_signals
+    multi = _ms_signals(prompt)
+    if multi >= _MS_T + 2:
+        score += 0.60                       # muchos factores → 'high' seguro, 'ultra' si además es largo o técnico
+    elif multi >= _MS_T:
+        score += 0.50                       # varios factores → 'high' (razona antes de responder)
+    elif multi == _MS_T - 1:
+        score += 0.25                       # dos factores → al menos 'mid'
+
     # 7. Señales de tarea trivial (saludos, traducir, una línea) → bajan fuerte,
     #    pero solo si no hay ninguna señal de tarea compleja.
     light = sum(1 for h in _LIGHT_HINTS if h in p)
-    if light and heavy == 0 and code == 0 and len(prompt) < 120:
+    if light and heavy == 0 and code == 0 and multi < _MS_T and len(prompt) < 120:
         score -= 0.45
 
     return max(0.0, min(score, 1.0))
@@ -117,11 +130,43 @@ def _score_to_level(score: float) -> str:
     return "ultra"
 
 
+def estimate_level(prompt: str) -> str:
+    """Nivel que pediría el encargo solo por su complejidad (sin hardware ni modelos). Lo usa la sugerencia de potencia."""
+    return _score_to_level(_complexity_score(prompt or ""))
+
+
 def _cap_by_hardware(level: str, max_level: str | None) -> str:
     """No permite subir por encima de lo que el hardware puede mover."""
     if not max_level or max_level not in LEVELS:
         return level
     return level if LEVELS.index(level) <= LEVELS.index(max_level) else max_level
+
+
+def hardware_max_level(hardware, tiers=None) -> str:
+    """Nivel más alto que mueve el equipo: el de su tier o uno superior si el modelo asignado a ese nivel cabe en memoria.
+
+    El tier solo mira la VRAM total (T4 = 48 GB): un Mac de 48 GB quedaba en T3 y «Máximo» nunca se podía elegir, aunque su
+    modelo ocupara 21 GiB."""
+    top = LEVELS[max(1, min(4, int(getattr(hardware, "max_tier", 4) or 4))) - 1]
+    budget = memory_budget_gb(float(getattr(hardware, "total_vram_gb", 0) or 0), float(getattr(hardware, "ram_total_gb", 0) or 0))
+    for name in LEVELS[LEVELS.index(top) + 1:]:
+        level = getattr(tiers, name, None) if tiers else None
+        if level and level.model_name and 0 < level.vram_required_gb <= budget:
+            top = name
+    return top
+
+
+def app_max_level(app) -> str | None:
+    """`hardware_max_level` del equipo y los niveles de la app en marcha; None sin hardware detectado."""
+    hw, reg = getattr(app.state, "hardware", None), getattr(app.state, "registry", None)
+    return hardware_max_level(hw, reg.get_tiers("generalist") if reg else None) if hw else None
+
+
+def usable_levels(hardware, tiers) -> set[str]:
+    """Niveles que se pueden elegir: hasta el tope del equipo y con un modelo que cabe. Es lo mismo que aplica el chat."""
+    budget = memory_budget_gb(hardware.total_vram_gb, hardware.ram_total_gb)
+    top = LEVELS.index(hardware_max_level(hardware, tiers))
+    return {n for n in LEVELS[:top + 1] if (lv := getattr(tiers, n)) and lv.vram_required_gb <= budget}
 
 
 def decide_power(
@@ -130,12 +175,25 @@ def decide_power(
     user_choice: str | None = None,
     hardware_max_level: str | None = None,
     available_levels: set[str] | None = None,
+    model_by_level: dict[str, str] | None = None,
+    caps=None,
+    images: int = 0,
+    needs_tools: bool = False,
+    loaded_model: str | None = None,
+    history: list | None = None,
+    min_level: str | None = None,
+    tool_schema_tokens: int = 0,
+    reserved_output: int = 0,
 ) -> PowerDecision:
     """Decide el nivel de potencia para esta petición.
 
     - user_choice: 'auto' o un nivel concreto. Si es un nivel, manda (forzado).
     - hardware_max_level: tope que el equipo puede ejecutar.
     - available_levels: niveles que tienen un modelo asignado de verdad.
+    - AME-010: model_by_level (ids reales), caps (id → {vision, tools, ctx_max}; se congela una vez), images, needs_tools,
+      loaded_model, history, min_level, tool_schema_tokens y reserved_output alimentan a v2 (contrato en routing/contract.py).
+      Con model_by_level real, v2 es estricto: sin nivel viable → `decision.no_viable` (level == "").
+      `shadow: true` en routing.yaml ejecuta v2 una vez junto a v1 y lo registra sin cambiar la decisión.
     """
     choice = (user_choice or "auto").strip().lower()
 
@@ -146,6 +204,30 @@ def decide_power(
             lvl = _nearest_available(lvl, available_levels)
         return PowerDecision(level=lvl, score=-1.0, forced=True,
                              reason=f"Nivel fijado manualmente: {lvl}.")
+
+    # P23: Router v2 detrás de una bandera (config/routing.yaml → v2: true). Por defecto, v1 exactamente igual que antes.
+    try:
+        from app.core.routing import policy as _rpol
+        _cfg = _rpol.load()
+    except Exception:                                   # noqa: BLE001
+        _cfg = {"v2": False}
+    from app.core.routing import contract as _ct
+    _ctx = _ct.RoutingContext(model_by_level=dict(model_by_level or {}), caps=caps, images=images, needs_tools=needs_tools,
+                              loaded_model=loaded_model, history=history, min_level=min_level,
+                              tool_schema_tokens=tool_schema_tokens, reserved_output=reserved_output)
+
+    def _v2():
+        from app.core.routing import route
+        real = bool(_ctx.model_by_level)
+        mbl = _ctx.model_by_level if real else {lv: lv for lv in (available_levels or LEVELS)}
+        capsf = _ct.snapshot_caps(mbl, caps) if (caps and real) else None
+        return route(prompt, model_by_level=mbl, caps=capsf, loaded_model=loaded_model, hardware_max_level=hardware_max_level,
+                     images=images, needs_tools=needs_tools, history=history, cfg=_cfg, min_level=min_level,
+                     tool_schema_tokens=tool_schema_tokens, reserved_output=reserved_output, strict=real)[0]
+
+    if _cfg.get("v2"):
+        return _v2()
+    _shadow = bool(_cfg.get("shadow"))
 
     # Auto: estimar complejidad y mapear a nivel
     score = _complexity_score(prompt)
@@ -166,7 +248,14 @@ def decide_power(
         why = (f"se estimó '{lvl}' pero se ajustó a '{capped}' "
                f"por el hardware o los modelos disponibles")
 
-    return PowerDecision(level=capped, score=round(score, 2), forced=False, reason=why)
+    dec = PowerDecision(level=capped, score=round(score, 2), forced=False, reason=why)
+    if _shadow:                                           # AME-010: v2 en sombra, una sola pasada, sin afectar a la decisión
+        try:
+            dec.shadow = _ct.record_shadow(len(prompt or ""), capped, _v2(), _ctx)
+        except Exception as e:                            # noqa: BLE001
+            dec.shadow = _ct.record_shadow(len(prompt or ""), capped, PowerDecision(level="", score=0, forced=False, reason=""),
+                                           _ctx, error=type(e).__name__)
+    return dec
 
 
 def _nearest_available(level: str, available: set[str]) -> str:
@@ -255,6 +344,14 @@ _FRASES = {
         "edit": ["Application des modifications…"], "organize": ["Organisation des fichiers…"],
         "file": ["Création du fichier…"], "code": ["Écriture du code…"],
     },
+    "ca": {
+        "low": ["Un moment…"], "mid": ["Pensant…"], "high": ["Analitzant-ho amb cura…"],
+        "ultra": ["Això demana pensar-hi a fons…"], "fallback": "Adaptant-me al teu maquinari…",
+        "web": ["Construint la pàgina web…"], "doc": ["Redactant el document…"],
+        "sheet": ["Creant el full de càlcul…"], "pdf": ["Generant el PDF…"],
+        "edit": ["Aplicant els canvis…"], "organize": ["Organitzant els fitxers…"],
+        "file": ["Creant el fitxer…"], "code": ["Escrivint el codi…"],
+    },
 }
 
 # Palabras que indican qué se está pidiendo, en los cinco idiomas. El orden
@@ -298,3 +395,46 @@ def loading_phrase(level: str, *, downgraded: bool = False, prompt: str = "") ->
         if any(k in p for k in claves):
             return random.choice(frases[categoria])
     return random.choice(frases.get(level, frases["mid"]))
+
+
+def memory_budget_gb(total_vram_gb: float, ram_total_gb: float, swap_percent: float | None = None,
+                     *, pressure_factor: float | None = None) -> float:
+    """Memoria que un modelo puede ocupar sin pasar a swap: la de GPU/unificada si hay; si no, el 60 % de la RAM.
+
+    Con swap ya alto (umbral en el yaml) el sistema está al límite: el presupuesto se reduce para no empeorarlo.
+    En Apple Silicon (`pressure_factor` informado) el porcentaje de swap NO se mira —el fichero de swap de
+    macOS es dinámico y ese porcentaje no mide nada—: manda la presión de memoria del sistema.
+    """
+    from app.providers.memory_profile import budget_cfg
+    c = budget_cfg()                                # valores en config/hardware_policies.yaml → memory_budget
+    base = total_vram_gb if total_vram_gb and total_vram_gb > 0 else (ram_total_gb or 0) * c["cpu_only_ram_fraction"]
+    base *= c["headroom_fraction"]                  # holgura para el sistema, el KV cache y la propia app
+    if pressure_factor is not None:
+        base *= pressure_factor
+    elif swap_percent is not None and swap_percent > c["swap_alert_percent"]:
+        base *= c["swap_factor"]
+    return round(base, 1)
+
+
+def fit_level_to_memory(level: str, model_by_level: dict[str, str], budget_gb: float, estimate) -> str:
+    """Baja de nivel mientras el modelo del nivel no quepa en `budget_gb` (`estimate(modelo) -> GB`).
+
+    Si ninguno cabe se devuelve el más bajo que tenga modelo: mejor lento que no responder.
+    """
+    if budget_gb <= 0 or level not in LEVELS:
+        return level
+    idx = LEVELS.index(level)
+    lowest = None
+    for i in range(idx, -1, -1):
+        lv = LEVELS[i]
+        m = model_by_level.get(lv)
+        if not m:
+            continue
+        lowest = lv
+        try:
+            need = float(estimate(m))
+        except Exception:
+            return level
+        if need <= budget_gb:
+            return lv
+    return lowest or level

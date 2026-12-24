@@ -12,6 +12,8 @@ import re
 
 import httpx
 
+from app.security.netpolicy import guarded_client
+
 logger = logging.getLogger("andromeda.web_search")
 
 try:
@@ -23,6 +25,11 @@ except Exception:                                        # pragma: no cover
     diag = _Nulo()
 
 DDG_HTML = "https://html.duckduckgo.com/html/"
+
+# Hosts a los que sale cada motor (panel de red y diálogo de consentimiento, §4.23-2)
+_ENGINE_HOSTS = {"duckduckgo-html": "https://html.duckduckgo.com", "duckduckgo-lite": "https://lite.duckduckgo.com",
+                 "wikipedia": "https://es.wikipedia.org", "searxng": "(instancia SearXNG propia)", "bing": "https://www.bing.com", "mojeek": "https://www.mojeek.com",
+                 "brave": "https://api.search.brave.com"}
 
 
 
@@ -94,20 +101,38 @@ async def search_web(query: str, max_results: int = 5, timeout: float = 8.0) -> 
     # buscadores devuelven 403 con frecuencia según la red desde la que llegue
     # la petición.
     engines = (
+        ("brave", _search_brave),
         ("searxng", _search_searxng),
         ("duckduckgo-lite", _search_ddg_lite),
         ("duckduckgo-html", _search_ddg_html),
+        ("bing", _search_bing),
+        ("mojeek", _search_mojeek),
         ("wikipedia", _search_wikipedia),
     )
     # El último motor que funcionó se prueba primero (salvo Wikipedia, que es el
     # último recurso). En los registros de Pau, DuckDuckGo Lite devolvía 0
     # resultados en todas las búsquedas (~1 s perdido) y el HTML sí funcionaba.
     global _ultimo_motor_ok
+    from app.core import search_settings
+    elegidos = search_settings.enabled_engines()        # Ajustes → Búsqueda web (no variables de entorno)
+    engines = tuple(e for e in engines if e[0] in elegidos)
+    if not _searxng_instances():
+        # F81: sin instancia propia, SearXNG no se intenta (ni se registra un fallo).
+        engines = tuple(e for e in engines if e[0] != "searxng")
     if _ultimo_motor_ok and _ultimo_motor_ok != "wikipedia":
         engines = tuple(sorted(engines, key=lambda e: e[0] != _ultimo_motor_ok))
-    diag.log("search", f"buscando: {query!r}",
-             data={"motores": [n for n, _ in engines]})
+    diag.log("search", "busca", detail=query, private=True, data={"motores": [e[0] for e in engines]})
+    from app.security.netpolicy import OfflineError, policy
+    import time as _tm
     for name, fn in engines:
+        if _bloqueado_hasta.get(name, 0) > _tm.monotonic():
+            diag.log("search", f"motor {name}: en pausa (te bloqueó hace poco)", level="info")
+            continue
+        try:
+            policy.guard("búsqueda web", _ENGINE_HOSTS.get(name, name), f"{name}: {query}")
+        except OfflineError:
+            diag.log("search", "búsqueda omitida: modo «Sin red»", level="warn")
+            return []
         try:
             import time as _t
             _t0 = _t.perf_counter()
@@ -123,6 +148,8 @@ async def search_web(query: str, max_results: int = 5, timeout: float = 8.0) -> 
                 return results
             logger.info(f"Búsqueda web sin resultados vía {name}; probando siguiente")
         except Exception as exc:
+            if any(c in str(exc) for c in ("HTTP 202", "HTTP 403", "HTTP 429", "HTTP 418")):
+                _bloqueado_hasta[name] = _tm.monotonic() + 300          # el buscador nos tomó por un robot: 5 min sin insistir
             logger.info(f"Motor {name} falló ({type(exc).__name__}); probando siguiente")
             diag.log("search", f"motor {name}: falló",
                      detail=f"{type(exc).__name__}: {exc}"[:300], level="warn")
@@ -134,60 +161,53 @@ _UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
        "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 
 
-# Instancias públicas de SearXNG con la API JSON abierta. Se prueban en orden y
-# se recuerda la que funcione, para no reintentar las caídas en cada búsqueda.
-# El usuario puede apuntar a la suya con ANDROMEDA_SEARXNG_URL (`docker run
-# -d -p 8888:8080 searxng/searxng`), que además mantiene sus búsquedas privadas.
-_SEARXNG_PUBLIC = (
-    "https://searx.be",
-    "https://search.inetol.net",
-    "https://priv.au",
-    "https://searxng.site",
-)
+# SearXNG SOLO se usa si el usuario configura SU instancia (F81). Antes había
+# cuatro instancias públicas fijadas en el código: terceros que el usuario no
+# eligió ni puede auditar recibían cada consulta. Ahora, sin instancia propia
+# (ANDROMEDA_SEARXNG_URL o Ajustes), este motor ni se intenta ni toca la red.
+# Una instancia propia (`docker run -d -p 8888:8080 searxng/searxng`) mantiene
+# además las búsquedas privadas.
 _searxng_working: str | None = None
+_ultimo_motor_ok: str | None = None
+_bloqueado_hasta: dict[str, float] = {}
 
 
 def _searxng_instances() -> list[str]:
-    """Instancias a probar: la del usuario primero, luego la que ya funcionó."""
-    import os
-    propia = (os.environ.get("ANDROMEDA_SEARXNG_URL") or "").strip().rstrip("/")
-    orden = [propia] if propia else []
-    if _searxng_working and _searxng_working not in orden:
-        orden.append(_searxng_working)
-    orden += [u for u in _SEARXNG_PUBLIC if u not in orden]
-    return orden
+    """Instancia propia configurada por el usuario en Ajustes (o, de respaldo, por entorno)."""
+    from app.core import search_settings
+    propia = search_settings.searxng_url()
+    return [propia] if propia else []
 
 
-# Si ninguna instancia pública responde, no se vuelve a intentar durante un
-# rato. En los registros de Pau las públicas devolvían 403 en TODAS las
-# búsquedas, y cada intento costaba entre 1 y 3 segundos antes de pasar a
-# DuckDuckGo. Una instancia propia configurada no entra en esta pausa.
-_searxng_pausa_hasta = 0.0
-_ultimo_motor_ok: str | None = None
-_PAUSA_SEARXNG_S = 900
+async def _search_brave(query: str, max_results: int, timeout: float) -> list[dict]:
+    """Brave Search API con la clave del usuario (almacén local de claves)."""
+    from app.core import search_settings
+    from app.security import secrets_store
+    clave = secrets_store.resolve_secret(search_settings.BRAVE_KEY)      # ola6-A: queda «viva» para credentials.scrub
+    if not clave:
+        raise RuntimeError("falta la clave de Brave Search")
+    async with guarded_client("web_search", trust_env=True, timeout=timeout) as client:
+        resp = await client.get("https://api.search.brave.com/res/v1/web/search",
+                                params={"q": query, "count": max_results},
+                                headers={"X-Subscription-Token": clave, "Accept": "application/json"})
+        if resp.status_code != 200:
+            raise RuntimeError(f"HTTP {resp.status_code}")
+        web = (resp.json().get("web") or {}).get("results") or []
+        return [{"title": r.get("title", ""), "snippet": _strip_html(r.get("description", ""))[:300], "url": r.get("url", "")}
+                for r in web]
 
 
 async def _search_searxng(query: str, max_results: int, timeout: float) -> list[dict]:
-    import os as _os
-    import time as _time
-    global _searxng_pausa_hasta
-    propia = bool(_os.environ.get("ANDROMEDA_SEARXNG_URL"))
-    if not propia and _time.monotonic() < _searxng_pausa_hasta:
-        raise RuntimeError("SearXNG en pausa (las instancias públicas no responden)")
-    try:
-        resultados = await _search_searxng_intento(query, max_results, timeout)
-    except Exception:
-        if not propia:
-            _searxng_pausa_hasta = _time.monotonic() + _PAUSA_SEARXNG_S
-        raise
-    return resultados
+    if not _searxng_instances():
+        raise RuntimeError("SearXNG no configurado: no se usan instancias públicas")
+    return await _search_searxng_intento(query, max_results, timeout)
 
 
 async def _search_searxng_intento(query: str, max_results: int, timeout: float) -> list[dict]:
     """Consulta una instancia de SearXNG a través de su API JSON."""
     global _searxng_working
     ultimo_error = "sin instancias"
-    async with httpx.AsyncClient(follow_redirects=True) as client:
+    async with guarded_client("web_search", trust_env=True, follow_redirects=True) as client:
         for base in _searxng_instances():
             try:
                 resp = await client.get(
@@ -277,7 +297,7 @@ async def _searxng_html(client, base: str, query: str, timeout: float) -> list[d
 
 async def _search_ddg_html(query: str, max_results: int, timeout: float) -> list[dict]:
     """DuckDuckGo HTML. User-Agent de navegador real: con uno genérico devuelve 403."""
-    async with httpx.AsyncClient(follow_redirects=True) as client:
+    async with guarded_client("web_search", trust_env=True, follow_redirects=True) as client:
         resp = await client.post(
             DDG_HTML,
             data={"q": query},
@@ -291,7 +311,7 @@ async def _search_ddg_html(query: str, max_results: int, timeout: float) -> list
 
 async def _search_ddg_lite(query: str, max_results: int, timeout: float) -> list[dict]:
     """Versión "lite" de DuckDuckGo: HTML más simple y estable que la normal."""
-    async with httpx.AsyncClient(follow_redirects=True) as client:
+    async with guarded_client("web_search", trust_env=True, follow_redirects=True) as client:
         resp = await client.post(
             "https://lite.duckduckgo.com/lite/",
             data={"q": query},
@@ -303,6 +323,55 @@ async def _search_ddg_lite(query: str, max_results: int, timeout: float) -> list
         return _parse_ddg_lite(resp.text, max_results)
 
 
+async def _search_bing(query: str, max_results: int, timeout: float) -> list[dict]:
+    """Bing (HTML). Sin clave; frágil como cualquier raspado."""
+    async with guarded_client("web_search", trust_env=True, follow_redirects=True) as client:
+        resp = await client.get("https://www.bing.com/search", params={"q": query, "setlang": "es", "cc": "ES"},
+                                headers={"User-Agent": _UA, "Accept-Language": "es-ES,es;q=0.9,en;q=0.8"}, timeout=timeout)
+        if resp.status_code != 200:
+            raise RuntimeError(f"HTTP {resp.status_code}")
+        return _parse_bing(resp.text, max_results)
+
+
+async def _search_mojeek(query: str, max_results: int, timeout: float) -> list[dict]:
+    """Mojeek (buscador independiente, HTML sencillo)."""
+    async with guarded_client("web_search", trust_env=True, follow_redirects=True) as client:
+        resp = await client.get("https://www.mojeek.com/search", params={"q": query},
+                                headers={"User-Agent": _UA, "Accept-Language": "es-ES,es;q=0.9,en;q=0.8"}, timeout=timeout)
+        if resp.status_code != 200:
+            raise RuntimeError(f"HTTP {resp.status_code}")
+        return _parse_mojeek(resp.text, max_results)
+
+
+def _parse_bing(html: str, max_results: int) -> list[dict]:
+    import re
+    out = []
+    for blk in re.findall(r'<li class="b_algo".*?</li>', html, re.DOTALL):
+        m = re.search(r'<h2[^>]*>\s*<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', blk, re.DOTALL)
+        if not m:
+            continue
+        sn = re.search(r'<p[^>]*>(.*?)</p>', blk, re.DOTALL)
+        out.append({"title": _strip_html(m.group(2)), "snippet": _strip_html(sn.group(1))[:300] if sn else "", "url": m.group(1)})
+        if len(out) >= max_results:
+            break
+    return out
+
+
+def _parse_mojeek(html: str, max_results: int) -> list[dict]:
+    import re
+    out = []
+    for blk in re.findall(r'<li[^>]*>\s*<a class="ob"[^>]*>.*?</li>|<li class="r\d*"[^>]*>.*?</li>', html, re.DOTALL):
+        m = re.search(r'<a[^>]*class="title"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', blk, re.DOTALL) or \
+            re.search(r'<h2><a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', blk, re.DOTALL)
+        if not m:
+            continue
+        sn = re.search(r'<p class="s"[^>]*>(.*?)</p>', blk, re.DOTALL)
+        out.append({"title": _strip_html(m.group(2)), "snippet": _strip_html(sn.group(1))[:300] if sn else "", "url": m.group(1)})
+        if len(out) >= max_results:
+            break
+    return out
+
+
 async def _search_wikipedia(query: str, max_results: int, timeout: float) -> list[dict]:
     """Último recurso: API de Wikipedia.
 
@@ -310,15 +379,18 @@ async def _search_wikipedia(query: str, max_results: int, timeout: float) -> lis
     respuesta real en vez de nada, y su API es estable y no bloquea.
     """
     import os
-    lang = (os.environ.get("ANDROMEDA_LANGUAGE", "en") or "en").strip().lower()[:2]
-    if lang not in ("es", "en", "de", "fr"):
+    lang = (os.environ.get("ANDROMEDA_LANGUAGE") or "en").strip().lower()[:2]
+    # En una instalación nueva la interfaz arranca en inglés incluso con consultas en español.
+    if lang == "en" and re.search(r"[ñ¿¡]|\b(?:tienda|página|diseño|ejemplos|español)\b", query, re.I):
+        lang = "es"
+    if lang not in ("es", "en", "de", "fr", "ca"):
         lang = "en"
-    async with httpx.AsyncClient(follow_redirects=True) as client:
+    async with guarded_client("web_search", trust_env=True, follow_redirects=True) as client:
         resp = await client.get(
             f"https://{lang}.wikipedia.org/w/api.php",
             params={"action": "query", "list": "search", "srsearch": query,
                     "srlimit": max_results, "format": "json"},
-            headers={"User-Agent": "Andromeda/1.0 (local AI assistant)"},
+            headers={"User-Agent": "Andromeda/1.2 (app de escritorio local; https://github.com/PauAlonsoRacero/andromeda-lite)"},
             timeout=timeout,
         )
         if resp.status_code != 200:
@@ -383,16 +455,21 @@ def _parse_ddg_lite(html: str, max_results: int) -> list[dict]:
 
 def _strip_html(s: str) -> str:
     import re
-    s = re.sub(r"<[^>]+>", "", s)
+    s = re.sub(r"<[^<>]+>", "", s)                    # SA5-03: sin `<` dentro de la etiqueta → lineal
     s = s.replace("&amp;", "&").replace("&#x27;", "'").replace("&quot;", '"')
     s = s.replace("&lt;", "<").replace("&gt;", ">").replace("&nbsp;", " ")
     return s.strip()
 
 
 async def check_internet(timeout: float = 3.0) -> bool:
-    """Comprueba si hay conexión a internet."""
+    """Comprueba si hay conexión a internet. E5: con «Sin red» responde False SIN abrir conexión."""
+    from app.security.netpolicy import OfflineError, policy
     try:
-        async with httpx.AsyncClient() as client:
+        policy.guard("check_internet", "https://duckduckgo.com")
+    except OfflineError:
+        return False
+    try:
+        async with guarded_client("check_internet", trust_env=True) as client:
             r = await client.get("https://duckduckgo.com", timeout=timeout)
             return r.status_code == 200
     except Exception:
@@ -419,6 +496,9 @@ _PIDE_BUSCAR = re.compile(
     r"recherche|cherche)\b|搜索|查一下", re.IGNORECASE)
 
 
+_RUTA_LOCAL = re.compile(r"(?:^|\s)(?:~|/(?:Users|home|Volumes|mnt))/[^\s]+|(?:^|\s)[A-Za-z]:\\[^\s]+")
+
+
 def needs_web_search(prompt: str) -> bool:
     """
     Heurística: ¿este prompt se beneficiaría de buscar en internet?
@@ -429,6 +509,9 @@ def needs_web_search(prompt: str) -> bool:
     preguntas factuales que dejar al modelo inventar.
     """
     if prompt and _TAREA.search(prompt) and not _PIDE_BUSCAR.search(prompt):
+        return False
+    # UI7-ACC: «mira la app de /Users/…/mi-app» es una petición sobre archivos LOCALES: buscar la ruta en internet no aporta nada
+    if prompt and _RUTA_LOCAL.search(prompt) and not _PIDE_BUSCAR.search(prompt):
         return False
     import unicodedata as _ud
     p = "".join(c for c in _ud.normalize("NFD", prompt.lower())
@@ -579,41 +662,44 @@ def search_terms_from_url(url: str) -> str:
 
 
 async def fetch_url(url: str, timeout: float = 12.0, max_chars: int = 6000) -> dict | None:
-    """Descarga una página y devuelve su texto legible.
+    """Descarga una página y devuelve su texto legible (con protección SSRF: core/safe_fetch).
 
     Cuando el usuario pega un enlace espera que se lea, no que el modelo
     adivine su contenido o intente una herramienta que quizá no tenga.
 
     Returns:
-        {"url", "title", "text"} o None si no se pudo leer.
+        {"url", "title", "text"} o None si no se pudo leer o la URL está bloqueada.
     """
+    from app.core import safe_fetch
+    from app.security.netpolicy import OfflineError
     if not url or not url.lower().startswith(("http://", "https://")):
         return None
     try:
-        async with httpx.AsyncClient(follow_redirects=True) as client:
-            resp = await client.get(
-                url,
-                headers={"User-Agent": _UA, "Accept-Language": "es-ES,es;q=0.9,en;q=0.8"},
-                timeout=timeout,
-            )
-            if resp.status_code != 200:
-                logger.info(f"fetch_url: {url} devolvió HTTP {resp.status_code}")
-                return None
-            html = resp.text
+        res = await safe_fetch.fetch(url)
+    except (safe_fetch.FetchBlocked, OfflineError) as exc:
+        logger.info(f"fetch_url: {url} no se descarga ({exc})")
+        return None
     except Exception as exc:                              # noqa: BLE001
         logger.info(f"fetch_url: {url} falló ({type(exc).__name__})")
         return None
-
-    title = ""
-    m = re.search(r"<title[^>]*>(.*?)</title>", html, re.S | re.I)
-    if m:
-        title = _strip_html(m.group(1))[:200]
-
-    # Fuera todo lo que no es contenido antes de limpiar etiquetas.
-    body = re.sub(r"<(script|style|nav|header|footer|noscript)[^>]*>.*?</\1>", " ",
-                  html, flags=re.S | re.I)
-    text = _strip_html(body)
-    text = re.sub(r"\s+", " ", text).strip()
+    if res["status"] != 200:
+        logger.info(f"fetch_url: {url} devolvió HTTP {res['status']}")
+        return None
+    if res["content_type"] == "application/pdf":
+        return None                                        # los PDF se leen con DocumentReader (herramienta fetch_url)
+    html = res["body"].decode(res["encoding"] or "utf-8", "replace")
+    title, text = "", ""
+    try:
+        ext = safe_fetch.extraer_texto(res["body"], res["url"])
+        if ext["ok"]:
+            title, text = ext["title"] or "", ext["text"]
+    except Exception as exc:                              # noqa: BLE001 — UI7-WEB: un fallo del extractor no tumba el turno
+        logger.info(f"fetch_url: extractor falló en {url} ({type(exc).__name__}); se usa la limpieza simple")
+    if not text:                                           # sin trafilatura: limpieza simple
+        m = re.search(r"<title[^>]*>(.*?)</title>", html, re.S | re.I)
+        title = _strip_html(m.group(1))[:200] if m else ""
+        body = re.sub(r"<(script|style|nav|header|footer|noscript)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
+        text = re.sub(r"\s+", " ", _strip_html(body)).strip()
     if not text:
         return None
-    return {"url": url, "title": title, "text": text[:max_chars]}
+    return {"url": res["url"], "title": title[:200], "text": text[:max_chars]}

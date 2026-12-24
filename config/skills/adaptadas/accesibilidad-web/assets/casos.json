@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Evalúa el diálogo de preferencias",
+    "invoke": true,
+    "expected": "foco visible, Escape y restauración"
+  },
+  {
+    "prompt": "Cambia la identidad de marca",
+    "invoke": false
+  }
+]

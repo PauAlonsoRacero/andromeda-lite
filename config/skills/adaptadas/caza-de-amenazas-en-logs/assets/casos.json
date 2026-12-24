@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Revisa este auth.log por si hay actividad sospechosa",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Hay indicios de intrusión en estos logs?",
+    "invoke": true
+  },
+  {
+    "prompt": "Busca estos IOC (IPs y hashes) en los registros",
+    "invoke": true
+  },
+  {
+    "prompt": "Haz threat hunting con MITRE ATT&CK en los eventos de Windows",
+    "invoke": true
+  },
+  {
+    "prompt": "Look for brute force and suspicious logins in these logs",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa els registres per activitat sospitosa",
+    "invoke": true
+  },
+  {
+    "prompt": "El servidor de producción está caído, ayúdame",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es un log en Python",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa la seguridad del código del login",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este informe",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz un plan de estudio para el CCNA",
+    "invoke": false
+  }
+]

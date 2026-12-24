@@ -1,0 +1,84 @@
+{
+ "skill": "evaluacion-de-modelos",
+ "nota": "Ronda 2 (01-dic), mlops-datos: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Evalúa mi modelo de clasificación: tengo solo un 2 % de positivos",
+   "should_activate": true
+  },
+  {
+   "query": "¿Qué métricas de evaluación uso para este problema de regresión?",
+   "should_activate": true
+  },
+  {
+   "query": "Mi modelo da 0,99 de exactitud, ¿sobreajuste o data leakage?",
+   "should_activate": true
+  },
+  {
+   "query": "Validación cruzada y matriz de confusión del clasificador",
+   "should_activate": true
+  },
+  {
+   "query": "How do I evaluate a model with imbalanced classes, ROC AUC or PR?",
+   "should_activate": true
+  },
+  {
+   "query": "Com puc avaluar el model amb precisió i recall?",
+   "should_activate": true
+  },
+  {
+   "query": "¿Es significativo el test A/B?",
+   "should_activate": false
+  },
+  {
+   "query": "Registra los experimentos en MLflow",
+   "should_activate": false
+  },
+  {
+   "query": "Sirve el modelo con FastAPI",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un gráfico de las ventas",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests unitarios para el módulo",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Elegir el umbral de decisión del modelo de fraude",
+   "should_activate": true
+  },
+  {
+   "query": "Data leakage en mi modelo: escalé antes de partir los datos",
+   "should_activate": true
+  },
+  {
+   "query": "Compara dos modelos con validación cruzada y RMSE",
+   "should_activate": true
+  },
+  {
+   "query": "Overfitting: train 0,98 y validación 0,71",
+   "should_activate": true
+  },
+  {
+   "query": "Tamaño muestral para un experimento",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña el pipeline ETL con Airflow",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es una red neuronal",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara un simulacro de examen de redes",
+   "should_activate": false
+  }
+ ]
+}

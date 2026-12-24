@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Crea un git worktree para trabajar en la rama de exportación",
+    "invoke": true
+  },
+  {
+    "prompt": "Quiero trabajar en varias ramas a la vez sin mezclar cambios",
+    "invoke": true
+  },
+  {
+    "prompt": "He terminado la feature branch, ¿cómo cierro la rama?",
+    "invoke": true
+  },
+  {
+    "prompt": "Crear rama aislada para probar el refactor del login",
+    "invoke": true
+  },
+  {
+    "prompt": "Set up a worktree for this feature branch",
+    "invoke": true
+  },
+  {
+    "prompt": "Vull tancar la branca i fusionar-la amb main",
+    "invoke": true
+  },
+  {
+    "prompt": "Escríbeme el mensaje de commit",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este pull request",
+    "invoke": false
+  },
+  {
+    "prompt": "Configura GitHub Actions para los tests",
+    "invoke": false
+  },
+  {
+    "prompt": "¿Qué ha cambiado desde la versión 1.2? Haz el changelog",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es una rama de un árbol binario",
+    "invoke": false
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Prepara la Declaración de aplicabilidad de nuestro SGSI",
+    "invoke": true
+  },
+  {
+    "prompt": "Queremos certificarnos en ISO 27001, ¿por dónde empezamos?",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa el SGSI: contexto, partes interesadas y Declaración de aplicabilidad",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Qué controles del Anexo A de la ISO 27002 aplican a una pyme de software?",
+    "invoke": true
+  },
+  {
+    "prompt": "Plan de implantación de un sistema de gestión de seguridad de la información",
+    "invoke": true
+  },
+  {
+    "prompt": "Hazme el acta de revisión por la dirección del SGSI",
+    "invoke": true
+  },
+  {
+    "prompt": "Bastiona este servidor Linux",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa el cumplimiento del RGPD de esta web",
+    "invoke": false
+  },
+  {
+    "prompt": "Hazme un simulacro de examen de redes",
+    "invoke": false
+  },
+  {
+    "prompt": "Prepara el calendario de vacaciones del equipo",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe un correo al proveedor de hosting",
+    "invoke": false
+  }
+]

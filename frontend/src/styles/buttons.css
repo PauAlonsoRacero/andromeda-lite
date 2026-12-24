@@ -1,0 +1,141 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   buttons.css — Sistema ÚNICO de botones, estilo macOS (se carga la última).
+   Basado en las pautas de Apple (HIG · Buttons): un botón estándar «push» por defecto; el principal usa el COLOR DE
+   ACENTO; el destructivo, el rojo del sistema; uno o dos principales por vista; siempre con estado pulsado.
+   · El color de los botones es el del acento (Ajustes → Apariencia → Acento): no hay un color de botón aparte.
+   · Brillo fijo y discreto (un filo de luz arriba), sin reflejos que sigan al puntero ni degradados llamativos.
+   · Sin backdrop-filter: los botones viven dentro de diálogos/paneles que ya difuminan.
+   · «Estilo macOS» es una interpretación: no copia ningún recurso de Apple.
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --ctl-accent: var(--accent-vivid, var(--accent, #0a84ff));
+  --ctl-accent-text: #fff;
+  --ctl-danger: #ff453a;
+  --ctl-text: rgba(255, 255, 255, .92);
+  --ctl-fill: rgba(255, 255, 255, .11);
+  --ctl-fill-hover: rgba(255, 255, 255, .17);
+  --ctl-fill-press: rgba(255, 255, 255, .07);
+  --ctl-rim: rgba(255, 255, 255, .10);
+  --ctl-hi: rgba(255, 255, 255, .20);       /* filo de luz superior (el «brillo» fijo) */
+  --ctl-shadow: 0 .5px 1px rgba(0, 0, 0, .35);
+  --ctl-radius: 8px;
+  --ctl-ease: cubic-bezier(.25, .1, .25, 1);
+  --ctl-dur: 140ms;
+}
+body.theme-light {
+  --ctl-danger: #ff3b30;
+  --ctl-text: rgba(0, 0, 0, .86);
+  --ctl-fill: rgba(255, 255, 255, .92);
+  --ctl-fill-hover: #fff;
+  --ctl-fill-press: rgba(235, 235, 240, .95);
+  --ctl-rim: rgba(0, 0, 0, .13);
+  --ctl-hi: rgba(255, 255, 255, 1);
+  --ctl-shadow: 0 .5px 1px rgba(0, 0, 0, .16), 0 1px 3px rgba(0, 0, 0, .06);
+}
+body.accent-light { --ctl-accent-text: #1d1d1f; }
+
+/* ── Base: botón estándar (secundario) ───────────────────────────────────────────────────────────────────── */
+.btn, .sp-undo, .lang-trigger, .plus-btn, .mic-btn, .up-btn, .snd-btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: var(--font); font-size: 13px; font-weight: var(--fw-medium); line-height: 1.2; white-space: nowrap;
+  color: var(--ctl-text);
+  padding: 6px 14px;
+  border: 0; border-radius: var(--ctl-radius);
+  background: var(--ctl-fill);
+  box-shadow: inset 0 0 0 .5px var(--ctl-rim), inset 0 .5px 0 var(--ctl-hi), var(--ctl-shadow);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--ctl-dur) var(--ctl-ease), box-shadow var(--ctl-dur) var(--ctl-ease),
+              color var(--ctl-dur) var(--ctl-ease), filter var(--ctl-dur) var(--ctl-ease), opacity var(--ctl-dur) var(--ctl-ease);
+}
+.btn:hover, .sp-undo:hover, .lang-trigger:hover, .plus-btn:hover, .mic-btn:hover, .up-btn:hover, .snd-btn:hover {
+  background: var(--ctl-fill-hover); color: var(--ctl-text);
+}
+.btn:active, .sp-undo:active, .lang-trigger:active, .plus-btn:active, .mic-btn:active, .up-btn:active, .snd-btn:active {
+  background: var(--ctl-fill-press); transition-duration: 40ms;
+  box-shadow: inset 0 0 0 .5px var(--ctl-rim), inset 0 1px 2px rgba(0, 0, 0, .22);
+}
+.btn:focus-visible, .sp-undo:focus-visible, .lang-trigger:focus-visible, .plus-btn:focus-visible, .mic-btn:focus-visible,
+.up-btn:focus-visible, .snd-btn:focus-visible {
+  outline: 0;
+  box-shadow: inset 0 0 0 .5px var(--ctl-rim), 0 0 0 3px color-mix(in srgb, var(--ctl-accent) 50%, transparent);
+}
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: default; pointer-events: none; }
+.btn > svg { flex-shrink: 0; }
+
+/* Tamaño pequeño */
+.btn-sm { padding: 3px 10px; font-size: 12px; border-radius: var(--rad-sm); }
+
+/* «glass» = estándar (alias: el nombre se conserva en el código, el aspecto es el mismo botón macOS) */
+.btn-glass { }
+
+/* Plano: sin relleno hasta pasar el puntero (botones de barra / acciones terciarias) */
+.btn-ghost { background: transparent; box-shadow: none; color: color-mix(in srgb, var(--ctl-text) 80%, transparent); }
+.btn-ghost:hover { background: var(--ctl-fill); color: var(--ctl-text); }
+.btn-ghost:active { background: var(--ctl-fill-press); box-shadow: none; }
+
+/* Principal: color de acento liso con un filo de luz (como el botón por defecto de macOS) */
+.btn-primary, .btn-primary:hover {
+  color: var(--ctl-accent-text);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 60%), var(--ctl-accent);
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .28), inset 0 .5px 0 rgba(255, 255, 255, .38), 0 .5px 1px rgba(0, 0, 0, .3);
+}
+.btn-primary:hover { filter: brightness(1.07); }
+.btn-primary:active { filter: brightness(.9); box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .35), inset 0 1px 2px rgba(0, 0, 0, .25); }
+.btn-primary:focus-visible { box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .28), 0 0 0 3px color-mix(in srgb, var(--ctl-accent) 50%, transparent); }
+
+/* Peligro: texto en rojo de sistema sobre el botón estándar (nunca el principal) */
+.btn-danger, .btn-danger:hover { color: var(--ctl-danger); }
+.btn-danger:hover { background: color-mix(in srgb, var(--ctl-danger) 14%, var(--ctl-fill)); }
+
+/* Circulares y de icono */
+.plus-btn, .mic-btn { border-radius: var(--rad-round); padding: 0; }
+.lang-trigger { padding: 5px 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .sp-undo, .lang-trigger, .plus-btn, .mic-btn, .up-btn, .snd-btn { transition-duration: .01ms; }
+}
+@media (forced-colors: active) { .btn, .sp-undo, .lang-trigger { border: 1px solid ButtonText; } }
+
+/* ── UI-A · componentes base únicos (docs/dev/ui-sistema-visual.md) ─────────────────────────────────────────
+   .ui-icon-btn  botón cuadrado de icono (28 px; .sm 24 px), plano hasta el hover, con title/aria-label (tooltip nativo)
+   .ui-tabs/.ui-tab  pestañas «tipo Claude»: icono 14 px + texto con gap, nunca se solapan (no encogen: lo que no cabe va al menú)
+   .ui-chip      chip discreto de texto (+ icono y ▾ opcionales) que trunca con elipsis
+   .ui-menu      menú/popover flotante con sombra suave; .ui-menu-item sus filas; .ui-menu-sep separador de 1 px */
+.ui-icon-btn { flex: none; width: var(--ctl-h); height: var(--ctl-h); display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; border: 0; border-radius: var(--rad-md); background: transparent; color: var(--text-3); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-std), color var(--dur-fast) var(--ease-std); }
+.ui-icon-btn.sm { width: var(--ctl-h-sm); height: var(--ctl-h-sm); border-radius: var(--rad-sm); }
+.ui-icon-btn:hover, .ui-icon-btn.on, .ui-icon-btn[aria-expanded="true"]:not(.sidebar-toggle) { background: var(--hover-surface); color: var(--text-1); }
+.ui-icon-btn:focus-visible, .ui-tab:focus-visible, .ui-chip:focus-visible, .ui-menu-item:focus-visible { outline: 2px solid var(--ctl-accent); outline-offset: 1px; }
+.ui-icon-btn:disabled { opacity: .4; cursor: default; }
+
+.ui-tabs { display: flex; align-items: center; gap: 2px; min-width: 0; overflow: hidden; }
+.ui-tab { flex: none; display: inline-flex; align-items: center; gap: 6px; height: var(--ctl-h); padding: 0 var(--sp-2); border: 0;
+  border-radius: var(--rad-md); background: transparent; color: var(--text-2); font: inherit; font-size: var(--fs-sm);
+  font-weight: var(--fw-medium); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-std), color var(--dur-fast) var(--ease-std); }
+.ui-tab > svg { flex: none; }
+.ui-tab:hover { color: var(--text-1); background: var(--hover-surface); }
+.ui-tab.on, .ui-tab[aria-selected="true"] { color: var(--text-1); background: var(--hover-surface); font-weight: var(--fw-semibold); }
+
+.ui-chip { min-width: 0; max-width: 220px; display: inline-flex; align-items: center; gap: 5px; height: var(--ctl-h-sm); padding: 0 var(--sp-2);
+  border: 0; border-radius: var(--rad-sm); background: transparent; color: var(--text-2); font: inherit; font-size: var(--fs-sm); white-space: nowrap; cursor: pointer; }
+.ui-chip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ui-chip > svg { flex: none; color: var(--text-3); }
+.ui-chip:hover { background: var(--hover-surface); color: var(--text-1); }
+
+.ui-menu { position: absolute; z-index: 60; min-width: 200px; max-height: 60vh; overflow-y: auto; padding: var(--sp-1);
+  display: flex; flex-direction: column; border-radius: var(--rad-lg); background: var(--bg-2); box-shadow: var(--shadow-float);
+  animation: ui-pop var(--dur-in) var(--ease-std) both; }
+.ui-menu-item { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--ctl-h); padding: 0 var(--sp-2); border: 0; border-radius: var(--rad-sm);
+  background: transparent; color: var(--text-2); font: inherit; font-size: var(--fs-sm); text-align: left; white-space: nowrap; cursor: pointer; }
+.ui-menu-item:hover, .ui-menu-item:focus-visible { background: var(--hover-surface); color: var(--text-1); outline: none; }
+.ui-menu-item.on, .ui-menu-item[aria-checked="true"] { color: var(--text-1); }
+.ui-menu-item > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ui-menu-sep { height: 1px; margin: var(--sp-1) 0; background: var(--hairline); border: 0; }
+@keyframes ui-pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ui-menu { animation: none; }
+  .ui-icon-btn, .ui-tab { transition: none; }
+}

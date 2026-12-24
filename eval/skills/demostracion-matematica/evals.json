@@ -1,0 +1,36 @@
+{
+ "skill_name": "demostracion-matematica",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "demostracion-1",
+   "prompt": "Demuestra que la suma de los n primeros impares es n²",
+   "expected_output": "Inducción con caso base y paso",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)inducci"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)caso base|n ?= ?1"
+    }
+   ]
+  },
+  {
+   "id": "demostracion-2",
+   "prompt": "Demuestra que raíz de 2 es irracional",
+   "expected_output": "Contradicción con fracción irreducible",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)contradicci|absurdo"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)irreducible|primos entre s"
+    }
+   ]
+  }
+ ]
+}

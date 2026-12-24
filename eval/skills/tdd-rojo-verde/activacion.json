@@ -1,0 +1,84 @@
+{
+ "skill": "tdd-rojo-verde",
+ "nota": "Skill adaptada (config/skills/adaptadas): train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Hazlo con TDD: test primero y luego el código",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero seguir red-green-refactor para esta función",
+   "should_activate": true
+  },
+  {
+   "query": "Demuestra con un test que el bug está arreglado",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe primero el test que falla y luego el arreglo",
+   "should_activate": true
+  },
+  {
+   "query": "Let's do test-first development for this parser",
+   "should_activate": true
+  },
+  {
+   "query": "Fes-ho amb desenvolupament guiat per proves",
+   "should_activate": true
+  },
+  {
+   "query": "Añade tests de cobertura a este módulo que ya funciona",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es un mock",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este código antes del merge",
+   "should_activate": false
+  },
+  {
+   "query": "Hazme un plan de estudio",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige la ortografía de este texto",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Ciclo rojo verde para implementar el descuento",
+   "should_activate": true
+  },
+  {
+   "query": "Prove the fix with a red-green test",
+   "should_activate": true
+  },
+  {
+   "query": "Reproduce el bug con un test que falle antes de arreglarlo",
+   "should_activate": true
+  },
+  {
+   "query": "TDD para la función que valida el IBAN",
+   "should_activate": true
+  },
+  {
+   "query": "Diseña las tablas de la base de datos",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un correo al cliente",
+   "should_activate": false
+  },
+  {
+   "query": "Genera el changelog",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el PDF",
+   "should_activate": false
+  }
+ ]
+}

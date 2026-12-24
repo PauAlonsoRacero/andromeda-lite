@@ -1,3 +1,4 @@
+import { toast } from './Toaster.jsx'
 /**
  * ContextPanel — RAG local (Pro).
  *
@@ -9,6 +10,7 @@ import { createSignal, createResource, For, Show } from 'solid-js'
 import axios from 'axios'
 import { t } from '../stores/i18n.js'
 import { notifyChange } from '../stores/events.js'
+import Icon from './Icon'
 
 const MAX_KB = 500
 const TEXT_EXT = /\.(txt|md|markdown|py|js|jsx|ts|tsx|json|yaml|yml|toml|csv|html|css|sh|ps1|sql|ini|cfg|log)$/i
@@ -39,8 +41,8 @@ export default function ContextPanel() {
       ok++
     }
     setBusy(false)
-    setMsg(skipped ? t('rag.indexed_some').replace('{ok}', ok).replace('{skip}', skipped)
-                   : t('rag.indexed_ok').replace('{ok}', ok))
+    if (skipped) setMsg(t('rag.indexed_some').replace('{ok}', ok).replace('{skip}', skipped))
+    else toast.success(t('rag.indexed_ok').replace('{ok}', ok))
     refetch(); refetchStats(); notifyChange('rag')
   }
 
@@ -58,7 +60,7 @@ export default function ContextPanel() {
   return (
     <div class="card" style="padding:16px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <h3 style="margin:0;font-size:var(--fs-base)">📚 {t('rag.title')}</h3>
+        <h3 style="margin:0;font-size:var(--fs-base)"><Icon name="book" /> {t('rag.title')}</h3>
         <Show when={stats()}>
           <span style="font-size:var(--fs-xs);color:var(--text-3)">
             {stats().documents} {t('rag.docs')} · {stats().chunks} chunks

@@ -1,0 +1,888 @@
+{
+  "modelo": "qwen3:8b",
+  "params_b": 8.0,
+  "modos": [
+    "A",
+    "C",
+    "D"
+  ],
+  "reps": 1,
+  "n_tareas": 12,
+  "opciones": {
+    "temperature": 0.3,
+    "num_ctx": 8192,
+    "think": false
+  },
+  "resumen": {
+    "A": {
+      "exito_por_intento": {
+        "n": 12,
+        "k": 11,
+        "tasa": 0.917,
+        "ic95": [
+          0.646,
+          0.985
+        ]
+      },
+      "pass3_necesarias": {
+        "n": 12,
+        "k": 11,
+        "tasa": 0.917,
+        "ic95": [
+          0.646,
+          0.985
+        ]
+      },
+      "pass3_abstencion": {
+        "n": 0,
+        "k": 0,
+        "tasa": null,
+        "ic95": [
+          0.0,
+          0.0
+        ]
+      },
+      "tokens_medios_por_tarea": 2734.0,
+      "segundos_medios": 3.47,
+      "intentos_con_llamada_fallida": 0,
+      "busquedas_medias": 0.0,
+      "errores_de_ollama": 0
+    },
+    "C": {
+      "exito_por_intento": {
+        "n": 12,
+        "k": 12,
+        "tasa": 1.0,
+        "ic95": [
+          0.757,
+          1.0
+        ]
+      },
+      "pass3_necesarias": {
+        "n": 12,
+        "k": 12,
+        "tasa": 1.0,
+        "ic95": [
+          0.757,
+          1.0
+        ]
+      },
+      "pass3_abstencion": {
+        "n": 0,
+        "k": 0,
+        "tasa": null,
+        "ic95": [
+          0.0,
+          0.0
+        ]
+      },
+      "tokens_medios_por_tarea": 1023.2,
+      "segundos_medios": 4.18,
+      "intentos_con_llamada_fallida": 0,
+      "busquedas_medias": 0.0,
+      "errores_de_ollama": 0
+    },
+    "D": {
+      "exito_por_intento": {
+        "n": 12,
+        "k": 12,
+        "tasa": 1.0,
+        "ic95": [
+          0.757,
+          1.0
+        ]
+      },
+      "pass3_necesarias": {
+        "n": 12,
+        "k": 12,
+        "tasa": 1.0,
+        "ic95": [
+          0.757,
+          1.0
+        ]
+      },
+      "pass3_abstencion": {
+        "n": 0,
+        "k": 0,
+        "tasa": null,
+        "ic95": [
+          0.0,
+          0.0
+        ]
+      },
+      "tokens_medios_por_tarea": 2862.8,
+      "segundos_medios": 5.94,
+      "intentos_con_llamada_fallida": 12,
+      "busquedas_medias": 1.0,
+      "errores_de_ollama": 0
+    }
+  },
+  "detalle": {
+    "A": [
+      {
+        "prompt": "¿Qué archivos he modificado en el repositorio?",
+        "expected": [
+          "git_status"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "git_status"
+            ],
+            "tokens": 2688,
+            "prompt_tokens": 2633,
+            "seconds": 5.94,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "enséñame los últimos commits del repo",
+        "expected": [
+          "git_log"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "git_log"
+            ],
+            "tokens": 2754,
+            "prompt_tokens": 2641,
+            "seconds": 5.02,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "qué cambió entre main y mi rama",
+        "expected": [
+          "git_diff"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "git_diff"
+            ],
+            "tokens": 2712,
+            "prompt_tokens": 2639,
+            "seconds": 2.96,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "haz un commit con el mensaje «arreglo del login»",
+        "expected": [
+          "git_commit"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "git_commit"
+            ],
+            "tokens": 2694,
+            "prompt_tokens": 2653,
+            "seconds": 1.89,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "cambia a la rama develop",
+        "expected": [
+          "git_branch"
+        ],
+        "reps": [
+          {
+            "ok": false,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "git_branch"
+            ],
+            "tokens": 2656,
+            "prompt_tokens": 2625,
+            "seconds": 1.55,
+            "texto": "Ahora estás en la rama `develop`."
+          }
+        ]
+      },
+      {
+        "prompt": "pasa este texto de markdown a docx",
+        "expected": [
+          "convert_contents"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "convert_contents"
+            ],
+            "tokens": 2750,
+            "prompt_tokens": 2684,
+            "seconds": 3.08,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "convierte el informe a pdf",
+        "expected": [
+          "convert_contents"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "convert_contents"
+            ],
+            "tokens": 2722,
+            "prompt_tokens": 2663,
+            "seconds": 2.69,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "busca los correos de Marta sobre la factura",
+        "expected": [
+          "search_emails"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "search_emails"
+            ],
+            "tokens": 2706,
+            "prompt_tokens": 2651,
+            "seconds": 2.39,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "lee el correo con id 18f3a",
+        "expected": [
+          "read_email"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "read_email"
+            ],
+            "tokens": 2693,
+            "prompt_tokens": 2641,
+            "seconds": 2.28,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "envíale un correo a Pau con el resumen",
+        "expected": [
+          "draft_email",
+          "send_email"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "send_email"
+            ],
+            "tokens": 2748,
+            "prompt_tokens": 2679,
+            "seconds": 2.98,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "prepárame un borrador de correo para el banco",
+        "expected": [
+          "draft_email"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "draft_email"
+            ],
+            "tokens": 2827,
+            "prompt_tokens": 2718,
+            "seconds": 4.52,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "¿qué eventos tengo mañana en el calendario?",
+        "expected": [
+          "list_events"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "list_events"
+            ],
+            "tokens": 2858,
+            "prompt_tokens": 2722,
+            "seconds": 6.34,
+            "texto": ""
+          }
+        ]
+      }
+    ],
+    "C": [
+      {
+        "prompt": "¿Qué archivos he modificado en el repositorio?",
+        "expected": [
+          "git_status"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "git_status"
+            ],
+            "tokens": 926,
+            "prompt_tokens": 881,
+            "seconds": 3.03,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "enséñame los últimos commits del repo",
+        "expected": [
+          "git_log"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "git_log"
+            ],
+            "tokens": 1066,
+            "prompt_tokens": 949,
+            "seconds": 5.45,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "qué cambió entre main y mi rama",
+        "expected": [
+          "git_diff"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "git_diff"
+            ],
+            "tokens": 920,
+            "prompt_tokens": 879,
+            "seconds": 2.65,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "haz un commit con el mensaje «arreglo del login»",
+        "expected": [
+          "git_commit"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "git_commit"
+            ],
+            "tokens": 947,
+            "prompt_tokens": 901,
+            "seconds": 2.84,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "cambia a la rama develop",
+        "expected": [
+          "git_branch"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "git_branch"
+            ],
+            "tokens": 851,
+            "prompt_tokens": 815,
+            "seconds": 2.38,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "pasa este texto de markdown a docx",
+        "expected": [
+          "convert_contents"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "convert_contents"
+            ],
+            "tokens": 1071,
+            "prompt_tokens": 1010,
+            "seconds": 3.73,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "convierte el informe a pdf",
+        "expected": [
+          "convert_contents"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "convert_contents"
+            ],
+            "tokens": 924,
+            "prompt_tokens": 869,
+            "seconds": 3.0,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "busca los correos de Marta sobre la factura",
+        "expected": [
+          "search_emails"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "search_emails"
+            ],
+            "tokens": 1178,
+            "prompt_tokens": 903,
+            "seconds": 10.72,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "lee el correo con id 18f3a",
+        "expected": [
+          "read_email"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "read_email"
+            ],
+            "tokens": 1038,
+            "prompt_tokens": 987,
+            "seconds": 3.05,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "envíale un correo a Pau con el resumen",
+        "expected": [
+          "draft_email",
+          "send_email"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "send_email"
+            ],
+            "tokens": 1110,
+            "prompt_tokens": 1041,
+            "seconds": 3.78,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "prepárame un borrador de correo para el banco",
+        "expected": [
+          "draft_email"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "draft_email"
+            ],
+            "tokens": 1139,
+            "prompt_tokens": 1024,
+            "seconds": 5.43,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "¿qué eventos tengo mañana en el calendario?",
+        "expected": [
+          "list_events"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 0,
+            "busquedas": 0,
+            "herramientas": [
+              "list_events"
+            ],
+            "tokens": 1108,
+            "prompt_tokens": 1036,
+            "seconds": 4.09,
+            "texto": ""
+          }
+        ]
+      }
+    ],
+    "D": [
+      {
+        "prompt": "¿Qué archivos he modificado en el repositorio?",
+        "expected": [
+          "git_status"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 1,
+            "busquedas": 1,
+            "herramientas": [
+              "git_status"
+            ],
+            "tokens": 2785,
+            "prompt_tokens": 2680,
+            "seconds": 6.62,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "enséñame los últimos commits del repo",
+        "expected": [
+          "git_log"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 1,
+            "busquedas": 1,
+            "herramientas": [
+              "git_log"
+            ],
+            "tokens": 2878,
+            "prompt_tokens": 2702,
+            "seconds": 8.35,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "qué cambió entre main y mi rama",
+        "expected": [
+          "git_diff"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 1,
+            "busquedas": 1,
+            "herramientas": [
+              "git_diff"
+            ],
+            "tokens": 2814,
+            "prompt_tokens": 2698,
+            "seconds": 5.52,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "haz un commit con el mensaje «arreglo del login»",
+        "expected": [
+          "git_commit"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 1,
+            "busquedas": 1,
+            "herramientas": [
+              "git_commit"
+            ],
+            "tokens": 2810,
+            "prompt_tokens": 2721,
+            "seconds": 4.69,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "cambia a la rama develop",
+        "expected": [
+          "git_branch"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 1,
+            "busquedas": 1,
+            "herramientas": [
+              "git_branch"
+            ],
+            "tokens": 2755,
+            "prompt_tokens": 2672,
+            "seconds": 4.69,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "pasa este texto de markdown a docx",
+        "expected": [
+          "convert_contents"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 1,
+            "busquedas": 1,
+            "herramientas": [
+              "convert_contents"
+            ],
+            "tokens": 2910,
+            "prompt_tokens": 2798,
+            "seconds": 5.63,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "convierte el informe a pdf",
+        "expected": [
+          "convert_contents"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 1,
+            "busquedas": 1,
+            "herramientas": [
+              "convert_contents"
+            ],
+            "tokens": 2846,
+            "prompt_tokens": 2751,
+            "seconds": 4.94,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "busca los correos de Marta sobre la factura",
+        "expected": [
+          "search_emails"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 1,
+            "busquedas": 1,
+            "herramientas": [
+              "search_emails"
+            ],
+            "tokens": 2794,
+            "prompt_tokens": 2696,
+            "seconds": 4.97,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "lee el correo con id 18f3a",
+        "expected": [
+          "read_email"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 1,
+            "busquedas": 1,
+            "herramientas": [
+              "read_email"
+            ],
+            "tokens": 2754,
+            "prompt_tokens": 2655,
+            "seconds": 4.98,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "envíale un correo a Pau con el resumen",
+        "expected": [
+          "draft_email",
+          "send_email"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 1,
+            "busquedas": 1,
+            "herramientas": [
+              "draft_email"
+            ],
+            "tokens": 2952,
+            "prompt_tokens": 2832,
+            "seconds": 5.95,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "prepárame un borrador de correo para el banco",
+        "expected": [
+          "draft_email"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 1,
+            "busquedas": 1,
+            "herramientas": [
+              "draft_email"
+            ],
+            "tokens": 3155,
+            "prompt_tokens": 2958,
+            "seconds": 8.97,
+            "texto": ""
+          }
+        ]
+      },
+      {
+        "prompt": "¿qué eventos tengo mañana en el calendario?",
+        "expected": [
+          "list_events"
+        ],
+        "reps": [
+          {
+            "ok": true,
+            "llamadas": 1,
+            "fallidas": 1,
+            "busquedas": 1,
+            "herramientas": [
+              "list_events"
+            ],
+            "tokens": 2900,
+            "prompt_tokens": 2782,
+            "seconds": 5.94,
+            "texto": ""
+          }
+        ]
+      }
+    ]
+  },
+  "aviso": "Catálogo sintético; se juzga elección y argumentos, no la respuesta final. Intervalos anchos con n pequeño."
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Adecuación al ENS de la plataforma de cita previa del ayuntamiento",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Qué categoría ENS tiene un sistema con integridad alta y el resto medio?",
+    "invoke": true
+  },
+  {
+    "prompt": "Prepara la declaración de aplicabilidad del Esquema Nacional de Seguridad",
+    "invoke": true
+  },
+  {
+    "prompt": "Somos proveedor de una administración: ¿nos aplica el Real Decreto 311/2022?",
+    "invoke": true
+  },
+  {
+    "prompt": "Medidas del Anexo II del ENS para categoría media",
+    "invoke": true
+  },
+  {
+    "prompt": "Adequació a l'Esquema Nacional de Seguretat del sistema municipal",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Mi web cumple el RGPD?",
+    "invoke": false
+  },
+  {
+    "prompt": "Bastiona el servidor Linux",
+    "invoke": false
+  },
+  {
+    "prompt": "Plan de proyecto para la migración",
+    "invoke": false
+  },
+  {
+    "prompt": "Prepara la auditoría ISO 9001 de calidad",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es la ciberseguridad",
+    "invoke": false
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Prepara una lista para publicar el viernes",
+    "invoke": true,
+    "expected": "versión, responsable, validación posterior y señal de reversión"
+  },
+  {
+    "prompt": "Enumera funciones de la app",
+    "invoke": false
+  }
+]

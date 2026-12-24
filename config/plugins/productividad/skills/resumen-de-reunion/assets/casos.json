@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Sintetiza una reunión donde Julia acepta la tarea sin plazo",
+    "invoke": true,
+    "expected": "tarea asignada a Julia y plazo pendiente"
+  },
+  {
+    "prompt": "Agenda una reunión",
+    "invoke": false
+  }
+]

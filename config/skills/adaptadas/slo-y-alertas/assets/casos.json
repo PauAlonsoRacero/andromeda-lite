@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Define el SLO de disponibilidad de mi API",
+    "invoke": true
+  },
+  {
+    "prompt": "Las alertas saltan demasiado, quiero alertas por burn rate",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Cuál es el presupuesto de error de un SLO del 99,9 %?",
+    "invoke": true
+  },
+  {
+    "prompt": "Qué SLI uso para la latencia p99",
+    "invoke": true
+  },
+  {
+    "prompt": "Set up SLOs and error budget alerts in Prometheus",
+    "invoke": true
+  },
+  {
+    "prompt": "Massa alertes sorolloses, defineix SLO",
+    "invoke": true
+  },
+  {
+    "prompt": "El servidor está caído ahora mismo",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa el estado de los contenedores docker",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz un gráfico de ventas",
+    "invoke": false
+  },
+  {
+    "prompt": "Optimiza esta función lenta",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe el README",
+    "invoke": false
+  }
+]

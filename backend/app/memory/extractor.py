@@ -65,10 +65,10 @@ _PATTERNS = [
     (re.compile(r"\b(reply|respond|answer|talk to me|write to me)\b.{0,25}\b(in)\b\s+(english|spanish|german|french|chinese|catalan|\w+)", re.IGNORECASE), "idioma"),
     # ── Nombre / identidad ───────────────────────────────────────────────
     (re.compile(r"\b(me llamo|mi nombre es|puedes llamarme|llámame)\b\s+[\wÁ-ú]+", re.IGNORECASE), "nombre"),
-    (re.compile(r"\b(my name is|i am called|call me|i'm)\b\s+[A-Z][\w]+", re.IGNORECASE), "nombre"),
-    (re.compile(r"\b(ich heiße|mein name ist|je m'appelle|je suis)\b\s+[A-ZÀ-Ü]\w+", re.IGNORECASE), "nombre"),
+    (re.compile(r"\b(my name is|i am called|call me)\b\s+[\w]+|\bi'm\b\s+(?-i:[A-Z])[\w]+", re.IGNORECASE), "nombre"),
+    (re.compile(r"\b(ich heiße|mein name ist|je m'appelle)\b\s+\w+|\bje suis\b\s+(?-i:[A-ZÀ-Ü])\w+", re.IGNORECASE), "nombre"),
     # ── Ubicación ────────────────────────────────────────────────────────
-    (re.compile(r"\b(vivo en|resido en|soy de|estoy basado en|me ubico en)\b\s+[A-ZÁ-ú][\wÁ-ú\s]{1,30}", re.IGNORECASE), "ubicacion"),
+    (re.compile(r"\b(vivo en|resido en|estoy basado en|me ubico en)\b\s+[\wÁ-ú][\wÁ-ú\s]{1,30}|\bsoy de\b\s+(?-i:[A-ZÁÉÍÓÚÑ])[\wÁ-ú\s]{1,30}", re.IGNORECASE), "ubicacion"),
     (re.compile(r"\b(i live in|i'm from|i am from|i'm based in|i reside in|i'm located in)\b\s+[\w\s]{2,30}", re.IGNORECASE), "ubicacion"),
     (re.compile(r"\b(ich wohne in|ich komme aus|j'habite à|je viens de)\b\s+[\wÀ-Ü]{2,30}", re.IGNORECASE), "ubicacion"),
     # ── Profesión / rol ──────────────────────────────────────────────────
@@ -87,8 +87,8 @@ _PATTERNS = [
     (re.compile(r"\b(mi objetivo es|mi meta es|quiero (ser|llegar a|convertirme en|conseguir)|aspiro a)\b\s+.{2,60}", re.IGNORECASE), "objetivo"),
     (re.compile(r"\b(my goal is|my aim is|i want to (be|become|get|reach)|i aim to|my dream is|i'm aiming for)\b\s+.{2,60}", re.IGNORECASE), "objetivo"),
     # ── Trabajo / stack técnico ──────────────────────────────────────────
-    (re.compile(r"\b(trabajo con|uso|utilizo|programo en|mi stack es|desarrollo en|mi lenguaje es)\b\s+[\w\.\+#]+(\s*(y|,)\s*[\w\.\+#]+)*", re.IGNORECASE), "stack"),
-    (re.compile(r"\b(i work with|i use|i code in|i develop in|my stack is|i program in|my main language is)\b\s+[\w\.\+#]+(\s*(and|,)\s*[\w\.\+#]+)*", re.IGNORECASE), "stack"),
+    (re.compile(r"\b(trabajo con|uso|utilizo|programo en|mi stack es|desarrollo en|mi lenguaje es)\b\s+(?!(?:el|la|los|las|un|una|unos|unas|mi|mis|tu|su|este|esta|ese|esa|lo|al|del|un\s+rato)\b)[\w\.\+#]+(\s*(y|,)\s*[\w\.\+#]+)*", re.IGNORECASE), "stack"),
+    (re.compile(r"\b(i work with|i use|i code in|i develop in|my stack is|i program in|my main language is)\b\s+(?!(?:the|a|an|my|your|his|her|our|this|that|these|those|it|some|any)\b)[\w\.\+#]+(\s*(and|,)\s*[\w\.\+#]+)*", re.IGNORECASE), "stack"),
     # ── Hardware / equipo ────────────────────────────────────────────────
     (re.compile(r"\b(mi (gpu|tarjeta|cpu|equipo|pc|portátil|máquina|ordenador) es|tengo (una|un)\s+(rtx|gtx|radeon|ryzen|intel|nvidia|m1|m2|m3|m4))\b.{0,40}", re.IGNORECASE), "hardware"),
     (re.compile(r"\b(my (gpu|cpu|machine|rig|laptop|pc|setup) is|i have (a|an)\s+(rtx|gtx|radeon|ryzen|intel|nvidia|m1|m2|m3|m4))\b.{0,40}", re.IGNORECASE), "hardware"),
@@ -101,10 +101,10 @@ _PATTERNS = [
     # ── Personas ("mi hermano se llama Marc") ────────────────────────────
     (re.compile(r"\bmi\s+(hermano|hermana|novio|novia|pareja|mujer|marido|esposa|esposo|madre|"
                 r"padre|hijo|hija|jefe|jefa|amigo|amiga|compañero|compañera|profesor|profesora|"
-                r"perro|perra|gato|gata)\s+se\s+llama\s+[A-ZÁÉÍÓÚÑ][\wáéíóúñ]+", re.IGNORECASE), "persona"),
+                r"perro|perra|gato|gata)\s+se\s+llama\s+(?-i:[A-ZÁÉÍÓÚÑ])[\wáéíóúñ]+", re.IGNORECASE), "persona"),
     (re.compile(r"\bmy\s+(brother|sister|boyfriend|girlfriend|partner|wife|husband|mother|mum|mom|"
                 r"father|dad|son|daughter|boss|friend|colleague|teacher|dog|cat)(['’]s name is|\s+is called|"
-                r"\s+is named)\s+[A-Z][\w]+", re.IGNORECASE), "persona"),
+                r"\s+is named)\s+(?-i:[A-Z])[\w]+", re.IGNORECASE), "persona"),
     # ── Favoritos ("mi color favorito es el azul") ───────────────────────
     (re.compile(r"\b(mi|mis)\s+\w+(\s+\w+)?\s+favorit[oa]s?\s+(es|son)\b.{1,40}", re.IGNORECASE), "favoritos"),
     (re.compile(r"\bmy\s+favou?rite\s+\w+(\s+\w+)?\s+(is|are)\b.{1,40}", re.IGNORECASE), "favoritos"),
@@ -199,8 +199,8 @@ def topic_key(topic: str, contenido: str) -> str:
         base = topic
     else:
         return topic
-    slug = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "-", contenido.lower()).strip("-")[:48]
-    return f"{base}:{slug}"
+    from app.memory.structure import fact_key
+    return fact_key(base, contenido)
 
 def extract_memories(user_message: str) -> list[tuple[str, str, str]]:
     """Devuelve [(contenido, categoría, topic)] a guardar desde un mensaje."""

@@ -1,0 +1,28 @@
+{
+ "skill_name": "triaje-de-issues",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "triaje-de-issues-1",
+   "prompt": "Triaje: «la exportación a PDF sale en blanco» sin pasos para reproducir",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)necesita informaci|needs-info"
+    }
+   ]
+  },
+  {
+   "id": "triaje-de-issues-2",
+   "prompt": "Prepara un brief para agente del issue de exportar WebP",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)fuera de alcance"
+    }
+   ]
+  }
+ ]
+}

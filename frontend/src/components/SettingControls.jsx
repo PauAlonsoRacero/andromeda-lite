@@ -1,32 +1,30 @@
 /** Controles compartidos de los ajustes (interruptor y fila con descripción). */
+import { createContext, useContext, createUniqueId, Show } from 'solid-js'
+
+const LabelCtx = createContext(null)    // SettingRow publica el id de su título; el interruptor lo usa como nombre accesible
 
 export function Toggle(props) {
+  const labelId = useContext(LabelCtx)
   return (
     <button
-      onClick={() => props.onChange(!props.checked)}
-      style={{
-        width: '46px', height: '28px', 'border-radius': '14px', border: 'none',
-        cursor: 'pointer', position: 'relative', transition: 'all 0.2s', 'flex-shrink': 0,
-        background: props.checked ? 'var(--green)' : 'var(--toggle-off)',
-      }}
-    >
-      <span style={{
-        position: 'absolute', top: '3px', left: props.checked ? '21px' : '3px',
-        width: '22px', height: '22px', 'border-radius': '50%', background: 'white',
-        transition: 'all 0.2s', 'box-shadow': '0 1px 3px rgba(0,0,0,0.3)',
-      }} />
-    </button>
+      class="sw" classList={{ on: !!props.checked }}
+      role="switch" aria-checked={!!props.checked} aria-labelledby={labelId || undefined} aria-label={labelId ? undefined : props.label}
+      disabled={props.disabled} onClick={() => props.onChange(!props.checked)}
+    ><span class="sw-knob" /></button>
   )
 }
 
 export function SettingRow(props) {
+  const id = createUniqueId()
   return (
-    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--glass-border)">
-      <div style="flex:1">
-        <div style="font-size:var(--fs-base);font-weight:600;color:var(--text-1);margin-bottom:3px">{props.title}</div>
-        <div style="font-size:var(--fs-sm);color:var(--text-3);line-height:1.5">{props.desc}</div>
+    <LabelCtx.Provider value={`sr-${id}`}>
+      <div class="set-row">
+        <div class="set-row-text">
+          <div id={`sr-${id}`} class="set-row-title">{props.title}</div>
+          <Show when={props.desc}><div class="set-row-desc">{props.desc}</div></Show>
+        </div>
+        <div class="set-row-ctl">{props.children}</div>
       </div>
-      <div style="flex-shrink:0;padding-top:2px">{props.children}</div>
-    </div>
+    </LabelCtx.Provider>
   )
 }

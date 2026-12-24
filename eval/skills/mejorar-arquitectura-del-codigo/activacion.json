@@ -1,0 +1,84 @@
+{
+ "skill": "mejorar-arquitectura-del-codigo",
+ "nota": "Ronda 5 (15-dic), adaptadas de GitHub: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Mejora la arquitectura del código de este proyecto",
+   "should_activate": true
+  },
+  {
+   "query": "¿Qué módulos están mal partidos y qué reestructuro primero?",
+   "should_activate": true
+  },
+  {
+   "query": "Busca módulos superficiales y acoplamiento en el backend",
+   "should_activate": true
+  },
+  {
+   "query": "Improve the codebase architecture of this repo",
+   "should_activate": true
+  },
+  {
+   "query": "La arquitectura del proyecto frena cada cambio, ¿por dónde empiezo?",
+   "should_activate": true
+  },
+  {
+   "query": "Deep modules: revisa la arquitectura del código",
+   "should_activate": true
+  },
+  {
+   "query": "Simplifica esta función",
+   "should_activate": false
+  },
+  {
+   "query": "Refactoriza esta clase para quitar duplicación",
+   "should_activate": false
+  },
+  {
+   "query": "Documenta la decisión de usar Postgres en un ADR",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña la API REST",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Encuentra deuda de arquitectura en el código y prioriza",
+   "should_activate": true
+  },
+  {
+   "query": "Millorar l'arquitectura del codi del projecte",
+   "should_activate": true
+  },
+  {
+   "query": "Which modules should we restructure first in this codebase?",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa la arquitectura del proyecto y propón módulos profundos",
+   "should_activate": true
+  },
+  {
+   "query": "Explícame qué es la arquitectura hexagonal",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un diagrama de red",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza el rendimiento de esta consulta",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el documento",
+   "should_activate": false
+  }
+ ]
+}

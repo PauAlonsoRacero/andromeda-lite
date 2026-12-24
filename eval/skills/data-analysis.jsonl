@@ -1,0 +1,3 @@
+{"query": "Analiza este CSV de ventas e interpreta las estadísticas principales", "files": [], "should_activate": true, "expected_behavior": ["Identifica unidad, exclusiones y denominador. Reconcilia el resultado con los datos disponibles."]}
+{"query": "Interpret these statistics from my dataset and suggest the right chart", "files": [], "should_activate": true, "expected_behavior": ["Identifica unidad, exclusiones y denominador. Reconcilia el resultado con los datos disponibles."]}
+{"query": "Hola, ¿qué tal estás hoy?", "files": [], "should_activate": false, "expected_behavior": ["responde sin activar la skill"]}

@@ -1,0 +1,445 @@
+{
+ "source": "real",
+ "date": "2026-12-15 12:15",
+ "hardware": {
+  "os": "Darwin",
+  "machine": "arm64",
+  "cpu_count": 16,
+  "ram_gb": 48.0,
+  "acceleration": "metal",
+  "vram_gb": null,
+  "gpu": null,
+  "cpu": "Apple M4 Max",
+  "hw_id": "e05b3ae1482e"
+ },
+ "server_config": {
+  "flash_attention": "0",
+  "kv_cache_type": "f16"
+ },
+ "keep_alive": "5m",
+ "reps": 3,
+ "seed": 42,
+ "note": "Medición real: vale solo para este modelo, esta configuración de servidor y este equipo; no se generaliza.",
+ "results": [
+  {
+   "model": "nemotron-3.5-lightning:30b",
+   "num_ctx": 4096,
+   "prompt": "short",
+   "trials": [
+    {
+     "ttft_ms": 17197.89,
+     "tokens_per_s": 80.816,
+     "prompt_tokens_per_s": 13.995,
+     "load_ms": 14284.84,
+     "total_ms": 17197.91,
+     "vram_bytes": 19161554264,
+     "size_bytes": 19161554264
+    },
+    {
+     "ttft_ms": 1072.72,
+     "tokens_per_s": 62.836,
+     "prompt_tokens_per_s": 817.896,
+     "load_ms": 1.15,
+     "total_ms": 1072.73,
+     "vram_bytes": 19211222248,
+     "size_bytes": 19211222248
+    },
+    {
+     "ttft_ms": 1008.66,
+     "tokens_per_s": 67.352,
+     "prompt_tokens_per_s": 883.617,
+     "load_ms": 0.66,
+     "total_ms": 1008.67,
+     "vram_bytes": 19260072952,
+     "size_bytes": 19260072952
+    }
+   ],
+   "median": {
+    "ttft_ms": 1072.72,
+    "tokens_per_s": 67.352,
+    "prompt_tokens_per_s": 817.896,
+    "load_ms": 1.15,
+    "total_ms": 1072.73,
+    "vram_bytes": 19211222248
+   }
+  },
+  {
+   "model": "nemotron-3.5-lightning:30b",
+   "num_ctx": 4096,
+   "prompt": "long",
+   "trials": [
+    {
+     "ttft_ms": 2875.46,
+     "tokens_per_s": 57.93,
+     "prompt_tokens_per_s": 768.931,
+     "load_ms": 4.52,
+     "total_ms": 2875.47,
+     "vram_bytes": 19425122076,
+     "size_bytes": 19425122076
+    },
+    {
+     "ttft_ms": 1206.1,
+     "tokens_per_s": 58.781,
+     "prompt_tokens_per_s": 14162.703,
+     "load_ms": 0.36,
+     "total_ms": 1206.12,
+     "vram_bytes": 19530330432,
+     "size_bytes": 19530330432
+    },
+    {
+     "ttft_ms": 1051.79,
+     "tokens_per_s": 62.683,
+     "prompt_tokens_per_s": 43859649.123,
+     "load_ms": 1.13,
+     "total_ms": 1051.81,
+     "vram_bytes": 19574028792,
+     "size_bytes": 19574028792
+    }
+   ],
+   "median": {
+    "ttft_ms": 1206.1,
+    "tokens_per_s": 58.781,
+    "prompt_tokens_per_s": 14162.703,
+    "load_ms": 1.13,
+    "total_ms": 1206.12,
+    "vram_bytes": 19530330432
+   }
+  },
+  {
+   "model": "nemotron-3.5-lightning:30b",
+   "num_ctx": 8192,
+   "prompt": "short",
+   "trials": [
+    {
+     "ttft_ms": 922.96,
+     "tokens_per_s": 70.814,
+     "prompt_tokens_per_s": 672479.362,
+     "load_ms": 1.06,
+     "total_ms": 922.96,
+     "vram_bytes": 19534082365,
+     "size_bytes": 19534082365
+    },
+    {
+     "ttft_ms": 1029.51,
+     "tokens_per_s": 62.977,
+     "prompt_tokens_per_s": 924302.789,
+     "load_ms": 1.06,
+     "total_ms": 1029.52,
+     "vram_bytes": 19587408901,
+     "size_bytes": 19587408901
+    },
+    {
+     "ttft_ms": 1023.95,
+     "tokens_per_s": 63.23,
+     "prompt_tokens_per_s": 3000206.911,
+     "load_ms": 0.36,
+     "total_ms": 1023.96,
+     "vram_bytes": 19534998141,
+     "size_bytes": 19534998141
+    }
+   ],
+   "median": {
+    "ttft_ms": 1023.95,
+    "tokens_per_s": 63.23,
+    "prompt_tokens_per_s": 924302.789,
+    "load_ms": 1.06,
+    "total_ms": 1023.96,
+    "vram_bytes": 19534998141
+   }
+  },
+  {
+   "model": "nemotron-3.5-lightning:30b",
+   "num_ctx": 8192,
+   "prompt": "long",
+   "trials": [
+    {
+     "ttft_ms": 1445.1,
+     "tokens_per_s": 44.846,
+     "prompt_tokens_per_s": 125595293.678,
+     "load_ms": 0.38,
+     "total_ms": 1445.11,
+     "vram_bytes": 19538714632,
+     "size_bytes": 19538714632
+    },
+    {
+     "ttft_ms": 1038.67,
+     "tokens_per_s": 63.553,
+     "prompt_tokens_per_s": 66012269.939,
+     "load_ms": 0.82,
+     "total_ms": 1038.68,
+     "vram_bytes": 19584501240,
+     "size_bytes": 19584501240
+    },
+    {
+     "ttft_ms": 1374.39,
+     "tokens_per_s": 47.4,
+     "prompt_tokens_per_s": 28143374.275,
+     "load_ms": 0.57,
+     "total_ms": 1374.4,
+     "vram_bytes": 19590743740,
+     "size_bytes": 19590743740
+    }
+   ],
+   "median": {
+    "ttft_ms": 1374.39,
+    "tokens_per_s": 47.4,
+    "prompt_tokens_per_s": 66012269.939,
+    "load_ms": 0.57,
+    "total_ms": 1374.4,
+    "vram_bytes": 19584501240
+   }
+  },
+  {
+   "model": "nemotron-3.5-lightning:30b",
+   "num_ctx": 16384,
+   "prompt": "short",
+   "trials": [
+    {
+     "ttft_ms": 1348.43,
+     "tokens_per_s": 51.119,
+     "prompt_tokens_per_s": 364.258,
+     "load_ms": 0.72,
+     "total_ms": 1348.43,
+     "vram_bytes": 19585962220,
+     "size_bytes": 19585962220
+    },
+    {
+     "ttft_ms": 1268.65,
+     "tokens_per_s": 53.36,
+     "prompt_tokens_per_s": 510.729,
+     "load_ms": 0.53,
+     "total_ms": 1268.66,
+     "vram_bytes": 19584311800,
+     "size_bytes": 19584311800
+    },
+    {
+     "ttft_ms": 1440.12,
+     "tokens_per_s": 46.461,
+     "prompt_tokens_per_s": 614.654,
+     "load_ms": 0.4,
+     "total_ms": 1440.13,
+     "vram_bytes": 19638702600,
+     "size_bytes": 19638702600
+    }
+   ],
+   "median": {
+    "ttft_ms": 1348.43,
+    "tokens_per_s": 51.119,
+    "prompt_tokens_per_s": 510.729,
+    "load_ms": 0.53,
+    "total_ms": 1348.43,
+    "vram_bytes": 19585962220
+   }
+  },
+  {
+   "model": "nemotron-3.5-lightning:30b",
+   "num_ctx": 16384,
+   "prompt": "long",
+   "trials": [
+    {
+     "ttft_ms": 1398.41,
+     "tokens_per_s": 46.614,
+     "prompt_tokens_per_s": 85854717.222,
+     "load_ms": 1.03,
+     "total_ms": 1398.41,
+     "vram_bytes": 19640907072,
+     "size_bytes": 19640907072
+    },
+    {
+     "ttft_ms": 1420.84,
+     "tokens_per_s": 45.775,
+     "prompt_tokens_per_s": 81515151.515,
+     "load_ms": 0.65,
+     "total_ms": 1420.85,
+     "vram_bytes": 19638457180,
+     "size_bytes": 19638457180
+    },
+    {
+     "ttft_ms": 1281.43,
+     "tokens_per_s": 50.909,
+     "prompt_tokens_per_s": 42698412.698,
+     "load_ms": 0.98,
+     "total_ms": 1281.43,
+     "vram_bytes": 19693763888,
+     "size_bytes": 19693763888
+    }
+   ],
+   "median": {
+    "ttft_ms": 1398.41,
+    "tokens_per_s": 46.614,
+    "prompt_tokens_per_s": 81515151.515,
+    "load_ms": 0.98,
+    "total_ms": 1398.41,
+    "vram_bytes": 19640907072
+   }
+  },
+  {
+   "model": "nemotron-3.5-lightning:30b",
+   "num_ctx": 32768,
+   "prompt": "short",
+   "trials": [
+    {
+     "ttft_ms": 1282.75,
+     "tokens_per_s": 52.307,
+     "prompt_tokens_per_s": 622.774,
+     "load_ms": 0.55,
+     "total_ms": 1282.76,
+     "vram_bytes": 19688670044,
+     "size_bytes": 19688670044
+    },
+    {
+     "ttft_ms": 1311.63,
+     "tokens_per_s": 51.149,
+     "prompt_tokens_per_s": 598.006,
+     "load_ms": 0.52,
+     "total_ms": 1311.63,
+     "vram_bytes": 19736221844,
+     "size_bytes": 19736221844
+    },
+    {
+     "ttft_ms": 1311.91,
+     "tokens_per_s": 49.365,
+     "prompt_tokens_per_s": 1522949.27,
+     "load_ms": 0.61,
+     "total_ms": 1311.92,
+     "vram_bytes": 19791071924,
+     "size_bytes": 19791071924
+    }
+   ],
+   "median": {
+    "ttft_ms": 1311.63,
+    "tokens_per_s": 51.149,
+    "prompt_tokens_per_s": 622.774,
+    "load_ms": 0.55,
+    "total_ms": 1311.63,
+    "vram_bytes": 19736221844
+   }
+  },
+  {
+   "model": "nemotron-3.5-lightning:30b",
+   "num_ctx": 32768,
+   "prompt": "long",
+   "trials": [
+    {
+     "ttft_ms": 1214.46,
+     "tokens_per_s": 53.771,
+     "prompt_tokens_per_s": 57436904.813,
+     "load_ms": 0.81,
+     "total_ms": 1214.47,
+     "vram_bytes": 19796137080,
+     "size_bytes": 19796137080
+    },
+    {
+     "ttft_ms": 1476.24,
+     "tokens_per_s": 43.943,
+     "prompt_tokens_per_s": 78540145.985,
+     "load_ms": 0.55,
+     "total_ms": 1476.24,
+     "vram_bytes": 19792421440,
+     "size_bytes": 19792421440
+    },
+    {
+     "ttft_ms": 1467.92,
+     "tokens_per_s": 44.542,
+     "prompt_tokens_per_s": 50280373.832,
+     "load_ms": 0.94,
+     "total_ms": 1467.94,
+     "vram_bytes": 19785977848,
+     "size_bytes": 19785977848
+    }
+   ],
+   "median": {
+    "ttft_ms": 1467.92,
+    "tokens_per_s": 44.542,
+    "prompt_tokens_per_s": 57436904.813,
+    "load_ms": 0.81,
+    "total_ms": 1467.94,
+    "vram_bytes": 19792421440
+   }
+  },
+  {
+   "model": "nemotron-3.5-lightning:30b",
+   "num_ctx": 65536,
+   "prompt": "short",
+   "trials": [
+    {
+     "ttft_ms": 957.53,
+     "tokens_per_s": 68.1,
+     "prompt_tokens_per_s": 1054545.455,
+     "load_ms": 0.79,
+     "total_ms": 957.53,
+     "vram_bytes": 19792397084,
+     "size_bytes": 19792397084
+    },
+    {
+     "ttft_ms": 1149.3,
+     "tokens_per_s": 56.57,
+     "prompt_tokens_per_s": 1812500.0,
+     "load_ms": 0.47,
+     "total_ms": 1149.31,
+     "vram_bytes": 19635696855,
+     "size_bytes": 19635696855
+    },
+    {
+     "ttft_ms": 1080.69,
+     "tokens_per_s": 60.03,
+     "prompt_tokens_per_s": 2549450.549,
+     "load_ms": 0.59,
+     "total_ms": 1080.7,
+     "vram_bytes": 19687930391,
+     "size_bytes": 19687930391
+    }
+   ],
+   "median": {
+    "ttft_ms": 1080.69,
+    "tokens_per_s": 60.03,
+    "prompt_tokens_per_s": 1812500.0,
+    "load_ms": 0.59,
+    "total_ms": 1080.7,
+    "vram_bytes": 19687930391
+   }
+  },
+  {
+   "model": "nemotron-3.5-lightning:30b",
+   "num_ctx": 65536,
+   "prompt": "long",
+   "trials": [
+    {
+     "ttft_ms": 1208.32,
+     "tokens_per_s": 53.659,
+     "prompt_tokens_per_s": 115282420.502,
+     "load_ms": 0.64,
+     "total_ms": 1208.33,
+     "vram_bytes": 19688695800,
+     "size_bytes": 19688695800
+    },
+    {
+     "ttft_ms": 1127.6,
+     "tokens_per_s": 57.623,
+     "prompt_tokens_per_s": 49132420.091,
+     "load_ms": 0.65,
+     "total_ms": 1127.61,
+     "vram_bytes": 19691600704,
+     "size_bytes": 19691600704
+    },
+    {
+     "ttft_ms": 1085.86,
+     "tokens_per_s": 59.873,
+     "prompt_tokens_per_s": 28515094.98,
+     "load_ms": 0.67,
+     "total_ms": 1085.86,
+     "vram_bytes": 19691584320,
+     "size_bytes": 19691584320
+    }
+   ],
+   "median": {
+    "ttft_ms": 1127.6,
+    "tokens_per_s": 57.623,
+    "prompt_tokens_per_s": 49132420.091,
+    "load_ms": 0.65,
+    "total_ms": 1127.61,
+    "vram_bytes": 19691584320
+   }
+  }
+ ]
+}

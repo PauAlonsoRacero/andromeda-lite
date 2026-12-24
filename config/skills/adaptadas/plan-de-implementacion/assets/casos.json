@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Ya aprobé el diseño; escribe el plan de implementación",
+    "invoke": true
+  },
+  {
+    "prompt": "Desglosa esta especificación en tareas pequeñas con sus tests",
+    "invoke": true
+  },
+  {
+    "prompt": "Ejecuta el plan de implementación tarea a tarea",
+    "invoke": true
+  },
+  {
+    "prompt": "Write an implementation plan from this design doc",
+    "invoke": true
+  },
+  {
+    "prompt": "Fes el pla d'implementació a partir del disseny aprovat",
+    "invoke": true
+  },
+  {
+    "prompt": "Desglosa en tareas pequeñas el diseño del importador",
+    "invoke": true
+  },
+  {
+    "prompt": "Haz una lluvia de ideas sobre la app",
+    "invoke": false
+  },
+  {
+    "prompt": "Escríbeme el mensaje de commit para estos cambios",
+    "invoke": false
+  },
+  {
+    "prompt": "¿Por qué falla este test con un TypeError?",
+    "invoke": false
+  },
+  {
+    "prompt": "Organízame las tareas de la semana por prioridad",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe tests para la función de login",
+    "invoke": false
+  }
+]

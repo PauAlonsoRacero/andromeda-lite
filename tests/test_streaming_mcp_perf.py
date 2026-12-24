@@ -13,9 +13,9 @@ def test_reasoning_filter_is_not_quadratic():
     respuesta de 5.000 tokens, y ese coste retrasa cada token que se muestra."""
     import inspect
     from app.core import streaming
-    src = inspect.getsource(streaming)
-    assert '"<think>" in accumulated' not in src, "sigue escaneando todo lo acumulado"
-    assert "en_razonamiento" in src, "falta el indicador de estado"
+    from app.providers import output_filters                       # el filtro con estado vive aquí desde la separación
+    assert '"<think>" in accumulated' not in inspect.getsource(streaming), "sigue escaneando todo lo acumulado"
+    assert '"<think>" in accumulated' not in inspect.getsource(output_filters)
 
 
 def test_state_flag_filters_the_same_as_before():
@@ -63,7 +63,7 @@ def test_protocol_skips_mismatched_ids():
     import inspect
     from app.mcp import protocol
     src = inspect.getsource(protocol.MCPStdioClient._request)
-    assert "for _ in range" in src, "no busca la respuesta correcta"
+    assert "while True" in src and "limite" in src, "no busca la respuesta correcta con un plazo total (P33/S29)"
     assert "descartado mensaje" in src or "id={" in src
 
 

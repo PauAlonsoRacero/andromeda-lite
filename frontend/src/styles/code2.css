@@ -1,0 +1,70 @@
+/* code2.css — Shell de la app (barra superior) y Andromeda Code compuesto como Claude Code: barra fina · conversación ·
+   panel derecho redimensionable con cabecera «Terminal +». UI-A: ÚNICA fuente de la composición de Code (las reglas
+   antiguas de index.css/ui12.css se eliminaron). Componentes base (.ui-icon-btn, .ui-tabs, .ui-chip, .ui-menu) en
+   buttons.css; tokens en index.css. Ver docs/dev/ui-sistema-visual.md. */
+
+/* ── Barra superior: fina, título a la izquierda e iconos de 16 px en botones de 28 px a la derecha ───────── */
+.topbar { position: relative; z-index: 40; flex-shrink: 0; height: var(--bar-h); display: flex; align-items: center; gap: var(--sp-2);
+  padding: 0 var(--sp-3); border-bottom: var(--line); background: var(--glass);
+  backdrop-filter: blur(20px) saturate(160%); }
+.topbar-title { font-size: var(--fs-md); font-weight: var(--fw-semibold); letter-spacing: var(--ls-snug); }
+.topbar-gap { flex: 1; min-width: var(--sp-2); }
+.topbar .crumb { min-width: 0; }
+/* En Code, superficie plana y sobria (sin el morado de fondo) como Claude Code */
+body .topbar.topbar-code { background: var(--bg-1) !important; backdrop-filter: none; }
+.code-htitle { min-width: 0; font-size: var(--fs-base); color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.code-hmenu { top: calc(100% + var(--sp-2)); right: 0; }
+
+/* ── Barra lateral: la fila de sesión activa se resalta ENTERA (antes el botón interior llevaba su propio fondo de acento
+   y quedaba un resalte a medias sobre el de la fila) ── */
+.sb-row.active { background: color-mix(in srgb, var(--accent, #0a84ff) 18%, transparent); }
+body .sb-row.active > .sb-chat.active { background: none !important; box-shadow: none !important; }
+
+/* ── Área de Code: conversación + panel derecho (el panel, en code-clean.css) ── */
+.code-view { display: flex; height: 100%; min-width: 0; overflow: hidden; background: var(--bg-1); }
+.code-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+.code-chat { flex: 1; min-height: 0; }
+
+/* Cabecera del panel «tipo Claude»: pestañas (icono + texto, nunca se encogen) · ⋯ · + … ampliar · cerrar */
+.code-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.code-side-head { flex: none; height: var(--bar-h); box-sizing: border-box; display: flex; align-items: center; gap: 2px;
+  padding: 0 var(--sp-2) 0 var(--sp-3); border-bottom: var(--line); }
+.code-side-title { flex: none; display: inline-flex; align-items: center; gap: 6px; margin-right: var(--sp-1); font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold); color: var(--text-1); white-space: nowrap; }
+.code-tabs { flex: 0 1 auto; }
+.code-side-gap { flex: 1; min-width: var(--sp-2); }
+.code-side-menu-wrap { position: relative; flex: none; }
+.code-side-menu { top: calc(100% + var(--sp-1)); left: 0; }
+.code-badge { font-style: normal; font-size: var(--fs-micro); font-weight: var(--fw-semibold); min-width: 16px; height: 16px; padding: 0 4px; border-radius: var(--rad-md);
+  display: inline-grid; place-items: center; background: var(--ctl-accent); color: var(--ctl-accent-text); }
+.code-tp { flex: 1; min-height: 0; overflow: auto; padding: var(--sp-3); display: flex; flex-direction: column; gap: var(--sp-3); }
+.code-tp[data-flush] { padding: 0; gap: 0; }   /* Terminal y Vista previa a sangre, como Claude Code */
+.code-envs { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+/* ── Estado vacío: un único bloque centrado (entorno · carpeta · recientes) ─────────────────────────────── */
+.code-start-row { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: 40px; padding: 0 var(--sp-3); border: var(--line);
+  border-radius: var(--rad-lg); background: transparent; color: var(--text-1); font: inherit; font-size: var(--fs-base); cursor: pointer; text-align: left;
+  transition: background-color var(--dur-fast) var(--ease-std); }
+.code-start-row:hover { background: var(--hover-surface); }
+.code-start-card > .envpick { width: 100%; }
+.code-start-gone { align-self: stretch; display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3); border-radius: var(--rad-lg);
+  background: color-mix(in srgb, var(--amber, #f5a524) 10%, transparent); border: 1px solid color-mix(in srgb, var(--amber, #f5a524) 30%, transparent);
+  text-align: left; color: var(--amber, #f5a524); }
+.code-start-gone > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.code-start-gone b { color: var(--text-1); font-size: var(--fs-base); font-weight: var(--fw-semibold); }
+.code-start-gone span { color: var(--text-3); font-size: var(--fs-xs); font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.cmp-foot-code { display: none !important; }    /* en Code no hay pie de botones: todo está en la fila de arriba */
+
+/* Desplegable «plano» (chip sin caja) que se abre hacia arriba, para la fila del compositor */
+.lang-menu-wrap.plain { max-width: 240px; }
+.lang-menu-wrap.plain > button { max-width: 100%; height: var(--ctl-h-sm); background: transparent !important; border: 0 !important; box-shadow: none !important;
+  padding: 0 var(--sp-2); color: var(--text-2); font-size: var(--fs-sm); border-radius: var(--rad-sm); overflow: hidden; }
+.lang-menu-wrap.plain .lang-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lang-menu-wrap.plain > button:hover { background: var(--hover-surface) !important; color: var(--text-1); }
+.lang-menu.up { top: auto; bottom: calc(100% + var(--sp-2)); transform-origin: bottom left; }
+.lang-menu.up.right { transform-origin: bottom right; }
+
+@media (prefers-reduced-motion: reduce) {
+  .code-start-row { transition: none; }
+}

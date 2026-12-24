@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Escribe el procedimiento normalizado (SOP) de alta de usuarios con RACI",
+    "invoke": true
+  },
+  {
+    "prompt": "Redacta un procedimiento normalizado de copias de seguridad con responsables y registros",
+    "invoke": true
+  },
+  {
+    "prompt": "Convierte este proceso en una instrucción de trabajo paso a paso",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa este SOP: ¿falta propietario, versión o caducidad?",
+    "invoke": true
+  },
+  {
+    "prompt": "Plantilla de procedimiento documentado para el sistema de calidad ISO 9001",
+    "invoke": true
+  },
+  {
+    "prompt": "Procedimiento interno para la gestión de altas y bajas con control de versiones",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe el runbook de reinicio del servicio",
+    "invoke": false
+  },
+  {
+    "prompt": "Redacta la política de contraseñas",
+    "invoke": false
+  },
+  {
+    "prompt": "Documenta este módulo de Python",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz el acta de la reunión",
+    "invoke": false
+  },
+  {
+    "prompt": "Informe ejecutivo para la dirección",
+    "invoke": false
+  }
+]

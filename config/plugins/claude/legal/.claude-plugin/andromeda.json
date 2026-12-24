@@ -1,0 +1,10 @@
+{
+ "source": "knowledge-work-plugins",
+ "modes": [
+  "chat"
+ ],
+ "category": "legal",
+ "license": "Apache-2.0",
+ "author": "Anthropic",
+ "upstream": "https://github.com/anthropics/knowledge-work-plugins/tree/main/legal"
+}

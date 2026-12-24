@@ -1,0 +1,86 @@
+{
+ "version": 1,
+ "hardware": {
+  "sistema": "Linux",
+  "arquitectura": "aarch64",
+  "cpu": "aarch64",
+  "nucleos_logicos": 4,
+  "ram_gb": 4,
+  "python": "3.13.18",
+  "huella": "ac1dd858a29c5a18"
+ },
+ "margen": {
+  "arranque_ms": 2.0,
+  "reposo_mem_mb": 1.5,
+  "reposo_cpu_pct": 3.0,
+  "ruta_p95_ms": 3.0,
+  "ttft_p95_ms": 3.0,
+  "bundle_bytes": 1.05,
+  "archivo_lineas": 1.05
+ },
+ "tiempos": {
+  "arranque_ms": 2161,
+  "reposo_mem_mb": 146,
+  "reposo_cpu_pct": 2.0,
+  "ruta_p95_ms": {
+   "/api/health": 21,
+   "/api/chats": 15,
+   "/api/models": 15,
+   "/api/uistate": 15,
+   "/api/inference/health": 151,
+   "/api/projects": 15
+  },
+  "ttft_p95_ms": 518
+ },
+ "medicion_de_partida": {
+  "arranque_ms": 1080.4,
+  "reposo_mem_mb": 97.2,
+  "reposo_cpu_pct": 0.67,
+  "ttft_p95_ms": 172.5,
+  "repeticiones": 3,
+  "dispersion_cv": {
+   "arranque": 0.02,
+   "memoria": 0.0
+  }
+ },
+ "bundle_bytes": {
+  "js_total": 4298763,
+  "css_total": 696055,
+  "js_entrada": 109168,
+  "js_mayor": 399670
+ },
+ "archivo_lineas": {
+  "backend/app/__init__.py": 1045,
+  "backend/app/core/workspace.py": 917,
+  "backend/app/memory/store.py": 1455,
+  "backend/app/routes/agent.py": 1530,
+  "backend/app/routes/chat.py": 1682,
+  "backend/app/routes/mcp.py": 1174,
+  "backend/app/routes/models.py": 1053,
+  "backend/app/skills/loader.py": 1065,
+  "frontend/src/components/Chat.jsx": 1676,
+  "frontend/src/components/SettingsPanel.jsx": 970,
+  "frontend/src/styles/index.css": 3984,
+  "frontend/src/styles/ui12.css": 1621,
+  "desktop.py": 1582,
+  "backend/app/artifacts/sheet_functions.py": 892,
+  "backend/app/skills/workflows.py": 808,
+  "scripts/real/artifacts_real.py": 1010,
+  "scripts/real/ui_e2e.py": 1081,
+  "backend/app/control_plane/code_threads.py": 945,
+  "backend/app/harness/chat_stream.py": 876,
+  "backend/app/harness/prompt_builder.py": 924,
+  "backend/app/harness/query_loop.py": 2553,
+  "frontend/src/components/MessageBubble.jsx": 888,
+  "frontend/src/stores/chat.js": 916
+ },
+ "subidas_permitidas": [
+  "23-dic, unión 1.2 (rendimiento, archivos, Code con agentes, entornos): lo medido al juntarlas; partir sigue en DBG-052",
+  "Fusion de 4 ramas paralelas (CODE-05..09, ECO, ART, QA): +0,7 % JS y ui12.css",
+  "1.2 beta: maestro ver4.2 lotes K-N + delta v1.4 (NEW-71..120) + motor de fondo WebGL; el JS de arranque baja (lazy). Partir loop.py/memory/store.py/routes/* queda en DBG-052 (modularización) con size-baseline",
+  "8dic (agente SUITE): crecimiento medido por las rondas Maestro Artefactos/ClaudeCode, Adenda 4 y auditorías en loop.py, version_store.py, routes/agent.py, routes/chat.py, Chat.jsx, y archivos nuevos sheet_functions.py y workflows.py; partir sigue en DBG-052",
+  "8dic (agente SUITE, pasada final): crecimiento medido en loop.py, app/__init__.py y skills/loader.py por la ronda W1-W4/S-07; partir sigue en DBG-052",
+  "CIERRE-B 2026-12-09: kit de pruebas reales (scripts/real/artifacts_real.py y ui_e2e.py >800 líneas) y correcciones de agente (loop.py, routes/agent.py)",
+  "22-dic (1.2): solo tamaños; los tiempos siguen siendo los de la medición anterior. Crecimiento de las rondas UI2-UI7, hilos de Code, orquestador por fases, correcciones y gráficos interactivos. JS de entrada 44→104 KB: axios entra en el arranque con el token de sesión. Partir query_loop.py (2.386 líneas) y los demás sigue en DBG-052"
+ ]
+}

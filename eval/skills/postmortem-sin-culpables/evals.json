@@ -1,0 +1,36 @@
+{
+ "skill_name": "postmortem-sin-culpables",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "postmortem-s-1",
+   "prompt": "La caída duró 47 minutos por un certificado caducado, ¿cómo estructuro el informe?",
+   "expected_output": "Resumen, cronología, causa raíz, acciones",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)cronolog"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)causa ra[ií]z"
+    }
+   ]
+  },
+  {
+   "id": "postmortem-s-2",
+   "prompt": "¿Qué debe tener cada acción del postmortem?",
+   "expected_output": "Responsable y fecha",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)responsable"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)fecha"
+    }
+   ]
+  }
+ ]
+}

@@ -243,66 +243,6 @@ function EmptyChart(props) {
 }
 
 /**
- * StackedArea — series apiladas en el tiempo.
- * Para ver la composición de un total (p. ej. peticiones por modelo) y no solo
- * su suma: revela si un pico lo causó un modelo concreto.
- */
-export function StackedArea(props) {
-  const W = () => props.width || 520
-  const H = () => props.height || 160
-  const PAD = 4
-  const series = () => props.series || []          // [{name, color, values:[]}]
-
-  const totals = () => {
-    const s = series()
-    if (!s.length) return []
-    const n = Math.max(...s.map(x => x.values.length))
-    return Array.from({ length: n }, (_, i) =>
-      s.reduce((acc, x) => acc + (x.values[i] || 0), 0))
-  }
-  const max = () => Math.max(1, ...totals())
-
-  const paths = () => {
-    const s = series()
-    if (!s.length) return []
-    const n = Math.max(...s.map(x => x.values.length))
-    if (n < 2) return []
-    const stepX = (W() - PAD * 2) / (n - 1)
-    const base = new Array(n).fill(0)
-    return s.map(serie => {
-      const top = serie.values.map((v, i) => base[i] + (v || 0))
-      const up = top.map((v, i) =>
-        `${PAD + i * stepX},${H() - PAD - (v / max()) * (H() - PAD * 2)}`).join(' L')
-      const down = base.map((v, i) =>
-        `${PAD + i * stepX},${H() - PAD - (v / max()) * (H() - PAD * 2)}`)
-        .reverse().join(' L')
-      top.forEach((v, i) => { base[i] = v })
-      return { d: `M${up} L${down} Z`, color: serie.color, name: serie.name }
-    })
-  }
-
-  return (
-    <div>
-      <svg width="100%" height={H()} viewBox={`0 0 ${W()} ${H()}`} preserveAspectRatio="none">
-        <For each={paths()}>
-          {p => <path d={p.d} fill={p.color} opacity="0.75" />}
-        </For>
-      </svg>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
-        <For each={series()}>
-          {s => (
-            <span style="display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-xs);color:var(--text-3)">
-              <span style={`width:9px;height:9px;border-radius:2px;background:${s.color};display:inline-block`} />
-              {s.name}
-            </span>
-          )}
-        </For>
-      </div>
-    </div>
-  )
-}
-
-/**
  * Histogram — distribución de valores.
  * La media de latencia engaña: dos sistemas con la misma media pueden tener
  * experiencias muy distintas. El histograma muestra la forma real.

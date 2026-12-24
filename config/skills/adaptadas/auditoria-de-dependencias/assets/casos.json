@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "¿Son seguras las dependencias de mi proyecto? Revisa el lockfile",
+    "invoke": true
+  },
+  {
+    "prompt": "Audita los paquetes vulnerables con npm audit",
+    "invoke": true
+  },
+  {
+    "prompt": "Tengo una CVE en una dependencia, ¿qué actualizo?",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa las licencias de las dependencias, no quiero GPL",
+    "invoke": true
+  },
+  {
+    "prompt": "Run a dependency audit on requirements.txt",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa les dependències vulnerables del projecte",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa la seguridad de este endpoint de login",
+    "invoke": false
+  },
+  {
+    "prompt": "Instala pandas en el entorno",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe tests con pytest para esta clase",
+    "invoke": false
+  },
+  {
+    "prompt": "¿Qué es una licencia MIT? Explícamelo",
+    "invoke": false
+  },
+  {
+    "prompt": "Redacta un contrato de alquiler",
+    "invoke": false
+  }
+]

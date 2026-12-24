@@ -1,0 +1,84 @@
+{
+ "skill": "acta-formal-de-reunion",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Redacta el acta formal del comité de seguridad de hoy",
+   "should_activate": true
+  },
+  {
+   "query": "Acta de la junta con orden del día, asistentes y acuerdos adoptados",
+   "should_activate": true
+  },
+  {
+   "query": "Registra los acuerdos y las acciones con responsable y fecha de la reunión de dirección",
+   "should_activate": true
+  },
+  {
+   "query": "Pasa mis notas a un acta formal del comité con los acuerdos para firmar",
+   "should_activate": true
+  },
+  {
+   "query": "Plantilla de acta de comité de cambios con quórum y votación",
+   "should_activate": true
+  },
+  {
+   "query": "Acta con asistentes y ausentes y aprobación en la siguiente sesión",
+   "should_activate": true
+  },
+  {
+   "query": "Resume esta llamada con el cliente",
+   "should_activate": false
+  },
+  {
+   "query": "Resúmeme la transcripción de la reunión",
+   "should_activate": false
+  },
+  {
+   "query": "Informe de estado del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Informe ejecutivo para la dirección",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo de seguimiento",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Write formal meeting minutes with agenda, decisions and action items",
+   "should_activate": true
+  },
+  {
+   "query": "Cómo redacto los acuerdos de un acta: «se aprueba…»",
+   "should_activate": true
+  },
+  {
+   "query": "Acta formal de la reunión del comité de proyecto con quórum y acuerdos",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta l'acta formal de la reunió del comitè amb els acords",
+   "should_activate": true
+  },
+  {
+   "query": "Plan de onboarding",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara el informe de auditoría",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un resumen del documento",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe la política de seguridad",
+   "should_activate": false
+  }
+ ]
+}

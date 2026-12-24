@@ -1,0 +1,414 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Blanco, negro y rojo, retícula visible y titulares grandes.",
+  "$extensions": {
+    "app.andromeda": {
+      "id": "swiss_minimal",
+      "name": "Swiss Minimal",
+      "version": 1
+    }
+  },
+  "primitive": {
+    "color": {
+      "$type": "color",
+      "white": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff"
+        }
+      },
+      "fog": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9569,
+            0.9569,
+            0.949
+          ],
+          "hex": "#f4f4f2"
+        }
+      },
+      "black": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0667,
+            0.0667,
+            0.0667
+          ],
+          "hex": "#111111"
+        }
+      },
+      "grey": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3608,
+            0.3608,
+            0.3608
+          ],
+          "hex": "#5c5c5c"
+        }
+      },
+      "hair": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8392,
+            0.8392,
+            0.8275
+          ],
+          "hex": "#d6d6d3"
+        }
+      },
+      "red": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7843,
+            0.0627,
+            0.1804
+          ],
+          "hex": "#c8102e"
+        }
+      },
+      "steel": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2,
+            0.2784,
+            0.3569
+          ],
+          "hex": "#33475b"
+        }
+      },
+      "green": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1216,
+            0.4196,
+            0.2706
+          ],
+          "hex": "#1f6b45"
+        }
+      },
+      "brown": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4784,
+            0.3216,
+            0.0
+          ],
+          "hex": "#7a5200"
+        }
+      },
+      "violet": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3569,
+            0.2471,
+            0.549
+          ],
+          "hex": "#5b3f8c"
+        }
+      },
+      "sea": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0588,
+            0.3922,
+            0.4392
+          ],
+          "hex": "#0f6470"
+        }
+      }
+    },
+    "font": {
+      "$type": "fontFamily",
+      "heading": {
+        "$value": [
+          "Helvetica",
+          "sans-serif"
+        ]
+      },
+      "body": {
+        "$value": [
+          "Helvetica",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$value": [
+          "Menlo",
+          "monospace"
+        ]
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "4": {
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "8": {
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "16": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "24": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "40": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "64": {
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        }
+      },
+      "radius": {
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "background": {
+        "$value": "{primitive.color.white}"
+      },
+      "surface": {
+        "$value": "{primitive.color.fog}"
+      },
+      "text": {
+        "$value": "{primitive.color.black}"
+      },
+      "muted": {
+        "$value": "{primitive.color.grey}"
+      },
+      "border": {
+        "$value": "{primitive.color.hair}"
+      },
+      "primary": {
+        "$value": "{primitive.color.red}"
+      },
+      "accent": {
+        "$value": "{primitive.color.black}"
+      },
+      "positive": {
+        "$value": "{primitive.color.green}"
+      },
+      "warning": {
+        "$value": "{primitive.color.brown}"
+      },
+      "negative": {
+        "$value": "{primitive.color.red}"
+      },
+      "on-primary": {
+        "$value": "{primitive.color.white}"
+      },
+      "on-accent": {
+        "$value": "{primitive.color.white}"
+      },
+      "chart-1": {
+        "$value": "{primitive.color.red}"
+      },
+      "chart-2": {
+        "$value": "{primitive.color.black}"
+      },
+      "chart-3": {
+        "$value": "{primitive.color.violet}"
+      },
+      "chart-4": {
+        "$value": "{primitive.color.sea}"
+      },
+      "chart-5": {
+        "$value": "{primitive.color.steel}"
+      },
+      "chart-6": {
+        "$value": "{primitive.color.green}"
+      }
+    },
+    "font": {
+      "$type": "fontFamily",
+      "heading": {
+        "$value": "{primitive.font.heading}"
+      },
+      "body": {
+        "$value": "{primitive.font.body}"
+      },
+      "mono": {
+        "$value": "{primitive.font.mono}"
+      }
+    },
+    "text": {
+      "$type": "dimension",
+      "caption": {
+        "$value": {
+          "value": 11.3,
+          "unit": "px"
+        }
+      },
+      "body": {
+        "$value": {
+          "value": 14.7,
+          "unit": "px"
+        }
+      },
+      "h3": {
+        "$value": {
+          "value": 19.6,
+          "unit": "px"
+        }
+      },
+      "h2": {
+        "$value": {
+          "value": 26.0,
+          "unit": "px"
+        }
+      },
+      "h1": {
+        "$value": {
+          "value": 34.8,
+          "unit": "px"
+        }
+      },
+      "display": {
+        "$value": {
+          "value": 65.3,
+          "unit": "px"
+        }
+      }
+    },
+    "space": {
+      "$type": "dimension",
+      "xs": {
+        "$value": "{primitive.size.4}"
+      },
+      "s": {
+        "$value": "{primitive.size.8}"
+      },
+      "m": {
+        "$value": "{primitive.size.16}"
+      },
+      "l": {
+        "$value": "{primitive.size.24}"
+      },
+      "xl": {
+        "$value": "{primitive.size.40}"
+      },
+      "xxl": {
+        "$value": "{primitive.size.64}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "base": {
+        "$value": "{primitive.size.radius}"
+      }
+    }
+  },
+  "component": {
+    "page": {
+      "background": {
+        "$type": "color",
+        "$value": "{semantic.color.background}"
+      },
+      "margin": {
+        "$type": "dimension",
+        "$value": "{semantic.space.xxl}"
+      }
+    },
+    "title": {
+      "color": {
+        "$type": "color",
+        "$value": "{semantic.color.text}"
+      },
+      "font": {
+        "$type": "fontFamily",
+        "$value": "{semantic.font.heading}"
+      },
+      "rule": {
+        "$type": "color",
+        "$value": "{semantic.color.primary}"
+      }
+    },
+    "table": {
+      "header-background": {
+        "$type": "color",
+        "$value": "{semantic.color.surface}"
+      },
+      "header-text": {
+        "$type": "color",
+        "$value": "{semantic.color.text}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{semantic.color.border}"
+      }
+    },
+    "callout": {
+      "background": {
+        "$type": "color",
+        "$value": "{semantic.color.surface}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{semantic.color.text}"
+      },
+      "bar": {
+        "$type": "color",
+        "$value": "{semantic.color.primary}"
+      }
+    },
+    "kpi": {
+      "value": {
+        "$type": "color",
+        "$value": "{semantic.color.primary}"
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{semantic.color.muted}"
+      }
+    },
+    "badge": {
+      "background": {
+        "$type": "color",
+        "$value": "{semantic.color.primary}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{semantic.color.on-primary}"
+      }
+    }
+  }
+}

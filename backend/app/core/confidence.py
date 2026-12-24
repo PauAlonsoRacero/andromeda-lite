@@ -83,3 +83,34 @@ def should_escalate(confidence: float, current_tier: int, max_tier: int,
     conservador: escalar dobla la latencia, así que solo cuando merece la pena.
     """
     return confidence < threshold and current_tier < max_tier
+
+
+# ── Adenda 4 · DC-04: umbrales con garantía (interruptor APAGADO por defecto) ─────────────────────────────────────────
+# estimate_confidence NO es una probabilidad (es una heurística de texto, sin calibrar): no se admite como señal de control de
+# una automatización (ver SENALES_ADMITIDAS en decision_guarantees). La alternativa con garantía vive en decision_guarantees.
+def garantias_activas() -> bool:
+    import os
+    return os.environ.get("ANDROMEDA_DECISION_GUARANTEES", "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def d1_disponible() -> bool:
+    """¿Existe el módulo de decisiones calibradas de D1? (import tolerante: este módulo no depende de que ya esté)."""
+    try:
+        from app.core import decide  # noqa: F401
+        return True
+    except Exception:                                                  # noqa: BLE001
+        return False
+
+
+def decidir_con_garantia(decision: dict, umbral, *, senal: str = "probabilidad_decision") -> dict | None:
+    """None si el interruptor está apagado (el llamador sigue con su heurística actual). Si está activo: {automatizar, razon, marca,
+    accion: 'automatizar'|'preguntar'}. Sin umbral válido, decisión sin calibrar o señal prohibida -> 'preguntar'."""
+    if not garantias_activas():
+        return None
+    from app.core import decision_guarantees as g
+    ok, motivo = g.senal_admitida(senal)
+    if not ok:
+        return {"automatizar": False, "razon": motivo, "marca": g.MARCA_SIN_CALIBRAR, "accion": "preguntar"}
+    r = g.decidir(decision, umbral)
+    r["accion"] = "automatizar" if r["automatizar"] else "preguntar"
+    return r

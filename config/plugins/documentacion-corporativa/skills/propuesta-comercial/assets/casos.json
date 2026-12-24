@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Redacta una propuesta comercial para migrar el correo de un cliente",
+    "invoke": true
+  },
+  {
+    "prompt": "Oferta de servicios gestionados con alcance, entregables y precio",
+    "invoke": true
+  },
+  {
+    "prompt": "Prepara la propuesta técnico-económica para el cliente",
+    "invoke": true
+  },
+  {
+    "prompt": "Estructura de una propuesta con resumen ejecutivo, inversión y condiciones",
+    "invoke": true
+  },
+  {
+    "prompt": "Cómo presento el alcance y las exclusiones en la oferta al cliente",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe la oferta económica con desglose por fases y validez",
+    "invoke": true
+  },
+  {
+    "prompt": "Responde a esta licitación pública y al pliego",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa las cláusulas del contrato",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe un correo de seguimiento al cliente",
+    "invoke": false
+  },
+  {
+    "prompt": "Prepárame la llamada con el cliente",
+    "invoke": false
+  },
+  {
+    "prompt": "Responde a la queja del cliente",
+    "invoke": false
+  }
+]

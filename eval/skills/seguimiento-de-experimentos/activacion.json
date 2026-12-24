@@ -1,0 +1,84 @@
+{
+ "skill": "seguimiento-de-experimentos",
+ "nota": "Ronda 2 (01-dic), mlops-datos: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Quiero registrar mis experimentos de entrenamiento con MLflow",
+   "should_activate": true
+  },
+  {
+   "query": "Compara estas ejecuciones de MLflow: ¿cuál es mejor?",
+   "should_activate": true
+  },
+  {
+   "query": "Seguimiento de experimentos con hiperparámetros y semillas",
+   "should_activate": true
+  },
+  {
+   "query": "No consigo reproducir el entrenamiento de la semana pasada",
+   "should_activate": true
+  },
+  {
+   "query": "Set up MLflow experiment tracking locally with autolog",
+   "should_activate": true
+  },
+  {
+   "query": "Seguiment d'experiments amb mlflow ui",
+   "should_activate": true
+  },
+  {
+   "query": "Sirve el modelo en producción con un endpoint",
+   "should_activate": false
+  },
+  {
+   "query": "¿Es significativo el test A/B?",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña el pipeline ETL",
+   "should_activate": false
+  },
+  {
+   "query": "Explora este dataset",
+   "should_activate": false
+  },
+  {
+   "query": "Elige el modelo de Ollama para resumir",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Registrar experimentos: qué guardo en cada ejecución",
+   "should_activate": true
+  },
+  {
+   "query": "Comparar ejecuciones con distintas semillas en MLflow",
+   "should_activate": true
+  },
+  {
+   "query": "Experiment tracking: log params, metrics and data version",
+   "should_activate": true
+  },
+  {
+   "query": "Autolog de scikit-learn en mlflow y añadir el commit",
+   "should_activate": true
+  },
+  {
+   "query": "Vigila el drift del modelo desplegado",
+   "should_activate": false
+  },
+  {
+   "query": "Calcula precisión y recall del clasificador",
+   "should_activate": false
+  },
+  {
+   "query": "Docker compose para la API",
+   "should_activate": false
+  },
+  {
+   "query": "Plan de estudio de machine learning",
+   "should_activate": false
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "skill": "revision-adversarial",
+ "nota": "Ronda 5 (15-dic), adaptadas de GitHub: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Cuestiona cada supuesto de esta migración antes de seguir",
+   "should_activate": true
+  },
+  {
+   "query": "Haz una revisión adversarial del cambio de autenticación",
+   "should_activate": true
+  },
+  {
+   "query": "Busca fallos ocultos en este plan, hay mucho en juego",
+   "should_activate": true
+  },
+  {
+   "query": "Ponlo en duda todo antes de darlo por bueno: es irreversible",
+   "should_activate": true
+  },
+  {
+   "query": "Adversarial review of this risky change",
+   "should_activate": true
+  },
+  {
+   "query": "Dame una segunda opinión que intente romper esta solución",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa este PR",
+   "should_activate": false
+  },
+  {
+   "query": "¿Está terminado? Comprueba que los tests pasan",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para esta función",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este acta",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es un deadlock",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Challenge the assumptions of this production migration",
+   "should_activate": true
+  },
+  {
+   "query": "Revisió adversarial del canvi de pagaments",
+   "should_activate": true
+  },
+  {
+   "query": "Revisión adversarial: intenta romper este diseño",
+   "should_activate": true
+  },
+  {
+   "query": "Busca supuestos sin comprobar en este cambio de producción",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un plan de proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Traduce este texto",
+   "should_activate": false
+  },
+  {
+   "query": "Simplifica esta función",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo",
+   "should_activate": false
+  }
+ ]
+}

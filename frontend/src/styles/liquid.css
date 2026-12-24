@@ -1,0 +1,162 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   liquid.css — Andromeda 1.3
+   Movimiento y cristal. Se carga DESPUÉS de index.css: redefine los keyframes
+   compartidos (todas las animaciones existentes los usan) y el aspecto de los
+   botones, sin tocar cada componente.
+   Nota honesta: "estilo macOS" aquí es una interpretación (muelles sin rebote
+   exagerado, entrada con desenfoque, cristal con luz que sigue al puntero);
+   no copia ningún asset de Apple.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Curvas */
+  --ease-mac: var(--curve-enter);          /* entrada/salida de paneles */
+  --ease-mac-in: var(--curve-leave);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);          /* respaldo */
+  --spring-soft: cubic-bezier(.3, 1.18, .5, 1);       /* muelle sin exceso */
+  --dur-1: var(--motion-fast); --dur-2: var(--motion-drawer); --dur-3: var(--motion-slow); --dur-4: var(--motion-highlight);
+  /* Cristal */
+  --lg-rim: rgba(255,255,255,.55);
+  --lg-rim-dim: rgba(255,255,255,.08);
+  --lg-spec: rgba(255,255,255,.42);
+  --lg-fill: rgba(255,255,255,.07);
+  --lg-shadow: rgba(0,0,0,.28);
+}
+body.theme-light {
+  --lg-rim: rgba(255,255,255,.95);
+  --lg-rim-dim: rgba(0,0,0,.06);
+  --lg-spec: rgba(255,255,255,.9);
+  --lg-fill: rgba(255,255,255,.55);
+  --lg-shadow: rgba(40,50,90,.20);
+}
+/* Muelle real (curva "linear()"): sustituye al respaldo donde existe */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring: linear(0, .009, .035 2.1%, .141 4.7%, .281 7.2%, .723 14.3%, .938 18.4%, 1.017 21.4%, 1.077 24.2%, 1.121 27.4%, 1.13 29.7%, 1.114 32.6%, 1.045 38.9%, 1.011 43.1%, .997 49%, .998 59%, 1);
+    --spring-soft: linear(0, .012, .05 3.4%, .21 8%, .58 15.2%, .86 21.6%, .98 27.4%, 1.03 33%, 1.03 39%, 1.005 48%, .998 58%, 1);
+  }
+}
+
+/* ── Keyframes compartidos, rehechos ─────────────────────────────────────── */
+@keyframes fadeUp      { from { opacity: 0; transform: translateY(10px) scale(.992); } to { opacity: 1; transform: none; } }
+@keyframes staggerIn   { from { opacity: 0; transform: translateY(8px) scale(.99); }  to { opacity: 1; transform: none; } }
+@keyframes panelIn     { from { opacity: 0; transform: translateY(6px) scale(.996); } to { opacity: 1; transform: none; } }
+@keyframes pageEnter   { from { opacity: 0; transform: translateY(8px) scale(.994); } to { opacity: 1; transform: none; } }
+@keyframes enterScale  { from { opacity: 0; transform: scale(.985) translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes springIn    { from { opacity: 0; transform: scale(.9) translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes slideInRight{ from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+/* Entradas y salidas: SOLO opacidad y transform (compositor). Antes llevaban filter:blur() y backdrop-filter animados: el cristal del
+   diálogo se rasterizaba aparte durante la animación y, al cerrar, «pegaba un corte». */
+@keyframes modalPop    { from { opacity: 0; transform: scale(.965) translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes modalPopOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.98) translateY(4px); } }
+@keyframes overlayFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spIn        { from { opacity: 0; transform: translateY(-6px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes spOut       { to { opacity: 0; transform: translateY(-4px) scale(.98); } }
+@keyframes palIn       { from { opacity: 0; transform: translateY(-8px) scale(.975); } to { opacity: 1; transform: none; } }
+@keyframes palOut      { to { opacity: 0; transform: translateY(-4px) scale(.985); } }
+@keyframes sndIn       { from { opacity: 0; transform: translateY(-6px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes zoomIn      { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Curvas: los paneles y modales usan la curva de macOS (sin rebote), los
+   elementos pequeños usan el muelle suave. */
+.enter-stagger, .page-enter, .fade-up, .panel-in, .stagger > *, .anim-slide { animation-timing-function: var(--ease-mac); }
+.cfg-modal, .sys-modal, .settings-modal, .pal, .snd-pop, .att-zoom img { animation-timing-function: var(--ease-mac); animation-duration: .42s; }
+.anim-spring, .ias-expand, .ch-card-open { animation-timing-function: var(--spring-soft); }
+.enter-stagger { animation-duration: .7s; }
+.pal-overlay.leaving .pal { animation-duration: .24s; animation-timing-function: var(--ease-mac-in); }
+
+/* Transiciones por propiedad (antes "all .18s" en todo botón) */
+.btn, button { transition-property: transform, box-shadow, background-color, color, border-color, opacity, filter; transition-duration: var(--dur-2); transition-timing-function: var(--ease-mac); }
+
+/* Botones: ver buttons.css (sistema único estilo macOS) */
+
+/* Navegación lateral: la píldora activa "se derrite" hacia el elemento */
+.sb-nav, .sb-row, .sb-group { transition: background-color var(--dur-2) var(--ease-mac), color var(--dur-2) var(--ease-mac), transform var(--dur-3) var(--spring-soft); }
+.sb-nav:active, .sb-group:active { transform: scale(.975); }
+
+/* ── Calidad de imagen: gama ancha, sin bandas, nitidez ────────────────── */
+@media (color-gamut: p3) {
+  @supports (color: color(display-p3 1 1 1)) {
+    :root, body.theme-dark {
+      --blue: color(display-p3 .36 .46 .98);
+      --green: color(display-p3 .22 .86 .6);
+      --red: color(display-p3 1 .38 .38);
+    }
+    body.theme-light { --blue: color(display-p3 .24 .34 .92); --green: color(display-p3 .06 .66 .44); --red: color(display-p3 .9 .26 .28); }
+    :root { --grad-primary: linear-gradient(120deg in oklab, color(display-p3 1 .5 .38) 0%, color(display-p3 .8 .5 .95) 45%, color(display-p3 .32 .48 1) 100%); }
+  }
+}
+/* Degradados grandes: tramado (dither) contra las bandas. Con 8 bits por canal, un degradado de poca opacidad sobre un
+   fondo oscuro solo tiene un puñado de tonos y se ve escalonado. Un ruido RGB uniforme (dither.png, 128 px, media gris) en
+   «overlay» desplaza cada píxel ±1–2 tonos y las bandas desaparecen. Antes: ruido fractal al 3,5 % (menos de un tono
+   sobre fondo oscuro: no tramaba). */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 2147483000;
+  opacity: .1; mix-blend-mode: overlay;
+  background-image: url("/dither.png"); background-size: 128px 128px; image-rendering: pixelated;
+}
+body { text-rendering: geometricPrecision; }
+img, svg, canvas { image-rendering: auto; }
+
+/* ── Accesibilidad y rendimiento ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  body::after { display: none; }
+}
+
+/* ── Transmutación: el cambio de tema/modo es una MEZCLA continua de las variables de color ──────────────────────────────
+   Las variables de superficie, texto y acento se registran con @property (<color>), así que el navegador las interpola cuadro a
+   cuadro y TODO lo que las usa (fondos, bordes, cristal, texto, orbes) se mezcla a la vez, en sincronía. La transición se declara
+   solo en <html> y <body> (no en cada elemento: antes un `*` con !important pisaba las transiciones propias y era caro).
+   Navegadores sin @property: el cambio es instantáneo, sin romper nada. */
+@property --bg-0 { syntax: '<color>'; inherits: true; initial-value: #0d0e1a; }
+@property --bg-1 { syntax: '<color>'; inherits: true; initial-value: #13141f; }
+@property --bg-2 { syntax: '<color>'; inherits: true; initial-value: #1a1b28; }
+@property --glass { syntax: '<color>'; inherits: true; initial-value: rgba(28,28,40,.55); }
+@property --glass-bright { syntax: '<color>'; inherits: true; initial-value: rgba(40,40,56,.7); }
+@property --glass-border { syntax: '<color>'; inherits: true; initial-value: rgba(255,255,255,.08); }
+@property --glass-hi { syntax: '<color>'; inherits: true; initial-value: rgba(255,255,255,.12); }
+@property --titlebar-bg { syntax: '<color>'; inherits: true; initial-value: rgba(10,10,15,.92); }
+@property --sidebar-bg { syntax: '<color>'; inherits: true; initial-value: rgba(10,10,14,.85); }
+@property --text-1 { syntax: '<color>'; inherits: true; initial-value: #f5f5f7; }
+@property --text-2 { syntax: '<color>'; inherits: true; initial-value: #a8a8b3; }
+@property --text-3 { syntax: '<color>'; inherits: true; initial-value: #8b8b98; }
+@property --hairline { syntax: '<color>'; inherits: true; initial-value: rgba(255,255,255,.06); }
+@property --hover-surface { syntax: '<color>'; inherits: true; initial-value: rgba(255,255,255,.05); }
+@property --inset-surface { syntax: '<color>'; inherits: true; initial-value: rgba(0,0,0,.22); }
+@property --field-bg { syntax: '<color>'; inherits: true; initial-value: rgba(0,0,0,.25); }
+@property --blue { syntax: '<color>'; inherits: true; initial-value: #7b8cf0; }
+@property --orb-1 { syntax: '<number>#'; inherits: true; initial-value: 240, 121, 95; }
+@property --orb-2 { syntax: '<number>#'; inherits: true; initial-value: 91, 120, 245; }
+@property --orb-3 { syntax: '<number>#'; inherits: true; initial-value: 200, 123, 216; }
+html.transmuting, html.transmuting body {
+  transition-property: --bg-0, --bg-1, --bg-2, --glass, --glass-bright, --glass-border, --glass-hi, --titlebar-bg, --sidebar-bg,
+    --text-1, --text-2, --text-3, --hairline, --hover-surface, --inset-surface, --field-bg, --blue, --orb-1, --orb-2, --orb-3,
+    --btn-fill-top, --btn-fill-bot, --btn-text, --btn-rim;
+  transition-duration: .78s; transition-timing-function: cubic-bezier(.4, 0, .15, 1);
+}
+html.transmuting .bgx, html.transmuting .bg-bands, html.transmuting .bg-orbs, html.transmuting .bg-waves { transition: opacity .78s cubic-bezier(.4, 0, .15, 1); }
+@media (prefers-reduced-motion: reduce) { html.transmuting, html.transmuting body { transition: none !important; } }
+
+/* ── Velos de los diálogos: el blur va en ::before, NO en el contenedor ─────────────────────────────────────────────────
+   Un elemento con backdrop-filter (o con opacity animada) es «raíz de fondo» de sus descendientes: el cristal del diálogo
+   solo veía el velo, no la app, y por eso se transparentaba sin difuminar (el texto del fondo se leía nítido a través de
+   Ajustes). Con el velo como hermano, el diálogo difumina de verdad lo que hay detrás. */
+.settings-overlay, .sys-overlay, .cfg-overlay, .pal-overlay { background: none; backdrop-filter: none;animation: none; }
+.settings-overlay::before, .sys-overlay::before, .cfg-overlay::before, .pal-overlay::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--ov-bg); backdrop-filter: blur(calc(var(--ov-blur) * var(--blur-k, 1))) saturate(var(--ov-sat, 120%));
+  animation: overlayFade .22s ease both; }
+.settings-overlay { --ov-bg: rgba(0,0,0,.6); --ov-blur: 20px; --ov-sat: 100%; }
+.sys-overlay, .cfg-overlay { --ov-bg: rgba(8,9,16,.5); --ov-blur: 16px; }
+body.theme-light .sys-overlay, body.theme-light .cfg-overlay { --ov-bg: rgba(120,130,160,.3); }
+.pal-overlay { --ov-bg: rgba(0,0,0,.28); --ov-blur: 6px; --ov-sat: 100%; }
+.sys-overlay.closing, .cfg-overlay.closing, .pal-overlay.leaving { animation: none; }
+.sys-overlay.closing::before, .cfg-overlay.closing::before { animation: overlayFadeOut .2s ease both; }
+.pal-overlay.leaving::before { animation: palFadeOut .14s ease-in both; }
+@media (prefers-reduced-motion: reduce) { .settings-overlay::before, .sys-overlay::before, .cfg-overlay::before, .pal-overlay::before { animation: none; } }
+
+/* Transmutación del fondo: la capa nueva (otro estilo de fondo, orbes activados…) entra con fundido en vez de aparecer de golpe.
+   Los colores de los orbes ya se mezclan solos (@property --orb-N). Con «reducir movimiento»: sin fundido. */
+@keyframes bgEnter { from { opacity: 0; } }
+.bgx, .bg-bands, .bg-orbs, .bg-waves { animation: bgEnter .78s cubic-bezier(.4, 0, .15, 1) backwards; }
+@media (prefers-reduced-motion: reduce) { .bgx, .bg-bands, .bg-orbs, .bg-waves { animation: none; } }

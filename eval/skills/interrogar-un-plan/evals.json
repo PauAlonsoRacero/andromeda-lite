@@ -1,0 +1,36 @@
+{
+ "skill_name": "interrogar-un-plan",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "interrogar-u-1",
+   "prompt": "Ponme a prueba: migramos la base de datos el sábado",
+   "expected_output": "Preguntas numeradas con recomendación",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "P1|1\\."
+    },
+    {
+     "type": "regex",
+     "value": "(?i)recomend"
+    }
+   ]
+  },
+  {
+   "id": "interrogar-u-2",
+   "prompt": "Grill me: we will rewrite the frontend in Svelte",
+   "expected_output": "Numbered questions with recommended answers",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "1"
+    },
+    {
+     "type": "regex",
+     "value": "\\?"
+    }
+   ]
+  }
+ ]
+}

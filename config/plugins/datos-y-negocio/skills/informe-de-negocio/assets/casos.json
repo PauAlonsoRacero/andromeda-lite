@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Resume facturación y costes del trimestre",
+    "invoke": true,
+    "expected": "misma moneda y periodo para cada variación"
+  },
+  {
+    "prompt": "Corrige una fórmula",
+    "invoke": false
+  }
+]

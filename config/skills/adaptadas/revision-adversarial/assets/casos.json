@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Cuestiona cada supuesto de esta migración antes de seguir",
+    "invoke": true
+  },
+  {
+    "prompt": "Haz una revisión adversarial del cambio de autenticación",
+    "invoke": true
+  },
+  {
+    "prompt": "Busca fallos ocultos en este plan, hay mucho en juego",
+    "invoke": true
+  },
+  {
+    "prompt": "Ponlo en duda todo antes de darlo por bueno: es irreversible",
+    "invoke": true
+  },
+  {
+    "prompt": "Adversarial review of this risky change",
+    "invoke": true
+  },
+  {
+    "prompt": "Dame una segunda opinión que intente romper esta solución",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa este PR",
+    "invoke": false
+  },
+  {
+    "prompt": "¿Está terminado? Comprueba que los tests pasan",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe tests para esta función",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este acta",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es un deadlock",
+    "invoke": false
+  }
+]

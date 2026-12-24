@@ -1,0 +1,84 @@
+{
+ "skill": "direccion-visual",
+ "nota": "Ronda 6 (15-dic), a partir de los zips de Pau: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Que esta página no parezca una plantilla, dale personalidad",
+   "should_activate": true
+  },
+  {
+   "query": "Dale una dirección visual propia a la landing de la panadería",
+   "should_activate": true
+  },
+  {
+   "query": "La web parece hecha por IA, quiero una estética distintiva",
+   "should_activate": true
+  },
+  {
+   "query": "Propón una identidad visual con carácter para el artefacto",
+   "should_activate": true
+  },
+  {
+   "query": "Make this page distinctive, not templated",
+   "should_activate": true
+  },
+  {
+   "query": "Busca un carácter propio para la página del estudio de arquitectura",
+   "should_activate": true
+  },
+  {
+   "query": "Haz una página web para mi tienda",
+   "should_activate": false
+  },
+  {
+   "query": "Opina sobre el diseño de esta maqueta",
+   "should_activate": false
+  },
+  {
+   "query": "Define el sistema de diseño con tokens",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este documento",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Art direction: make this page look distinctive",
+   "should_activate": true
+  },
+  {
+   "query": "Dirección visual: que no parezca hecho por IA",
+   "should_activate": true
+  },
+  {
+   "query": "Direcció visual pròpia per a la pàgina",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero un look and feel con personalidad para el artefacto del congreso",
+   "should_activate": true
+  },
+  {
+   "query": "Haz una presentación de ventas",
+   "should_activate": false
+  },
+  {
+   "query": "Crea un gráfico de barras",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza las imágenes",
+   "should_activate": false
+  },
+  {
+   "query": "Configura el servidor",
+   "should_activate": false
+  }
+ ]
+}

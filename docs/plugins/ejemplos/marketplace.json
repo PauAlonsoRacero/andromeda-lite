@@ -1,0 +1,15 @@
+{
+ "packages": [
+  {
+   "name": "notas",
+   "version": "1.0.0",
+   "source": {
+    "type": "path",
+    "ref": "notas"
+   },
+   "sha256": "73368fd9ac86b2a32bf6c35d5875e167e28856a40cbfd31511c5bcfd140d24da",
+   "risk": "normal",
+   "summary": "Resúmenes y notas de reunión"
+  }
+ ]
+}

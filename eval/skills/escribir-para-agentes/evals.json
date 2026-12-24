@@ -1,0 +1,32 @@
+{
+ "skill_name": "escribir-para-agentes",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "escribir-par-1",
+   "prompt": "Mejora: 'Es MUY importante que SIEMPRE revises todo bien'",
+   "expected_output": "Paso con criterio de terminado, sin mayúsculas",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)hasta que|criterio|comprobable"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)revis"
+    }
+   ]
+  },
+  {
+   "id": "escribir-par-2",
+   "prompt": "Escribe la descripción de una skill que resume actas",
+   "expected_output": "Qué hace y cuándo usarla",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)[úu]sala cuando|cuando"
+    }
+   ]
+  }
+ ]
+}

@@ -1,122 +1,119 @@
-"""Genera los gráficos del README (docs/media/*.png), en variante clara y oscura.
+"""Gráficos del README (docs/media/chart-*-{dark,light}.png), con los datos de readme_datos.json, y su cabecera.
 
-Solo usa datos medidos o contados en el propio repositorio:
-  · memoria: salida de `python benchmarks/microbench.py` (500 / 2000 / 5000 recuerdos)
-  · potencia: `_complexity_score` de backend/app/core/linear_orchestrator.py
-  · cifras: tests, idiomas, conectores, skills, comandos y prompts del repo
+Cada cifra dice de dónde sale en ese archivo.
 
-Uso:  python docs/media/generar_graficos_readme.py      (necesita matplotlib)
+Uso:  python docs/media/generar_graficos_readme.py        (necesita playwright con Chromium)
+      CHROMIUM=/ruta/a/chrome python docs/media/…          para usar un navegador ya instalado
 """
-import sys
+from __future__ import annotations
+
+import base64
+import html
+import json
+import os
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
+from playwright.sync_api import sync_playwright
 
-OUT = Path(__file__).resolve().parent
-sys.path.insert(0, str(OUT.parent.parent / "backend"))
+AQUI = Path(__file__).resolve().parent
+W = 900
+TEMAS = {
+    "dark": dict(bg="#0b0c14", card="#151724", ink="#f5f5f7", sub="#a3a6b5", track="#1d2030", base="#5b6076", accent="#6e8dff"),
+    "light": dict(bg="#ffffff", card="#f5f6fa", ink="#16181f", sub="#5a6072", track="#eceef4", base="#8c93a8", accent="#3558e0"),
+}
+e = html.escape
 
-THEMES = {
-    "dark":  dict(bg="#0B0E17", ink="#EAEEF7", sub="#8A93A8", grid="#222A3D",
-                  base="#6B7488", accent="#6C8CFF",
-                  bands=["#1B2236", "#1F2A47", "#26335C", "#2E3E72"]),
-    "light": dict(bg="#FFFFFF", ink="#14181F", sub="#5B6475", grid="#E3E7EE",
-                  base="#9AA3B5", accent="#2F5BEA",
-                  bands=["#F1F4FA", "#E6ECFA", "#D9E3F8", "#CBDAF5"]),
+
+def fuente(archivo: str, familia: str, peso: int) -> str:
+    b = base64.b64encode((AQUI / "fuentes" / archivo).read_bytes()).decode()
+    return f"@font-face{{font-family:{familia};font-weight:{peso};src:url(data:font/woff2;base64,{b})}}"
+
+
+def css(t: dict) -> str:
+    v = ";".join(f"--{k}:{x}" for k, x in t.items())
+    return ("".join((fuente("inter-400.woff2", "Inter", 400), fuente("inter-600.woff2", "Inter", 600), fuente("playfair-600.woff2", "Playfair", 600)))
+            + f":root{{{v}}}" + """
+*{box-sizing:border-box;margin:0}body{width:900px;background:var(--bg);color:var(--ink);font:400 15px/1.45 Inter}
+#c{padding:44px 48px 34px}h1{font:600 33px/1.15 Playfair;letter-spacing:-.2px}.d{color:var(--sub);font-size:16px;margin:8px 0 32px}
+.n{color:var(--sub);font-size:13px;margin-top:28px}.r{display:grid;grid-template-columns:var(--l,150px) 1fr;gap:18px;align-items:center;margin:13px 0}
+.r>b{font-weight:600;font-size:15px}.r>b small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+.b{display:flex;align-items:center;gap:12px}.b i{display:block;height:20px;border-radius:0 4px 4px 0;background:var(--accent);flex:none}.b i.o{background:var(--base)}
+.b span{font-weight:600;font-size:17px;white-space:nowrap}.b span.o{color:var(--sub)}.b em{font-style:normal;font-weight:400;color:var(--sub);font-size:14px}
+.g{margin:0 0 22px}.g:last-of-type{margin-bottom:0}.g h2{font:600 16px Inter;margin-bottom:6px}.g .r{margin:6px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tiles div{background:var(--card);border-radius:12px;padding:24px 24px 20px}
+.tiles strong{display:block;font:600 42px/1 Playfair;font-variant-numeric:lining-nums;margin-bottom:10px}.tiles span{color:var(--sub);font-size:15px}""")
+
+
+def pagina(titulo: str, sub: str, cuerpo: str, nota: str) -> str:
+    return f'<div id="c"><h1>{e(titulo)}</h1><p class="d">{e(sub)}</p>{cuerpo}<p class="n">{e(nota)}</p></div>'
+
+
+def barra(nombre: str, valor: float, tope: float, texto: str, *, antes=False, sub="", ancho=150, extra="", hueco=175) -> str:
+    px = max(3, round((W - 96 - ancho - 18 - hueco) * valor / tope))
+    k = ' class="o"' if antes else ""
+    s = f"<small>{e(sub)}</small>" if sub else ""
+    x = f" <em>{e(extra)}</em>" if extra else ""
+    return f'<div class="r" style="--l:{ancho}px"><b>{e(nombre)}{s}</b><div class="b"><i{k} style="width:{px}px"></i><span{k}>{e(texto)}{x}</span></div></div>'
+
+
+def graficos(d: dict) -> dict[str, str]:
+    g = {}
+    g["in-numbers"] = pagina("Andromeda 1.2 in numbers", "Counted in the 1.2 source tree.",
+                             '<div class="tiles">' + "".join(f"<div><strong>{e(n)}</strong><span>{e(t)}</span></div>" for n, t in d["cifras"]["valores"]) + "</div>", d["cifras"]["nota"])
+    p = d["pruebas"]
+    g["tests"] = pagina("Ten times the tests", "Backend tests collected by pytest, same command on both versions.",
+                        barra("1.1", p["1.1"], p["1.2"], f"{p['1.1']:,}", antes=True, ancho=60) + barra("1.2", p["1.2"], p["1.2"], f"{p['1.2']:,}", ancho=60), p["nota"])
+    m = d["memoria"]
+    top = max(f[1] for f in m["filas"])
+    g["memory-speed"] = pagina("Memory search, up to 14× faster", "Time to search everything Andromeda remembers. Lower is better.",
+                               "".join(f'<div class="g"><h2>{n:,} memories</h2>' + barra("1.1", a, top, f"{a:g} ms", antes=True, ancho=60)
+                                       + barra("1.2", b, top, f"{b:g} ms", ancho=60, extra=f"{a / b:.0f}× faster") + "</div>" for n, a, b in m["filas"]), m["nota"])
+    c = d["comandos"]
+    g["tokens"] = pagina("Less noise for the model to read", "Share of command output removed before it reaches the model.",
+                         "".join(barra(n, v, 100, f"{v}%", sub=s, ancho=190, hueco=80) for n, s, v in c["filas"]), c["nota"])
+    r = d["relectura"]
+    top = max(f[1] for f in r["filas"])
+    g["context-reuse"] = pagina("The agent rereads less", "Tokens reread in a simulated Andromeda Code task. Lower is better.",
+                                "".join(f'<div class="g"><h2>{e(n)} context</h2>' + barra("Before", a, top, f"{a:,}", antes=True, ancho=60)
+                                        + barra("1.2", b, top, f"{b:,}", ancho=60, extra=f"−{100 - 100 * b / a:.0f}%") + "</div>" for n, a, b in r["filas"]), r["nota"])
+    o = d["modelos"]
+    g["models"] = pagina("A model for the computer you have", "Chat models in the library, by the memory they need.",
+                         "".join(barra(n, v, 9, str(v), sub=s, ancho=150, hueco=60) for n, s, v in o["filas"]), o["nota"])
+    return g
+
+
+def cartel(titulo: str, sub: str, alto: int, logo: int, cuerpo: int) -> str:
+    img = base64.b64encode((AQUI / "fuentes" / "logo.png").read_bytes()).decode()
+    return f"""<style>{css(TEMAS["dark"])}
+body{{width:1280px}}#c{{height:{alto}px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+background:radial-gradient(60% 90% at 100% 100%,#6b4433 0,transparent 70%),radial-gradient(55% 90% at 78% 0,#2b3350 0,transparent 70%),radial-gradient(60% 100% at 0 60%,#343a4d 0,transparent 70%),#1d1a28}}
+#c img{{width:{logo}px}}#c h1{{font-size:{cuerpo}px;margin:14px 0 8px}}#c p{{font-size:21px;color:#c9cbd6}}</style>
+<div id="c"><img src="data:image/png;base64,{img}"><h1>{e(titulo)}</h1><p>{e(sub)}</p></div>"""
+
+
+CARTELES = {
+    "banner": ("Andromeda 1.2", "Intelligence that stays yours.", 380, 124, 68),
+    "video-cover": ("Introducing Andromeda 1.2", "Video coming soon", 720, 150, 76),
 }
 
-# ── Datos ────────────────────────────────────────────────────────────────────
-# microbench.py: ms por búsqueda (original → optimizado), 768 dimensiones.
-MEM_N = [500, 2000, 5000]
-MEM_ORIG = [152.3, 742.9, 1458.4]
-MEM_NEW = [18.8, 93.9, 174.8]
 
-PROMPTS = [  # (texto, puntuación real de _complexity_score)
-    ("hola", None),
-    ("crea una página index.html a partir de esta captura", None),
-    ("Demuestra que la raíz de 2 es irracional", None),
-    ("Diseña una arquitectura de microservicios con colas,\nidempotencia y reintentos, con código en Python", None),
-]
-STATS = [("1,257", "tests"), ("3", "sistemas en CI"), ("5", "idiomas"),
-         ("10", "conectores MCP"), ("9", "skills"), ("13", "comandos /"),
-         ("103", "prompts listos")]
-
-
-def _style(t):
-    plt.rcParams.update({
-        "figure.facecolor": t["bg"], "axes.facecolor": t["bg"],
-        "savefig.facecolor": t["bg"], "text.color": t["ink"],
-        "axes.labelcolor": t["sub"], "xtick.color": t["sub"], "ytick.color": t["sub"],
-        "font.family": "DejaVu Sans", "axes.spines.top": False, "axes.spines.right": False,
-    })
-
-
-def memoria(name, t):
-    _style(t)
-    fig, ax = plt.subplots(figsize=(8.4, 4.2), dpi=200)
-    x = range(len(MEM_N)); w = 0.34
-    ax.bar([i - w / 2 - 0.01 for i in x], MEM_ORIG, w, color=t["base"], label="Before (1.0 algorithm)")
-    ax.bar([i + w / 2 + 0.01 for i in x], MEM_NEW, w, color=t["accent"], label="Andromeda 1.1")
-    for i in x:
-        ax.text(i - w / 2 - 0.01, MEM_ORIG[i] + 25, f"{MEM_ORIG[i]:,.0f} ms", ha="center", fontsize=9, color=t["sub"])
-        ax.text(i + w / 2 + 0.01, MEM_NEW[i] + 25, f"{MEM_NEW[i]:,.0f} ms", ha="center", fontsize=9, color=t["ink"], weight="bold")
-        ax.text(i + w / 2 + 0.01, MEM_NEW[i] + 150, f"{MEM_ORIG[i] / MEM_NEW[i]:.1f}×", ha="center", fontsize=11, color=t["accent"], weight="bold")
-    ax.set_xticks(list(x)); ax.set_xticklabels([f"{n:,} memories" for n in MEM_N])
-    ax.set_ylabel("Time per message (ms)"); ax.set_ylim(0, 1750)
-    ax.yaxis.grid(True, color=t["grid"], lw=0.8); ax.set_axisbelow(True)
-    ax.spines["left"].set_visible(False); ax.spines["bottom"].set_color(t["grid"])
-    ax.tick_params(length=0)
-    ax.legend(frameon=False, loc="upper left", labelcolor=t["ink"], fontsize=9)
-    fig.suptitle("Memory search is ~8× faster", x=0.06, ha="left", fontsize=14, weight="bold", color=t["ink"])
-    fig.text(0.06, 0.885, "Same results, measured with benchmarks/microbench.py (768-dim embeddings)",
-             fontsize=9, color=t["sub"])
-    fig.subplots_adjust(left=0.1, right=0.97, top=0.8, bottom=0.12)
-    fig.savefig(OUT / f"chart-memory-speed-{name}.png"); plt.close(fig)
-
-
-def potencia(name, t):
-    from app.core import linear_orchestrator as lo
-    pts = [(p, lo._complexity_score(p.replace("\n", " "))) for p, _ in PROMPTS]
-    _style(t)
-    fig, ax = plt.subplots(figsize=(8.4, 4.2), dpi=200)
-    edges = [0, 0.22, 0.50, 0.66, 1.0]
-    labels = ["Fast", "Balanced", "Strong", "Maximum"]
-    for i in range(4):
-        ax.axvspan(edges[i], edges[i + 1], color=t["bands"][i], lw=0)
-        ax.text((edges[i] + edges[i + 1]) / 2, 4.55, labels[i], ha="center", fontsize=10,
-                color=t["sub"], weight="bold")
-    for k, (p, s) in enumerate(reversed(pts)):
-        y = k + 0.55
-        ax.plot([s], [y], "o", color=t["accent"], ms=9, mec=t["bg"], mew=2, zorder=3)
-        side_right = s < 0.45
-        ax.text(s + (0.025 if side_right else -0.025), y, f"{s:.2f}  {p}",
-                ha="left" if side_right else "right", va="center", fontsize=8.6, color=t["ink"])
-    ax.set_xlim(-0.03, 1); ax.set_ylim(0, 4.9); ax.set_yticks([])
-    ax.set_xticks([0, 0.22, 0.5, 0.66, 1.0]); ax.set_xticklabels(["0", "0.22", "0.50", "0.66", "1"])
-    ax.set_xlabel("Complexity score of the prompt")
-    for sp in ("left", "bottom"):
-        ax.spines[sp].set_visible(False)
-    ax.tick_params(length=0)
-    fig.suptitle("Each message gets the power it needs", x=0.06, ha="left", fontsize=14, weight="bold", color=t["ink"])
-    fig.text(0.06, 0.885, "Real scores from the router; thresholds cap at what your hardware can run",
-             fontsize=9, color=t["sub"])
-    fig.subplots_adjust(left=0.04, right=0.97, top=0.8, bottom=0.16)
-    fig.savefig(OUT / f"chart-power-levels-{name}.png"); plt.close(fig)
-
-
-def cifras(name, t):
-    _style(t)
-    fig, ax = plt.subplots(figsize=(10.5, 1.9), dpi=200)
-    ax.axis("off"); ax.set_xlim(0, len(STATS)); ax.set_ylim(0, 1)
-    eng = ["tests", "OS in CI", "languages", "MCP connectors", "skills", "/ commands", "ready prompts"]
-    for i, ((num, _), lab) in enumerate(zip(STATS, eng)):
-        ax.text(i + 0.5, 0.58, num, ha="center", va="center", fontsize=22, weight="bold", color=t["accent"])
-        ax.text(i + 0.5, 0.22, lab, ha="center", va="center", fontsize=8.5, color=t["sub"])
-    fig.savefig(OUT / f"chart-in-numbers-{name}.png", bbox_inches="tight", pad_inches=0.15); plt.close(fig)
+def main() -> None:
+    datos = json.loads((AQUI / "readme_datos.json").read_text(encoding="utf-8"))
+    with sync_playwright() as pw:
+        nav = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None)
+        for nombre, t in TEMAS.items():
+            pag = nav.new_page(viewport={"width": W, "height": 400}, device_scale_factor=2)
+            for clave, cuerpo in graficos(datos).items():
+                pag.set_content(f"<style>{css(t)}</style>{cuerpo}")
+                pag.evaluate("document.fonts.ready")
+                pag.locator("#c").screenshot(path=str(AQUI / f"chart-{clave}-{nombre}.png"))
+        pag = nav.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=2)
+        for nombre, args in CARTELES.items():
+            pag.set_content(cartel(*args))
+            pag.evaluate("document.fonts.ready")
+            pag.locator("#c").screenshot(path=str(AQUI / f"{nombre}.png"))
+        nav.close()
 
 
 if __name__ == "__main__":
-    for n, t in THEMES.items():
-        memoria(n, t); potencia(n, t); cifras(n, t)
-    print("ok")
+    main()

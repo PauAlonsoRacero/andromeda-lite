@@ -22,15 +22,9 @@ def _data_path(filename: str) -> str:
     acababan en sitios distintos según cómo se arrancara la aplicación, y que
     ANDROMEDA_DATA_DIR se ignoraba para la memoria, las trazas y los runs.
     """
-    import os
-    from pathlib import Path
-
-    base = os.environ.get("ANDROMEDA_DATA_DIR")
-    if not base:
-        # Sin variable, el sitio correcto es el perfil del usuario, no el
-        # directorio de trabajo actual.
-        base = str(Path.home() / ".andromeda")
-    return str(Path(base) / filename)
+    # CORE-01: una sola regla para todos los modos (ver app/core/paths.py).
+    from app.platform_support import paths
+    return str(paths.data_dir() / filename)
 
 
 class Settings(BaseSettings):
@@ -49,7 +43,7 @@ class Settings(BaseSettings):
 
     # ── Identidad ─────────────────────────────────────────────────────────────
     app_name: str = Field(default="Andromeda", description="Nombre del sistema")
-    app_version: str = Field(default="1.1.0", description="Versión actual")
+    app_version: str = Field(default="1.2.0", description="Versión actual")
     environment: str = Field(
         default="development",
         description="Entorno de ejecución: development | production",
@@ -104,6 +98,10 @@ class Settings(BaseSettings):
     trace_history_limit: int = Field(
         default=200,
         description="Número máximo de traces a conservar en SQLite",
+    )
+    trace_retention_days: int = Field(
+        default=30, ge=0,
+        description="HAR-06: días que se conservan las trazas (0 = sin límite por edad; sigue el tope de número)",
     )
 
     # ── MLOps ─────────────────────────────────────────────────────────────────
@@ -197,5 +195,37 @@ def _resolve_config_paths(s: "Settings") -> None:
                 break
 
 
-settings = Settings()
-_resolve_config_paths(settings)
+# CORE-06: UNA sola instancia viva. Antes había dos: la de este módulo (leída al importar) y la que creaba el lifespan
+# (leída al arrancar); si el entorno cambiaba entre medias, cada parte del código veía una configuración distinta.
+# Ahora `settings` es un intermediario que siempre apunta a la instancia activa, que fija el lifespan con `set_active`.
+_active: "Settings | None" = None
+
+
+def current() -> "Settings":
+    global _active
+    if _active is None:
+        s = Settings()
+        _resolve_config_paths(s)
+        _active = s
+    return _active
+
+
+def set_active(s: "Settings") -> None:
+    global _active
+    _active = s
+
+
+class _SettingsProxy:
+    __slots__ = ()
+
+    def __getattr__(self, name):
+        return getattr(current(), name)
+
+    def __setattr__(self, name, value):
+        setattr(current(), name, value)
+
+    def __repr__(self) -> str:
+        return f"<settings activos: {current()!r}>"
+
+
+settings = _SettingsProxy()

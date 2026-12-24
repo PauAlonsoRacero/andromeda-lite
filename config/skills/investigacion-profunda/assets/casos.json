@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Contrasta tres propuestas con fuentes externas",
+    "invoke": true,
+    "expected": "identifica autor original y fecha, separa hipótesis"
+  },
+  {
+    "prompt": "Usa exclusivamente estos documentos",
+    "invoke": false
+  }
+]

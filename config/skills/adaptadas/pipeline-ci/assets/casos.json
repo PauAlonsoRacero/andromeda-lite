@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Mi repo no tiene CI, créame un workflow de GitHub Actions",
+    "invoke": true
+  },
+  {
+    "prompt": "Configura integración continua para ejecutar los tests",
+    "invoke": true
+  },
+  {
+    "prompt": "Hazme el .gitlab-ci.yml con lint, test y build",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa este workflow de github actions",
+    "invoke": true
+  },
+  {
+    "prompt": "Create a continuous integration pipeline with a python version matrix",
+    "invoke": true
+  },
+  {
+    "prompt": "Integració contínua per al projecte",
+    "invoke": true
+  },
+  {
+    "prompt": "Lista de comprobación para desplegar a producción",
+    "invoke": false
+  },
+  {
+    "prompt": "Arregla este test que falla",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es Docker",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe el mensaje de commit",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este PDF",
+    "invoke": false
+  }
+]

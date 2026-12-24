@@ -1,5 +1,5 @@
 // Espejo cliente de model_catalog.supports_tools (backend). Mantener en sync.
-const CAPABLE = ['qwen2.5','qwen3','qwen2','qwq','llama3.1','llama3.2','llama3.3',
+const CAPABLE = ['qwen3.8','qwen3.6','qwen3.5','gemma4','gpt-oss','glm-4','devstral','qwen3-coder','qwen2.5','qwen3','qwen2','qwq','llama3.1','llama3.2','llama3.3',
   'llama-3.1','llama-3.2','llama-3.3','mistral','mixtral','ministral','mathstral',
   'command-r','command-a','hermes3','nous-hermes2','firefunction','granite3',
   'granite-3','nemotron','deepseek-coder-v2','deepseek-v2','deepseek-v3','deepseek-r1',

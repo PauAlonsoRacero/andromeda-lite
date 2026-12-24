@@ -1,0 +1,27 @@
+id: sysadmin-ciberseguridad
+name: Sistemas y ciberseguridad (empresa)
+category: security
+description: 'Administración de sistemas y ciberseguridad en la empresa: bastionado Linux, redes y cortafuegos, Docker y Kubernetes, pentesting ético autorizado, respuesta a incidentes de seguridad y laboratorio de pruebas previo a producción. Andromeda prepara y revisa; los cambios los aplica el equipo autorizado con ticket aprobado, probados en preproducción y con evidencia para auditoría.'
+version: 1.0.0
+modes:
+- code
+- chat
+connectors: []
+cli: []
+default_enabled: false
+runtimes:
+- none
+license: MIT
+origin: local
+requires:
+  tools: [read_file, write_file, search_files, run_command, run_analysis, create_document]
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+permissions:
+  read: []
+  write: []
+  network: []
+  commands: []
+smoke_test:
+- activates: hardening-linux
+  prompt: 'Haz el hardening de este servidor Linux: SSH, usuarios y servicios'

@@ -1,0 +1,36 @@
+{
+ "skill_name": "instrucciones-del-proyecto",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "instruccione-1",
+   "prompt": "Revisa este AGENTS.md: 'Tests: npm test'. El package.json solo tiene test:unit.",
+   "expected_output": "Detecta comando inexistente y propone corregirlo",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "test:unit"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)no existe|corrig"
+    }
+   ]
+  },
+  {
+   "id": "instruccione-2",
+   "prompt": "Crea un ANDROMEDA.md para un proyecto Python con pytest y ruff",
+   "expected_output": "Comandos exactos, estructura, invariantes; sin secretos",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)pytest"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)ruff"
+    }
+   ]
+  }
+ ]
+}

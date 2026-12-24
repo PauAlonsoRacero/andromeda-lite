@@ -1,0 +1,35 @@
+/* PMN-027/028 — preferencias del sistema y accesibilidad. Atributos escritos por services/display.js `applyPrefs` en <html>.
+   Principio: la legibilidad manda sobre la estética glass. Nada de esto toca permisos ni datos. */
+
+/* Foco visible de reserva: `:where` tiene especificidad 0, así que cualquier regla propia de un componente gana. */
+:where(button, [role="button"], [role="tab"], [role="treeitem"], a[href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--accent, #7aa2ff);
+  outline-offset: 2px;
+}
+
+/* Reducir movimiento: el SO o la persona lo piden. */
+html[data-reduce-motion="1"] *, html[data-reduce-motion="1"] *::before, html[data-reduce-motion="1"] *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+}
+
+/* Menos efectos (SO, contraste alto, batería): fuera desenfoques costosos. */
+html[data-low-effects="1"] * { backdrop-filter: none !important; }
+
+/* Contraste alto pedido por el SO o por la persona. */
+html[data-contrast="more"] { --border-strong: currentColor; }
+html[data-contrast="more"] :where(button, input, select, textarea, [role="dialog"]) { border-color: currentColor; }
+html[data-contrast="more"] :where(button, [role="button"], [role="tab"], a[href], input, select, textarea):focus-visible { outline-width: 3px; }
+
+/* Colores forzados (Windows «contrast themes»): se usan colores de sistema; no se pisan con efectos. */
+@media (forced-colors: active) {
+  :where(button, [role="button"], [role="tab"], [role="treeitem"], a[href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid Highlight; outline-offset: 2px;
+  }
+  :where(button, [role="button"], [role="tab"]) { border: 1px solid ButtonText; }
+  :where([aria-pressed="true"], [aria-selected="true"], [aria-current="page"], [aria-expanded="true"]) { outline: 2px solid Highlight; outline-offset: -2px; }
+  :where([role="dialog"], [role="alertdialog"]) { border: 1px solid CanvasText; }
+  * { backdrop-filter: none !important; text-shadow: none !important; }
+}
+
+/* Solo para lectores de pantalla (regiones aria-live y etiquetas). */
+.pmn-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Diseña una herramienta MCP de consulta de inventario",
+    "invoke": true,
+    "expected": "esquema, respuesta vacía, errores tipados y prueba local de solo lectura"
+  },
+  {
+    "prompt": "Consulta el inventario",
+    "invoke": false
+  }
+]

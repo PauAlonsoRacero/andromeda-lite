@@ -105,6 +105,7 @@ class _Resp:
     async def aiter_lines(self):
         for p in self.partes:
             yield json.dumps({"message": {"content": p}})
+        yield json.dumps({"done": True})      # N3-007: un stream completo termina con `done`
 
 
 def _run_tools(monkeypatch, prompt, respuestas):

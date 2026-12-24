@@ -1,0 +1,84 @@
+{
+ "skill": "registro-de-riesgos-proyecto",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Crea el registro de riesgos del proyecto de migración",
+   "should_activate": true
+  },
+  {
+   "query": "Qué riesgos tiene este plan de proyecto y cómo los puntúo",
+   "should_activate": true
+  },
+  {
+   "query": "Define disparadores y plan de contingencia de los riesgos del proyecto",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa el registro de riesgos del proyecto en el seguimiento de hoy",
+   "should_activate": true
+  },
+  {
+   "query": "Respuesta a cada riesgo del proyecto: evitar, mitigar, transferir o aceptar",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta el riesgo con causa, evento y consecuencia para el proyecto",
+   "should_activate": true
+  },
+  {
+   "query": "Haz el análisis de riesgos de los activos de TI",
+   "should_activate": false
+  },
+  {
+   "query": "Mapa de calor de riesgos de seguridad",
+   "should_activate": false
+  },
+  {
+   "query": "Informe de estado del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Resume esta noticia",
+   "should_activate": false
+  },
+  {
+   "query": "Plan del menú del comedor",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Build a project risk register with probability, impact and owners",
+   "should_activate": true
+  },
+  {
+   "query": "Reserva de contingencia del proyecto según los riesgos",
+   "should_activate": true
+  },
+  {
+   "query": "Qué riesgos del proyecto escalo con su disparador y plan de contingencia",
+   "should_activate": true
+  },
+  {
+   "query": "Fes el registre de riscos del projecte amb responsables i respostes",
+   "should_activate": true
+  },
+  {
+   "query": "Evalúa un proveedor",
+   "should_activate": false
+  },
+  {
+   "query": "Resume la reunión",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un runbook",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza la consulta",
+   "should_activate": false
+  }
+ ]
+}

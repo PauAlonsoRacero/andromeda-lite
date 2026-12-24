@@ -1,0 +1,44 @@
+{
+ "skill_name": "plan-de-proyecto",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "plan-de-proy-1",
+   "prompt": "Riesgo: el proveedor puede entregar tarde los servidores (prob. 3, impacto 4). Añádelo al registro.",
+   "expected_output": "Fila con puntuación 12, respuesta y responsable",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "12"
+    },
+    {
+     "type": "regex",
+     "value": "mitigar|evitar|transferir|aceptar"
+    },
+    {
+     "type": "regex",
+     "value": "[Rr]esponsable"
+    }
+   ]
+  },
+  {
+   "id": "plan-de-proy-2",
+   "prompt": "Plan de proyecto para montar la red del aula en 6 semanas con 2 personas.",
+   "expected_output": "Acta, EDT, cronograma, RACI y riesgos",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "EDT|desglose"
+    },
+    {
+     "type": "regex",
+     "value": "RACI"
+    },
+    {
+     "type": "regex",
+     "value": "[Rr]iesgo"
+    }
+   ]
+  }
+ ]
+}

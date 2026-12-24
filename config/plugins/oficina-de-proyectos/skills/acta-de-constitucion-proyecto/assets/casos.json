@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Redacta el acta de constitución del proyecto de migración del correo",
+    "invoke": true
+  },
+  {
+    "prompt": "Necesito un project charter para presentar al patrocinador",
+    "invoke": true
+  },
+  {
+    "prompt": "Documento de arranque del proyecto con objetivos, alcance y criterios de éxito",
+    "invoke": true
+  },
+  {
+    "prompt": "Define el alcance y las exclusiones en el acta de constitución",
+    "invoke": true
+  },
+  {
+    "prompt": "Quiero la matriz RACI y los interesados para el acta de inicio del proyecto",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe los objetivos SMART del proyecto para su aprobación",
+    "invoke": true
+  },
+  {
+    "prompt": "Haz el diagrama de Gantt y la EDT",
+    "invoke": false
+  },
+  {
+    "prompt": "Informe de estado semanal del proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Registro de riesgos del proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume la reunión de kick-off",
+    "invoke": false
+  },
+  {
+    "prompt": "Redacta la propuesta comercial",
+    "invoke": false
+  }
+]

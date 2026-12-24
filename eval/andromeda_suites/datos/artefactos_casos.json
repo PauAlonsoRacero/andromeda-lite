@@ -1,0 +1,12 @@
+{
+ "_leeme": "Casos INVENTADOS: el modelo debe llamar a create_document (la herramienta real, con su descripción de producción) y el archivo generado debe validar, renderizar, reabrirse (docspec.verify) y tener la estructura pedida.",
+ "version": 1,
+ "casos": [
+  {"id": "doc-informe", "consulta": "Crea un documento Word informe.docx titulado «Informe trimestral» con un encabezado «Resumen», un párrafo breve y una tabla con columnas Mes y Ventas con dos filas: enero 100 y febrero 120.",
+   "espera": {"formato": "docx", "encabezado": "Resumen", "tabla_cabecera": ["Mes", "Ventas"], "min_filas": 2}},
+  {"id": "pres-plan", "consulta": "Crea una presentación plan.pptx con exactamente 3 diapositivas tituladas «Objetivos», «Plan» y «Riesgos», cada una con al menos dos viñetas.",
+   "espera": {"formato": "pptx", "titulos": ["Objetivos", "Plan", "Riesgos"], "min_vinetas": 2}},
+  {"id": "hoja-gastos", "consulta": "Crea una hoja de cálculo gastos.xlsx con una hoja llamada «Gastos», columnas Concepto (texto) e Importe (número), tres filas de gastos de ejemplo y una fórmula en B5 que sume B2:B4.",
+   "espera": {"formato": "xlsx", "hoja": "Gastos", "columnas": ["Concepto", "Importe"], "filas": 3, "formula": {"celda": "B5", "contiene": "SUM(B2:B4)"}}}
+ ]
+}

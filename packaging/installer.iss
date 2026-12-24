@@ -6,7 +6,7 @@
 
 #define AppName "Andromeda"
 #define AppPublisher "Pablo Alonso"
-#define AppURL "https://github.com/paualonso/andromeda-lite"
+#define AppURL "https://github.com/PauAlonsoRacero/andromeda-lite"
 ; Lee la versión del archivo VERSION en la raíz del repo (relativo a este .iss)
 #define AppVersion Trim(FileRead(FileOpen(SourcePath + "..\VERSION")))
 

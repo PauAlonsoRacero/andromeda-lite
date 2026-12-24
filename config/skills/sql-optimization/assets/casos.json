@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Reduce el coste de una consulta con LEFT JOIN",
+    "invoke": true,
+    "expected": "misma cardinalidad incluso con claves sin correspondencia"
+  },
+  {
+    "prompt": "Explica SQL en una frase",
+    "invoke": false
+  }
+]

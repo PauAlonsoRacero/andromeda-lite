@@ -14,7 +14,9 @@ Endpoints:
   DELETE /api/context          → limpiar el índice
 """
 
+import asyncio
 import logging
+import os
 from pathlib import Path
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
@@ -49,6 +51,52 @@ def _estimate_tokens(text: str) -> int:
     return len(text) // 4
 
 
+_PRUNE_DIRS = {'node_modules', '__pycache__', '.git', 'dist', 'build', '.venv', 'venv', '.andromeda-worktrees'}
+
+
+def _walk_files(root: Path):
+    """Recorre root en orden estable, sin entrar en carpetas excluidas ni ocultas."""
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+        dirnames[:] = sorted(d for d in dirnames if d not in _PRUNE_DIRS and not d.startswith('.'))
+        for name in sorted(filenames):
+            yield Path(dirpath) / name
+
+
+def _index_sync(project_path: Path):
+    """Indexado bloqueante (E/S de disco): se ejecuta en un hilo, nunca en el bucle de eventos."""
+    files_indexed = []
+    total_tokens = 0
+    skipped = []
+    for file_path in _walk_files(project_path):
+        if not file_path.is_file():
+            continue
+        if not _should_index(file_path):
+            continue
+        if len(files_indexed) >= MAX_FILES:
+            skipped.append(file_path.relative_to(project_path).as_posix())
+            continue
+        try:
+            size = file_path.stat().st_size
+            if size > MAX_FILE_SIZE:
+                skipped.append(f"{file_path.relative_to(project_path)} (demasiado grande)")
+                continue
+            content = file_path.read_text(encoding="utf-8", errors="ignore")
+            tokens = _estimate_tokens(content)
+            if total_tokens + tokens > MAX_TOTAL_TOKENS:
+                skipped.append(f"{file_path.relative_to(project_path)} (límite tokens)")
+                continue
+            files_indexed.append({
+                "path": file_path.relative_to(project_path).as_posix(),
+                "content": content,
+                "tokens": tokens,
+                "ext": file_path.suffix,
+            })
+            total_tokens += tokens
+        except Exception as exc:
+            skipped.append(f"{file_path.name}: {exc}")
+    return files_indexed, total_tokens, skipped
+
+
 @router.post("/index")
 async def index_project(request: Request) -> JSONResponse:
     """
@@ -67,40 +115,7 @@ async def index_project(request: Request) -> JSONResponse:
             "error": f"Directorio no encontrado: {path}"
         })
 
-    files_indexed = []
-    total_tokens  = 0
-    skipped       = []
-
-    for file_path in sorted(project_path.rglob("*")):
-        if not file_path.is_file(): continue
-        if not _should_index(file_path): continue
-        if len(files_indexed) >= MAX_FILES:
-            skipped.append(file_path.relative_to(project_path).as_posix())
-            continue
-
-        try:
-            size = file_path.stat().st_size
-            if size > MAX_FILE_SIZE:
-                skipped.append(f"{file_path.relative_to(project_path)} (demasiado grande)")
-                continue
-
-            content = file_path.read_text(encoding="utf-8", errors="ignore")
-            tokens  = _estimate_tokens(content)
-
-            if total_tokens + tokens > MAX_TOTAL_TOKENS:
-                skipped.append(f"{file_path.relative_to(project_path)} (límite tokens)")
-                continue
-
-            rel_path = file_path.relative_to(project_path).as_posix()
-            files_indexed.append({
-                "path":    rel_path,
-                "content": content,
-                "tokens":  tokens,
-                "ext":     file_path.suffix,
-            })
-            total_tokens += tokens
-        except Exception as exc:
-            skipped.append(f"{file_path.name}: {exc}")
+    files_indexed, total_tokens, skipped = await asyncio.to_thread(_index_sync, project_path)
 
     # Guardar en app.state
     request.app.state.project_context = {
@@ -189,9 +204,15 @@ async def query_with_context(request: Request) -> JSONResponse:
         active = registry.get_active()
         sw_eng = next((s for s in active if s.id == 'software-engineering'), None)
         model  = (sw_eng or active[0] if active else None)
-        model  = model.model_name if model else "mistral:7b"
+        model  = model.model_name if model else None
+        if not model:
+            from app.providers import single_model
+            model = single_model.get_active()
+        if not model:
+            return JSONResponse(status_code=409, content={"error_key": "err.no_model_available"})
 
     try:
+        await __import__("app.providers.single_model", fromlist=["ensure_logged"]).ensure_logged(settings.ollama_base_url, model, donde="consulta con contexto")   # un solo LLM
         async with httpx.AsyncClient(trust_env=False) as client:
             r = await client.post(
                 f"{settings.ollama_base_url}/api/chat",
@@ -219,7 +240,8 @@ async def query_with_context(request: Request) -> JSONResponse:
             "project":       ctx["name"],
         })
     except Exception as exc:
-        return JSONResponse(status_code=500, content={"error": str(exc)})
+        from app.security.errors import public_error
+        return public_error(exc, status=500, context="context")  # CORE-06
 
 
 @router.delete("")

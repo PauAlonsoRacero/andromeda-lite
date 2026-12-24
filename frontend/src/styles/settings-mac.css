@@ -1,0 +1,77 @@
+/* settings-mac.css — Configuración estilo Ajustes del Sistema de macOS.
+   Barra lateral con buscador e iconos de color, grupos "inset" de filas con separadores,
+   interruptores de 40×24 y títulos de grupo en minúsculas. Se carga tras index.css y liquid.css.
+   Sirve a los dos diseños (1.0 y 1.1), en claro y oscuro, con solo variables del tema. */
+
+/* ── Barra lateral ── */
+.cfg-nav { width: 236px; flex-shrink: 0; padding: 18px 10px 16px; overflow-y: auto; border-right: 1px solid var(--hairline);
+  background: var(--surface-1); display: flex; flex-direction: column; gap: 2px; }
+body.design-11 .cfg-nav { background: var(--sidebar-bg); }
+.cfg-search { position: relative; margin: 0 2px 12px; color: var(--text-3); }
+.cfg-search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.cfg-search input { width: 100%; height: 30px; box-sizing: border-box; padding: 0 10px 0 30px; border-radius: 9px; border: 1px solid var(--hairline);
+  background: var(--field-bg); color: var(--text-1); font: inherit; font-size: 13px; outline: none; transition: box-shadow .2s var(--ease-mac, ease), border-color .2s; }
+.cfg-search input::placeholder { color: var(--text-3); }
+.cfg-search input:focus-visible { border-color: var(--accent-vivid, var(--blue)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-vivid, var(--blue)) 28%, transparent); }
+.cfg-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 5px 8px; border-radius: 9px; border: 0; background: transparent;
+  color: var(--text-1); text-align: left; cursor: pointer; font: inherit; transition: background .15s var(--ease-mac, ease); }
+.cfg-item:hover { background: var(--hover-surface); }
+.cfg-item.on { background: color-mix(in srgb, var(--accent-vivid, var(--blue)) 76%, #000); color: #fff; }   /* blanco sobre el azul puro da 3,6:1 (AA exige 4,5) */
+body.accent-light .cfg-item.on { background: var(--accent-vivid, var(--blue)); color: #1a1a1a; }
+.cfg-item:focus-visible { outline: 2px solid var(--accent-vivid, var(--blue)); outline-offset: 1px; }
+.cfg-ico { width: 22px; height: 22px; flex-shrink: 0; display: grid; place-items: center; transition: transform .25s var(--ease-mac, ease), color .15s; }
+.cfg-item:hover .cfg-ico { transform: scale(1.08); }
+.cfg-item.on .cfg-ico { color: currentColor !important; }
+.cfg-ico svg { width: 19px; height: 19px; stroke-width: 1.8; }
+.cfg-label { font-size: var(--fs-base); font-weight: var(--fw-medium); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cfg-none { padding: 14px 10px; font-size: 13px; color: var(--text-3); }
+
+/* ── Contenido ── */
+.cfg-content .panel-page-title { font-size: var(--fs-xl); letter-spacing: -.02em; }
+.set-cap { text-transform: none !important; letter-spacing: 0 !important; font-size: var(--fs-sm) !important; font-weight: var(--fw-semibold) !important;
+  color: var(--text-3) !important; padding-left: 14px; }
+
+/* Filas: las consecutivas forman un grupo redondeado con separadores inset */
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 11px 16px; box-sizing: border-box;
+  background-color: var(--surface-2); border: 1px solid var(--hairline); border-top-width: 0; }
+.set-row:not(.set-row + .set-row) { border-top-width: 1px; border-radius: 12px 12px 0 0; margin-top: 12px; }
+.set-row:not(:has(+ .set-row)) { border-radius: 0 0 12px 12px; margin-bottom: 12px; }
+.set-row:not(.set-row + .set-row):not(:has(+ .set-row)) { border-radius: var(--rad-lg); }
+.set-row + .set-row { background-image: linear-gradient(var(--hairline), var(--hairline)); background-size: calc(100% - 32px) 1px;
+  background-position: 16px 0; background-repeat: no-repeat; }
+.set-row-text { flex: 1; min-width: 0; }
+.set-row-title { font-size: var(--fs-base); font-weight: var(--fw-medium); color: var(--text-1); }
+.set-row-desc { font-size: var(--fs-sm); color: var(--text-3); line-height: var(--lh-snug); margin-top: 2px; }
+.set-row-ctl { flex-shrink: 0; display: flex; align-items: center; gap: 10px; }
+
+/* Interruptor tipo macOS */
+.sw { position: relative; width: 40px; height: 24px; padding: 0; border: 0; border-radius: var(--rad-lg); flex-shrink: 0; cursor: pointer;
+  background: var(--toggle-off); transition: background .25s var(--ease-mac, ease), box-shadow .2s; }
+.sw.on { background: var(--green); }
+.sw-knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: var(--rad-round); background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.35), 0 0 0 .5px rgba(0,0,0,.08); transition: transform .35s var(--spring, cubic-bezier(.34,1.4,.64,1)); }
+.sw.on .sw-knob { transform: translateX(16px); }
+.sw:active .sw-knob { width: 24px; }
+.sw.on:active .sw-knob { transform: translateX(12px); }
+.sw:focus-visible { outline: 2px solid var(--accent-vivid, var(--blue)); outline-offset: 2px; }
+
+/* Tarjetas dentro de Configuración = grupos "inset" planos */
+.cfg-content .card { background: var(--surface-2); border: 1px solid var(--hairline); border-radius: var(--rad-lg); box-shadow: none; padding: 16px; }
+.cfg-content .card:hover { transform: none; box-shadow: none; border-color: var(--hairline); }
+.cfg-content .card-title { font-size: var(--fs-base); }
+.cfg-content .g-input { border-radius: var(--rad-md); border-color: var(--hairline); background: var(--field-bg); }
+.cfg-content input[type="range"] { accent-color: var(--accent-vivid, var(--blue)); }
+.cfg-content .snd-pack { padding: 5px 12px; }
+.cfg-content .ct-card { border-radius: var(--rad-xl); }
+
+@media (prefers-reduced-motion: reduce) { .sw, .sw-knob, .cfg-item, .cfg-search input { transition: none; } }
+
+.cfg-title { font-size: var(--fs-xl); font-weight: var(--fw-bold); letter-spacing: -.02em; color: var(--text-1); margin: 0 0 14px; }
+
+/* Control segmentado (escala / calidad) */
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px; background: var(--inset-surface); border: 1px solid var(--hairline); }
+.seg-b { border: 0; background: transparent; color: var(--text-2); font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-semibold);
+  padding: 5px 11px; border-radius: 7px; cursor: pointer; transition: background .15s, color .15s; }
+.seg-b:hover { color: var(--text-1); }
+.seg-b.on { background: var(--hover-surface); color: var(--text-1); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.seg-wrap { flex-wrap: wrap; max-width: 420px; justify-content: flex-end; }

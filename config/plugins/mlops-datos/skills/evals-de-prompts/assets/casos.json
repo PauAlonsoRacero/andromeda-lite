@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Quiero evaluar el prompt del resumidor con casos de prueba",
+    "invoke": true
+  },
+  {
+    "prompt": "Compara dos versiones del prompt del agente con evals",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Cómo sé si mi cambio de prompt empeora? Regresión del prompt",
+    "invoke": true
+  },
+  {
+    "prompt": "Banco de casos con aserciones para el prompt de extracción",
+    "invoke": true
+  },
+  {
+    "prompt": "Build LLM evals with pass@k for my prompt change",
+    "invoke": true
+  },
+  {
+    "prompt": "Com puc avaluar prompts amb repeticions i llavor fixa?",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Qué modelo de Ollama es mejor para resumir?",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe tests unitarios para el parser",
+    "invoke": false
+  },
+  {
+    "prompt": "Evalúa mi modelo de clasificación con F1",
+    "invoke": false
+  },
+  {
+    "prompt": "El JSON que devuelve el modelo sale roto",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este documento",
+    "invoke": false
+  }
+]

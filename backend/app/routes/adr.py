@@ -8,13 +8,19 @@ usando las IAs de Andromeda.
 Formato: MADR (Markdown Architecture Decision Records)
 """
 
+import json
 import logging
 import datetime
+import httpx
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
 logger = logging.getLogger("andromeda.adr")
 router = APIRouter()
+
+# Tiempo máximo SIN recibir ningún trozo de Ollama. Es de inactividad, no un tope
+# total: un modelo lento (p. ej. gemma3:27b a ~8 tok/s) que sigue escribiendo no falla.
+ADR_INACTIVIDAD_S = 120.0
 
 ADR_SYSTEM_PROMPT = """Eres un arquitecto de software senior experto en documentar decisiones técnicas.
 Tu tarea es generar Architecture Decision Records (ADRs) completos y profesionales en formato MADR.
@@ -45,14 +51,16 @@ async def generate_adr(request: Request) -> JSONResponse:
         "project": "Andromeda"
     }
     """
-    import httpx
     body     = await request.json()
     decision = body.get("decision", "")
     context  = body.get("context", "")
     options  = body.get("options", [])
     chosen   = body.get("chosen", "")
     project  = body.get("project", "Sistema")
-    adr_num  = body.get("number", 1)
+    adr_num  = body.get("number") or 1
+    # HF121-03: se valida ANTES de cargar el modelo; un número como texto rompía el nombre del archivo tras generar el ADR entero.
+    if not isinstance(decision, str) or not isinstance(options, list) or isinstance(adr_num, bool) or not isinstance(adr_num, int):
+        return JSONResponse(status_code=400, content={"error_key": "err.invalid_input"})
 
     if not decision:
         return JSONResponse(status_code=400, content={"error_key": "err.decision_required"})
@@ -63,7 +71,19 @@ async def generate_adr(request: Request) -> JSONResponse:
     # Usar technical-writer o generalist
     active  = registry.get_active()
     writer  = next((s for s in active if s.id in ('technical-writer','generalist')), None)
-    model   = writer.model_name if writer else "mistral:7b"
+    model   = None
+    if writer:
+        try:
+            model = registry._pick_available(writer.model_name)      # la misma ruta que el chat: uno instalado
+        except Exception:                                             # noqa: BLE001
+            model = writer.model_name
+    if not model:
+        return JSONResponse(status_code=409, content={
+            "error_key": "err.no_model_available",
+        })
+    # Lite: una sola IA cargada cada vez. Sin esto el ADR dejaba cargado el LLM anterior y el nuevo a la vez.
+    from app.providers import single_model
+    await single_model.ensure(settings.ollama_base_url, model)
 
     options_text = "\n".join(f"- {o}" for o in options) if options else "No especificadas"
     prompt = f"""Genera un ADR completo para el proyecto {project}.
@@ -79,22 +99,14 @@ Genera el ADR completo en formato MADR con todas las secciones.
 Incluye pros y contras de cada opción, consecuencias de la decisión, y referencias si aplica."""
 
     try:
-        async with httpx.AsyncClient() as client:
-            r = await client.post(
-                f"{settings.ollama_base_url}/api/chat",
-                json={
-                    "model":    model,
-                    "messages": [
-                        {"role": "system", "content": ADR_SYSTEM_PROMPT},
-                        {"role": "user",   "content": prompt},
-                    ],
-                    "options": {"temperature": 0.2, "num_predict": 2000},
-                    "stream":  False,
-                },
-                timeout=60.0,
-            )
-            r.raise_for_status()
-            adr_content = r.json().get("message", {}).get("content", "")
+        adr_content = await _generar_en_streaming(
+            settings.ollama_base_url,
+            model,
+            [
+                {"role": "system", "content": ADR_SYSTEM_PROMPT},
+                {"role": "user",   "content": prompt},
+            ],
+        )
 
         # Generar nombre de archivo
         slug = decision.lower().replace(" ", "-")[:50]
@@ -108,8 +120,46 @@ Incluye pros y contras de cada opción, consecuencias de la decisión, y referen
             "model":    model,
             "number":   adr_num,
         })
+    except httpx.TimeoutException:
+        logger.warning("ADR: el modelo %s dejó de responder %.0f s", model, ADR_INACTIVIDAD_S)
+        return JSONResponse(status_code=504, content={
+            "error": f"El modelo {model} dejó de responder durante {int(ADR_INACTIVIDAD_S)} s. "
+                     "Prueba con un modelo más pequeño o reintenta cuando no haya otra carga.",
+        })
+    except httpx.ConnectError:
+        return JSONResponse(status_code=503, content={"error": "Ollama no responde. Ábrelo y vuelve a intentarlo."})
     except Exception as exc:
-        return JSONResponse(status_code=500, content={"error": str(exc)})
+        # str(ReadTimeout) puede ser vacío: usar siempre el tipo de error.
+        detalle = str(exc) or type(exc).__name__
+        logger.error("ADR: fallo generando el ADR: %s", detalle)
+        return JSONResponse(status_code=500, content={"error": detalle})
+
+
+async def _generar_en_streaming(base_url: str, model: str, messages: list[dict]) -> str:
+    """Pide la respuesta a Ollama en streaming internamente y devuelve el texto completo."""
+    partes: list[str] = []
+    timeout = httpx.Timeout(connect=10.0, read=ADR_INACTIVIDAD_S, write=30.0, pool=10.0)
+    await __import__("app.providers.single_model", fromlist=["ensure_logged"]).ensure_logged(base_url, model, donde="ADR")   # un solo LLM
+    async with httpx.AsyncClient(timeout=timeout, trust_env=False) as client:
+        async with client.stream(
+            "POST",
+            f"{base_url}/api/chat",
+            json={
+                "model":    model,
+                "messages": messages,
+                "options":  {"temperature": 0.2, "num_predict": 2000},
+                "stream":   True,
+            },
+        ) as r:
+            r.raise_for_status()
+            async for linea in r.aiter_lines():
+                if not linea.strip():
+                    continue
+                trozo = json.loads(linea)
+                partes.append((trozo.get("message") or {}).get("content", ""))
+                if trozo.get("done"):
+                    break
+    return "".join(partes)
 
 
 @router.post("/list-templates")

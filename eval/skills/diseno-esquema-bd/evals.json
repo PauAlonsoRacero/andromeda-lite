@@ -1,0 +1,25 @@
+{
+ "skill_name": "diseno-esquema-bd",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "bd-1",
+   "prompt": "Diseña el esquema SQL (PostgreSQL) para alumnos, cursos y matrículas (N:M).",
+   "expected_output": "Tabla puente con FKs e índices.",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "CREATE TABLE"
+    },
+    {
+     "type": "regex",
+     "value": "REFERENCES"
+    },
+    {
+     "type": "regex",
+     "value": "matr[ií]culas?"
+    }
+   ]
+  }
+ ]
+}

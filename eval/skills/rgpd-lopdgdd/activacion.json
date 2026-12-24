@@ -1,0 +1,84 @@
+{
+ "skill": "rgpd-lopdgdd",
+ "nota": "Ronda 2 (01-dic), sysadmin-ciberseguridad: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "¿Cumple mi app con el RGPD? Guarda emails y fechas de nacimiento",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta la cláusula informativa de protección de datos del formulario",
+   "should_activate": true
+  },
+  {
+   "query": "¿Necesito una EIPD para la videovigilancia del centro?",
+   "should_activate": true
+  },
+  {
+   "query": "Registro de actividades de tratamiento para la academia",
+   "should_activate": true
+  },
+  {
+   "query": "GDPR compliance checklist for my web shop",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa la protecció de dades d'aquesta aplicació segons la LOPDGDD",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa este contrato de alquiler",
+   "should_activate": false
+  },
+  {
+   "query": "Hemos sufrido ransomware en el servidor",
+   "should_activate": false
+  },
+  {
+   "query": "Adecuación al Esquema Nacional de Seguridad",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe la política de contraseñas del dominio",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este artículo de prensa",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Un usuario pide borrar sus datos personales, ¿en qué plazo respondo?",
+   "should_activate": true
+  },
+  {
+   "query": "¿Qué base jurídica uso para enviar la newsletter? RGPD",
+   "should_activate": true
+  },
+  {
+   "query": "Política de privacidad conforme a la LOPDGDD para la web",
+   "should_activate": true
+  },
+  {
+   "query": "¿Hace falta delegado de protección de datos en un instituto?",
+   "should_activate": true
+  },
+  {
+   "query": "Audita las dependencias del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Bastiona el servidor de correo",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un informe con citas sobre la IA en educación",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa la ortografía de este texto",
+   "should_activate": false
+  }
+ ]
+}

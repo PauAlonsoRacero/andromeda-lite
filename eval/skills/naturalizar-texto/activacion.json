@@ -1,0 +1,84 @@
+{
+ "skill": "naturalizar-texto",
+ "nota": "Ronda 5 (15-dic), adaptadas de GitHub: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Este texto suena a IA, hazlo más natural",
+   "should_activate": true
+  },
+  {
+   "query": "Haz que este párrafo suene más humano",
+   "should_activate": true
+  },
+  {
+   "query": "Quítale el tono de ChatGPT a este post",
+   "should_activate": true
+  },
+  {
+   "query": "Naturaliza este texto sin cambiar lo que dice",
+   "should_activate": true
+  },
+  {
+   "query": "Rewrite this to sound human, it has AI tells",
+   "should_activate": true
+  },
+  {
+   "query": "Que suene menos artificial esta carta",
+   "should_activate": true
+  },
+  {
+   "query": "Corrige la ortografía",
+   "should_activate": false
+  },
+  {
+   "query": "Traduce al inglés",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este documento",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo para el cliente",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un artículo nuevo sobre IA",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Humanize this text",
+   "should_activate": true
+  },
+  {
+   "query": "Fes que soni natural aquest text",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa el estilo: suena a IA",
+   "should_activate": true
+  },
+  {
+   "query": "Más humano y menos inflado este texto de LinkedIn",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un informe técnico",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es un LLM",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un gráfico",
+   "should_activate": false
+  }
+ ]
+}

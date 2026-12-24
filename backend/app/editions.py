@@ -50,8 +50,8 @@ class Feature:
         return edition in self.editions
 
 
-# El núcleo (orquestación multi-IA, chat, especialistas, MLOps local, privacidad)
-# está en AMBAS ediciones: Lite es un producto completo, no una demo.
+# Lite gestiona los modelos en ramas lineales (una IA activa cada vez, por potencia y complejidad) y es un producto
+# completo, no una demo. La orquestación multi-IA, la fusión, el fine-tuning y el multiusuario son de Pro (docs/FRONTERA-LITE-PRO.md).
 FEATURES: List[Feature] = [
     # ── Andromeda Lite (gratis, open source) ──
     Feature("local_inference", "Inferencia 100% local", (LITE, PRO),
@@ -60,8 +60,8 @@ FEATURES: List[Feature] = [
             "Crea, edita y borra archivos reales (docx, xlsx, pdf, md)."),
     Feature("mcp_tools", "Herramientas MCP", (LITE, PRO),
             "Conecta la IA a archivos, web, memoria, terminal y más vía servidores MCP."),
-    Feature("codex", "Codex (ejecución de código)", (LITE, PRO),
-            "Editor con ejecución en sandbox para múltiples lenguajes."),
+    Feature("codex", "Ejecutar código (panel de Code)", (LITE, PRO),
+            "Panel «Ejecutar» de Code: ejecuta fragmentos en sandbox en varios lenguajes."),
     Feature("incognito", "Modo incógnito", (LITE, PRO),
             "Sesión sin historial ni rastro, con interfaz noir."),
 

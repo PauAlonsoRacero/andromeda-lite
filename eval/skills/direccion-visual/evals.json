@@ -1,0 +1,32 @@
+{
+ "skill_name": "direccion-visual",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "direccion-visual-1",
+   "prompt": "Dale una dirección visual propia a una página para una ferretería de barrio",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)paleta|colores"
+    },
+    {
+     "type": "regex",
+     "value": "#[0-9A-Fa-f]{6}"
+    }
+   ]
+  },
+  {
+   "id": "direccion-visual-2",
+   "prompt": "Que la landing de un estudio de yoga no parezca plantilla: plan visual",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)tipograf|fuente"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,261 @@
+{
+ "_leeme": "QA-04 (Plan Maestro v10): hallazgo → tarea → estado → pruebas de regresión (nodeid). Lo verifica tests/test_v10_qa04_trazabilidad.py.",
+ "G-001": {
+  "tarea": "CORE-02",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_core02_needs_runtime.py::test_el_catalogo_completo_pasa_por_wrap_sin_runtime_desconocido",
+   "tests/test_v10_core02_needs_runtime.py::test_falta_node_da_un_error_accionable_y_no_lanza_nada"
+  ]
+ },
+ "G-002": {
+  "tarea": "SEC-03",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec03_secretos.py::test_clave_solo_en_el_almacen_basta_para_conectar",
+   "tests/test_secrets_keyring.py::test_el_almacen_gana_y_el_entorno_es_el_respaldo"
+  ]
+ },
+ "G-003": {
+  "tarea": "SEC-03",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec03_secretos.py::test_el_secreto_no_llega_a_argv_y_viaja_por_el_entorno",
+   "tests/test_v10_sec03_secretos.py::test_ningun_conector_del_catalogo_expande_un_secreto_fuera_de_una_cabecera_de_mcp_remote"
+  ]
+ },
+ "G-004": {
+  "tarea": "SEC-07",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec07_matriz_permisos.py::test_misma_decision_en_los_dos_caminos",
+   "tests/test_v10_sec07_matriz_permisos.py::test_h04_confirmada_una_herramienta_mcp_no_registrada_se_deniega",
+   "tests/test_v10_sec07_matriz_permisos.py::test_un_nombre_de_lectura_no_hace_de_lectura_a_un_conector_sin_verificar"
+  ]
+ },
+ "G-010": {
+  "tarea": "SEC-01",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec01_sandbox_run.py::test_el_comando_se_envuelve_sin_red_y_la_respuesta_dice_la_verdad",
+   "tests/test_v10_sec01_sandbox_run.py::test_real_no_lee_ssh_ni_abre_red"
+  ]
+ },
+ "G-011": {
+  "tarea": "SEC-02",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec02_instalacion_confirmada.py::test_sin_confirmar_solo_propone_el_comando",
+   "tests/test_v10_sec02_instalacion_confirmada.py::test_confirmacion_incompleta_o_de_otro_comando_no_ejecuta"
+  ]
+ },
+ "G-012": {
+  "tarea": "SEC-01",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec01_sandbox_run.py::test_check_ya_no_promete_que_sea_seguro"
+  ]
+ },
+ "G-013": {
+  "tarea": "SEC-04",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec04_rutas_sensibles.py::test_cubre_agentes_de_ia_bases_de_datos_y_llaveros",
+   "tests/test_v10_sec04_rutas_sensibles.py::test_el_guardian_niega_leer_las_rutas_nuevas_y_no_las_del_proyecto"
+  ]
+ },
+ "G-015": {
+  "tarea": "SEC-01",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec01_sandbox_run.py::test_timeout_invalido_da_400"
+  ]
+ },
+ "G-016": {
+  "tarea": "SEC-01",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec01_sandbox_run.py::test_modo_exigido_sin_aislamiento_real_bloquea_y_no_ejecuta"
+  ]
+ },
+ "G-017": {
+  "tarea": "SEC-05",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec05_limites.py::test_cuerpo_chunked_grande_da_413_y_no_se_guarda",
+   "tests/test_v10_sec05_limites.py::test_middleware_puro_corta_sin_content_length"
+  ]
+ },
+ "G-018": {
+  "tarea": "SEC-06",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec06_origenes.py::test_produccion_no_da_cors_ni_token_a_un_origen_de_desarrollo",
+   "tests/test_v10_sec06_origenes.py::test_los_origenes_de_desarrollo_solo_valen_en_desarrollo"
+  ]
+ },
+ "G-019": {
+  "tarea": "SEC-06",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec06_origenes.py::test_documentacion_de_la_api_cerrada_fuera_de_desarrollo"
+  ]
+ },
+ "G-020": {
+  "tarea": "SEC-06",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec06_origenes.py::test_cabeceras_de_seguridad_unicas_tambien_en_los_rechazos"
+  ]
+ },
+ "G-021": {
+  "tarea": "SEC-06",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec06_ratelimit.py::test_las_claves_caducadas_se_purgan",
+   "tests/test_v10_sec06_ratelimit.py::test_tope_de_claves_vivas_descarta_las_mas_antiguas"
+  ]
+ },
+ "G-024": {
+  "tarea": "SEC-09",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_qa04_hallazgos_abiertos.py::test_G024_el_cuerpo_de_una_clave_no_llega_al_diagnostico",
+   "tests/test_v10_qa04_hallazgos_abiertos.py::test_G024_un_formulario_con_contrasena_no_llega_al_diagnostico",
+   "tests/test_v10_sec09_canario_diagnostico.py::test_canario_ausente_en_todos_los_destinos"
+  ]
+ },
+ "G-025": {
+  "tarea": "SEC-12",
+  "estado": "verificado",
+  "pruebas": [
+   "tests/test_v10_sec12_barreras.py::test_B_FILES_2_las_rutas_de_lectura_no_salen_de_la_carpeta",
+   "tests/test_v10_sec12_barreras.py::test_B_FILES_3_la_vista_previa_por_ruta_no_sale_de_la_carpeta"
+  ]
+ },
+ "G-026": {
+  "tarea": "SEC-08",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_qa04_hallazgos_abiertos.py::test_G026_intentos_fallidos_seguidos_bloquean_el_usuario",
+   "tests/test_v10_sec08_cuenta_local.py::test_bloqueo_por_usuario_y_desbloqueo_al_acertar"
+  ]
+ },
+ "G-028": {
+  "tarea": "SEC-05",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec05_limites.py::test_tabla_de_limites_unica_y_coherente_con_las_rutas",
+   "tests/test_v10_sec05_limites.py::test_la_subida_se_escribe_a_disco_por_trozos_con_tope"
+  ]
+ },
+ "G-029": {
+  "tarea": "SEC-08",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_qa04_hallazgos_abiertos.py::test_G029_borrar_la_cuenta_exige_confirmacion",
+   "tests/test_v10_sec08_cuenta_local.py::test_borrar_cuenta_cloud_exige_confirmacion"
+  ]
+ },
+ "G-053": {
+  "tarea": "SEC-12/PANE-02",
+  "estado": "requisito",
+  "pruebas": [
+   "tests/test_v10_sec12_barreras.py::test_B_WS_1_el_websocket_rechaza_un_origen_ajeno",
+   "tests/test_v10_sec12_barreras.py::test_B_WS_2_el_websocket_rechaza_un_host_ajeno_dns_rebinding",
+   "tests/test_v10_sec12_barreras.py::test_B_WS_3_el_token_no_viaja_en_la_url"
+  ]
+ },
+ "G-054": {
+  "tarea": "SEC-12/PANE-02",
+  "estado": "requisito",
+  "pruebas": [
+   "tests/test_v10_sec12_barreras.py::test_B_PTY_1_el_pty_usa_el_entorno_de_lista_blanca",
+   "tests/test_v10_sec12_barreras.py::test_B_ENV_1_el_entorno_de_los_procesos_hijos_no_lleva_token_ni_claves"
+  ]
+ },
+ "G-055": {
+  "tarea": "SEC-12/PANE-03",
+  "estado": "requisito",
+  "pruebas": [
+   "tests/test_v10_sec12_barreras.py::test_B_BROWSER_1_bloquea_andromeda_y_las_redes_privadas",
+   "tests/test_v10_sec12_barreras.py::test_B_BROWSER_2_perfil_sin_cookies_de_andromeda_y_sin_descargas_ni_permisos"
+  ]
+ },
+ "G-056": {
+  "tarea": "SEC-12",
+  "estado": "verificado",
+  "pruebas": [
+   "tests/test_v10_sec12_barreras.py::test_B_FILES_1_un_enlace_simbolico_que_sale_del_proyecto_no_se_sigue"
+  ]
+ },
+ "G-058": {
+  "tarea": "REL-01",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_rel01_ci.py::test_un_backend_caido_hace_fallar_el_humo",
+   "tests/test_v10_rel01_ci.py::test_kubeconform_con_version_y_hash_fijos",
+   "tests/test_v10_rel01_ci.py::test_el_job_e2e_ejecuta_todos_los_archivos_e2e_incluidos_los_marcados"
+  ]
+ },
+ "G-067": {
+  "tarea": "SEC-07",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_g067_parser_llamadas.py::test_extrae_llamadas_con_cualquier_anidamiento",
+   "tests/test_v10_sec07_matriz_permisos.py::test_llamada_mal_formada_genera_aviso"
+  ]
+ },
+ "G-068": {
+  "tarea": "SEC-09",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_qa04_hallazgos_abiertos.py::test_G068_un_token_en_la_consulta_no_llega_al_diagnostico",
+   "tests/test_v10_sec09_canario_diagnostico.py::test_canario_ausente_en_todos_los_destinos"
+  ]
+ },
+ "N-01": {
+  "tarea": "REL-01",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_p53_repositorio.py::test_claude_md_y_plantillas"
+  ]
+ },
+ "N-02": {
+  "tarea": "DOC-05",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_n02_sync_version.py::test_un_argumento_que_no_es_version_no_cambia_nada"
+  ]
+ },
+ "N-05": {
+  "tarea": "REL-01",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_rel01_ci.py::test_el_comando_documentado_de_pruebas_funciona_con_el_lock"
+  ]
+ },
+ "DEP-npm": {
+  "tarea": "Dependabot #1-#7",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_deps_npm_parcheadas.py::test_ninguna_dependencia_con_aviso_conocido_por_debajo_del_parche"
+  ]
+ },
+ "G-042": {
+  "tarea": "SEC-11",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec11_salidas_y_arranques.py::test_wake_ollama_respeta_el_ajuste",
+   "tests/test_v10_sec11_salidas_y_arranques.py::test_la_promesa_publica_dice_lo_que_hace"
+  ]
+ },
+ "G-043": {
+  "tarea": "SEC-11",
+  "estado": "corregido",
+  "pruebas": [
+   "tests/test_v10_sec11_salidas_y_arranques.py::test_sin_consentimiento_no_se_descarga_nada",
+   "tests/test_v10_sec11_salidas_y_arranques.py::test_arranque_completo_sin_conexiones_externas"
+  ]
+ }
+}

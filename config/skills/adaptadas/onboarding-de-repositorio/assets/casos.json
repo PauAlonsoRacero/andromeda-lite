@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Soy nuevo en este repositorio, ¿por dónde empiezo?",
+    "invoke": true
+  },
+  {
+    "prompt": "Explícame cómo está organizado este repo",
+    "invoke": true
+  },
+  {
+    "prompt": "Prepara una guía de onboarding para el proyecto",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Cuál es el punto de entrada y cómo arranco este proyecto?",
+    "invoke": true
+  },
+  {
+    "prompt": "I'm new to this repo, give me the project structure and where to start",
+    "invoke": true
+  },
+  {
+    "prompt": "Explica'm l'estructura del projecte, on començo?",
+    "invoke": true
+  },
+  {
+    "prompt": "Diseña la arquitectura de microservicios para una tienda",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe el README de este módulo",
+    "invoke": false
+  },
+  {
+    "prompt": "Corrige este traceback",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz una presentación sobre el proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este informe en 5 puntos",
+    "invoke": false
+  }
+]

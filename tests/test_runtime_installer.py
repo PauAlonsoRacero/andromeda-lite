@@ -59,10 +59,11 @@ def test_failed_uv_install_gives_actionable_message(monkeypatch):
     monkeypatch.setattr(ri, "which", lambda tool: None)
 
     async def fake_run(cmd, timeout=240.0):
-        return False, "curl: (22) error 403"
+        return False, "ERROR: no matching distribution"
 
     monkeypatch.setattr(ri, "_run", fake_run)
-    out = asyncio.run(ri.install_runtime("uv"))
+    prop = ri.proposed_install("uv")
+    out = asyncio.run(ri.install_runtime("uv", confirm_command=prop["display"]))
     assert out["ok"] is False
     assert "uv" in out["message"] and ("install" in out["message"] or "brew" in out["message"])
 

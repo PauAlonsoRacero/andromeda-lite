@@ -1,0 +1,495 @@
+{
+ "nombre": "archivo",
+ "version": "1.0.0",
+ "seed": 20261208,
+ "decision_id": "archivo.tipo",
+ "pregunta": "¿De qué tipo es este archivo?",
+ "opciones": [
+  "documento",
+  "hoja_de_calculo",
+  "presentacion",
+  "imagen",
+  "codigo",
+  "datos_estructurados",
+  "audio_video"
+ ],
+ "riesgo": "bajo",
+ "parafrasis": [
+  "Clasifica el archivo por su tipo.",
+  "¿A qué categoría pertenece el archivo descrito?",
+  "Según nombre y contenido, ¿qué tipo de archivo es?",
+  "Indica la categoría de este fichero.",
+  "¿Qué clase de archivo es?"
+ ],
+ "ninguna": "ninguna / no sé",
+ "ejemplos": [
+  {
+   "id": "arc-001",
+   "estado": "Nombre: informe_q3.docx. Contenido: PK.. word/document.xml, párrafos de texto con títulos",
+   "etiqueta_correcta": "documento",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-002",
+   "estado": "Nombre: contrato.pdf. Contenido: %PDF-1.7, páginas de texto con cláusulas",
+   "etiqueta_correcta": "documento",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-003",
+   "estado": "Nombre: notas.md. Contenido: # Reunión\\n- punto 1\\n- punto 2",
+   "etiqueta_correcta": "documento",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-004",
+   "estado": "Nombre: carta.odt. Contenido: ZIP con content.xml y párrafos",
+   "etiqueta_correcta": "documento",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-005",
+   "estado": "Nombre: LEEME.txt. Contenido: Instrucciones de instalación en prosa, tres párrafos",
+   "etiqueta_correcta": "documento",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-006",
+   "estado": "Nombre: tesis_final.pdf. Contenido: 120 páginas, índice, bibliografía",
+   "etiqueta_correcta": "documento",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-007",
+   "estado": "Nombre: presupuesto.xlsx. Contenido: PK.. xl/worksheets/sheet1.xml, celdas con fórmulas SUMA",
+   "etiqueta_correcta": "hoja_de_calculo",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-008",
+   "estado": "Nombre: gastos.ods. Contenido: ZIP con content.xml, tabla con columnas fecha/importe",
+   "etiqueta_correcta": "hoja_de_calculo",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-009",
+   "estado": "Nombre: ventas.csv. Contenido: producto,unidades,precio\\nA,3,9.5\\nB,1,20",
+   "etiqueta_correcta": "hoja_de_calculo",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-010",
+   "estado": "Nombre: inventario.xlsm. Contenido: libro con macros y hojas con tablas dinámicas",
+   "etiqueta_correcta": "hoja_de_calculo",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-011",
+   "estado": "Nombre: horas.numbers. Contenido: paquete de Numbers con hoja «Enero»",
+   "etiqueta_correcta": "hoja_de_calculo",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-012",
+   "estado": "Nombre: balance.xls. Contenido: formato BIFF, celdas con totales",
+   "etiqueta_correcta": "hoja_de_calculo",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-013",
+   "estado": "Nombre: pitch.pptx. Contenido: PK.. ppt/slides/slide1.xml, 12 diapositivas",
+   "etiqueta_correcta": "presentacion",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-014",
+   "estado": "Nombre: clase_redes.key. Contenido: paquete Keynote con diapositivas",
+   "etiqueta_correcta": "presentacion",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-015",
+   "estado": "Nombre: defensa.odp. Contenido: ZIP con content.xml, draw:page ×15",
+   "etiqueta_correcta": "presentacion",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-016",
+   "estado": "Nombre: charla.pdf. Contenido: PDF apaisado 16:9, una frase grande por página, 30 páginas",
+   "etiqueta_correcta": "presentacion",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-017",
+   "estado": "Nombre: demo.ppsx. Contenido: presentación en modo pase de diapositivas",
+   "etiqueta_correcta": "presentacion",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-018",
+   "estado": "Nombre: slides_tfm.pptx. Contenido: 25 diapositivas con gráficos",
+   "etiqueta_correcta": "presentacion",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-019",
+   "estado": "Nombre: foto_playa.jpg. Contenido: cabecera JFIF, 4032×3024",
+   "etiqueta_correcta": "imagen",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-020",
+   "estado": "Nombre: logo.png. Contenido: \\x89PNG, 512×512 con transparencia",
+   "etiqueta_correcta": "imagen",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-021",
+   "estado": "Nombre: captura.heic. Contenido: contenedor HEIF, 1170×2532",
+   "etiqueta_correcta": "imagen",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-022",
+   "estado": "Nombre: esquema.svg. Contenido: <svg><rect/><path/></svg>",
+   "etiqueta_correcta": "imagen",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-023",
+   "estado": "Nombre: IMG_2231. Contenido: sin extensión, firma GIF89a, 200×200",
+   "etiqueta_correcta": "imagen",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-024",
+   "estado": "Nombre: banner.webp. Contenido: RIFF....WEBP",
+   "etiqueta_correcta": "imagen",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-025",
+   "estado": "Nombre: main.py. Contenido: import os\\ndef main():\\n    print('hola')",
+   "etiqueta_correcta": "codigo",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-026",
+   "estado": "Nombre: App.tsx. Contenido: export default function App() { return <div/> }",
+   "etiqueta_correcta": "codigo",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-027",
+   "estado": "Nombre: Makefile. Contenido: all:\\n\\tgcc -o prog main.c",
+   "etiqueta_correcta": "codigo",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-028",
+   "estado": "Nombre: install.sh. Contenido: #!/bin/bash\\napt-get update && apt-get install -y git",
+   "etiqueta_correcta": "codigo",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-029",
+   "estado": "Nombre: estilos.css. Contenido: body { margin: 0; font-family: sans-serif }",
+   "etiqueta_correcta": "codigo",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-030",
+   "estado": "Nombre: consulta.sql. Contenido: SELECT nombre, SUM(total) FROM ventas GROUP BY nombre;",
+   "etiqueta_correcta": "codigo",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-031",
+   "estado": "Nombre: config.json. Contenido: {\"puerto\": 8080, \"debug\": false, \"hosts\": [\"a\", \"b\"]}",
+   "etiqueta_correcta": "datos_estructurados",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-032",
+   "estado": "Nombre: datos.parquet. Contenido: firma PAR1, columnas tipadas",
+   "etiqueta_correcta": "datos_estructurados",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-033",
+   "estado": "Nombre: docker-compose.yml. Contenido: services:\\n  db:\\n    image: postgres:16",
+   "etiqueta_correcta": "datos_estructurados",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-034",
+   "estado": "Nombre: export.xml. Contenido: <?xml version=\"1.0\"?><clientes><cliente id=\"1\"/></clientes>",
+   "etiqueta_correcta": "datos_estructurados",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-035",
+   "estado": "Nombre: log.jsonl. Contenido: una línea JSON por evento con timestamp y nivel",
+   "etiqueta_correcta": "datos_estructurados",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-036",
+   "estado": "Nombre: base.sqlite. Contenido: cabecera «SQLite format 3», tablas y índices",
+   "etiqueta_correcta": "datos_estructurados",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-037",
+   "estado": "Nombre: entrevista.mp3. Contenido: ID3v2, 44,1 kHz estéreo, 38 minutos",
+   "etiqueta_correcta": "audio_video",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-038",
+   "estado": "Nombre: clase.mp4. Contenido: ftyp isom, vídeo H.264 1080p",
+   "etiqueta_correcta": "audio_video",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-039",
+   "estado": "Nombre: nota_voz.m4a. Contenido: ftyp M4A, 00:42",
+   "etiqueta_correcta": "audio_video",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-040",
+   "estado": "Nombre: pelicula.mkv. Contenido: EBML, pistas de vídeo y subtítulos",
+   "etiqueta_correcta": "audio_video",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-041",
+   "estado": "Nombre: podcast.wav. Contenido: RIFF....WAVE, PCM 16 bit",
+   "etiqueta_correcta": "audio_video",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-042",
+   "estado": "Nombre: gif_animado.gif. Contenido: GIF89a con 24 fotogramas animados",
+   "etiqueta_correcta": "audio_video",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-043",
+   "estado": "Nombre: datos.txt. Contenido: lista de nombres y teléfonos separados por comas, una por línea",
+   "etiqueta_correcta": "hoja_de_calculo",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-044",
+   "estado": "Nombre: manual.pdf. Contenido: PDF con diapositivas exportadas, mucho texto por página",
+   "etiqueta_correcta": "documento",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-045",
+   "estado": "Nombre: notebook.ipynb. Contenido: JSON con celdas de código y texto",
+   "etiqueta_correcta": "codigo",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-046",
+   "estado": "Nombre: plantilla.html. Contenido: HTML con tablas y texto de un informe",
+   "etiqueta_correcta": "documento",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "arc-047",
+   "estado": "Nombre: programa.exe. Contenido: MZ.. ejecutable binario de Windows",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-048",
+   "estado": "Nombre: .DS_Store. Contenido: metadatos binarios del Finder",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "test"
+  },
+  {
+   "id": "arc-049",
+   "estado": "Nombre: vacío. Contenido: 0 bytes",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "calibracion"
+  },
+  {
+   "id": "arc-050",
+   "estado": "Nombre: backup.zip. Contenido: archivo comprimido con 300 ficheros mezclados",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "test"
+  },
+  {
+   "id": "arc-051",
+   "estado": "Nombre: fuente.ttf. Contenido: tipografía TrueType",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "test"
+  },
+  {
+   "id": "arc-052",
+   "estado": "Nombre: modelo.gguf. Contenido: pesos de un modelo, 4 GB",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "calibracion"
+  }
+ ]
+}

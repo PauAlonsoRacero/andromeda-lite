@@ -1,0 +1,84 @@
+{
+ "skill": "caza-de-amenazas-en-logs",
+ "nota": "Skill adaptada (config/skills/adaptadas): train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Revisa este auth.log por si hay actividad sospechosa",
+   "should_activate": true
+  },
+  {
+   "query": "¿Hay indicios de intrusión en estos logs?",
+   "should_activate": true
+  },
+  {
+   "query": "Busca estos IOC (IPs y hashes) en los registros",
+   "should_activate": true
+  },
+  {
+   "query": "Haz threat hunting con MITRE ATT&CK en los eventos de Windows",
+   "should_activate": true
+  },
+  {
+   "query": "Look for brute force and suspicious logins in these logs",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa els registres per activitat sospitosa",
+   "should_activate": true
+  },
+  {
+   "query": "El servidor de producción está caído, ayúdame",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es un log en Python",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa la seguridad del código del login",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este informe",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un plan de estudio para el CCNA",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Muchos Failed password desde una IP, ¿es fuerza bruta?",
+   "should_activate": true
+  },
+  {
+   "query": "Hunt for indicators of compromise in sysmon logs",
+   "should_activate": true
+  },
+  {
+   "query": "Eventos 4625 y 4624 seguidos, ¿compromiso?",
+   "should_activate": true
+  },
+  {
+   "query": "Caza de amenazas en los logs del firewall",
+   "should_activate": true
+  },
+  {
+   "query": "Optimiza esta consulta SQL",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para esta función",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo de disculpa",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña una landing page",
+   "should_activate": false
+  }
+ ]
+}

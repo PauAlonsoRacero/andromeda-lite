@@ -1,0 +1,27 @@
+id: ventas-y-clientes
+name: Ventas y atención al cliente
+category: sales
+description: Preparar llamadas, redactar respuestas a clientes y clasificar incidencias.
+modes:
+- chat
+connectors:
+- intercom
+- gmail
+- stripe
+cli: []
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+requires:
+  tools:
+  - write_file
+  - read_document
+permissions:
+  read: []
+  write: []
+  network:
+  - mcp.intercom.com
+  - mcp.stripe.com
+  commands: []
+smoke_test:
+- activates: preparar-llamada
+  prompt: Prepara la llamada de ventas de mañana con este cliente

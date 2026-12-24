@@ -1,0 +1,84 @@
+{
+ "skill": "accesibilidad-web",
+ "nota": "Ronda 5 (15-dic), adaptadas de GitHub: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Revisa la accesibilidad de mi web según WCAG",
+   "should_activate": true
+  },
+  {
+   "query": "Arregla los problemas de accesibilidad del formulario",
+   "should_activate": true
+  },
+  {
+   "query": "¿Cumple WCAG 2.2 AA esta página?",
+   "should_activate": true
+  },
+  {
+   "query": "El lector de pantalla no lee bien los botones, ¿qué falla?",
+   "should_activate": true
+  },
+  {
+   "query": "Accessibility audit of this page",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa el contraste y la navegación con teclado de la web",
+   "should_activate": true
+  },
+  {
+   "query": "Audita el rendimiento y el SEO de la web",
+   "should_activate": false
+  },
+  {
+   "query": "Crea una página web de presentación",
+   "should_activate": false
+  },
+  {
+   "query": "Opina sobre el diseño de esta landing",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests unitarios",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este PDF",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "a11y: corrige las etiquetas aria del menú",
+   "should_activate": true
+  },
+  {
+   "query": "Fix screen reader issues in this component",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa l'accessibilitat del formulari",
+   "should_activate": true
+  },
+  {
+   "query": "Pasa axe a la web y arregla lo que salga",
+   "should_activate": true
+  },
+  {
+   "query": "Haz más bonita la página",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza las imágenes de la web",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es HTML",
+   "should_activate": false
+  },
+  {
+   "query": "Configura el pipeline de CI",
+   "should_activate": false
+  }
+ ]
+}

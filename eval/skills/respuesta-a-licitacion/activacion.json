@@ -1,0 +1,84 @@
+{
+ "skill": "respuesta-a-licitacion",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Analiza este pliego y extrae los requisitos obligatorios y valorables",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara la matriz de cumplimiento de la licitación",
+   "should_activate": true
+  },
+  {
+   "query": "Decide si nos presentamos al concurso: go o no-go con motivos",
+   "should_activate": true
+  },
+  {
+   "query": "Estructura de la oferta técnica según los criterios de adjudicación del pliego",
+   "should_activate": true
+  },
+  {
+   "query": "Lista de documentación administrativa y solvencia técnica de la licitación",
+   "should_activate": true
+  },
+  {
+   "query": "Calendario inverso de la licitación hasta el plazo de presentación del pliego",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta una propuesta comercial para un cliente privado",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa las cláusulas del contrato",
+   "should_activate": false
+  },
+  {
+   "query": "Plan de proyecto con Gantt",
+   "should_activate": false
+  },
+  {
+   "query": "Informe ejecutivo",
+   "should_activate": false
+  },
+  {
+   "query": "Evalúa a un proveedor",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Build the compliance matrix and bid decision for this tender",
+   "should_activate": true
+  },
+  {
+   "query": "Responde a la licitación de soporte TIC con la oferta técnica y económica",
+   "should_activate": true
+  },
+  {
+   "query": "Qué puntúan los criterios de adjudicación del pliego de prescripciones técnicas",
+   "should_activate": true
+  },
+  {
+   "query": "Analitza el plec de la licitació i prepara l'oferta",
+   "should_activate": true
+  },
+  {
+   "query": "Resume el documento",
+   "should_activate": false
+  },
+  {
+   "query": "Haz una presentación",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta la política corporativa",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara la auditoría interna",
+   "should_activate": false
+  }
+ ]
+}

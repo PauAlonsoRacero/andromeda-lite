@@ -5,6 +5,17 @@ import time
 import types
 from pathlib import Path
 
+
+import pytest as _pytest_c3
+
+
+@_pytest_c3.fixture(autouse=True)
+def _sin_hardware_detectado(monkeypatch):
+    """Estas pruebas fijan el reparto por tamaño sin tope de memoria; otra prueba puede dejar el hardware puesto en el proceso."""
+    import app.core.inference_tuning as _it
+    monkeypatch.setattr(_it, "_CURRENT_HARDWARE", None)
+
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "frontend/src"
 
@@ -52,8 +63,11 @@ def test_explicit_manual_assignment_is_still_respected():
 def test_levels_refresh_after_download_and_on_request():
     src = (ROOT / "backend/app/routes/models.py").read_text(encoding="utf-8")
     assert "await refresh_available_models(request.app)       # lo recién descargado" in src
-    i = src.index('if status == "success":')
-    assert "refresh_available_models" in src[i:i + 300]
+    # MOD-01: la descarga vive en core/model_pulls; al terminar con «success» llama a on_success = refrescar niveles
+    assert "on_success=_tras_descarga" in src and "r = await refresh_available_models(request.app)" in src   # AD4 IN-06: refresca y además registra el modelo
+    mp = (ROOT / "backend/app/core/model_pulls.py").read_text(encoding="utf-8")
+    i = mp.index('if status == "success":')
+    assert 'job.status, job.eta_s = 100.0, "done", 0.0' in mp[i:i + 200] and "on_success()" in mp[i:]
 
 
 def test_nvidia_smi_is_not_run_on_every_message(monkeypatch):
@@ -79,8 +93,9 @@ def test_packaged_app_logs_at_info():
 
 
 def test_lighter_effects_on_windows_and_paused_when_hidden():
-    css = (SRC / "styles/index.css").read_text(encoding="utf-8")
-    assert "body.os-win .bg-orb" in css and "body.app-hidden .bg-orb" in css
+    # UI2: el fondo (FieldBg) se pausa con la ventana oculta y baja resolución con la calidad de render
+    comp = (SRC / "components/FieldBg.jsx").read_text(encoding="utf-8")
+    assert "app-hidden" in comp and "document.hidden" in comp and "env.quality === 'low'" in comp
     app = (SRC / "App.jsx").read_text(encoding="utf-8")
     assert "classList.toggle('os-win'" in app and "visibilitychange" in app
 

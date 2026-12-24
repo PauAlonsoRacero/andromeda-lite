@@ -1,0 +1,84 @@
+{
+ "skill": "escritura-es-ca",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Corrige el texto de esta carta al cliente, tiene faltas de ortografía",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa la redacción de este informe y quita los calcos del inglés",
+   "should_activate": true
+  },
+  {
+   "query": "Corregeix el text d'aquesta comunicació en català segons l'IEC",
+   "should_activate": true
+  },
+  {
+   "query": "Mejora la redacción de este párrafo con un tono más profesional",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa tildes y puntuación de esta comunicación corporativa",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa la redacció i la puntuació d'aquest informe",
+   "should_activate": true
+  },
+  {
+   "query": "Redáctame un informe desde cero",
+   "should_activate": false
+  },
+  {
+   "query": "Traduce este contrato al inglés",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este artículo",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un post para LinkedIn",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este código en busca de bugs",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Revisa el tono profesional y la ortografía de esta comunicación a la dirección",
+   "should_activate": true
+  },
+  {
+   "query": "Corregir el texto: ortografía y estilo según la RAE",
+   "should_activate": true
+  },
+  {
+   "query": "Faltes d'ortografia en aquesta carta, me les corregeixes?",
+   "should_activate": true
+  },
+  {
+   "query": "Corrige las faltas y las concordancias de esta circular interna",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe un correo para pedir una reunión",
+   "should_activate": false
+  },
+  {
+   "query": "Documenta el módulo",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un simulacro de evaluación",
+   "should_activate": false
+  },
+  {
+   "query": "Acta de la reunión",
+   "should_activate": false
+  }
+ ]
+}

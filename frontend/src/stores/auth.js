@@ -6,6 +6,8 @@
  */
 import { createSignal } from 'solid-js'
 import axios from 'axios'
+import '../services/session.js'
+import { esOrigenLocal } from '../services/localorigin.js'
 
 const REMEMBER_DAYS = 30   // mismo horizonte que mantiene Claude las sesiones largas
 const SESSION_KEY = 'andromeda_session'
@@ -34,11 +36,46 @@ export const [authChecked, setAuthChecked] = createSignal(false)
 // es opcional: solo sirve para conectar con la nube y desbloquear Pro).
 export const [showLogin, setShowLogin] = createSignal(false)
 
+// El token local (X-Andromeda-Token) y el Bearer de la cuenta NO van en axios.defaults.headers.common (viajarian a cualquier URL
+// absoluta, N41-001). Un interceptor los añade solo si el destino final es el origen local. El token local ya lo añade
+// session.js; aquí solo el Bearer de la cuenta, leyendo la sesion vigente en cada peticion.
+let _bearer = saved?.token || null
 function applyHeader(s) {
-  if (s?.token) axios.defaults.headers.common['X-Andromeda-Token'] = s.token
-  else delete axios.defaults.headers.common['X-Andromeda-Token']
+  _bearer = s?.token || null
+  // Limpia restos de versiones anteriores
+  delete axios.defaults.headers.common['X-Andromeda-Token']
+  delete axios.defaults.headers.common['Authorization']
 }
 applyHeader(saved)
+
+export function interceptorBearer(getToken, origin) {
+  return (config) => {
+    try {
+      const tok = getToken()
+      if (!tok) return config
+      const base = new URL(config.baseURL || '/', origin).href
+      if (esOrigenLocal(config.url || '', origin, base)) {
+        if (config.headers && typeof config.headers.has === 'function') {
+          if (!config.headers.has('Authorization')) config.headers.set('Authorization', `Bearer ${tok}`)
+        } else {
+          const h = config.headers || {}
+          if (!h.Authorization && !h.authorization) config.headers = { ...h, Authorization: `Bearer ${tok}` }
+        }
+      }
+    } catch { /* sin Bearer */ }
+    return config
+  }
+}
+try {
+  const origin = globalThis.location?.origin
+  if (origin && origin !== 'null') {
+    const add = interceptorBearer(() => _bearer, origin)
+    axios.interceptors.request.use(add)
+    // Las instancias de axios.create no heredan interceptores (session.js envuelve create antes; esto cubre las posteriores)
+    const _create = axios.create.bind(axios)
+    axios.create = (cfg) => { const inst = _create(cfg); inst.interceptors.request.use(add); return inst }
+  }
+} catch { /* sin DOM (tests) */ }
 
 export function setSession(s, remember = null) {
   // remember: true → persiste 30 días; false → solo esta sesión; null → conserva el modo previo

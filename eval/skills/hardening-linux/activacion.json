@@ -1,0 +1,84 @@
+{
+ "skill": "hardening-linux",
+ "nota": "Ronda 2 (01-dic), sysadmin-ciberseguridad: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Bastiona mi servidor Ubuntu antes de exponerlo a Internet",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa este sshd_config: ¿es seguro?",
+   "should_activate": true
+  },
+  {
+   "query": "Hardening de un Debian recién instalado paso a paso",
+   "should_activate": true
+  },
+  {
+   "query": "Configura fail2ban y auditd para endurecer el servidor",
+   "should_activate": true
+  },
+  {
+   "query": "Linux server hardening checklist with verification",
+   "should_activate": true
+  },
+  {
+   "query": "Com puc fer el bastionament del servidor Linux?",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe reglas de nftables para la red del aula",
+   "should_activate": false
+  },
+  {
+   "query": "Me han hackeado el servidor",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este Dockerfile",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame los permisos de Linux desde cero",
+   "should_activate": false
+  },
+  {
+   "query": "Instala Apache en una máquina virtual para la práctica",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Asegurar el servidor: SSH con claves y sin root",
+   "should_activate": true
+  },
+  {
+   "query": "Endurecer servidor linux según CIS benchmark",
+   "should_activate": true
+  },
+  {
+   "query": "Pasé Lynis y me da 58, ¿qué mejoro del bastionado?",
+   "should_activate": true
+  },
+  {
+   "query": "Bastionar un Rocky Linux con unattended-upgrades o equivalente",
+   "should_activate": true
+  },
+  {
+   "query": "¿Por qué no hace ping entre las dos VLAN?",
+   "should_activate": false
+  },
+  {
+   "query": "Despliega en Kubernetes",
+   "should_activate": false
+  },
+  {
+   "query": "Cláusula RGPD para el formulario",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige la ortografía de este texto",
+   "should_activate": false
+  }
+ ]
+}

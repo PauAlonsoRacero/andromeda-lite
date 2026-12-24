@@ -72,7 +72,7 @@ if (typeof window !== 'undefined') {
   refreshHardware()
 }
 
-// ── Uso en vivo (RAM/VRAM): sondeo rápido (4s) e independiente del estático ──
+// ── Uso en vivo (RAM/VRAM): sondeo (8 s, en pausa con la ventana oculta) e independiente del estático ──
 let _liveTimer = null
 export async function refreshLiveUsage() {
   try {
@@ -81,7 +81,7 @@ export async function refreshLiveUsage() {
   } catch { /* best-effort */ }
   clearTimeout(_liveTimer)
   if (document.visibilityState !== 'hidden') {
-    _liveTimer = setTimeout(refreshLiveUsage, 4_000)
+    _liveTimer = setTimeout(refreshLiveUsage, 8_000)   // 8 s (antes 4): cada llamada puede lanzar nvidia-smi en el backend
   }
 }
 

@@ -1,0 +1,28 @@
+{
+ "skill_name": "cortes-verticales",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "cortes-verticales-1",
+   "prompt": "Divide en tickets: exportar facturas a CSV con filtros por fecha",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)bloquead"
+    }
+   ]
+  },
+  {
+   "id": "cortes-verticales-2",
+   "prompt": "Haz tickets en cortes verticales para el login con Google",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)criterio"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "skill": "estimar-memoria-de-modelo",
+ "nota": "Ronda 6 (15-dic), a partir de los zips de Pau: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "¿Cuánta memoria necesita qwen3 de 32B con 32k de contexto?",
+   "should_activate": true
+  },
+  {
+   "query": "¿Cabe un modelo de 70B en mi Mac de 48 GB?",
+   "should_activate": true
+  },
+  {
+   "query": "Qué cuantización elijo para que el modelo quepa en memoria",
+   "should_activate": true
+  },
+  {
+   "query": "¿Cuánta VRAM necesita este GGUF?",
+   "should_activate": true
+  },
+  {
+   "query": "How much VRAM does this model need at 64k context?",
+   "should_activate": true
+  },
+  {
+   "query": "Calcula la caché KV del modelo con 128k de contexto",
+   "should_activate": true
+  },
+  {
+   "query": "¿Qué modelo me recomiendas para programar?",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un benchmark de velocidad del modelo",
+   "should_activate": false
+  },
+  {
+   "query": "Libera memoria del Mac",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el documento",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Does a 27B model fit in 24 GB with q4_k_m?",
+   "should_activate": true
+  },
+  {
+   "query": "Quanta memòria del model necessito?",
+   "should_activate": true
+  },
+  {
+   "query": "Contexto máximo que cabe en memoria con este modelo",
+   "should_activate": true
+  },
+  {
+   "query": "Memoria unificada: ¿cabe el modelo de 30B con caché q8_0?",
+   "should_activate": true
+  },
+  {
+   "query": "Compara gemma y qwen en calidad",
+   "should_activate": false
+  },
+  {
+   "query": "Instala Ollama",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es un transformer",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza esta consulta SQL",
+   "should_activate": false
+  }
+ ]
+}

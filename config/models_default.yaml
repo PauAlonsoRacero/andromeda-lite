@@ -1,0 +1,25 @@
+# Modelo por defecto según la memoria disponible (maestro 0.6.3 / 6.2). EDITABLE: nunca fijes un «mejor modelo» en código.
+# budget_gb = VRAM (NVIDIA/AMD) o 70 % de la RAM unificada (Apple Silicon; el 70 % es una SUPOSICIÓN: verifícalo en el equipo).
+# Regla: el peso del modelo debe ocupar como máximo `max_weight_fraction` del presupuesto (el resto es para contexto).
+# `verified: false` en TODAS las filas: ningún peso se ha probado en 12/16 GB. `license_checked` = se leyó el LICENSE oficial del modelo.
+version: 1
+max_weight_fraction: 0.60
+# CATALOGO-GAMAS-01DIC: generación nueva (phi3.5 → phi4-mini, gemma3 → gemma4, embeddings = primero de memory/embeddings.PRIORITY).
+# Los antiguos (phi3.5:3.8b, gemma3:27b, nomic-embed-text) quedan como LEGADO: funcionan si están instalados, con sus mediciones, pero
+# ya no son valor por defecto. Los nuevos están «sin medir» en el banco salvo gemma4:12b (medido en el M4 Max de 48 GB).
+embeddings: {model: "qwen3-embedding:0.6b", size_gb: 0.6, license: "Apache-2.0 (según la ficha; no verificado en el archivo)", verified: false}
+rows:
+  - {min_gb: 0,  max_gb: 6,   model: "phi4-mini:3.8b", size_gb: 2.5, license: "MIT (según la ficha de Ollama; no verificado)", license_checked: false, verified: false}
+  - {min_gb: 6,  max_gb: 10,  model: "phi4-mini:3.8b", size_gb: 2.5, license: "MIT (según la ficha; no verificado)", license_checked: false, verified: false,
+     note: "o qwen3.5:4b (4,0 GB) si el autotest (1.1) lo aprueba; ambos sin medir en el banco"}
+  - {min_gb: 10, max_gb: 20,  model: "gemma4:12b",   size_gb: 7.6,  license: "Apache-2.0 según prensa técnica; NO verificado contra el LICENSE oficial", license_checked: false, verified: false,
+     note: "medido en el M4 Max (26-nov); desde el 15-dic figura en la ficha oficial de gemma4 (12b, 7,7–8,0 GB). Alternativa: qwen3.5:9b u ornith-1.5:9b"}
+  - {min_gb: 20, max_gb: 40,  model: "gpt-oss:20b",  size_gb: 13.0, license: "Apache-2.0 (no verificado)", license_checked: false, verified: false}
+  - {min_gb: 40, max_gb: 100000, model: "gemma4:31b", size_gb: 19.5, license: "Apache-2.0 (anuncio de Google del 02/04/2026; no verificado contra el LICENSE oficial)", license_checked: false, verified: false}
+# Familias sensibles a la cuantización Q4_K_M (el efecto depende de la familia; umbral a calibrar con el autotest).
+quant_sensitive: ["mistral-nemo"]
+quant_robust: ["qwen"]
+# Familias híbridas: la caché del prefijo falla con cualquier cambio de prefijo.
+hybrid_families: ["granite4", "qwen3-next", "nemotron-h", "jamba"]
+# 8.8: contexto mínimo que RECOMIENDA la ficha de cada familia «thinking» (fuente: ficha en un espejo GGUF de terceros; NO verificada en el repo oficial).
+thinking_min_ctx: {"qwen3.6": 131072}

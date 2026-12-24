@@ -76,22 +76,24 @@ export async function saveBlobFile(filename, blob) {
 }
 
 /**
- * Descarga un archivo de la carpeta de trabajo (o de un proyecto).
+ * Descarga un archivo de la carpeta de trabajo (o de un proyecto, o de una carpeta de Andromeda Code).
  * En escritorio lo copia el backend a Descargas: allí los enlaces de descarga
  * no hacen nada, y los botones "Descargar" no funcionaban con Word o PDF.
  */
-export async function downloadWorkspaceFile(path, projectId = null) {
+export async function downloadWorkspaceFile(path, projectId = null, folder = '') {
   if (isDesktopApp()) {
     try {
       const r = await fetch('/api/files/export', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ path, project_id: projectId }),
+        body: JSON.stringify({ path, project_id: projectId, ...(folder ? { folder } : {}) }),
       })
       const d = await r.json()
       return r.ok ? { ok: true, saved: d.saved, name: d.name } : { ok: false, error: d.error_key }
     } catch (e) { return { ok: false, error: e.message } }
   }
-  const url = projectId
+  const url = folder
+    ? `/api/files/raw?path=${encodeURIComponent(path)}&folder=${encodeURIComponent(folder)}&download=1`
+    : projectId
     ? `/api/projects/${encodeURIComponent(projectId)}/files/raw?path=${encodeURIComponent(path)}`
     : `/api/files/raw?path=${encodeURIComponent(path)}&download=1`
   const a = document.createElement('a')

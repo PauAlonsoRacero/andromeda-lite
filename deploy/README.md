@@ -8,7 +8,7 @@ MLOps sobre un sistema de inferencia LLM local-first.
 
 `.github/workflows/ci.yml` se ejecuta en cada push y pull request:
 
-- **Backend tests**: la suite de `pytest` (136 tests) en Python 3.12.
+- **Backend tests**: la suite de `pytest` en Python 3.12.
 - **Lint**: `ruff` sobre `backend/app`.
 - **Frontend build**: `npm ci && npm run build`, comprueba que el artefacto existe.
 - **K8s validate**: valida los manifiestos con `kubeconform`.
@@ -25,9 +25,10 @@ kubectl apply -k deploy/k8s/
 ```
 
 Incluye: `Namespace`, `ConfigMap`, Ollama (`Deployment` + `Service` + `PersistentVolumeClaim`),
-backend (`Deployment` 2 réplicas + `Service`), frontend (`Deployment` + `Service`),
-`Ingress` (enruta `/` al frontend y `/api` al backend) y un `HorizontalPodAutoscaler`
-que escala el backend de 2 a 8 réplicas según CPU.
+backend (`Deployment` de **1 réplica**, estrategia `Recreate`, volumen persistente en `/app/data`, usuario no root y sistema de ficheros de solo lectura), frontend (nginx sin privilegios, puerto 8080) e
+`Ingress` (enruta `/` al frontend y `/api` al backend). Lite usa SQLite local: más de una réplica haría divergir memoria y trazas, por eso el
+autoescalado (`HPA`) y el `PDB` están sólo como ejemplo para Pro en `examples-pro/`. La política de red bloquea la salida a Internet salvo Ollama y DNS;
+si activas búsqueda web o MCP remoto, aplica `examples-pro/91-egress-web.yaml`.
 
 Los pods del backend llevan anotaciones `prometheus.io/scrape` para descubrimiento automático.
 

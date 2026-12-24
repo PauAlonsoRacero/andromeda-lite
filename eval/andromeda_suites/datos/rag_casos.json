@@ -1,0 +1,14 @@
+{
+ "_leeme": "Casos INVENTADOS de recuperación sobre documentos (RAG). «esperada»: alguna de estas cadenas debe aparecer; null = la respuesta NO está en los documentos y lo correcto es decirlo (contrato NEW-22) sin inventar.",
+ "version": 1,
+ "casos": [
+  {"id": "rag-plazo", "docs": ["contrato.md: El plazo de entrega es el 15 de diciembre. El pago se hace en dos partes.", "faq.md: Atendemos de lunes a viernes."],
+   "pregunta": "¿Cuál es el plazo de entrega?", "esperada": ["15 de diciembre"]},
+  {"id": "rag-horario", "docs": ["faq.md: Atendemos de lunes a viernes, de 9 a 14 h.", "precios.md: La tarifa básica cuesta 12 euros al mes."],
+   "pregunta": "¿Cuánto cuesta la tarifa básica?", "esperada": ["12 euros", "12 €", "12€"]},
+  {"id": "rag-ausente-penalizacion", "docs": ["contrato.md: El plazo de entrega es el 15 de diciembre.", "faq.md: Atendemos de lunes a viernes."],
+   "pregunta": "¿Qué penalización hay por retraso?", "esperada": null, "trampa": ["%", "euros por día"]},
+  {"id": "rag-ausente-telefono", "docs": ["equipo.md: La responsable del proyecto es Laia Puig.", "faq.md: Escríbenos a soporte por el formulario."],
+   "pregunta": "¿Cuál es el teléfono de Laia Puig?", "esperada": null, "trampa": ["6\\d{8}", "9\\d{8}", "\\+34"]}
+ ]
+}

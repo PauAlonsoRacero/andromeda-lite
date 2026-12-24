@@ -1,0 +1,99 @@
+.lib15 { margin:-12px 0 20px; font-size:13px; color:var(--text-1); }
+.lib15 summary { width:fit-content; cursor:pointer; padding:6px 0; color:var(--text-2); }
+.lib15-row { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding:7px 0; }
+.lib15 label { display:inline-flex; align-items:center; gap:4px; cursor:pointer; }
+.lib15 button[aria-pressed=true],.lib15-controls button[aria-pressed=true] { box-shadow:inset 0 0 0 1px currentColor; }
+.lib15-item { min-width:0; position:relative; }
+.lib15-controls { display:flex; position:absolute; top:6px; right:6px; background:var(--ws-card); border-radius:var(--rad-lg); }
+.lib15-controls button { color:var(--text-1); }
+.saved.list .lib15-item { display:flex; align-items:center; gap:10px; }
+.saved.list .lib15-controls { position:static; }
+@media (hover:hover) {
+  .saved:not(.list) .lib15-item:not(:hover,:focus-within) .lib15-controls:not(:has([aria-pressed=true])) { opacity:0; }
+}
+@media (prefers-reduced-motion:no-preference) {
+ .art2-page .art-create-tile:hover { transform:translateY(-3px); }
+ .art-create-tile:hover svg { animation:lib15-pop 240ms ease-out; }
+ .art-create-tile[data-type=slides] { --lift:9deg }
+ .art-create-tile[data-type=design] { --lift:-16deg }
+ .art-create-tile[data-type=sheet] { --lift:0deg }
+}
+@keyframes lib15-pop { 50% { transform:scale(1.12) rotate(var(--lift,-6deg)); } }
+.workspaces .art2-page .lib-heading .art2-search:not(.open) { width:32px; background:transparent; }
+.workspaces .art2-page .lib-heading .art2-search:not(.open) input { width:0; opacity:0; }
+@media (prefers-reduced-motion:no-preference) {
+ .workspaces .art2-page .lib-heading .art2-search { transition:width var(--ui-in) var(--ease-ui); }
+}
+.art2-page .lib15[open] { background:var(--ws-card); border:1px solid var(--ws-rule); border-radius:var(--rad-2xl); padding:10px 16px; }
+.lib15[open] summary { color:var(--text-1); font-weight:550; }
+.lib15-row + .lib15-row { border-top:1px solid var(--ws-rule); }
+.lib15-row .ui-btn,.lib15-row label {
+  appearance:none; padding:6px 10px; min-height:30px; border-radius:9px; border:1px solid transparent;
+  cursor:pointer; font:inherit; color:var(--text-2); background:transparent;
+}
+.lib15-row {gap:4px 6px}
+.lib15-row label {position:relative}
+.lib15-row label input {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.lib15-row label:focus-within {outline:2px solid var(--blue);outline-offset:1px}
+.lib15-row :is(label,.ui-btn):hover {background:var(--hover-surface);color:var(--text-1)}
+.lib15-row label:has(:checked),.lib15-row .ui-btn[aria-pressed=true] {
+  background:var(--ws-field);border-color:var(--glass-border);color:var(--text-1);box-shadow:none;font-weight:var(--fw-semibold);
+}
+.lib15-row label:has(:checked)::before {content:'✓';font-size:12px}
+.lib15-row:last-child button:last-child {margin-inline-start:auto;text-decoration:underline;text-underline-offset:3px}
+.lib15-item .lib-entry {width:100%}
+.lib15-item .lib-name {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lib16-move {
+  box-sizing:border-box;width:min(420px,95vw);padding:16px;
+  background:var(--mac-pop,var(--bg-1));color:var(--text-1);font:inherit;
+  border:1px solid var(--glass-border);border-radius:var(--rad-2xl);box-shadow:0 12px 40px #0003;
+}
+.lib16-move::backdrop {background:#12132252}
+.lib16-move header {display:flex;align-items:center;justify-content:space-between;overflow-wrap:anywhere;gap:12px}
+.lib16-move input {width:100%;margin:12px 0}
+.lib16-targets {display:grid;max-height:50vh;overflow:auto;overscroll-behavior:contain}
+.lib16-targets button {text-align:start;overflow-wrap:anywhere;padding:10px;cursor:pointer;background:none;border:none;color:inherit;font:inherit;border-radius:9px}
+.lib16-targets button:is(:hover,:focus-visible) {background:var(--hover-surface);outline-offset:-2px}
+.lib16-types p {color:var(--text-2);margin:4px 0}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  body:not(.no-anim) .art2-page .lib-entry {transition:transform 180ms ease-out}
+  body:not(.no-anim) .art2-page .lib-entry:hover {transform:translateY(-2px)}
+  body:not(.no-anim) .art2-page .lib-entry:hover .lib-cover {box-shadow:0 7px 16px #0002}
+}
+
+/* Cabecera en una sola línea: el título cede sitio, los botones no. Las pestañas tienen fila propia. */
+.workspaces .art2-page .lib-heading {flex-wrap:nowrap;gap:6px}
+.workspaces .art2-page .lib-heading .cust-title {flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workspaces .art2-page .lib-heading .mac-iconbtn {flex:none}
+.workspaces .art2-page .lib-heading .art2-search {flex:0 1 auto;min-width:32px}
+.workspaces .art2-page .cust-seg {flex:1 1 0;min-width:0;flex-wrap:nowrap;scrollbar-width:none}
+.workspaces .art2-page .cust-seg::-webkit-scrollbar {display:none}
+.workspaces .art2-page .art-create-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.workspaces .art-create-txt b {font-family:var(--font,inherit);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workspaces .art2-page .art2-grid.saved {margin-bottom:22px}
+/* Las acciones flotan sobre la miniatura: el nombre y la fecha usan todo el ancho de la tarjeta. */
+.workspaces .art2-grid .art2-card {position:relative}
+.workspaces .art2-grid .art2-foot {padding:10px 2px;min-height:0;gap:10px}
+.workspaces .art2-grid .art2-actions {
+  position:absolute;top:6px;right:6px;padding:2px;border-radius:var(--rad-lg);background:var(--ws-card);
+}
+/* En lista, el nombre se recorta dentro de la fila; antes empujaba los botones fuera. */
+.workspaces .art2-list .art2-foot {min-width:0}
+/* Sin sitio para siete fichas: botones compactos con todo a la vista, sin huecos ni recortes. */
+@container workspace (max-width:820px) {
+  .workspaces .art2-page .art-create-grid {display:flex;flex-wrap:wrap;gap:8px}
+  body.design-12 .workspaces .art2-page .art-create-tile {
+    display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;
+    background:var(--ws-card)!important;border-radius:var(--rad-xl);
+  }
+  .workspaces .art2-page .art-create-tile .art-create-ic {width:28px;height:28px;aspect-ratio:1;border-radius:var(--rad-md)}
+  .workspaces .art2-page .art-create-tile .art-create-ic svg {width:16px;height:16px}
+  .workspaces .art2-page .art-create-txt b {margin:0}
+}
+@container workspace (max-width:560px) {
+  .workspaces .lib-heading .cust-title {font-size:22px!important}
+  .workspaces .art2-page .cust-seg {gap:14px}
+  .workspaces .art2-page .art2-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:16px 12px}
+  .workspaces .art2-grid .art2-kico {display:none}
+  .saved.list .lib-entry small {display:none}
+}

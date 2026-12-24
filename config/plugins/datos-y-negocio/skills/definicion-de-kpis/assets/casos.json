@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Define conversión semanal con cero visitas",
+    "invoke": true,
+    "expected": "sin datos en vez de cero por ciento"
+  },
+  {
+    "prompt": "Diseña una portada",
+    "invoke": false
+  }
+]

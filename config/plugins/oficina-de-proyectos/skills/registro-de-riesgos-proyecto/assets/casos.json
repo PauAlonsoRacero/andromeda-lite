@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Crea el registro de riesgos del proyecto de migración",
+    "invoke": true
+  },
+  {
+    "prompt": "Qué riesgos tiene este plan de proyecto y cómo los puntúo",
+    "invoke": true
+  },
+  {
+    "prompt": "Define disparadores y plan de contingencia de los riesgos del proyecto",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa el registro de riesgos del proyecto en el seguimiento de hoy",
+    "invoke": true
+  },
+  {
+    "prompt": "Respuesta a cada riesgo del proyecto: evitar, mitigar, transferir o aceptar",
+    "invoke": true
+  },
+  {
+    "prompt": "Redacta el riesgo con causa, evento y consecuencia para el proyecto",
+    "invoke": true
+  },
+  {
+    "prompt": "Haz el análisis de riesgos de los activos de TI",
+    "invoke": false
+  },
+  {
+    "prompt": "Mapa de calor de riesgos de seguridad",
+    "invoke": false
+  },
+  {
+    "prompt": "Informe de estado del proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume esta noticia",
+    "invoke": false
+  },
+  {
+    "prompt": "Plan del menú del comedor",
+    "invoke": false
+  }
+]

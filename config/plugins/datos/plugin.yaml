@@ -1,0 +1,26 @@
+id: datos
+name: Datos y análisis
+category: data
+description: Explorar, limpiar, consultar y visualizar datos con rigor estadístico.
+modes:
+- chat
+- code
+connectors:
+- supabase
+cli: []
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+requires:
+  tools:
+  - query_data
+  - run_analysis
+  - read_document
+permissions:
+  read: []
+  write: []
+  network:
+  - mcp.supabase.com
+  commands: []
+smoke_test:
+- activates: explorar-datos
+  prompt: 'Explora este CSV: tipos de columna, nulos y duplicados del dataset'

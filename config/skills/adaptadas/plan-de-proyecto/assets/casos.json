@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Separa diseño e implementación en chats",
+    "invoke": true,
+    "expected": "dependencia de implementación respecto al diseño"
+  },
+  {
+    "prompt": "Haz una sola corrección",
+    "invoke": false
+  }
+]

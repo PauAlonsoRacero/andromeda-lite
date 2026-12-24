@@ -21,11 +21,24 @@ import tempfile
 # la aplicación espera a que fallen todas las URLs candidatas (~2,6 s) y, con
 # más de 300 tests, eso son minutos de espera pura.
 os.environ.setdefault("ANDROMEDA_ENVIRONMENT", "test")
+os.environ.setdefault("ANDROMEDA_SINGLE_MODEL", "0")          # el modo «un solo LLM» tiene sus propias pruebas (test_single_model)
+os.environ.setdefault("ANDROMEDA_SECRETS_BACKEND", "file")      # F46: los tests nunca tocan el llavero real del sistema
+os.environ.setdefault("ANDROMEDA_SEARCH_CONSENT_ASSUME", "1")   # las pruebas de búsqueda no pasan por el diálogo de consentimiento
+# Aislamiento frente al equipo (Fase 0.6): la suite debe pasar igual con Ollama encendido y apagado. Se apunta a un puerto
+# cerrado (9, «discard») y, en el autouse de abajo, se vacían las URLs candidatas del descubridor.
+os.environ["OLLAMA_HOST"] = "http://127.0.0.1:9"
+os.environ.setdefault("ANDROMEDA_OLLAMA_BASE_URL", "http://127.0.0.1:9")
 
-if not os.environ.get("ANDROMEDA_TEST_DATA_DIR"):
+# Con pytest-xdist cada worker hereda el entorno del maestro: sin directorio propio compartirían la misma base de datos.
+if os.environ.get("PYTEST_XDIST_WORKER") or not os.environ.get("ANDROMEDA_TEST_DATA_DIR"):
     _test_data_dir = tempfile.mkdtemp(prefix="andromeda-tests-")
     os.environ["ANDROMEDA_TEST_DATA_DIR"] = _test_data_dir
     os.environ["ANDROMEDA_DATA_DIR"] = _test_data_dir
+    if not os.environ.get("ANDROMEDA_KEEP_TEST_DATA"):
+        # Cada proceso/worker deja ~180 MB (versions/…) en /tmp: se borra al salir (ANDROMEDA_KEEP_TEST_DATA=1 lo conserva).
+        import atexit as _atexit
+        import shutil as _shutil
+        _atexit.register(_shutil.rmtree, _test_data_dir, ignore_errors=True)
 
     # Fijar la variable no basta: algunos módulos caen a Path.home() y otros a
     # la ruta relativa "data", que apunta al repositorio. Redirigir el home de
@@ -39,9 +52,44 @@ if not os.environ.get("ANDROMEDA_TEST_DATA_DIR"):
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock, patch
 
+# QA-01 (v10): registro opcional de rutas llamadas (ANDROMEDA_QA_ROUTES_OUT); sin la variable no hace nada.
+pytest_plugins = ["_rutas_llamadas", "_turbotest"]      # _turbotest (1.2): cuarentena, orden al azar y mapa de `andromeda test`
+
 import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
+
+# ── Token de sesión (F21) ────────────────────────────────────────────────────
+# La app exige X-Andromeda-Token en todo método con efectos. Los tests fijan un
+# token conocido y los clientes httpx/TestClient lo envían por defecto; un test
+# que quiera probar la ausencia o un token erróneo lo sobrescribe pasando
+# headers={"X-Andromeda-Token": ""} al crear el cliente.
+os.environ.setdefault("ANDROMEDA_SESSION_TOKEN", "andromeda-test-session-token")
+
+
+def _con_token_por_defecto(cls):
+    original = cls.__init__
+
+    def __init__(self, *args, **kwargs):
+        headers = dict(kwargs.pop("headers", None) or {})
+        if not any(k.lower() == "x-andromeda-token" for k in headers):
+            headers["X-Andromeda-Token"] = os.environ["ANDROMEDA_SESSION_TOKEN"]
+        original(self, *args, headers=headers, **kwargs)
+
+    cls.__init__ = __init__
+
+
+import httpx as _httpx  # noqa: E402
+
+_con_token_por_defecto(_httpx.Client)
+_con_token_por_defecto(_httpx.AsyncClient)
+try:                                    # Starlette TestClient usa `httpx2` cuando está instalado (si no, `httpx`)
+    import httpx2 as _httpx2
+
+    _con_token_por_defecto(_httpx2.Client)
+    _con_token_por_defecto(_httpx2.AsyncClient)
+except ImportError:
+    pass
 
 # Aseguramos que el backend esté en el path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'backend'))
@@ -188,6 +236,20 @@ def app():
 
 
 @pytest.fixture(autouse=True)
+def _entorno_como_estaba():
+    """Cada prueba devuelve `os.environ` como lo encontró. La app y varios scripts fijan variables al arrancar (carpeta de datos, base
+    de memoria, idioma, espacio de trabajo) y las pruebas siguientes del mismo proceso heredaban los datos de otra según el orden."""
+    antes = dict(os.environ)
+    yield
+    for k in os.environ.keys() - antes.keys():
+        if k != "PYTEST_CURRENT_TEST":
+            del os.environ[k]
+    for k, v in antes.items():
+        if os.environ.get(k) != v and k != "PYTEST_CURRENT_TEST":
+            os.environ[k] = v
+
+
+@pytest.fixture(autouse=True)
 def _restore_mcp_config():
     """Devuelve config/mcp_servers.yaml a su estado original tras cada test.
 
@@ -237,3 +299,112 @@ def _reset_ollama_cache():
     except Exception:
         pass
     yield
+
+
+def pytest_collection_modifyitems(config, items):
+    """Los tests que lanzan un navegador (tests/test_e2e_*.py) llevan la marca `e2e` sin tocar cada archivo."""
+    import pytest
+    for it in items:
+        if os.path.basename(str(it.fspath)).startswith("test_e2e_"):
+            it.add_marker(pytest.mark.e2e)
+
+
+@pytest.fixture(autouse=True)
+def _sin_ollama_del_equipo(monkeypatch):
+    """Ningún test debe encontrar el Ollama real de la máquina (instalado o no). Los que necesitan uno levantan el suyo."""
+    import app.ollama_resolver as r
+    monkeypatch.setattr(r, "CANDIDATE_URLS", ["http://127.0.0.1:9"])
+    r.reset_cache()
+    yield
+
+
+@pytest.fixture(autouse=True)
+def _registro_como_estaba():
+    """Varias pruebas apagan el registro de diagnóstico al terminar: las que lo inspeccionan después no veían nada."""
+    from app.observability import diagnostics as diag
+    antes = diag._enabled
+    yield
+    if diag._enabled != antes:
+        diag.set_enabled(antes)
+
+
+@pytest.fixture(autouse=True)
+def _buscadores_sin_pausa():
+    """Un test que simule «HTTP 202» no debe dejar a un buscador en pausa para los siguientes."""
+    try:
+        from app.core import web_search
+        web_search._bloqueado_hasta.clear()
+    except Exception:                                   # noqa: BLE001
+        pass
+    yield
+
+
+@pytest.fixture(autouse=True)
+def _sesion_de_permisos_limpia():
+    """P36/P49: el estado de sesión y los mensajes del usuario viven en ContextVars; en pytest todas las pruebas comparten
+    hilo, así que se limpian para que una prueba no herede la «contaminación» de otra (en la app cada petición tiene la suya)."""
+    try:
+        from app.core import permissions as _perm
+        t1, t2 = _perm._SESSION.set(None), _perm._USER_MSGS.set(())
+    except Exception:  # noqa: BLE001
+        yield
+        return
+    yield
+    _perm._SESSION.reset(t1)
+    _perm._USER_MSGS.reset(t2)
+
+
+# ── AND-31 · fixture OPT-IN: «red cortada» a nivel de socket ───────────────────────────────────────────────
+@pytest.fixture
+def sin_red(monkeypatch):
+    """Bloquea toda conexión de socket que no sea loopback (connect, connect_ex, create_connection y resolución de nombres externos).
+    Devuelve la lista de intentos bloqueados (vacía = nada intentó salir). Solo existe para quien la pide: no es autouse."""
+    import ipaddress
+    import socket as _s
+
+    intentos: list[str] = []
+
+    def _loop(host) -> bool:
+        h = (host.decode("ascii", "replace") if isinstance(host, bytes) else str(host)).strip("[]").lower()   # anyio pasa bytes
+        if h in ("localhost", ""):
+            return True
+        try:
+            a = ipaddress.ip_address(h)
+        except ValueError:
+            return False
+        return a.is_loopback
+
+    def _dir(addr):
+        return addr[0] if isinstance(addr, (tuple, list)) and addr else addr
+
+    orig_connect, orig_ex, orig_cc, orig_gai = _s.socket.connect, _s.socket.connect_ex, _s.create_connection, _s.getaddrinfo
+
+    def connect(self, addr):
+        if self.family == _s.AF_UNIX or _loop(_dir(addr)):
+            return orig_connect(self, addr)
+        intentos.append(f"connect:{_dir(addr)}")
+        raise OSError("red cortada por la prueba (sin_red)")
+
+    def connect_ex(self, addr):
+        if self.family == _s.AF_UNIX or _loop(_dir(addr)):
+            return orig_ex(self, addr)
+        intentos.append(f"connect_ex:{_dir(addr)}")
+        return 101                                           # ENETUNREACH
+
+    def create_connection(address, *a, **k):
+        if not _loop(_dir(address)):
+            intentos.append(f"create_connection:{_dir(address)}")
+            raise OSError("red cortada por la prueba (sin_red)")
+        return orig_cc(address, *a, **k)
+
+    def getaddrinfo(host, *a, **k):
+        if host is not None and not _loop(host):
+            intentos.append(f"getaddrinfo:{host}")
+            raise _s.gaierror(_s.EAI_NONAME, "red cortada por la prueba (sin_red)")
+        return orig_gai(host, *a, **k)
+
+    monkeypatch.setattr(_s.socket, "connect", connect)
+    monkeypatch.setattr(_s.socket, "connect_ex", connect_ex)
+    monkeypatch.setattr(_s, "create_connection", create_connection)
+    monkeypatch.setattr(_s, "getaddrinfo", getaddrinfo)
+    return intentos

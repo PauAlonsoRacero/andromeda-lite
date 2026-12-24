@@ -12,6 +12,9 @@ if not getattr(sys, 'frozen', False):
 import uvicorn
 
 if __name__ == '__main__':
+    if '--doc-worker' in sys.argv:     # lector de documentos aislado (core/doc_reader.py)
+        from app.core.doc_reader import worker_main
+        raise SystemExit(worker_main(sys.argv[sys.argv.index('--doc-worker') + 1:]))
     port = int(os.environ.get('ANDROMEDA_PORT', '8000'))
     uvicorn.run(
         'app:create_app',

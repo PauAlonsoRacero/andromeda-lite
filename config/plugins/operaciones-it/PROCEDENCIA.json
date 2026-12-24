@@ -1,0 +1,72 @@
+{
+ "categoria": "plugin:operaciones-it",
+ "skills": {
+  "acuerdos-de-servicio-sla": {
+   "autoria": "propia: escrita desde cero para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "36990af749ec2000e850335c8c1468769659341213a43d6d8baadf115f28fefb",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "continuidad-y-dr": {
+   "autoria": "propia: escrita desde cero para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "c3ad77c06e48b4a87dcd241a420660991f598ce9a05996ab01fa42d00c928684",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "gestion-de-cambios-cab": {
+   "autoria": "propia: escrita desde cero para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "7878e26788071f1d26ef6842397fc6531af6815383912a969a77708878307256",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "gestion-de-incidencias": {
+   "autoria": "propia: escrita desde cero para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "d674ee08b4c31f5394f13de6c4a59c0de4ef2bcdecc4b05e9ffab1cf2f93c098",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "postmortem-sin-culpables": {
+   "adaptacion": "reescrita para Andromeda (no es copia literal)",
+   "autor": "Alireza Rezvani",
+   "commit": "b0f2dfc1c27038155a910f7bc045d68b6e583a93",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "licencia_origen": "MIT",
+   "origen": "externa-adaptada",
+   "plantilla_ok": true,
+   "red": "none",
+   "repositorio": "alirezarezvani/claude-skills",
+   "ruta_origen": "engineering-team/skills/incident-commander",
+   "sha256": "312215c7921f13547763cd8f91b0e3d7afa27a6dc24c02ce9cfeb11785e31bef",
+   "url": "https://github.com/alirezarezvani/claude-skills",
+   "verificada": true,
+   "version": "1.0.0"
+  }
+ },
+ "version": 1
+}

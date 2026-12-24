@@ -193,8 +193,12 @@ def test_history_is_summarised_not_truncated():
 
 def test_default_response_length_fits_a_web_page():
     from app.models.schemas import ChatRequest
-    assert ChatRequest(prompt="x").max_tokens >= 8192
-    assert "maxTokens = 8192" in (ROOT / "frontend/src/services/sse.js").read_text(encoding="utf-8")
+    from app.context import turn_budget
+    pedido = ChatRequest(prompt="x").max_tokens                       # sin tope fijo: lo que cabe en la ventana del modelo
+    payload = {"model": "m:7b", "messages": [{"role": "user", "content": "x"}], "options": {"num_predict": pedido}}
+    turn_budget.apply_payload(payload, {"num_ctx": 16384}, dynamic=False)
+    assert payload["options"]["num_predict"] >= 8192
+    assert "maxTokens = null" in (ROOT / "frontend/src/services/sse.js").read_text(encoding="utf-8")
 
 
 def test_response_length_is_capped_by_context():
@@ -295,7 +299,8 @@ def test_project_context_reaches_the_model(tmp_path, monkeypatch):
                                     project_instructions="Responde en tono formal.",
                                     prompt="¿cómo se llama el cliente?", incognito=False)
         partes = pb.PromptParts(message=req.prompt)
-        assert pb.add_project(partes, req)
+        import asyncio
+        assert asyncio.run(pb.add_project(partes, req))
         assert "tono formal" in partes.documents and "Acme" in partes.documents
 
 
@@ -312,11 +317,13 @@ def test_frontend_sends_the_project():
     sse = (ROOT / "frontend/src/services/sse.js").read_text(encoding="utf-8")
     assert sse.count("project_instructions") >= 3, "sse.js descarta los campos del proyecto"
     app = (ROOT / "frontend/src/App.jsx").read_text(encoding="utf-8")
-    assert "newConversation(pid)" in app, "la conversación nueva no se vincula al proyecto"
+    # 07-nov: la conversación nueva se crea en el modo del proyecto (Chat o Code), no siempre en 'chat'
+    assert "newConversation(pid, " in app, "la conversación nueva no se vincula al proyecto"
 
 
 # ── Potencia ──────────────────────────────────────────────────────────────
 
 def test_power_selector_explains_itself():
     src = (ROOT / "frontend/src/components/ChatSettings.jsx").read_text(encoding="utf-8")
-    assert "cs.power_explain" in src and "model_name" in src
+    # 1.4: el selector se explica solo (Auto + niveles con el nombre del modelo); sin párrafos de ayuda ni selectores redundantes
+    assert "cs.lvl_not_installed" in src and "model_name" in src and "levelAvailable" in src and "applyChanges" in src and "cs.power_explain" not in src and "chat.force_model" not in src

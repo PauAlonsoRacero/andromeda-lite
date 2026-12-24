@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Verifica una aplicación empaquetada",
+    "invoke": true,
+    "expected": "abre el binario final y registra la versión"
+  },
+  {
+    "prompt": "Haz lluvia de ideas",
+    "invoke": false
+  }
+]

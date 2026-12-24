@@ -1,0 +1,84 @@
+{
+ "skill": "arte-generativo",
+ "nota": "Ronda 6 (15-dic), a partir de los zips de Pau: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Hazme arte generativo con un campo de flujo",
+   "should_activate": true
+  },
+  {
+   "query": "Crea arte algorítmico con partículas",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero una pieza de arte con código y semilla",
+   "should_activate": true
+  },
+  {
+   "query": "Generative art with a flow field",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un sistema de partículas bonito para mirar",
+   "should_activate": true
+  },
+  {
+   "query": "Arte generativo inspirado en sedimentos",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un gráfico de las ventas",
+   "should_activate": false
+  },
+  {
+   "query": "Genera una imagen de un gato",
+   "should_activate": false
+  },
+  {
+   "query": "Crea una página web",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el documento",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Algorithmic art with seeded randomness",
+   "should_activate": true
+  },
+  {
+   "query": "Art generatiu amb partícules",
+   "should_activate": true
+  },
+  {
+   "query": "Creative coding: una pieza con ruido perlin",
+   "should_activate": true
+  },
+  {
+   "query": "Arte con código: patrones generativos que pueda explorar",
+   "should_activate": true
+  },
+  {
+   "query": "Diseña el logo de la empresa",
+   "should_activate": false
+  },
+  {
+   "query": "Haz una presentación",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es el ruido blanco",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza esta función",
+   "should_activate": false
+  }
+ ]
+}

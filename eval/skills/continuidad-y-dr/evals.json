@@ -1,0 +1,36 @@
+{
+ "skill_name": "continuidad-y-dr",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "continuidad--1",
+   "prompt": "ERP con pérdida de 8.000 euros por hora, ¿qué RTO y RPO propones y qué estrategia?",
+   "expected_output": "RTO y RPO supuestos a validar y estrategia",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "RTO"
+    },
+    {
+     "type": "contains",
+     "value": "RPO"
+    }
+   ]
+  },
+  {
+   "id": "continuidad--2",
+   "prompt": "¿Qué tipos de pruebas incluye un plan de DR?",
+   "expected_output": "De mesa, restauración y conmutación",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)mesa"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)restauraci"
+    }
+   ]
+  }
+ ]
+}

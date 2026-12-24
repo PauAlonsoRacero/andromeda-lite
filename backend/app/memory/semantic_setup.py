@@ -40,7 +40,9 @@ STATE: dict = {"model": EMBED_MODEL, "status": "pending", "progress": 0,
 
 
 def _instalado(nombres: list[str]) -> bool:
-    return any(n == EMBED_MODEL or n.split(":")[0] == EMBED_MODEL for n in nombres)
+    """¿Hay algún modelo de embeddings utilizable? (cualquiera de la lista de prioridad, §4.17-1)."""
+    from app.memory.embeddings import choose_model
+    return choose_model(nombres) is not None
 
 
 async def _descargar(client: httpx.AsyncClient, url: str) -> None:
@@ -65,7 +67,7 @@ async def _descargar(client: httpx.AsyncClient, url: str) -> None:
 
 
 async def ensure_semantic_memory(settings, store, *, intentos: int = 40,
-                                 espera_s: float = 30.0) -> None:
+                                 espera_s: float = 30.0, consentido: bool = False) -> None:
     """Deja la memoria semántica operativa. Pensado para lanzarse con spawn()."""
     if store is None:
         return
@@ -80,7 +82,7 @@ async def ensure_semantic_memory(settings, store, *, intentos: int = 40,
             diag.log("memory", f"{n} recuerdos basura eliminados del almacén", level="success")
     except Exception as exc:                              # noqa: BLE001
         logger.debug(f"Limpieza del almacén falló: {exc}")
-    from app.core.flags import get_flag
+    from app.platform_support.flags import get_flag
     from app.ollama_resolver import resolve_ollama_url
 
     for intento in range(intentos):
@@ -95,20 +97,35 @@ async def ensure_semantic_memory(settings, store, *, intentos: int = 40,
                 r.raise_for_status()
                 nombres = [m.get("name", "") for m in r.json().get("models", [])]
                 if not _instalado(nombres):
-                    if not get_flag(settings, "andromeda_network_egress"):
+                    # SEC-11: descargar es salida de red → Sin red / red apagada lo impiden y, además, hace falta
+                    # consentimiento explícito (ajuste o botón «Descargar»). Sin él: memoria por palabras clave.
+                    from app.security.netpolicy import OfflineError, policy
+                    if policy.offline() or not get_flag(settings, "andromeda_network_egress"):
                         STATE.update(status="offline",
                                      error="acceso a la red desactivado en Capacidades")
+                        return
+                    if not (consentido or get_flag(settings, "andromeda_embed_auto_download")):
+                        STATE.update(status="needs_consent", model=EMBED_MODEL,
+                                     error="", note="el modelo de embeddings se descarga solo si lo autorizas")
+                        return
+                    try:
+                        policy.guard("modelo de embeddings", "https://registry.ollama.ai", EMBED_MODEL)
+                    except OfflineError as exc:
+                        STATE.update(status="offline", error=str(exc)[:200])
                         return
                     await _descargar(client, url)
             STATE.update(status="ready", progress=100, error="")
             store.ollama_url = url
-            store._embed_off_until = 0.0          # dejar de usar solo palabras clave
-            store.ensure_embed_scheme()           # recalcular si cambió el modo
+            store.embed.url = url.rstrip("/")
+            store.embed._off_until = 0.0          # dejar de usar solo palabras clave
+            from app.memory.embeddings import base_name
+            STATE["model"] = base_name(await store.select_model())     # el primero instalado de la lista de prioridad
+            store.ensure_embed_scheme()           # sólo cuenta los vectores a recalcular; no borra nada
             n = await store.backfill_embeddings()
             STATE["backfilled"] = n
             diag.log("memory", f"memoria por significado activa ({n} recuerdos vectorizados)",
                      level="success")
-            logger.info(f"Memoria semántica lista con {EMBED_MODEL}; {n} recuerdos completados")
+            logger.info(f"Memoria semántica lista con {STATE['model']}; {n} recuerdos completados")
             return
         except Exception as exc:                          # noqa: BLE001
             STATE.update(status="error", error=str(exc)[:200])

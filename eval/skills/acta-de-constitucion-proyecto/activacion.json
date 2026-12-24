@@ -1,0 +1,84 @@
+{
+ "skill": "acta-de-constitucion-proyecto",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Redacta el acta de constitución del proyecto de migración del correo",
+   "should_activate": true
+  },
+  {
+   "query": "Necesito un project charter para presentar al patrocinador",
+   "should_activate": true
+  },
+  {
+   "query": "Documento de arranque del proyecto con objetivos, alcance y criterios de éxito",
+   "should_activate": true
+  },
+  {
+   "query": "Define el alcance y las exclusiones en el acta de constitución",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero la matriz RACI y los interesados para el acta de inicio del proyecto",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe los objetivos SMART del proyecto para su aprobación",
+   "should_activate": true
+  },
+  {
+   "query": "Haz el diagrama de Gantt y la EDT",
+   "should_activate": false
+  },
+  {
+   "query": "Informe de estado semanal del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Registro de riesgos del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Resume la reunión de kick-off",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta la propuesta comercial",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Draft a project charter with scope, assumptions and success criteria",
+   "should_activate": true
+  },
+  {
+   "query": "Qué autoridad tiene el director de proyecto según el acta de constitución",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara el kick-off: justificación, presupuesto y riesgos iniciales del proyecto",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta l'acta de constitució del projecte per al patrocinador",
+   "should_activate": true
+  },
+  {
+   "query": "Calcula el ROI de esta inversión",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un correo al equipo",
+   "should_activate": false
+  },
+  {
+   "query": "Haz una presentación en PowerPoint",
+   "should_activate": false
+  },
+  {
+   "query": "Prioriza el backlog",
+   "should_activate": false
+  }
+ ]
+}

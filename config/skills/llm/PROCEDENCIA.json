@@ -1,0 +1,83 @@
+{
+ "categoria": "llm",
+ "skills": {
+  "delegar-a-modelo-pequeno": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "89a0c1d769009b23998767d14ddb089b50695bcfef51349bc5d2215278c595cc",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "elegir-modelo-por-tarea": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "3441bcd4fd1acc1e74501e90e20e0fd2801f142c5eefad97185f59a9b8d527fa",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "preparar-contexto-largo": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "8f8bb5959c24c66614d4c2f74062728ad3414fa6b1f7600cb6d981a42c4cf23c",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "razonamiento-con-verificador": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "e32ae5a74ca1481b4a5fd8be611ca6c7ac7397a12f28bb8bee3e9b1b55cd9f6a",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "resumir-sin-perder-estado": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "7dbdb61fe044475651c2e8c66a8f9c81613db6f3a900cca0c2b42a9b5114cc89",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "salida-estructurada": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "167cfab316edbf81c4856a662b858e80cdeeeac912eb19fb0c3c484f8482d683",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "tool-calling-con-modelo-pequeno": {
+   "commit": "",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "sha256": "7b35141fe943ccf0c787c8762474cc740e0d6895f5ab7a2b1d7ce23c2be7a8f0",
+   "verificada": true,
+   "version": "1.0.0"
+  }
+ },
+ "version": 1
+}

@@ -3,22 +3,23 @@
  * Permite arrastrar, pegar desde portapapeles o seleccionar imágenes.
  * Las convierte a base64 para enviarlas al backend.
  */
-import { createSignal, For, Show } from 'solid-js'
+import { createSignal, For, Show, mergeProps } from 'solid-js'
 import { t } from '../stores/i18n.js'
 
-export default function ImageUpload({ onImages, maxImages = 4 }) {
+export default function ImageUpload(rawProps) {
+  const props = mergeProps({ maxImages: 4 }, rawProps)
   const [images, setImages] = createSignal([])
   const [dragging, setDragging] = createSignal(false)
   let inputRef
 
   function processFile(file) {
-    if (!file.type.startsWith('image/')) return
+    if (!file?.type.startsWith('image/')) return
     const reader = new FileReader()
     reader.onload = (e) => {
       const b64 = e.target.result  // data:image/...;base64,...
-      const newImages = [...images(), { src: b64, name: file.name }].slice(0, maxImages)
+      const newImages = [...images(), { src: b64, name: file.name }].slice(0, props.maxImages)
       setImages(newImages)
-      onImages(newImages.map(i => i.src))
+      props.onImages(newImages.map(i => i.src))
     }
     reader.readAsDataURL(file)
   }
@@ -46,7 +47,7 @@ export default function ImageUpload({ onImages, maxImages = 4 }) {
   function removeImage(idx) {
     const updated = images().filter((_, i) => i !== idx)
     setImages(updated)
-    onImages(updated.map(i => i.src))
+    props.onImages(updated.map(i => i.src))
   }
 
   // Listen for paste globally when there are no images
@@ -63,7 +64,7 @@ export default function ImageUpload({ onImages, maxImages = 4 }) {
             {(img, idx) => (
               <div class="img-preview-wrap">
                 <img src={img.src} class="img-preview" alt={img.name} />
-                <button class="img-preview-del" onClick={() => removeImage(idx())}>✕</button>
+                <button class="img-preview-del" aria-label={t('a11y.remove_image')} title={t('a11y.remove_image')} onClick={() => removeImage(idx())}>✕</button>
               </div>
             )}
           </For>
@@ -71,7 +72,7 @@ export default function ImageUpload({ onImages, maxImages = 4 }) {
       </Show>
 
       {/* Drop zone */}
-      <Show when={images().length < maxImages}>
+      <Show when={images().length < props.maxImages}>
         <div
           class={`img-drop-zone ${dragging() ? 'drag-over' : ''}`}
           onDragOver={e => { e.preventDefault(); setDragging(true) }}
@@ -85,7 +86,7 @@ export default function ImageUpload({ onImages, maxImages = 4 }) {
           <span>
             {dragging()
               ? t('iu.drop_here')
-              : `Añadir imagen (arrastra, pega o clic) · ${images().length}/${maxImages}`}
+              : `Añadir imagen (arrastra, pega o clic) · ${images().length}/${props.maxImages}`}
           </span>
         </div>
         <input

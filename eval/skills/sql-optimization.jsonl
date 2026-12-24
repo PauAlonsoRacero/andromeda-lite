@@ -1,0 +1,3 @@
+{"query": "Esta consulta SQL tarda 30 segundos, ayúdame a optimizarla con índices", "files": [], "should_activate": true, "expected_behavior": ["sigue los pasos de la skill"]}
+{"query": "Optimize this slow SQL query with a JOIN and GROUP BY", "files": [], "should_activate": true, "expected_behavior": ["sigue los pasos de la skill"]}
+{"query": "¿Qué tiempo hace en Badalona mañana?", "files": [], "should_activate": false, "expected_behavior": ["responde sin activar la skill"]}

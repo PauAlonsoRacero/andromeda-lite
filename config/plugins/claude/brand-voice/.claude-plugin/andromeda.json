@@ -1,0 +1,10 @@
+{
+ "source": "knowledge-work-plugins",
+ "modes": [
+  "chat"
+ ],
+ "category": "marketing",
+ "license": "MIT",
+ "author": "Tribe AI",
+ "upstream": "https://github.com/anthropics/knowledge-work-plugins/tree/main/partner-built/brand-voice"
+}

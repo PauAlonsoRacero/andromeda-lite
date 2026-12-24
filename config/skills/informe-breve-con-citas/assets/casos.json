@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Informe con referencias sobre ventas de 2023 y 2024",
+    "invoke": true,
+    "expected": "cifra, año, unidad y enlace por afirmación"
+  },
+  {
+    "prompt": "Corrige la ortografía",
+    "invoke": false
+  }
+]

@@ -1,0 +1,84 @@
+{
+ "skill": "onboarding-de-repositorio",
+ "nota": "Skill adaptada (config/skills/adaptadas): train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Soy nuevo en este repositorio, ¿por dónde empiezo?",
+   "should_activate": true
+  },
+  {
+   "query": "Explícame cómo está organizado este repo",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara una guía de onboarding para el proyecto",
+   "should_activate": true
+  },
+  {
+   "query": "¿Cuál es el punto de entrada y cómo arranco este proyecto?",
+   "should_activate": true
+  },
+  {
+   "query": "I'm new to this repo, give me the project structure and where to start",
+   "should_activate": true
+  },
+  {
+   "query": "Explica'm l'estructura del projecte, on començo?",
+   "should_activate": true
+  },
+  {
+   "query": "Diseña la arquitectura de microservicios para una tienda",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe el README de este módulo",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige este traceback",
+   "should_activate": false
+  },
+  {
+   "query": "Haz una presentación sobre el proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este informe en 5 puntos",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Guía de incorporación para un júnior que entra al equipo",
+   "should_activate": true
+  },
+  {
+   "query": "Where do I start reading this codebase?",
+   "should_activate": true
+  },
+  {
+   "query": "Dame la estructura del proyecto y los comandos para arrancarlo y probarlo",
+   "should_activate": true
+  },
+  {
+   "query": "Acabo de clonar este repo desconocido, ¿cómo está organizado?",
+   "should_activate": true
+  },
+  {
+   "query": "Optimiza esta consulta lenta",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un relato corto",
+   "should_activate": false
+  },
+  {
+   "query": "Haz flashcards del tema 3",
+   "should_activate": false
+  },
+  {
+   "query": "Analiza estos datos de ventas",
+   "should_activate": false
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "skill": "entorno-de-preproduccion",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Monta un entorno de pruebas con máquinas virtuales para validar la actualización",
+   "should_activate": true
+  },
+  {
+   "query": "Diseña el entorno de preproducción con VM y red aislada",
+   "should_activate": true
+  },
+  {
+   "query": "Plan de prueba de concepto de infraestructura en Proxmox",
+   "should_activate": true
+  },
+  {
+   "query": "Topología y direccionamiento del laboratorio con snapshots",
+   "should_activate": true
+  },
+  {
+   "query": "Cómo creo datos de prueba anonimizados para el entorno de pruebas",
+   "should_activate": true
+  },
+  {
+   "query": "Prueba el cambio en una VM antes de llevarlo a producción",
+   "should_activate": true
+  },
+  {
+   "query": "Bastiona el servidor Linux",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe reglas de nftables",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este Dockerfile",
+   "should_activate": false
+  },
+  {
+   "query": "Informe técnico de la implantación",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe el SOP de la copia",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Build a pre-production test environment with virtual machines and snapshots",
+   "should_activate": true
+  },
+  {
+   "query": "Checklist de cierre y destrucción del entorno de pruebas",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero un entorno de pruebas en VirtualBox con criterios de aceptación",
+   "should_activate": true
+  },
+  {
+   "query": "Munta un entorn de proves amb màquines virtuals",
+   "should_activate": true
+  },
+  {
+   "query": "Despliega a producción",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el documento",
+   "should_activate": false
+  },
+  {
+   "query": "Hazme un examen de redes",
+   "should_activate": false
+  },
+  {
+   "query": "Pentest del servidor de producción",
+   "should_activate": false
+  }
+ ]
+}

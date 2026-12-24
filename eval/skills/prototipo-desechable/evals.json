@@ -1,0 +1,32 @@
+{
+ "skill_name": "prototipo-desechable",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "prototipo-desechable-1",
+   "prompt": "Prototipo para probar la máquina de estados de un pedido",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)pregunta"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)estado"
+    }
+   ]
+  },
+  {
+   "id": "prototipo-desechable-2",
+   "prompt": "Tres variantes de la pantalla de ajustes",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)variante"
+    }
+   ]
+  }
+ ]
+}

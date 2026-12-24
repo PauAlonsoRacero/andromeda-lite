@@ -63,17 +63,19 @@ class _FakeOllama(BaseHTTPRequestHandler):
 
 @pytest.fixture(scope="module")
 def fake_ollama():
-    srv = _ThreadingServer(("127.0.0.1", 11434), _FakeOllama)
+    srv = _ThreadingServer(("127.0.0.1", 0), _FakeOllama)      # puerto libre: con un Ollama real en el 11434 el bind fallaba
     t = threading.Thread(target=srv.serve_forever, daemon=True)
     t.start()
     time.sleep(0.3)
-    yield
+    yield f"http://127.0.0.1:{srv.server_address[1]}"
     srv.shutdown()
 
 
 @pytest.fixture()
 def client(fake_ollama, tmp_path, monkeypatch):
     monkeypatch.setenv("ANDROMEDA_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("ANDROMEDA_OLLAMA_BASE_URL", fake_ollama)
+    monkeypatch.setattr("app.ollama_resolver.CANDIDATE_URLS", [fake_ollama])
     monkeypatch.setenv("ANDROMEDA_SPECIALISTS_CONFIG_PATH", "config/specialists.yaml")
     monkeypatch.setenv("ANDROMEDA_HOST_VRAM_GB", "48")
     monkeypatch.delenv("ANDROMEDA_AUTH_REQUIRED", raising=False)

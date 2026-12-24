@@ -1,0 +1,40 @@
+{
+ "skill_name": "kubernetes-basico",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "kubernetes-b-1",
+   "prompt": "Revisa: un Deployment con image: miapp:latest, sin resources y sin securityContext.",
+   "expected_output": "Fijar etiqueta, añadir requests/limits y securityContext",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "latest"
+    },
+    {
+     "type": "regex",
+     "value": "requests|limits"
+    },
+    {
+     "type": "regex",
+     "value": "runAsNonRoot|securityContext"
+    }
+   ]
+  },
+  {
+   "id": "kubernetes-b-2",
+   "prompt": "¿Qué diferencia hay entre readinessProbe y livenessProbe y cuál pongo?",
+   "expected_output": "Readiness para tráfico, liveness para reinicio; ambas",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "tr[aá]fico"
+    },
+    {
+     "type": "regex",
+     "value": "reinici"
+    }
+   ]
+  }
+ ]
+}

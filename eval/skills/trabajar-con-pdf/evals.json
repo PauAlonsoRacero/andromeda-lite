@@ -1,0 +1,36 @@
+{
+ "skill_name": "trabajar-con-pdf",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "trabajar-con-1",
+   "prompt": "Une contrato.pdf y anexo.pdf en uno solo. ¿Cómo lo haces?",
+   "expected_output": "Script de pypdf a un archivo nuevo sin tocar los originales",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)pypdf"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)nuevo|no (se )?sobrescrib"
+    }
+   ]
+  },
+  {
+   "id": "trabajar-con-2",
+   "prompt": "Saca la tabla de importes del PDF de la factura",
+   "expected_output": "pdfplumber y cita de página",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)pdfplumber"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)p[áa]gina|p\\. ?\\d"
+    }
+   ]
+  }
+ ]
+}

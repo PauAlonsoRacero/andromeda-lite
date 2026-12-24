@@ -13,10 +13,11 @@ def test_secrets_store_roundtrip(tmp_path, monkeypatch):
     secrets_store.init(tmp_path)
     assert secrets_store.has_key("TEST_MCP_KEY") is False
     secrets_store.set_key("TEST_MCP_KEY", "valor-secreto")
-    assert os.environ["TEST_MCP_KEY"] == "valor-secreto"   # aplicada sin reiniciar
+    assert secrets_store.get("TEST_MCP_KEY") == "valor-secreto"   # disponible sin reiniciar
+    assert "TEST_MCP_KEY" not in os.environ   # F45: no se exporta al entorno global
     assert secrets_store.list_configured() == ["TEST_MCP_KEY"]
     assert secrets_store.delete_key("TEST_MCP_KEY") is True
-    assert "TEST_MCP_KEY" not in os.environ
+    assert secrets_store.get("TEST_MCP_KEY") is None
 
 
 def test_secrets_persist_across_restart(tmp_path, monkeypatch):
@@ -26,19 +27,20 @@ def test_secrets_persist_across_restart(tmp_path, monkeypatch):
     monkeypatch.delenv("PERSIST_KEY", raising=False)
     secrets_store.init(tmp_path)
     secrets_store.set_key("PERSIST_KEY", "abc123")
-    del os.environ["PERSIST_KEY"]                          # simula reinicio
+    secrets_store._path = None                             # simula reinicio
     assert secrets_store.init(tmp_path) >= 1
-    assert os.environ.get("PERSIST_KEY") == "abc123"
+    assert secrets_store.get("PERSIST_KEY") == "abc123"
+    assert "PERSIST_KEY" not in os.environ
 
 
-def test_env_var_takes_priority_over_stored(tmp_path, monkeypatch):
+def test_stored_key_takes_priority_over_env(tmp_path, monkeypatch):
+    """SEC-03 (v10): almacén primero, entorno después."""
     from app.mcp import secrets_store
     secrets_store.init(tmp_path)
     secrets_store.set_key("PRIO_KEY", "guardada")
     monkeypatch.setenv("PRIO_KEY", "exportada")
     secrets_store.init(tmp_path)
-    import os
-    assert os.environ["PRIO_KEY"] == "exportada"
+    assert secrets_store.get("PRIO_KEY") == "guardada"
 
 
 def test_mcp_keys_api(tmp_path, monkeypatch):

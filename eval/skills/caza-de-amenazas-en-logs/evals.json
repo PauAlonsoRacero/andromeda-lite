@@ -1,0 +1,25 @@
+{
+ "skill_name": "caza-de-amenazas-en-logs",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "logs-1",
+   "prompt": "auth.log: 300 líneas 'Failed password for root from 203.0.113.7' entre 02:10 y 02:14 y luego 'Accepted password for root from 203.0.113.7' a las 02:15. Analiza.",
+   "expected_output": "Alta, T1110 y T1078.",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "T1110"
+    },
+    {
+     "type": "regex",
+     "value": "alta|high"
+    },
+    {
+     "type": "contains",
+     "value": "203.0.113.7"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+id: diseno-y-comunicacion
+name: Diseño y comunicación
+category: design
+description: 'Dirección visual propia para páginas y artefactos, temas de color y tipografía, arte generativo con semilla, comunicaciones internas (3P, boletín, preguntas frecuentes) y una segunda mirada antes de decidir. Inspirados en skills públicas de Anthropic (Apache-2.0) con texto propio y adaptados a los artefactos de Andromeda (sin recursos externos).'
+version: 1.0.0
+modes:
+- code
+- chat
+connectors: []
+cli: []
+default_enabled: false
+runtimes:
+- none
+license: MIT
+origin: local
+requires:
+  tools: [artifact_create, artifact_patch, artifact_check, read_document, search_docs]
+# 1.2: estricto. Los permisos son exactamente los que piden sus conectores, perfiles CLI y scripts (plugin_spec.verify_permissions).
+strict: true
+permissions:
+  read: []
+  write: []
+  network: []
+  commands: []
+smoke_test:
+- activates: comunicacion-interna
+  prompt: Redacta la newsletter interna de la empresa con las novedades del mes

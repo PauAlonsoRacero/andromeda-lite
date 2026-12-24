@@ -17,7 +17,7 @@ def build_plan(*, chat_request, active_specialists, classifier_result,
                runtime_policy, registry, hardware):
     """En Lite el plan siempre es una IA. La potencia la decide
     linear_orchestrator.decide_power() en el camino de chat.py."""
-    from app.core.linear_orchestrator import decide_power, LEVELS
+    from app.core.linear_orchestrator import decide_power, hardware_max_level, LEVELS
     base = None
     for s in active_specialists or []:
         if getattr(s, "id", None) == "generalist":
@@ -43,8 +43,7 @@ def build_plan(*, chat_request, active_specialists, classifier_result,
                     avail.add(lv)
         levels = (getattr(chat_request, "specialist_levels", None) or {})
         choice = levels.get(base.id) or levels.get("generalist") or "auto"
-        tmap = {1:"low",2:"mid",3:"high",4:"ultra"}
-        hw_max = tmap.get(getattr(hardware, "max_tier", 4), "ultra")
+        hw_max = hardware_max_level(hardware, tiers)
         d = decide_power(getattr(chat_request,"prompt","") or "", user_choice=choice,
                          hardware_max_level=hw_max, available_levels=avail or None)
         o = getattr(tiers, d.level, None) if tiers else None

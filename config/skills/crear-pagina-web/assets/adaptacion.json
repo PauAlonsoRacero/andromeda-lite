@@ -1,0 +1,25 @@
+{
+  "widths": [
+    320,
+    768,
+    1440
+  ],
+  "scrollWidths": [
+    354,
+    768,
+    1440
+  ],
+  "focusVisible": [
+    true,
+    false,
+    true
+  ],
+  "expected": {
+    "overflow": [
+      320
+    ],
+    "focusFailure": [
+      768
+    ]
+  }
+}

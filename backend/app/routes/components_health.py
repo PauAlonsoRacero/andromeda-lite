@@ -12,6 +12,7 @@ endpoint: cada sonda va en su propio try.
 """
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
 import time
@@ -53,7 +54,7 @@ async def components(request: Request) -> JSONResponse:
         # faltan, se avisa: activarlas da bastante rendimiento gratis.
         faltan = []
         try:
-            from app.core.inference_tuning import recommended_server_env
+            from app.providers.inference_tuning import recommended_server_env
             hw = getattr(st, "hardware", None)
             recomendado = recommended_server_env(
                 float(getattr(hw, "total_vram_gb", 0) or 0),
@@ -85,8 +86,7 @@ async def components(request: Request) -> JSONResponse:
         store = getattr(st, "memory_store", None)
         if store is None:
             return {"status": OFF, "metric": "—", "detail_key": "cd.not_init"}
-        stats = store.stats() if hasattr(store, "stats") else {}
-        n = stats.get("total", stats.get("count", 0))
+        n = store.get_stats().get("total", 0)
         return {"status": OK, "metric": f"{n} recuerdos", "metric_key": "chm.memories", "metric_n": n,
                 "detail_key": "cd.memory_ok"}
 
@@ -125,7 +125,7 @@ async def components(request: Request) -> JSONResponse:
                 "detail_key": "cd.mcp_ok", "detail_args": {"tools": tools}}
 
     def web():
-        from app.core.flags import get_flag
+        from app.platform_support.flags import get_flag
         on = get_flag(getattr(st, "settings", None), "andromeda_network_egress")
         return {"status": OK if on else OFF,
                 "metric": "activada" if on else "desactivada", "metric_key": "chm.on" if on else "chm.off",
@@ -180,20 +180,26 @@ async def components(request: Request) -> JSONResponse:
     # mostrar la tarjeta solo genera confusión sobre algo que no existe aquí.
     from app.editions import orchestration_enabled
 
-    result = {
-        "ollama":      _probe(ollama),
-        "memory":      _probe(memory),
-        "rag":         _probe(rag),
-        "skills":      _probe(skills),
-        "mcp":         _probe(mcp),
-        "web_search":  _probe(web),
-        "registry":    _probe(registry_mlops),
-        "ab_testing":  _probe(ab),
-        "feedback":    _probe(feedback),
-        "workspace":   _probe(workspace),
-    }
-    if orchestration_enabled():
-        result["specialists"] = _probe(specialists)
+    # Las sondas leen disco y almacenes (síncronas): en un hilo, para no congelar el bucle de eventos
+    # (en frío tardaban ~1,2 s y bloqueaban TODAS las peticiones, p. ej. /api/commands).
+    def _collect() -> dict:
+        result = {
+            "ollama":      _probe(ollama),
+            "memory":      _probe(memory),
+            "rag":         _probe(rag),
+            "skills":      _probe(skills),
+            "mcp":         _probe(mcp),
+            "web_search":  _probe(web),
+            "registry":    _probe(registry_mlops),
+            "ab_testing":  _probe(ab),
+            "feedback":    _probe(feedback),
+            "workspace":   _probe(workspace),
+        }
+        if orchestration_enabled():
+            result["specialists"] = _probe(specialists)
+        return result
+
+    result = await asyncio.to_thread(_collect)
 
     healthy = sum(1 for c in result.values() if c["status"] == OK)
     return JSONResponse(content={

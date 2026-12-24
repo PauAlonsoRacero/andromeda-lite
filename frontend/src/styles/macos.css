@@ -1,0 +1,178 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   macos.css — Capa de diseño «estilo macOS» para menús, popovers, hojas (sheets) y el panel de Sistema.
+   Se carga después de index.css/liquid.css y de buttons.css. No se aplica a Analíticas (tiene su propio diseño).
+   Es una INTERPRETACIÓN del lenguaje visual de macOS (vibrancy, radios, filos de 0,5 px, resaltado con el color de
+   acento); no copia ningún recurso de Apple.
+   · Solo opacity/transform en las animaciones (nada de filter en keyframes → sin cortes al cerrar).
+   · Cierre explícito de 200 ms y desmontaje a 240 ms (motion.js · UNMOUNT_AFTER).
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --mac-menu-bg: rgba(44, 44, 50, .74);
+  --mac-menu-rim: rgba(255, 255, 255, .14);
+  --mac-menu-shadow: 0 0 0 .5px rgba(0, 0, 0, .5), 0 10px 32px rgba(0, 0, 0, .45), 0 2px 6px rgba(0, 0, 0, .25);
+  --mac-sheet-bg: rgba(38, 38, 44, .86);
+  --mac-group-bg: rgba(255, 255, 255, .055);
+  --mac-sep: rgba(255, 255, 255, .09);
+  --mac-item-r: 6px;
+  --dur-out: var(--motion-out);
+}
+body.theme-light {
+  --mac-menu-bg: rgba(246, 246, 248, .80);
+  --mac-menu-rim: rgba(0, 0, 0, .12);
+  --mac-menu-shadow: 0 0 0 .5px rgba(0, 0, 0, .18), 0 10px 30px rgba(0, 0, 0, .18), 0 2px 6px rgba(0, 0, 0, .08);
+  --mac-sheet-bg: rgba(250, 250, 252, .90);
+  --mac-group-bg: rgba(0, 0, 0, .04);
+  --mac-sep: rgba(0, 0, 0, .09);
+}
+
+/* ── Menús y popovers: vibrancy, radio 10, filo fino ───────────────────────────────────────────────────────── */
+.plus-menu, .lang-menu, .sp-menu, .info-pop, .sm-pop, .snd-pop {
+  background: var(--mac-menu-bg);
+  border: 0; border-radius: var(--rad-base);
+  box-shadow: inset 0 0 0 .5px var(--mac-menu-rim), var(--mac-menu-shadow);
+  backdrop-filter: blur(calc(24px * var(--blur-k, 1))) saturate(180%);
+  padding: 5px;
+}
+.info-pop, .sm-pop { padding: 12px 14px; }
+
+/* Elementos de menú: radio 6, resaltado con el COLOR DE ACENTO y texto claro (como los menús de macOS) */
+.plus-menu button, .lang-opt, .sp-mi {
+  border-radius: var(--mac-item-r); font-size: 13px; line-height: 1.3;
+  transition: background-color 60ms linear, color 60ms linear;
+}
+.plus-menu button { padding: 5px 10px; gap: 8px; }
+.plus-menu button:hover:not(:disabled), .plus-menu button:focus-visible,
+.lang-opt:hover, .lang-opt.cur, .lang-opt:focus-visible,
+.sp-mi:hover, .sp-mi:focus-visible {
+  background: var(--ctl-accent); color: var(--ctl-accent-text); outline: 0;
+}
+.plus-menu button:hover:not(:disabled) svg, .plus-menu button:focus-visible svg,
+.lang-opt:hover .lang-opt-state, .lang-opt.cur .lang-opt-state { color: inherit; }
+.plus-menu button[aria-checked="true"] { color: inherit; font-weight: var(--fw-semibold); }
+.plus-sep, .lang-foot { height: 1px; margin: 5px 8px; background: var(--mac-sep); border: 0; padding: 0; }
+.lang-foot:not(:empty) { height: auto; background: none; margin: 4px 0 0; padding: 4px 0 0; border-top: .5px solid var(--mac-sep); }
+.sp-mi-h { font-size: 11px; font-weight: var(--fw-semibold); letter-spacing: .01em; color: var(--text-3); padding: 6px 10px 2px; }
+.info-pop-arrow { display: none; }                                  /* los popovers de macOS flotan sin flecha */
+
+/* Entrada/salida: solo opacity + transform, 160 ms entrada, 200 ms salida */
+.plus-menu, .sm-pop, .lang-menu, .sp-menu, .info-pop { animation-duration: .16s; animation-timing-function: var(--ease-mac, cubic-bezier(.32,.72,0,1)); }
+.lang-menu.closing { animation-duration: var(--dur-out); }
+
+/* ── Hojas (sheets): Convertir, memoria, confirmaciones ────────────────────────────────────────────────────── */
+.sheet-overlay { background: rgba(0, 0, 0, .28); }
+.sheet, .memf-modal {
+  background: var(--mac-sheet-bg);
+  border: 0; border-radius: var(--rad-xl);
+  box-shadow: inset 0 0 0 .5px var(--mac-menu-rim), 0 0 0 .5px rgba(0, 0, 0, .35), 0 22px 60px rgba(0, 0, 0, .45);
+  backdrop-filter: blur(calc(40px * var(--blur-k, 1))) saturate(180%);
+}
+.sheet { padding: 22px 22px 16px; }
+.sheet-title { font-size: var(--fs-md); font-weight: var(--fw-semibold); margin: 0 0 2px; }
+.sheet-sub { font-size: var(--fs-sm); margin: 0 0 14px; }
+.sheet-card, .conv-list {
+  background: var(--mac-group-bg); border-radius: var(--rad-base); border: 0;
+  box-shadow: inset 0 0 0 .5px var(--mac-sep);
+}
+.sheet-actions { margin-top: 16px; gap: 8px; }
+.sheet-actions .btn { min-width: 76px; }
+
+/* Convertir: lista de consecuencias como grupo inset con separadores */
+.conv-list { list-style: none; margin: 8px 0 12px; padding: 4px 0; gap: 0; font-size: var(--fs-sm); }
+.conv-list li { position: relative; padding: 7px 14px 7px 30px; }
+.conv-list li + li { border-top: .5px solid var(--mac-sep); }
+.conv-list li::before {
+  content: ''; position: absolute; left: 13px; top: 13px; width: 5px; height: 5px; border-radius: var(--rad-round);
+  background: var(--ctl-accent);
+}
+.conv-folder { gap: 6px; font-size: 12px; color: var(--text-3); }
+.conv-folder select, .conv-add input, .vs-select {
+  border: 0; border-radius: 7px; padding: 6px 10px; font-size: 13px;
+  background: var(--mac-group-bg); color: var(--text-1);
+  box-shadow: inset 0 0 0 .5px var(--mac-sep);
+}
+.conv-folder select:focus-visible, .conv-add input:focus-visible, .vs-select:focus-visible {
+  outline: 0; box-shadow: inset 0 0 0 .5px var(--ctl-accent), 0 0 0 3px color-mix(in srgb, var(--ctl-accent) 45%, transparent);
+}
+
+/* ── Estado del sistema: ventana tipo macOS con grupos inset ───────────────────────────────────────────────── */
+.sys-overlay { background: rgba(0, 0, 0, .30); backdrop-filter: blur(calc(10px * var(--blur-k, 1))); }
+body.theme-light .sys-overlay { background: rgba(120, 125, 145, .22); }
+.sys-modal.sm-modal, .sm-modal {
+  background: var(--mac-sheet-bg); border: 0; border-radius: var(--rad-xl);
+  box-shadow: inset 0 0 0 .5px var(--mac-menu-rim), 0 0 0 .5px rgba(0, 0, 0, .35), 0 24px 70px rgba(0, 0, 0, .5);
+  backdrop-filter: blur(calc(40px * var(--blur-k, 1))) saturate(180%);
+  padding: 0; gap: 0;
+}
+.sm-modal .settings-title {
+  position: sticky; top: 0; z-index: 5; margin: 0; padding: 14px 18px 12px;
+  font-size: 13px; font-weight: var(--fw-semibold);
+  background: var(--mac-sheet-bg); border-bottom: .5px solid var(--mac-sep);
+}
+.sm-modal > :not(.settings-title) { margin-left: 18px; margin-right: 18px; }
+.sm-modal > .settings-title ~ * { margin-top: 12px; }
+.sm-modal > :last-child { margin-bottom: 18px; }
+.sm-card {
+  padding: 12px 14px; border-radius: var(--rad-base); border: 0;
+  background: var(--mac-group-bg); box-shadow: inset 0 0 0 .5px var(--mac-sep);
+}
+.sm-card h3 { font-size: 12px; font-weight: var(--fw-semibold); letter-spacing: .01em; color: var(--text-2); text-transform: none; }
+.sm-chart svg { border-radius: var(--rad-sm); background: transparent; }
+.sm-grid { stroke: var(--mac-sep); }
+.sm-conn { border: 0; background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); font-weight: var(--fw-semibold); padding: 2px 9px; }
+.sm-conn:not(.live) { background: var(--mac-group-bg); color: var(--text-3); }
+.sm-temp { border: 0; background: var(--mac-group-bg); }
+.sm-core { background: var(--mac-sep); border-radius: 2px; }
+.sm-ext input { border: 0; border-radius: 7px; background: var(--mac-group-bg); box-shadow: inset 0 0 0 .5px var(--mac-sep); }
+
+/* Avisos (swap, RAM…): banner macOS — franja de color suave, sin borde duro */
+.sm-alerts { gap: 8px; }
+.sm-alert {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 10px 12px; border: 0; border-radius: var(--rad-base); font-size: var(--fs-sm); line-height: var(--lh-snug);
+  background: color-mix(in srgb, var(--amber) 15%, var(--mac-group-bg));
+  box-shadow: inset 3px 0 0 var(--amber);
+}
+.sm-alert.info { background: var(--mac-group-bg); box-shadow: inset 3px 0 0 var(--ctl-accent); }
+
+/* Barra pequeña del popover y píldoras de selección con el acento */
+.sm-mini-t { height: 5px; border-radius: 3px; background: var(--mac-sep); }
+.sm-mini-f { background: var(--ctl-accent); }
+.sm-pick button { border: 0; background: var(--mac-group-bg); border-radius: var(--rad-sm); }
+.sm-pick button.on { background: var(--ctl-accent); color: var(--ctl-accent-text); }
+.sm-ind-btn { border-radius: var(--rad-md); }
+
+/* ── Cierre sin corte: duraciones explícitas, solo opacity/transform ───────────────────────────────────────── */
+.cfg-overlay.closing, .sys-overlay.closing { animation: overlayFadeOut var(--dur-out) ease both; }
+.cfg-modal.closing, .sys-overlay.closing .sys-modal, .sys-overlay.closing .sm-modal {
+  animation: modalPopOut var(--dur-out) var(--ease-mac-in, cubic-bezier(.4,0,1,1)) both;
+}
+.pal-overlay.leaving .pal { animation-duration: var(--dur-out); }
+
+/* ── Perfil de 120 fps: efectos más baratos para sostener la tasa alta ─────────────────────────────────────── */
+html[data-fps="120"] .plus-menu, html[data-fps="120"] .lang-menu, html[data-fps="120"] .sp-menu,
+html[data-fps="120"] .info-pop, html[data-fps="120"] .sm-pop, html[data-fps="120"] .snd-pop {
+  backdrop-filter: blur(calc(16px * var(--blur-k, 1))) saturate(150%);
+}
+html[data-fps="120"] .sheet, html[data-fps="120"] .memf-modal, html[data-fps="120"] .sm-modal {
+  backdrop-filter: blur(calc(26px * var(--blur-k, 1))) saturate(150%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plus-menu, .lang-menu, .sp-menu, .info-pop, .sm-pop, .sheet { animation: none !important; }
+}
+
+/* ── Título del chat editable en la barra (clic → campo; Enter o clic fuera guarda, Esc cancela) ─────────── */
+.crumb-edit { all: unset; box-sizing: border-box; cursor: text; border-radius: var(--rad-sm); padding: 2px 6px; margin: 0 -6px; min-width: 0; font-weight: var(--fw-semibold); letter-spacing: -0.01em;
+  color: var(--text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: background-color 120ms var(--ease-mac, ease); }
+.crumb-edit:hover { background: var(--mac-group-bg); }
+.crumb-edit:focus-visible { outline: 0; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ctl-accent) 45%, transparent); }
+.crumb-input { font: inherit; font-size: var(--fs-md); font-weight: var(--fw-semibold); letter-spacing: -0.01em; color: var(--text-1); min-width: 160px; width: min(380px, 40vw);
+  padding: 2px 6px; margin: 0 -6px; border: 0; border-radius: var(--rad-sm); background: var(--mac-group-bg);
+  box-shadow: inset 0 0 0 .5px var(--ctl-accent), 0 0 0 3px color-mix(in srgb, var(--ctl-accent) 40%, transparent); outline: 0; }
+
+/* Popovers dentro de la barra superior: la barra ya es «raíz de fondo» (su blur impide que el popover difumine el chat),
+   así que el fondo es casi opaco para que el texto del chat no se transparente. */
+.sm-pop { background: color-mix(in srgb, var(--bg-2, #1b1d24) 94%, transparent); }
+.sm-pop-head { align-items: flex-start; }
+.sm-pop-head > div { min-width: 0; }

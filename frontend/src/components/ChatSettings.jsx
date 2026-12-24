@@ -1,3 +1,7 @@
+import { t as t17 } from './../stores/i18n.js'
+import { boostLevel, setPowerBoost } from '../services/powerBoost.js'
+import OrbitIcon from './OrbitIcon.jsx'
+import PowerSlider from './PowerSlider.jsx'
 /**
  * ChatSettings.jsx — Selector de IAs y potencia, rediseñado.
  *
@@ -12,7 +16,6 @@ import { hardware } from '../stores/hardware.js'
 import { isPro } from '../stores/edition.js'
 import axios from 'axios'
 import { t } from '../stores/i18n.js'
-import { supportsTools } from '../stores/modelCaps.js'
 
 const LEVELS = [
   { id: 'auto',  label: 'Auto',  hint: null },  // hint traducido en render: cs.lvl_auto_hint
@@ -37,17 +40,17 @@ export default function ChatSettings(props) {
   const [levelOverrides, setLevelOverrides] = createSignal({})
   const [vramPlan, setVramPlan] = createSignal(null)
   const [levelData, setLevelData] = createSignal({})
-  const [dirty, setDirty] = createSignal(false)
+  const [dirtyPro, setDirtyPro] = createSignal(false)
 
   onMount(async () => {
     try {
       const [planRes, ...levelRes] = await Promise.allSettled([
         axios.get('/api/health/vram-plan'),
-        ...SPECIALISTS.map(s => axios.get(`/api/models/levels/${s.id}`).catch(() => null)),
+        ...(isPro() ? SPECIALISTS : SPECIALISTS.filter(s => s.id === 'generalist')).map(s => axios.get(`/api/models/levels/${s.id}`).catch(() => null)),
       ])
       if (planRes.status === 'fulfilled') setVramPlan(planRes.value.data)
       const lvlMap = {}
-      SPECIALISTS.forEach((s, i) => {
+      ;(isPro() ? SPECIALISTS : SPECIALISTS.filter(s => s.id === 'generalist')).forEach((s, i) => {
         const r = levelRes[i]
         if (r?.status === 'fulfilled' && r.value?.data) lvlMap[s.id] = r.value.data
       })
@@ -76,30 +79,66 @@ export default function ChatSettings(props) {
     return '—'
   }
 
+
+  const manualLevels = LEVELS.slice(1)
+  const [chosen, setChosen] = createSignal(props.level || 'auto')
+  const [saving, setSaving] = createSignal(false)
+  const [failure, setFailure] = createSignal(false)
+  const info = id => levelData().generalist?.levels?.[id]
+  const valid = id => !!props.forceModel || (!!info(id)?.model_name && levelAvailable('generalist', id))
+  const current = () => props.forceModel ? boostLevel(props.forceModel) || 'auto'
+    : chosen() === 'auto' ? levelData().generalist?.active_level : chosen()
+  function pickPower(id) {
+    if (!props.forceModel) return pickLevel(id)
+    setPowerBoost(id === 'auto' ? null : {model:props.forceModel,level:id})
+  }
+  // Nivel que se enseña: el elegido o, en automático, el que usaría ahora mismo el equipo.
+  const position = () => {
+    const at = manualLevels.findIndex(level => level.id === current())
+    return at >= 0 ? at : Math.max(0, manualLevels.findIndex(level => level.id === levelData().generalist?.active_level))
+  }
+  const [hovering, setHovering] = createSignal(-1)          // nivel bajo el tirador mientras se arrastra
+  const [picking, setPicking] = createSignal(false)         // lista de modelos abierta
+  const modelName = () => props.forceModel || info(manualLevels[hovering()]?.id || current())?.model_name || resolvedModel('generalist')
+  const isAuto = () => props.forceModel ? current() === 'auto' : chosen() === 'auto'
+  const chooseModel = (name) => { setPicking(false); void pickLevel('auto', name) }
+  async function pickLevel(level, model = '') {
+    if (saving()) return
+    setSaving(true)
+    setFailure(false)
+    try {
+      await axios.put('/api/models/levels/generalist/force', { level: level === 'auto' ? null : level })
+      setPowerBoost(null)
+      setChosen(level)
+      props.setForceModel?.(model)
+      notify(null, level === 'auto' ? {} : { generalist: level })
+    } catch {
+      setFailure(true)
+    } finally {
+      setSaving(false)
+    }
+  }
+
   function setN(n) {
     setMaxParallel(n === maxParallel() ? null : n)
-    setDirty(true)
+    setDirtyPro(true)
   }
   function setLevel(specId, level) {
     const next = { ...levelOverrides(), [specId]: level === 'auto' ? undefined : level }
     Object.keys(next).forEach(k => next[k] === undefined && delete next[k])
     setLevelOverrides(next)
-    setDirty(true)
+    setDirtyPro(true)
     // En Lite no hay botón "Aplicar": el cambio de potencia surte efecto al instante.
-    if (!isPro()) {
-      notify(maxParallel(), next)
-      setDirty(false)
-    }
   }
   function applyChanges() {
     notify(maxParallel(), levelOverrides())
-    setDirty(false)
+    setDirtyPro(false)
     props.onApplied?.()
   }
   function resetAll() {
     setMaxParallel(null)
     setLevelOverrides({})
-    setDirty(true)
+    setDirtyPro(true)
   }
 
   const vram = () => vramPlan()?.vram_free_gb ?? null
@@ -115,7 +154,7 @@ export default function ChatSettings(props) {
     const ld = levelData()[specId]
     // Si aún no tenemos datos del backend, permitimos el nivel (no bloqueamos al usuario).
     if (!ld?.levels?.[lvl]) return true
-    return ld.levels[lvl].available !== false
+    return ld.levels[lvl].available !== false && ld.levels[lvl].installed !== false
   }
   const specActive = (specId) => {
     const ld = levelData()[specId]
@@ -125,54 +164,28 @@ export default function ChatSettings(props) {
   return (
     <div class="ias-config">
 
-      {/* ── LITE: orquestación lineal, una IA con power-scaling ── */}
+      {/* ── LITE: potencia con las IAs que de verdad tienes instaladas ── */}
       <Show when={!isPro()}>
-        <div class="ias-block" style="margin:0">
-          <div class="ias-seg ias-seg-power">
-            <For each={LEVELS}>
-              {(lvl) => {
-                const on = () => (levelOverrides()['generalist'] || 'auto') === lvl.id
-                const dis = () => !levelAvailable('generalist', lvl.id)
-                return (
-                  <button
-                    class="ias-seg-btn"
-                    classList={{ on: on(), dis: dis() }}
-                    disabled={dis()}
-                    onClick={() => !dis() && setLevel('generalist', lvl.id)}
-                    title={dis() ? `${lvl.label} · ${t('cs.lvl_na_hw')}` : `${lvl.label} · ${lvl.hint || t('cs.lvl_auto_hint')}`}
-                  >
-                    <span>{lvl.id === 'auto' ? 'Auto' : t('cs.lvl_' + lvl.id)}</span>
-                    {/* El modelo concreto de cada nivel: sin él, "Low/Mid/High"
-                        era abstracto y no se entendía para qué servía. */}
-                    <Show when={lvl.id !== 'auto' && levelData().generalist?.levels?.[lvl.id]?.model_name}>
-                      <span class="ias-seg-model">{levelData().generalist.levels[lvl.id].model_name}</span>
-                    </Show>
-                  </button>
-                )
-              }}
-            </For>
+        <div class="power-choice">
+          <div class="power-head">
+            <button type="button" class="power-auto" disabled={saving()} aria-pressed={isAuto()} data-testid="power-auto"
+              title={`Auto · ${t('cs.lvl_auto_hint')}`} aria-label={`Auto · ${t('cs.lvl_auto_hint')}`}
+              onClick={() => pickPower('auto')}><OrbitIcon level="auto" /></button>
+            <button type="button" class="power-model" aria-expanded={picking()} data-testid="power-model" onClick={() => setPicking(v => !v)}>
+              <span aria-live="polite">{modelName()}</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg>
+            </button>
           </div>
-          <div class="ias-hint" style="margin-top:10px;line-height:1.55">{t('cs.power_explain')}</div>
-          <div class="ias-hint" style="margin-top:6px">
-            <Show when={vram() !== null}><b style="color:var(--text-2)">{vram().toFixed(1)} {t('cs.gb_free')}</b> </Show>
-            <b style="color:var(--text-2)">Auto</b> · {t('cs.power_auto_hint')}
-          </div>
-
-          {/* Selector de modelo concreto (antes estaba suelto en la barra inferior) */}
-          <Show when={(props.ollamaModels || []).length > 0}>
-            <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--hairline)">
-              <div style="font-size:var(--fs-sm);color:var(--text-3);margin-bottom:7px">{t('chat.force_model')}</div>
-              <select
-                onChange={(e) => props.setForceModel?.(e.currentTarget.value)}
-                style={`width:100%;font-size:var(--fs-base);padding:8px 10px;border-radius:10px;background:var(--inset-surface);color:${props.forceModel ? 'var(--text-1)' : 'var(--text-3)'};border:1px solid var(--glass-border);cursor:pointer`}
-              >
-                <option value="" selected={!props.forceModel}>{t('chat.auto_power')}</option>
-                <For each={props.ollamaModels || []}>
-                  {(m) => <option value={m} selected={props.forceModel === m}>{supportsTools(m) ? '🔧 ' : ''}{m}</option>}
-                </For>
-              </select>
-            </div>
-          </Show>
+          <PowerSlider value={position()} levels={manualLevels.map(level => ({ id: level.id, label: t('cs.lvl_' + level.id) }))}
+            valid={id => valid(id)} hint={id => valid(id) ? '' : t(info(id)?.model_name && info(id).installed !== false ? 'cs.lvl_na_hw' : 'cs.lvl_not_installed')} disabled={saving()} label={t('chat.power_title')}
+            onHover={setHovering} onPick={id => void pickPower(id)} />
+          <div class="power-models" classList={{ open: picking() }} inert={!picking()}><div>
+            <For each={['', ...(props.ollamaModels || [])]}>{name =>
+              <button type="button" disabled={saving()} aria-pressed={(props.forceModel || '') === name} onClick={() => chooseModel(name)}>
+                <span>{name || `Auto · ${t('cs.lvl_auto_hint')}`}</span>
+              </button>}</For>
+          </div></div>
+          <Show when={failure()}><span role="alert">{t('err.generic')}</span></Show>
         </div>
       </Show>
 
@@ -221,7 +234,7 @@ export default function ChatSettings(props) {
         </div>
         <div class="ias-hint">
           <Show when={maxParallel() === null} fallback={`Fijado a ${maxParallel()} IA${maxParallel()>1?'s':''}.`}>
-            Automático — el sistema usa las que caben según tu VRAM en cada momento.
+            {t17('chatsettings.auto_selects_models_that_ui')}
           </Show>
         </div>
       </div>
@@ -274,19 +287,19 @@ export default function ChatSettings(props) {
           </For>
         </div>
         <div class="ias-hint ias-legend">
-          <span class="ias-dot on" /> modelo listo
-          <span class="ias-dot" style="margin-left:12px" /> sin descargar
+          <span class="ias-dot on" /> {t17('chatsettings.model_ready_ui')}
+          <span class="ias-dot" style="margin-left:12px" /> {t17('chatsettings.not_downloaded_ui')}
         </div>
       </div>
       </Show>
 
       {/* ── Aplicar ── */}
-      <div class="ias-foot">
-        <Show when={dirty()}><span class="ias-pending">{t('ui2.unsaved')}</span></Show>
-        <button class="ias-apply" classList={{ ready: dirty() }} disabled={!dirty()} onClick={applyChanges}>
+      <Show when={isPro()}><div class="ias-foot">
+        <Show when={dirtyPro()}><span class="ias-pending">{t('ui2.unsaved')}</span></Show>
+        <button class="ias-apply" classList={{ ready: dirtyPro() }} disabled={!dirtyPro()} onClick={applyChanges}>
           {t('cs.apply')}
         </button>
-      </div>
+      </div></Show>
     </div>
   )
 }

@@ -1,4 +1,5 @@
 """Revisión de Pau tras el tercer registro: artefactos, biblioteca y lo pendiente."""
+from _i18n import i18n_text  # VIS-11: textos en frontend/src/i18n/<idioma>.js
 import base64
 import json
 import logging
@@ -46,7 +47,7 @@ def test_opening_settings_closes_the_preview():
 
 def test_artifacts_and_chat_use_the_shared_panel():
     assert "openPreview(file.path)" in _src("components/ArtifactsPanel.jsx")
-    assert "openPreview(fa.path)" in _src("components/MessageBubble.jsx")
+    assert "openPreview(fa.path" in _src("components/MessageBubble.jsx")
     assert "openPreview(f.path, openId())" in _src("components/ProjectsPanel.jsx")
 
 
@@ -54,8 +55,8 @@ def test_artifacts_and_chat_use_the_shared_panel():
 
 def test_settings_prompt_section_is_translated():
     """El menú mostraba literalmente "settings.prompts"."""
-    i18n = _src("stores/i18n.js")
-    assert i18n.count("'settings.prompts'") == 5
+    i18n = i18n_text()
+    assert i18n.count("'settings.prompts'") == 6
 
 
 def test_prompt_catalog_exists_in_every_language():

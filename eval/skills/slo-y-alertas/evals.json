@@ -1,0 +1,21 @@
+{
+ "skill_name": "slo-y-alertas",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "slo-1",
+   "prompt": "SLO de disponibilidad 99,9 % en 30 días. ¿Cuántos minutos de presupuesto de error y qué alerta urgente?",
+   "expected_output": "43,2 min; 14,4x en 1h y 5m.",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "43[,.]2"
+    },
+    {
+     "type": "regex",
+     "value": "14[,.]4"
+    }
+   ]
+  }
+ ]
+}

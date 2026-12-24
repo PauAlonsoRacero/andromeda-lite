@@ -1,0 +1,84 @@
+{
+ "skill": "informe-de-negocio",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Prepara el informe mensual de negocio con los KPI de marzo",
+   "should_activate": true
+  },
+  {
+   "query": "Informe trimestral de resultados para la dirección comparado con el objetivo",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta la revisión de negocio del trimestre con variaciones y acciones",
+   "should_activate": true
+  },
+  {
+   "query": "Informe de gestión con la comparativa frente al periodo anterior",
+   "should_activate": true
+  },
+  {
+   "query": "Business review trimestral: resultados, desviaciones y plan de acción",
+   "should_activate": true
+  },
+  {
+   "query": "Informe de gestión con los resultados del mes frente al objetivo",
+   "should_activate": true
+  },
+  {
+   "query": "Define los KPI del área",
+   "should_activate": false
+  },
+  {
+   "query": "Informe de estado del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Calcula los ratios de liquidez",
+   "should_activate": false
+  },
+  {
+   "query": "Haz el presupuesto del próximo año",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un gráfico de líneas",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Write the monthly business report with KPI versus target",
+   "should_activate": true
+  },
+  {
+   "query": "Explica por qué las ventas están por debajo del objetivo en el informe de gestión",
+   "should_activate": true
+  },
+  {
+   "query": "Estructura del informe de resultados trimestral con riesgos y oportunidades",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara l'informe mensual de gestió amb els resultats del trimestre",
+   "should_activate": true
+  },
+  {
+   "query": "Resume la reunión",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un informe ejecutivo de una decisión",
+   "should_activate": false
+  },
+  {
+   "query": "Analiza la desviación del presupuesto",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un informe con fuentes sobre IA",
+   "should_activate": false
+  }
+ ]
+}

@@ -35,7 +35,7 @@ dependencias de Python (incluido pywebview + WebView2), y empaqueta con PyInstal
 
 > La primera vez Windows SmartScreen avisará ("aplicación no reconocida")
 > porque el `.exe` no está firmado. Es normal: pulsa "Más información" →
-> "Ejecutar de todas formas". (La firma de código se hará cuando haya ingresos.)
+> "Ejecutar de todas formas".
 
 ## Camino B — Crear el instalador (para distribuir)
 
@@ -59,7 +59,7 @@ Andromeda es la app; **Ollama es el motor** que ejecuta los modelos.
 1. Instala Ollama (https://ollama.com/download) — o deja que lo haga el instalador.
 2. Descarga al menos un modelo:
    ```powershell
-   ollama pull llama3.2:3b
+   ollama pull qwen3.5:4b
    ```
 3. Abre Andromeda. Si Ollama no está corriendo, la app te lo dirá con un aviso
    claro y un botón para descargarlo (no un error feo).
@@ -73,7 +73,7 @@ Andromeda es la app; **Ollama es el motor** que ejecuta los modelos.
 | Build falla en frontend | Node antiguo | Actualiza a Node 18+ LTS |
 | SmartScreen bloquea el .exe | Sin firma de código | "Más información" → "Ejecutar igualmente" |
 | El chat no responde | Ollama no está corriendo | Abre Ollama / `ollama serve` |
-| "no model available" | No hay modelos | `ollama pull llama3.2:3b` |
+| "no model available" | No hay modelos | `ollama pull qwen3.5:4b` |
 
 ## Notas técnicas verificadas
 

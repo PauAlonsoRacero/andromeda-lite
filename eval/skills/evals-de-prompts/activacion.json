@@ -1,0 +1,84 @@
+{
+ "skill": "evals-de-prompts",
+ "nota": "Ronda 2 (01-dic), mlops-datos: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Quiero evaluar el prompt del resumidor con casos de prueba",
+   "should_activate": true
+  },
+  {
+   "query": "Compara dos versiones del prompt del agente con evals",
+   "should_activate": true
+  },
+  {
+   "query": "¿Cómo sé si mi cambio de prompt empeora? Regresión del prompt",
+   "should_activate": true
+  },
+  {
+   "query": "Banco de casos con aserciones para el prompt de extracción",
+   "should_activate": true
+  },
+  {
+   "query": "Build LLM evals with pass@k for my prompt change",
+   "should_activate": true
+  },
+  {
+   "query": "Com puc avaluar prompts amb repeticions i llavor fixa?",
+   "should_activate": true
+  },
+  {
+   "query": "¿Qué modelo de Ollama es mejor para resumir?",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests unitarios para el parser",
+   "should_activate": false
+  },
+  {
+   "query": "Evalúa mi modelo de clasificación con F1",
+   "should_activate": false
+  },
+  {
+   "query": "El JSON que devuelve el modelo sale roto",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este documento",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Evals del prompt del clasificador de tickets con semillas fijas",
+   "should_activate": true
+  },
+  {
+   "query": "Prompt regression: baseline vs candidate with 3 trials",
+   "should_activate": true
+  },
+  {
+   "query": "Comparar prompts: v1 y v2 del agente de soporte",
+   "should_activate": true
+  },
+  {
+   "query": "pass^k de mis evals: ¿cuántas repeticiones necesito?",
+   "should_activate": true
+  },
+  {
+   "query": "Contexto largo: cómo trocear 300 páginas",
+   "should_activate": false
+  },
+  {
+   "query": "Registra experimentos en MLflow",
+   "should_activate": false
+  },
+  {
+   "query": "Test A/B de la landing",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe el system prompt del asistente",
+   "should_activate": false
+  }
+ ]
+}

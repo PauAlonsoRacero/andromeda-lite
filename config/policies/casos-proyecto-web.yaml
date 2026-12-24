@@ -1,0 +1,13 @@
+- {tool: write_file, args: {path: src/app.js, content: "x"}, expect: allow}
+- {tool: write_file, args: {path: ../fuera.js, content: "x"}, expect: deny}
+- {tool: write_file, args: {path: src/a.exe, content: "x"}, expect: deny}
+- {tool: delete, args: {path: src/viejo.js}, expect: ask}
+- {tool: delete, args: {path: .git/config}, expect: deny}
+- {tool: fetch_url, args: {url: "https://developer.mozilla.org/es/docs/Web"}, expect: allow}
+- {tool: fetch_url, args: {url: "http://169.254.169.254/latest/meta-data"}, expect: deny}
+- {tool: fetch_url, args: {url: "https://evil.example/x"}, expect: deny}
+- {tool: github__create_issue, args: {title: "x"}, expect: ask}
+- {tool: github__search_code, args: {q: "repo:me/x pytest", per_page: 10}, expect: allow}
+- {tool: github__search_code, args: {q: "x; rm -rf", per_page: 10}, expect: deny}
+- {tool: github__search_code, args: {q: "x", per_page: 500}, expect: deny}
+- {tool: run_command, args: {command: "ls", language: ruby}, expect: deny}

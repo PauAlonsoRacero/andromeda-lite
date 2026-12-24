@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Quiero un RAG para preguntar a mis PDFs, ¿cómo trocear?",
+    "invoke": true
+  },
+  {
+    "prompt": "¿Qué embeddings y base vectorial uso para mi RAG local?",
+    "invoke": true
+  },
+  {
+    "prompt": "Mi RAG no encuentra el contexto correcto, ¿qué cambio?",
+    "invoke": true
+  },
+  {
+    "prompt": "Evalúa la recuperación con precision@k y recall",
+    "invoke": true
+  },
+  {
+    "prompt": "Design a retrieval augmented generation pipeline with chunking and reranking",
+    "invoke": true
+  },
+  {
+    "prompt": "Búsqueda híbrida con bm25 y vectores para mis documentos",
+    "invoke": true
+  },
+  {
+    "prompt": "Busca en mis documentos la factura de marzo",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es un LLM",
+    "invoke": false
+  },
+  {
+    "prompt": "Investiga en la web el estado del arte en LLMs",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este PDF",
+    "invoke": false
+  },
+  {
+    "prompt": "Diseña las tablas de la base de datos",
+    "invoke": false
+  }
+]

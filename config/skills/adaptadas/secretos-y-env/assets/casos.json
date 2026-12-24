@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "¿Tengo claves API expuestas en el repositorio?",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa si el .env está subido a git",
+    "invoke": true
+  },
+  {
+    "prompt": "Se ha filtrado un token, ¿cómo roto las credenciales?",
+    "invoke": true
+  },
+  {
+    "prompt": "Compara el .env.example con las variables de entorno que usa el código",
+    "invoke": true
+  },
+  {
+    "prompt": "Scan this repo for leaked secrets",
+    "invoke": true
+  },
+  {
+    "prompt": "Busca claus api i variables d'entorn al projecte",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa la seguridad general de esta API",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es una variable en Python",
+    "invoke": false
+  },
+  {
+    "prompt": "Audita las dependencias vulnerables",
+    "invoke": false
+  },
+  {
+    "prompt": "Escribe tests para el login",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este artículo",
+    "invoke": false
+  }
+]

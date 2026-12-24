@@ -1,0 +1,77 @@
+{
+ "_doc": "NEW-97: excepciones APROBADAS del detector de tests debilitados (scripts/diffverify.py tests). Cada entrada exige `adr` (sin ADR se ignora). path/test/kind; test o kind pueden ser '*'.",
+ "exceptions": [
+  {
+   "path": "tests/test_mcp_contrast_20260728.py",
+   "test": "test_e_oauth_iss_validation_not_applicable_no_http_oauth_client",
+   "kind": "*",
+   "adr": "docs/DECISIONES-maestro-ver4.2.md#delta-v14-fase-1 (NEW-107: centinela OAuth sustituido por comprobación de comportamiento)"
+  },
+  {
+   "path": "tests/test_ux013_014_guardianes.py",
+   "test": "test_ux013_ninguna_seccion_de_ajustes_pasa_de_12_salvo_excepciones_que_solo_encogen",
+   "kind": "*",
+   "adr": "docs/DECISIONES-maestro-ver4.2.md#excepciones-aprobadas-del-detector-de-tests-debilitados-29-nov"
+  },
+  {
+   "path": "tests/test_v10_boot01_bienvenida.py",
+   "test": "test_escena_en_navegador",
+   "kind": "*",
+   "adr": "docs/DECISIONES-maestro-ver4.2.md#excepciones-aprobadas-del-detector-de-tests-debilitados-29-nov"
+  },
+  {
+   "path": "tests/test_bug_hunt.py",
+   "test": "test_mac_free_memory_does_not_run_system_profiler_each_time",
+   "kind": "*",
+   "adr": "docs/DECISIONES-maestro-ver4.2.md#excepciones-aprobadas-del-detector-de-tests-debilitados-29-nov"
+  },
+  {
+   "path": "tests/test_v10_mod03_calibracion.py",
+   "test": "test_lo_versionado_distingue_transcrito_de_medido_y_no_marca_nada_de_inferencia_como_medido",
+   "kind": "*",
+   "adr": "docs/DECISIONES-maestro-ver4.2.md#mod03-medicion-real-30nov (ctx>=32GB medido con inference-live real del M4 Max; la aserción pasa a exigir que todo lo medido venga de inference-live real)"
+  },
+  {
+   "path": "tests/test_sandbox_13.py",
+   "test": "test_sin_aislamiento_funciona_como_antes",
+   "kind": "removed_test",
+   "adr": "docs/DECISIONES-maestro-ver4.2.md#maestro-unificado-v3-ola-1-02dic (AND-05: sustituido por test_sin_aislamiento_falla_cerrado_por_defecto (cambio de contrato: fallar cerrado))"
+  },
+  {
+   "path": "tests/test_agent_proyecto_y_archivos.py",
+   "test": "*",
+   "kind": "new_mock",
+   "adr": "docs/DECISIONES-maestro-ver4.2.md#maestro-unificado-v3-ola-1-02dic (aislamiento del hardware del equipo (ventana de memoria estable))"
+  },
+  {
+   "path": "tests/test_ollama_phase9.py",
+   "test": "*",
+   "kind": "new_mock",
+   "adr": "docs/DECISIONES-maestro-ver4.2.md#maestro-unificado-v3-ola-1-02dic (aislamiento del hardware detectado)"
+  },
+  {
+   "path": "tests/test_har_a03_segundo_plano.py",
+   "test": "test_con_red_aislada_lo_dice_y_no_espera",
+   "kind": "new_mock",
+   "adr": "docs/DECISIONES-maestro-ver4.2.md#maestro-unificado-v3-ola-1-02dic (AND-05: fija ANDROMEDA_SANDBOX=off porque el test simula un equipo sin aislamiento)"
+  },
+  {
+   "path": "tests/test_search_consent.py",
+   "test": "test_brave_usa_la_clave_del_usuario",
+   "kind": "new_mock",
+   "adr": "docs/DECISIONES-maestro-ver4.2.md#maestro-unificado-v3-ola-1-02dic (AND-06: web_search usa guarded_client, que ya pasa transport; el parche del mock sustituye el transporte en vez de duplicarlo; mismas aserciones)"
+  },
+  {
+   "path": "tests/test_mcp_contrast_20260728.py",
+   "test": "test_roots_sampling_logging_are_not_implemented",
+   "kind": "*",
+   "adr": "docs/DECISIONES-maestro-ver4.2.md (ADR AND-104: elicitación MCP; sustituye a ADR-008/A44 por decisión delegada de Pau el 3 dic 2026)"
+  },
+  {
+   "path": "tests/test_new04_elicitation_rechazo.py",
+   "test": "*",
+   "kind": "*",
+   "adr": "docs/DECISIONES-maestro-ver4.2.md (ADR AND-104: elicitación MCP; sustituye a ADR-008/A44 por decisión delegada de Pau el 3 dic 2026)"
+  }
+ ]
+}

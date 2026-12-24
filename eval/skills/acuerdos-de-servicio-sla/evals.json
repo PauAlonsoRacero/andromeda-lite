@@ -1,0 +1,36 @@
+{
+ "skill_name": "acuerdos-de-servicio-sla",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "acuerdos-de--1",
+   "prompt": "¿Qué métricas incluye un SLA de correo electrónico?",
+   "expected_output": "Disponibilidad, respuesta y resolución por prioridad",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)disponibilidad"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)resoluci[oó]n"
+    }
+   ]
+  },
+  {
+   "id": "acuerdos-de--2",
+   "prompt": "Diferencia entre SLA y OLA",
+   "expected_output": "SLA con el cliente, OLA entre equipos internos",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "OLA"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)interno|equipos"
+    }
+   ]
+  }
+ ]
+}

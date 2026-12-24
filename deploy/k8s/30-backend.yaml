@@ -1,3 +1,17 @@
+# Backend de Andromeda Lite: UNA instancia, un volumen, usuario no root (F24).
+# SQLite es local al proceso: con varias réplicas la memoria y las trazas divergirían, por eso `Recreate` y 1 réplica.
+# (El autoescalado de ejemplo para Pro está en examples-pro/.)
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: andromeda-data
+  namespace: andromeda
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 5Gi
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -5,30 +19,33 @@ metadata:
   namespace: andromeda
   labels: { app: andromeda-backend }
 spec:
-  replicas: 2                      # 2 réplicas → tolerancia a fallos + balanceo
+  replicas: 1
+  strategy:
+    type: Recreate                 # RWO + SQLite: nunca dos pods a la vez sobre el mismo volumen
   selector:
     matchLabels: { app: andromeda-backend }
   template:
     metadata:
       labels: { app: andromeda-backend }
       annotations:
-        # Indica a Prometheus que scrapee este pod en /metrics.
         prometheus.io/scrape: "true"
         prometheus.io/port: "8000"
         prometheus.io/path: "/metrics"
     spec:
       securityContext:
         runAsNonRoot: true
-        runAsUser: 1000
-        fsGroup: 1000
+        runAsUser: 1000            # = USER 1000 del Dockerfile
+        runAsGroup: 1000
+        fsGroup: 1000              # el volumen queda escribible para ese usuario
         seccompProfile:
           type: RuntimeDefault
       containers:
         - name: backend
-          image: andromeda-backend:latest
+          image: andromeda-backend:1.2.0      # etiqueta de VERSION; en producción, el digest de tu registro
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
             capabilities:
               drop: ["ALL"]
           ports:
@@ -36,6 +53,16 @@ spec:
           envFrom:
             - configMapRef:
                 name: andromeda-config
+          env:
+            - name: ANDROMEDA_SESSION_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: andromeda-session   # kubectl create secret generic andromeda-session -n andromeda --from-literal=token=$(openssl rand -hex 32)
+                  key: token
+          volumeMounts:
+            - { name: data, mountPath: /app/data }
+            - { name: logs, mountPath: /app/logs }
+            - { name: tmp, mountPath: /tmp }
           resources:
             requests: { cpu: "250m", memory: "512Mi" }
             limits:   { cpu: "1",    memory: "1Gi" }
@@ -47,6 +74,14 @@ spec:
             httpGet: { path: /api/health, port: 8000 }
             initialDelaySeconds: 5
             periodSeconds: 10
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: andromeda-data
+        - name: logs
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
 ---
 apiVersion: v1
 kind: Service

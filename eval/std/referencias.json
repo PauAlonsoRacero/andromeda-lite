@@ -1,0 +1,22 @@
+{
+ "_leeme": "Cifras PUBLICADAS para comparar (Claude, GPT, o el propio modelo en su ficha). Las rellena Pau a mano: valor en 0–1, fuente (URL o documento), fecha de la fuente y método publicado (p. ej. «5-shot CoT», «pass@1 avg@8»). Una entrada sin «valor» no se muestra. NO se inventa ninguna cifra: este fichero empieza vacío de valores a propósito.",
+ "referencias": {
+  "mmlu_pro":        [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": ""}],
+  "gpqa_diamond":    [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": ""}],
+  "arc_challenge":   [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": ""}],
+  "gsm8k":           [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": ""}],
+  "math500":         [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": ""}],
+  "aime":            [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": ""}],
+  "ifeval":          [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": ""}],
+  "humanevalplus":   [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": ""}],
+  "mbppplus":        [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": ""}],
+  "livecodebench":   [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": "", "ventana": ""}],
+  "bfcl":            [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": ""}],
+  "bfcl_multi_turn": [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": ""}],
+  "tau2":            [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": "", "dominio": ""}],
+  "terminal_bench":  [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": ""}],
+  "swe_bench_verified": [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": ""}],
+  "niah":            [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": ""}],
+  "mmmu":            [{"modelo": "", "valor": null, "fuente": "", "fecha": "", "metodo": ""}]
+ }
+}

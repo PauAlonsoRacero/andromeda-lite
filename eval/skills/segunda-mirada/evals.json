@@ -1,0 +1,28 @@
+{
+ "skill_name": "segunda-mirada",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "segunda-mirada-1",
+   "prompt": "Recomiéndame si amortizar hipoteca o invertir 300 € al mes, y luego dame una segunda mirada",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "Vale la pena revisar:"
+    }
+   ]
+  },
+  {
+   "id": "segunda-mirada-2",
+   "prompt": "Estima el coste de una campaña de anuncios de 2.000 € y dime qué supuestos revisar",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)supuest|revisar"
+    }
+   ]
+  }
+ ]
+}

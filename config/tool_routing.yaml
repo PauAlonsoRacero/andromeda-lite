@@ -1,0 +1,41 @@
+# Reglas fijas de selección de herramientas (Fase 13 · H2). Antes estaban dentro de `select_tools`; cada una tiene un test.
+# Cambiarlas aquí no requiere tocar código. Si el archivo falta o está roto se usan estos mismos valores (embebidos).
+
+# Herramientas de escritura de archivos: NUNCA se ofrecen. La escritura la hace Andromeda con sus bloques ```andromeda:write```;
+# ofrecer además las de los conectores hacía que el modelo usara edit_file con argumentos erróneos, fallara y dijera que lo había hecho.
+write_tools: [write_file, edit_file, create_directory, move_file, append_file, delete_file, make_dir, create_file]
+
+# Servidores cuyas herramientas no se ofrecen nunca por este camino (los archivos van por bloques andromeda:write).
+excluded_servers: [builtin-fs]
+
+# Herramientas web: solo con una URL en el mensaje. Sin esta regla el modelo inventaba URLs para «fetch»
+# («https://www.media markt.es/ps5-pro») y encadenaba fallos.
+web_tool_hints: [fetch, navigate, scrape, browse, puppeteer, screenshot, click]
+url_regex: 'https?://'
+url_bonus: 6
+
+# «¿Qué hora es?» activa la herramienta de tiempo.
+time_rule:
+  pattern: '\b(hora|time|zona horaria|timezone|uhr|heure|hora actual)\b'
+  tool_contains: time
+  bonus: 6
+
+# Siempre disponibles aunque no coincidan (vacío por defecto: lista vacía = responder sin herramientas).
+always_load: []
+
+# Pesos de las señales (al estilo de Claude Code: nombre exacto > subcadena > pista > descripción) + BM25 como desempate.
+weights: {name_exact: 12, name_substring: 6, search_hint: 4, description: 2, bm25: 1.0}
+
+# Palabras que no cuentan como señal.
+stopwords: [the, and, for, with, that, this, from, into, your, you, que, para, con, por, los, las, una, uno, del, como, esta, este,
+            quiero, puedes, favor, dame, hazme, tool, tools, use, using, file, files, returns, given, then, when, what, which,
+            busca, buscar, lista, listar, muestra, mostrar, dime, cual, cuando, donde, sobre, desde, hasta, entre, tiene, hace, hacer, algo, todo, toda, todos, todas]
+
+# Umbral de puntuación y número de herramientas según el tamaño del modelo (B de parámetros). Valores iniciales: INFERENCIA,
+# no medidos; se recalibran con el banco de medición (eval/tools/ondemand.py) y modelos reales.
+min_score: 5.0
+# Mensajes cortos (≤ short_terms términos con contenido): una sola coincidencia de descripción basta (como el selector anterior).
+min_score_short: 2.5
+short_terms: 4
+k_by_size: {small: 4, mid: 6, large: 8}
+size_bands_b: {small: 9.5, mid: 16.5}

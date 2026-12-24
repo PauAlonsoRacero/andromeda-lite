@@ -1,0 +1,119 @@
+{
+  "modelo": "qwen3:8b",
+  "resultados": {
+    "estable": {
+      "evaluados_2": 556,
+      "evaluados_frio": 556,
+      "ms_2": 58.9,
+      "ms_frio": 210.8,
+      "reutilizado": 0.0,
+      "ahorro_tiempo": 0.721,
+      "reps": [
+        {
+          "evaluados_2": 557,
+          "evaluados_frio": 556,
+          "ms_2": 58.0,
+          "ms_frio": 205.6
+        },
+        {
+          "evaluados_2": 553,
+          "evaluados_frio": 556,
+          "ms_2": 59.6,
+          "ms_frio": 217.0
+        },
+        {
+          "evaluados_2": 556,
+          "evaluados_frio": 555,
+          "ms_2": 58.9,
+          "ms_frio": 210.8
+        }
+      ]
+    },
+    "diferida_nuevo": {
+      "evaluados_2": 582,
+      "evaluados_frio": 581,
+      "ms_2": 64.6,
+      "ms_frio": 281.0,
+      "reutilizado": -0.002,
+      "ahorro_tiempo": 0.77,
+      "reps": [
+        {
+          "evaluados_2": 582,
+          "evaluados_frio": 581,
+          "ms_2": 75.3,
+          "ms_frio": 400.0
+        },
+        {
+          "evaluados_2": 580,
+          "evaluados_frio": 583,
+          "ms_2": 64.6,
+          "ms_frio": 281.0
+        },
+        {
+          "evaluados_2": 585,
+          "evaluados_frio": 579,
+          "ms_2": 64.4,
+          "ms_frio": 274.9
+        }
+      ]
+    },
+    "diferida_viejo": {
+      "evaluados_2": 354,
+      "evaluados_frio": 349,
+      "ms_2": 58.4,
+      "ms_frio": 57.7,
+      "reutilizado": -0.014,
+      "ahorro_tiempo": -0.012,
+      "reps": [
+        {
+          "evaluados_2": 357,
+          "evaluados_frio": 349,
+          "ms_2": 786.4,
+          "ms_frio": 57.7
+        },
+        {
+          "evaluados_2": 353,
+          "evaluados_frio": 351,
+          "ms_2": 57.9,
+          "ms_frio": 57.3
+        },
+        {
+          "evaluados_2": 354,
+          "evaluados_frio": 349,
+          "ms_2": 58.4,
+          "ms_frio": 58.1
+        }
+      ]
+    },
+    "select_cambia": {
+      "evaluados_2": 443,
+      "evaluados_frio": 441,
+      "ms_2": 58.7,
+      "ms_frio": 59.3,
+      "reutilizado": -0.005,
+      "ahorro_tiempo": 0.01,
+      "reps": [
+        {
+          "evaluados_2": 443,
+          "evaluados_frio": 441,
+          "ms_2": 62.9,
+          "ms_frio": 83.0
+        },
+        {
+          "evaluados_2": 443,
+          "evaluados_frio": 443,
+          "ms_2": 58.4,
+          "ms_frio": 59.3
+        },
+        {
+          "evaluados_2": 439,
+          "evaluados_frio": 440,
+          "ms_2": 58.7,
+          "ms_frio": 58.4
+        }
+      ]
+    },
+    "_senal_valida": true
+  },
+  "buscar": "buscar_herramientas"
+}

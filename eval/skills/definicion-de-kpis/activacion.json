@@ -1,0 +1,84 @@
+{
+ "skill": "definicion-de-kpis",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Define los KPI del departamento de sistemas",
+   "should_activate": true
+  },
+  {
+   "query": "Necesito un cuadro de mando con indicadores de resultado y de proceso",
+   "should_activate": true
+  },
+  {
+   "query": "Define los OKR y los indicadores clave del equipo de soporte",
+   "should_activate": true
+  },
+  {
+   "query": "Ficha de indicador con fórmula, fuente, meta y umbrales",
+   "should_activate": true
+  },
+  {
+   "query": "Qué indicadores clave miden la calidad del servicio de TI",
+   "should_activate": true
+  },
+  {
+   "query": "Árbol de métricas para medir el éxito del proyecto",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un gráfico de barras con estas ventas",
+   "should_activate": false
+  },
+  {
+   "query": "Informe mensual con los resultados de enero",
+   "should_activate": false
+  },
+  {
+   "query": "Calcula el margen neto",
+   "should_activate": false
+  },
+  {
+   "query": "Define los SLO y alertas",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un test de hipótesis",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Define the KPIs and thresholds for our customer support team",
+   "should_activate": true
+  },
+  {
+   "query": "Qué indicadores de resultado y de proceso acompañan al KPI de soporte para que no se manipule",
+   "should_activate": true
+  },
+  {
+   "query": "Propón los indicadores de gestión del área comercial",
+   "should_activate": true
+  },
+  {
+   "query": "Defineix els KPI i el quadre de comandament de l'àrea",
+   "should_activate": true
+  },
+  {
+   "query": "Previsión de ventas del año",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el informe",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe una propuesta comercial",
+   "should_activate": false
+  },
+  {
+   "query": "Explora este CSV",
+   "should_activate": false
+  }
+ ]
+}

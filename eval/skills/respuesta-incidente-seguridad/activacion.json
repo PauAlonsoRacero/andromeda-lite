@@ -1,0 +1,84 @@
+{
+ "skill": "respuesta-incidente-seguridad",
+ "nota": "Ronda 2 (01-dic), sysadmin-ciberseguridad: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Creo que me han hackeado el servidor web, ¿qué hago primero?",
+   "should_activate": true
+  },
+  {
+   "query": "Hay ransomware cifrando los ficheros del servidor",
+   "should_activate": true
+  },
+  {
+   "query": "Hemos tenido una brecha de datos de clientes, ¿hay que notificar?",
+   "should_activate": true
+  },
+  {
+   "query": "Malware en un portátil de la oficina: pasos de contención",
+   "should_activate": true
+  },
+  {
+   "query": "Our server was hacked, how do we preserve evidence?",
+   "should_activate": true
+  },
+  {
+   "query": "M'han hackejat el compte de correu de l'empresa",
+   "should_activate": true
+  },
+  {
+   "query": "La web está caída y devuelve error 500",
+   "should_activate": false
+  },
+  {
+   "query": "Busca indicadores de compromiso en este auth.log",
+   "should_activate": false
+  },
+  {
+   "query": "Quiero hacer un pentest a mi app",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa la política de privacidad",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es un virus informático",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Fuga de datos: se ha publicado nuestra base de datos de alumnos",
+   "should_activate": true
+  },
+  {
+   "query": "Security breach: what are the containment steps?",
+   "should_activate": true
+  },
+  {
+   "query": "Me han hackeado la cuenta de administrador del dominio",
+   "should_activate": true
+  },
+  {
+   "query": "Cadena de custodia de las evidencias del equipo infectado con malware",
+   "should_activate": true
+  },
+  {
+   "query": "Producción caída tras el despliegue",
+   "should_activate": false
+  },
+  {
+   "query": "Bastiona SSH en el servidor",
+   "should_activate": false
+  },
+  {
+   "query": "Calcula el tamaño muestral del test A/B",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe una cláusula informativa RGPD",
+   "should_activate": false
+  }
+ ]
+}

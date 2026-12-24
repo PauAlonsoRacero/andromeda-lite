@@ -1,0 +1,15 @@
+.git
+node_modules
+**/node_modules
+**/__pycache__
+**/*.pyc
+dist
+build
+.venv
+.venv-build
+_to_delete
+.andromeda-probe-*
+data
+logs
+.env
+.env.*

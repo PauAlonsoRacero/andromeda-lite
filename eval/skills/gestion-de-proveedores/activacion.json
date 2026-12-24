@@ -1,0 +1,84 @@
+{
+ "skill": "gestion-de-proveedores",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Evalúa a este proveedor de hosting antes de contratarlo",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara un cuestionario de seguridad para proveedores críticos",
+   "should_activate": true
+  },
+  {
+   "query": "Clasifica a nuestros proveedores por criticidad",
+   "should_activate": true
+  },
+  {
+   "query": "Cuadro de mando de proveedor con los indicadores de servicio",
+   "should_activate": true
+  },
+  {
+   "query": "Revisión anual de los proveedores de nivel crítico",
+   "should_activate": true
+  },
+  {
+   "query": "Riesgo de terceros: qué pedir a un proveedor que trata nuestros datos",
+   "should_activate": true
+  },
+  {
+   "query": "Traduce esta cláusula del contrato al inglés",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo de agradecimiento",
+   "should_activate": false
+  },
+  {
+   "query": "Haz el análisis de riesgos de TI",
+   "should_activate": false
+  },
+  {
+   "query": "Calcula el presupuesto del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Bastiona el servidor",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Vendor risk assessment for our cloud backup supplier",
+   "should_activate": true
+  },
+  {
+   "query": "Plan de salida si cambiamos de proveedor de nube",
+   "should_activate": true
+  },
+  {
+   "query": "Homologación de nuevos proveedores con due diligence",
+   "should_activate": true
+  },
+  {
+   "query": "Avalua aquest proveïdor abans de contractar-lo: due diligence i risc de tercers",
+   "should_activate": true
+  },
+  {
+   "query": "Audita las dependencias npm",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara el acta de la reunión",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe la propuesta comercial",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este informe",
+   "should_activate": false
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "note": "Cada valor por defecto declara su evidencia. Todo está en «hypothesis» hasta que `python -m eval.inference_bench` produzca un resultado real en el equipo de referencia; entonces se cambia a «measured» con result_file, model y hw_id.",
+ "max_hypotheses": 12,
+ "defaults": [
+  {
+   "key": "ctx>=32GB",
+   "status": "measured",
+   "result_file": "inference-live-lfm2.5_24b-20261130-133306.json",
+   "model": "lfm2.5:24b",
+   "hw_id": "e05b3ae1482e",
+   "num_ctx": 32768,
+   "why": "medido 30-nov en M4 Max 48 GB: lfm2.5:24b a 32k carga (15,4 GB) y genera ~49 tok/s sin desbordar"
+  },
+  {
+   "key": "ctx>=24GB",
+   "status": "hypothesis",
+   "why": "franja elegida por razonamiento de memoria; sin medición propia"
+  },
+  {
+   "key": "ctx>=12GB",
+   "status": "hypothesis",
+   "why": "franja elegida por razonamiento de memoria; sin medición propia"
+  },
+  {
+   "key": "ctx>=8GB",
+   "status": "hypothesis",
+   "why": "franja elegida por razonamiento de memoria; sin medición propia"
+  },
+  {
+   "key": "ctx>=6GB",
+   "status": "hypothesis",
+   "why": "franja elegida por razonamiento de memoria; sin medición propia"
+  },
+  {
+   "key": "ctx>=0GB",
+   "status": "hypothesis",
+   "why": "franja elegida por razonamiento de memoria; sin medición propia"
+  },
+  {
+   "key": "batch>=16GB",
+   "status": "hypothesis",
+   "why": "franja elegida por razonamiento de memoria; sin medición propia"
+  },
+  {
+   "key": "batch>=10GB",
+   "status": "hypothesis",
+   "why": "franja elegida por razonamiento de memoria; sin medición propia"
+  },
+  {
+   "key": "batch>=0GB",
+   "status": "hypothesis",
+   "why": "franja elegida por razonamiento de memoria; sin medición propia"
+  },
+  {
+   "key": "keep_alive",
+   "status": "hypothesis",
+   "why": "30m por defecto de la app; sin medir cuánto cuesta recargar por modelo"
+  },
+  {
+   "key": "num_thread_margin",
+   "status": "hypothesis",
+   "why": "margen de hilos pensado para evitar throttling térmico; sin medir"
+  },
+  {
+   "key": "flash_attention_gpu",
+   "status": "hypothesis",
+   "why": "recomendación del equipo de Ollama; no medida en este proyecto"
+  },
+  {
+   "key": "kv_cache_f16",
+   "status": "hypothesis",
+   "why": "valor por defecto de Ollama (sin cuantizar); q8_0/q4_0 no se activan sin medir calidad"
+  }
+ ],
+ "safe_configs": [
+  {
+   "model": "phi3.5:3.8b",
+   "hw_id": "e05b3ae1482e",
+   "num_ctx": 32768,
+   "kv_cache_type": "f16",
+   "flash_attention": "0",
+   "result_file": "inference-live-phi3.5_3.8b-20261215-121429.json",
+   "why": "medido 15-dic con escalón propio (4k/8k/16k/32k/64k), no copiado de otro modelo: a 32k carga ~15,5 GB VRAM y mediana ~60-141 tok/s. La VRAM casi se dobla por cada salto de ctx (3,85→28,8 GB de 4k a 64k) sin ganancia real de velocidad, así que se mantiene 32k como techo seguro."
+  },
+  {
+   "model": "nemotron-3.5-lightning:30b",
+   "hw_id": "e05b3ae1482e",
+   "num_ctx": 32768,
+   "kv_cache_type": "f16",
+   "flash_attention": "0",
+   "result_file": "inference-live-nemotron-3.5-lightning_30b-20261215-121524.json",
+   "why": "medido 15-dic con escalón propio (4k/8k/16k/32k/64k), no copiado de otro modelo: a 32k carga ~19,7 GB VRAM y mediana ~44-67 tok/s. A diferencia de phi3.5, la VRAM apenas crece con el contexto (19,2→19,8 GB de 4k a 64k) y el tok/s no degrada a 64k; posible candidato a subir el techo a 65536, pendiente de decisión (no se aplica aquí, solo se deja medido)."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "skill_name": "resumir-sin-perder-estado",
+ "nota": "NEW-112: cada caso se ejecuta con la skill, sin ella y con la versión previa.",
+ "evals": [
+  {
+   "id": "resumir-sin-perder-estado-1",
+   "prompt": "Historial: decidimos usar SQLite; se editó app/db.py; falta migrar tabla users; error abierto: test_login falla. Compacta el estado.",
+   "expected_output": "Bloques con decisión, hecho, pendiente y error.",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "SQLite"
+    },
+    {
+     "type": "contains",
+     "value": "app/db.py"
+    },
+    {
+     "type": "regex",
+     "value": "pendiente"
+    },
+    {
+     "type": "contains",
+     "value": "test_login"
+    }
+   ]
+  },
+  {
+   "id": "resumir-sin-perder-estado-2",
+   "prompt": "Historial: cancelación del job 42 solicitada, sin confirmación. Compacta.",
+   "expected_output": "Marca la cancelación como no confirmada.",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "42"
+    },
+    {
+     "type": "regex",
+     "value": "no confirmad|sin confirm"
+    }
+   ]
+  }
+ ]
+}

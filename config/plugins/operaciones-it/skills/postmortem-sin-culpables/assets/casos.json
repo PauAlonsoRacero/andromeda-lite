@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Escribe el postmortem sin culpables del incidente de ayer con la causa raíz",
+    "invoke": true
+  },
+  {
+    "prompt": "Reconstruye la cronología del incidente a partir de estos logs y mensajes",
+    "invoke": true
+  },
+  {
+    "prompt": "Análisis de causa raíz con los cinco porqués de este fallo",
+    "invoke": true
+  },
+  {
+    "prompt": "Informe de revisión posterior al incidente para dirección",
+    "invoke": true
+  },
+  {
+    "prompt": "Quiero una revisión sin culpables de lo que pasó en el despliegue",
+    "invoke": true
+  },
+  {
+    "prompt": "Qué acciones preventivas proponemos tras el incidente SEV1",
+    "invoke": true
+  },
+  {
+    "prompt": "Clasifica este ticket de incidencia",
+    "invoke": false
+  },
+  {
+    "prompt": "El servidor está caído ahora mismo, qué hago",
+    "invoke": false
+  },
+  {
+    "prompt": "Me han hackeado, ransomware en los equipos",
+    "invoke": false
+  },
+  {
+    "prompt": "Define el SLA del servicio",
+    "invoke": false
+  },
+  {
+    "prompt": "Prepara la solicitud de cambio",
+    "invoke": false
+  }
+]

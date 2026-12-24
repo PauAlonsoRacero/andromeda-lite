@@ -1,0 +1,84 @@
+{
+ "skill": "informe-de-estado-a-direccion",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Haz el informe de estado semanal del proyecto para dirección",
+   "should_activate": true
+  },
+  {
+   "query": "Necesito el semáforo del proyecto con alcance, plazo, coste y riesgos",
+   "should_activate": true
+  },
+  {
+   "query": "Resumen para el comité de dirección del avance de hitos y desviaciones",
+   "should_activate": true
+  },
+  {
+   "query": "Informe mensual de seguimiento del programa con decisiones requeridas",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta el status report del proyecto en una página",
+   "should_activate": true
+  },
+  {
+   "query": "El proyecto va con retraso: cómo lo cuento a dirección con las decisiones que necesito",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe un correo de felicitación al equipo",
+   "should_activate": false
+  },
+  {
+   "query": "Resume esta noticia",
+   "should_activate": false
+  },
+  {
+   "query": "Haz el diagrama de Gantt",
+   "should_activate": false
+  },
+  {
+   "query": "Resume la reunión de ayer",
+   "should_activate": false
+  },
+  {
+   "query": "Informe ejecutivo para el consejo",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Prepare a steering committee status update with RAG indicators",
+   "should_activate": true
+  },
+  {
+   "query": "Informe de estado: hitos hechos y próximos, y desviación en días",
+   "should_activate": true
+  },
+  {
+   "query": "Plantilla de informe de seguimiento para el comité de proyecto",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara l'informe d'estat del projecte per al comitè de direcció",
+   "should_activate": true
+  },
+  {
+   "query": "Informe de auditoría interna",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe el changelog",
+   "should_activate": false
+  },
+  {
+   "query": "Calcula la desviación del presupuesto",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un correo a un cliente",
+   "should_activate": false
+  }
+ ]
+}

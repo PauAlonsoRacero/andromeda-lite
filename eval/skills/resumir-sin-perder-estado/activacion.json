@@ -1,0 +1,84 @@
+{
+ "skill": "resumir-sin-perder-estado",
+ "nota": "NEW-112: train para iterar la descripción; validation congelada (eval/skills/_validacion.lock.json).",
+ "train": [
+  {
+   "query": "La conversación es muy larga, compacta el historial sin perder el estado",
+   "should_activate": true
+  },
+  {
+   "query": "Haz un traspaso del estado de esta tarea para retomarla mañana",
+   "should_activate": true
+  },
+  {
+   "query": "Compacta el historial: decisiones, pendientes y errores abiertos",
+   "should_activate": true
+  },
+  {
+   "query": "Pasa el estado de la tarea a otro modelo sin perder pendientes",
+   "should_activate": true
+  },
+  {
+   "query": "Necesito un checkpoint de lo hecho y lo pendiente para continuar",
+   "should_activate": true
+  },
+  {
+   "query": "Retomar la tarea: resume decisiones y pendientes del historial",
+   "should_activate": true
+  },
+  {
+   "query": "Resume este artículo de prensa",
+   "should_activate": false
+  },
+  {
+   "query": "Dame las ideas clave del PDF adjunto",
+   "should_activate": false
+  },
+  {
+   "query": "¿Qué es un estado de alarma?",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe el acta de la reunión",
+   "should_activate": false
+  },
+  {
+   "query": "Crea una lista de la compra",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Compact this long conversation keeping decisions and pending items",
+   "should_activate": true
+  },
+  {
+   "query": "Haz el handoff de esta sesión con el estado completo",
+   "should_activate": true
+  },
+  {
+   "query": "El historial es enorme, compáctalo sin perder decisiones",
+   "should_activate": true
+  },
+  {
+   "query": "Guarda el estado de la tarea para continuar en otra conversación",
+   "should_activate": true
+  },
+  {
+   "query": "Resume este libro en diez puntos",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un informe de incidencias del servidor",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña la base de datos de una tienda",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame el teorema de Pitágoras",
+   "should_activate": false
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Resume la disponibilidad de los servicios de esta tabla",
+    "invoke": true,
+    "expected": "intervalo, cobertura y huecos sin medición separados de caídas"
+  },
+  {
+    "prompt": "Qué es un servicio",
+    "invoke": false
+  }
+]

@@ -24,6 +24,10 @@ router = APIRouter()
 _start_time = time.time()
 
 
+TAGS_TTL_S = 3.0
+_TAGS_CACHE: dict[str, tuple[float, tuple[str, ...]]] = {}
+
+
 @router.get("")
 async def health(request: Request) -> JSONResponse:
     """
@@ -48,6 +52,12 @@ async def health(request: Request) -> JSONResponse:
     ollama_models = []
     # Probar primero la URL actual; si falla, re-resolver entre las candidatas
     working_url = await resolve_ollama_url(settings.ollama_base_url)
+    hit = _TAGS_CACHE.get(working_url) if working_url else None
+    if hit and time.monotonic() - hit[0] < TAGS_TTL_S:
+        # 13-dic (rendimiento: /api/health p50 168 ms en el informe): la lista de modelos de Ollama no cambia de un segundo a otro
+        # y la interfaz consulta la salud a menudo; se reutiliza unos segundos en vez de pedir /api/tags cada vez.
+        ollama_ok, ollama_models = True, list(hit[1])
+        working_url = None
     if working_url:
         try:
             async with httpx.AsyncClient(trust_env=False) as client:
@@ -56,6 +66,8 @@ async def health(request: Request) -> JSONResponse:
                     ollama_ok = True
                     data = resp.json()
                     ollama_models = [m["name"] for m in data.get("models", [])]
+                    _TAGS_CACHE.clear()
+                    _TAGS_CACHE[working_url] = (time.monotonic(), tuple(ollama_models))
                     # Persistir la URL que funciona para que chat/warmup la usen
                     settings.ollama_base_url = working_url
                     # Informar al registry de qué modelos hay descargados (para fallback)
@@ -73,7 +85,16 @@ async def health(request: Request) -> JSONResponse:
     # ── Estado general ────────────────────────────────────────────────────────
     uptime_seconds = round(time.time() - _start_time, 0)
 
-    if ollama_ok and specialists_active > 0:
+    # 13-dic (informe de diagnóstico: 74 respuestas 503 en 24 h con la app funcionando): sin ninguna IA marcada como activa,
+    # el chat de Lite usa la general con los modelos instalados (registry.fallback_specialists). Eso no es «degradado».
+    fallback = 0
+    if ollama_ok and specialists_active == 0:
+        try:
+            fallback = len(registry.fallback_specialists(hardware.max_tier) or [])
+        except Exception:                                  # noqa: BLE001 — sin datos, se queda en degradado
+            fallback = 0
+
+    if ollama_ok and (specialists_active > 0 or fallback > 0):
         overall_status = "ok"
     elif ollama_ok and specialists_active == 0:
         overall_status = "degraded"   # Sistema arrancado pero sin especialistas
@@ -97,14 +118,15 @@ async def health(request: Request) -> JSONResponse:
             "pending": status["pending"],
         },
         "orchestrator_active": status["orchestrator_active"],
+        "fallback_active": fallback,
+        "read_only": getattr(request.app.state, "read_only_reason", None),   # F60
     }
 
     # Si no hay especialistas → 503 con instrucciones claras
-    if overall_status in ("down", "degraded") and specialists_active == 0:
-        body["hint"] = (
-            "Configura al menos 1 especialista en config/specialists.yaml. "
-            "Ejemplo: cambia model_name a 'mistral:7b' y active a true."
-        )
+    if overall_status == "degraded":
+        body["hint"] = "Ollama responde pero no hay ningún modelo de chat instalado: descarga uno en Configuración → Modelos de IA."
+    elif overall_status == "down":
+        body["hint"] = "Ollama no responde: ábrelo (o ejecuta `ollama serve`) y vuelve a intentarlo."
 
     http_status = 200 if overall_status == "ok" else 503
     return JSONResponse(content=body, status_code=http_status)
@@ -142,7 +164,8 @@ async def hardware_live(request: Request) -> JSONResponse:
     try:
         usage = await asyncio.to_thread(HardwareDetector().live_usage)
     except Exception as e:
-        return JSONResponse(status_code=500, content={"error": str(e)})
+        from app.security.errors import public_error
+        return public_error(e, status=500, context="health")  # CORE-06
     return JSONResponse(content=usage)
 
 
@@ -202,7 +225,7 @@ async def vram_plan(request: Request) -> JSONResponse:
         detector = HardwareDetector()
         return JSONResponse(content={
             "vram_free_gb": detector.get_current_vram_free(),
-            "vram_total_gb": detector.get_vram_info()['total_gb'],
+            "vram_total_gb": detector.get_summary()["vram_total_gb"],
             "hardware_tier": 1,
             "max_parallel_policy": 2,
             "plans": {
@@ -262,12 +285,14 @@ async def setup_status(request: Request) -> JSONResponse:
     settings = request.app.state.settings
     registry = request.app.state.registry
 
-    # Modelos starter recomendados
-    starter = {
-        "phi3.5:3.8b":      "Orquestador, Verifier, Summarizer",
-        "mistral:7b":       "Generalist",
-        "qwen2.5-coder:7b": "Software Engineering",
-    }
+    # MOD-02: ya no hay modelos «starter» fijos. Se sugieren los recomendados para la memoria MEDIDA de este equipo.
+    try:
+        from app.models.recommend import recommend
+        from app.routes.models import _memoria_para_modelos
+        _mem, _src = _memoria_para_modelos(getattr(request.app.state, "hardware", None))
+        starter = {m["name"]: "chat" for m in recommend(_mem, source=_src)["categories"]["chat"]}
+    except Exception:                                    # noqa: BLE001 — sin recomendación: lista vacía, nunca una fija
+        starter = {}
 
     installed = []
     ollama_ok = False
@@ -275,13 +300,13 @@ async def setup_status(request: Request) -> JSONResponse:
     # ── Detectar Ollama con el resolver robusto basado en urllib (stdlib). Esto
     # funciona en el .exe empaquetado donde httpx puede fallar por dependencias
     # ocultas que faltan. Devuelve URL + modelos en una sola pasada.
-    from app.ollama_resolver import resolve_with_models, probe_sync
+    from app.ollama_resolver import resolve_with_models, probe_sync, CANDIDATE_URLS
     ollama_url, installed = await resolve_with_models(preferred=settings.ollama_base_url)
     ollama_ok = ollama_url is not None
 
     # Último recurso síncrono directo (por si el to_thread fallara en el binario):
     if not ollama_ok:
-        for _fb in ("http://127.0.0.1:11434", "http://localhost:11434"):
+        for _fb in CANDIDATE_URLS[:2]:
             _d = probe_sync(_fb, timeout=3.0)
             if _d is not None:
                 ollama_ok = True
@@ -309,12 +334,12 @@ async def setup_status(request: Request) -> JSONResponse:
         })
 
     active_specialists = len(registry.get_active())
-    all_installed = all(m["installed"] for m in models_status)
+    all_installed = bool(models_status) and all(m["installed"] for m in models_status)
 
     # Determinar el paso actual del onboarding
     if not ollama_ok:
         next_step = "ollama_offline"
-    elif not any(m["installed"] for m in models_status):
+    elif not installed:
         next_step = "download_models"
     elif active_specialists == 0:
         next_step = "activate_specialists"
@@ -324,11 +349,22 @@ async def setup_status(request: Request) -> JSONResponse:
     return JSONResponse(content={
         "ollama_reachable":   ollama_ok,
         "models":             models_status,
+        "installed_models":   [m for m in installed if m],
         "all_models_ready":   all_installed,
         "active_specialists": active_specialists,
         "next_step":          next_step,
         "is_ready":           next_step == "ready",
     })
+
+
+def _modelo_prueba(instalados: list[str]) -> str | None:
+    """Modelo para la «inferencia de prueba» del diagnóstico: el LLM activo si está instalado; si no, el primer LLM (no embedding).
+    Antes era `instalados[0]`: podía ser un embedding o cargar un segundo LLM junto al activo."""
+    from app.providers import single_model as _sm
+    act = _sm.get_active()
+    if act and act in instalados:
+        return act
+    return next((m for m in instalados if not _sm.is_embedding(m)), None)
 
 
 @router.get("/diagnose")
@@ -387,9 +423,11 @@ async def diagnose(request: Request) -> JSONResponse:
         add("Modelos de especialistas disponibles", False, f"{type(e).__name__}: {e}")
 
     # 5. Inferencia de prueba real (si hay al menos un modelo)
-    test_model = ollama_models[0] if ollama_models else None
+    test_model = _modelo_prueba(ollama_models)      # HARNESS-RONDA2: el LLM activo; nunca un embedding ni un segundo LLM
     if test_model:
         try:
+            from app.providers import single_model as _sm
+            await _sm.ensure_logged(settings.ollama_base_url, test_model, donde="diagnóstico")
             async with httpx.AsyncClient(trust_env=False) as client:
                 r = await client.post(
                     f"{settings.ollama_base_url}/api/chat",
@@ -417,3 +455,21 @@ async def diagnose(request: Request) -> JSONResponse:
                     else "Hay problemas — revisa los checks marcados como ok=false"),
         "checks": checks,
     })
+
+
+# ── BOOT-02: estado de la Bienvenida (la fuente de verdad es first_run.json; esto solo lo lee o pide repetirla) ──────
+@router.get("/welcome")
+async def welcome_state() -> JSONResponse:
+    from app.core import first_run
+    from app.platform_support.paths import data_dir
+    rec = first_run.read(data_dir()) or {}
+    return JSONResponse({"seen": bool(rec.get("welcome_seen")), "install": rec.get("install") or "new", "replay": bool(rec.get("replay"))})
+
+
+@router.post("/welcome/replay")
+async def welcome_replay() -> JSONResponse:
+    """«Ver la Bienvenida otra vez»: se mostrará en el próximo arranque de la app de escritorio."""
+    from app.core import first_run
+    from app.platform_support.paths import data_dir
+    first_run.request_replay(data_dir())
+    return JSONResponse({"replay": True})

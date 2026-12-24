@@ -25,9 +25,8 @@ def _load() -> dict:
 
 
 def _save(data: dict) -> None:
-    os.makedirs(os.path.dirname(_STORE_PATH), exist_ok=True)
-    with open(_STORE_PATH, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    from app.platform_support.fsutil import atomic_write_json  # CORE-04
+    atomic_write_json(_STORE_PATH, data, ensure_ascii=False, indent=2)
 
 
 def get_role(specialist_id: str) -> dict | None:

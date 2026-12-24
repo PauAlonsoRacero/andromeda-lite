@@ -1,0 +1,25 @@
+{
+ "skill_name": "pipeline-ci",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "ci-1",
+   "prompt": "Proyecto Python con requirements.txt, pytest y ruff. Genera el workflow de GitHub Actions.",
+   "expected_output": "YAML con pytest y ruff, sin secretos.",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "pytest"
+    },
+    {
+     "type": "contains",
+     "value": "ruff"
+    },
+    {
+     "type": "contains",
+     "value": "actions/checkout"
+    }
+   ]
+  }
+ ]
+}

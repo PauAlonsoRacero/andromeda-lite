@@ -79,8 +79,11 @@ async def upgrade() -> JSONResponse:
 
 
 @router.get("/export")
-async def export_data() -> JSONResponse:
-    """Exporta todos los datos del usuario (RGPD)."""
+async def export_data(confirm: str = "") -> JSONResponse:
+    """Exporta todos los datos del usuario (RGPD). SEC-08: segundo paso explícito (`?confirm=EXPORT`): un enlace o una
+    petición sin él no descarga los datos de la cuenta."""
+    if confirm != "EXPORT":
+        return JSONResponse(status_code=400, content={"error_key": "err.confirm_required", "confirm": "EXPORT"})
     data = cloud.export_data()
     if data is None:
         return JSONResponse(status_code=401, content={"error_key": "err.sign_in_first"})
@@ -88,7 +91,14 @@ async def export_data() -> JSONResponse:
 
 
 @router.delete("/account")
-async def delete_account() -> JSONResponse:
-    """Borra la cuenta y todos los datos del usuario (RGPD)."""
+async def delete_account(request: Request) -> JSONResponse:
+    """Borra la cuenta y todos los datos del usuario (RGPD). SEC-08 (G-029): exige el segundo paso explícito
+    `{"confirm": "DELETE"}` en el cuerpo; una petición sin él (o un clic accidental) no borra nada."""
+    try:
+        body = await request.json()
+    except Exception:                                          # noqa: BLE001
+        body = {}
+    if not isinstance(body, dict) or body.get("confirm") != "DELETE":
+        return JSONResponse(status_code=400, content={"error_key": "err.confirm_required", "confirm": "DELETE"})
     ok = cloud.delete_account()
     return JSONResponse(content={"deleted": ok})

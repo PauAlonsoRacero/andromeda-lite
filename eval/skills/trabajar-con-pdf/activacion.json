@@ -1,0 +1,84 @@
+{
+ "skill": "trabajar-con-pdf",
+ "nota": "Ronda 4 (15-dic), metodos-de-trabajo: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Junta estos dos PDF en uno solo",
+   "should_activate": true
+  },
+  {
+   "query": "Extrae la tabla de la página 3 del PDF a un CSV",
+   "should_activate": true
+  },
+  {
+   "query": "Rellena este formulario PDF con mis datos",
+   "should_activate": true
+  },
+  {
+   "query": "Divide el PDF en un archivo por capítulo",
+   "should_activate": true
+  },
+  {
+   "query": "Rota las páginas del pdf que están del revés",
+   "should_activate": true
+  },
+  {
+   "query": "Merge these three PDF files into one",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta un informe formal para dirección",
+   "should_activate": false
+  },
+  {
+   "query": "Escríbeme un correo para el cliente",
+   "should_activate": false
+  },
+  {
+   "query": "Hazme una presentación de ventas",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este Dockerfile",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es un índice en una base de datos",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Separa las páginas 5 a 10 de este pdf",
+   "should_activate": true
+  },
+  {
+   "query": "Saca el texto del PDF escaneado de la factura",
+   "should_activate": true
+  },
+  {
+   "query": "Combina factura-oct.pdf y factura-nov.pdf",
+   "should_activate": true
+  },
+  {
+   "query": "Split this pdf into single pages",
+   "should_activate": true
+  },
+  {
+   "query": "Crea una hoja de cálculo con el presupuesto",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para esta función",
+   "should_activate": false
+  },
+  {
+   "query": "¿Qué modelo local me conviene?",
+   "should_activate": false
+  },
+  {
+   "query": "Planifica mi semana",
+   "should_activate": false
+  }
+ ]
+}

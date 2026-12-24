@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Valida un reparto de 24 unidades entre 6 equipos",
+    "invoke": true,
+    "expected": "4 por equipo y suma inversa igual a 24"
+  },
+  {
+    "prompt": "Crea un poema",
+    "invoke": false
+  }
+]

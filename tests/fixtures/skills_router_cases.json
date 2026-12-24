@@ -1,0 +1,21 @@
+{
+  "positivos": [
+    ["revisa este pull request y dime si el diff tiene problemas", "code-review"],
+    ["escribe un correo formal para pedir una reunión con el cliente", "redaccion-de-correo"],
+    ["optimiza esta consulta sql que va lenta con un índice", "sql-optimization"],
+    ["crea unas flashcards y un test sobre la fotosíntesis", "flashcards-y-test"],
+    ["resume este documento largo en tres puntos con citas", "resumen-de-documento"]
+  ],
+  "negativos": [
+    "hola, ¿cómo estás hoy?",
+    "gracias, muy amable",
+    "cuéntame un chiste corto",
+    "¿qué hora es en Tokio?",
+    "me gusta el color azul",
+    "dime la capital de Francia",
+    "traduce buenos días al inglés",
+    "qué tiempo hará mañana en Barcelona",
+    "recomiéndame una película de ciencia ficción",
+    "ok, vale"
+  ]
+}

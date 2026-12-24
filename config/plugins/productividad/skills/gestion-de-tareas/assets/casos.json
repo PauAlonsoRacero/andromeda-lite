@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Ordena las entregas según dependencias",
+    "invoke": true,
+    "expected": "tareas bloqueadas separadas de las que pueden comenzar hoy"
+  },
+  {
+    "prompt": "Redacta una entrega",
+    "invoke": false
+  }
+]

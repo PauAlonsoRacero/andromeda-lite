@@ -1,0 +1,2 @@
+# Solo para el job publish de release.yml (SBOM CycloneDX). Se instala con --require-hashes desde backend/locks/sbom-linux.txt.
+cyclonedx-bom~=7.0

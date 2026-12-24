@@ -1,0 +1,54 @@
+{
+ "skill": "crear-docx",
+ "version": 1,
+ "cases": [
+  {
+   "id": "acta",
+   "prompt": "Genera un archivo .docx de Word con el acta de la reunión del 3 de marzo: asistieron Marta y Luis; acuerdos: publicar el viernes (Marta) y revisar los tests (Luis). Los acuerdos, en una tabla.",
+   "should_activate": true,
+   "assertions": [
+    {
+     "type": "script",
+     "value": "scripts/validar_docx.py"
+    },
+    {
+     "type": "contains",
+     "value": "\"table\""
+    },
+    {
+     "type": "contains",
+     "value": "Marta"
+    }
+   ]
+  },
+  {
+   "id": "informe-visita-en",
+   "prompt": "Create a Word .docx file: a one-page visit report titled \"Berlin workshop\" with sections Findings, Agenda and Next steps. Agenda: 09:10 welcome, 09:25 demo, 09:40 questions.",
+   "should_activate": true,
+   "assertions": [
+    {
+     "type": "script",
+     "value": "scripts/validar_docx.py"
+    },
+    {
+     "type": "contains",
+     "value": "\"heading\""
+    },
+    {
+     "type": "contains",
+     "value": "09:25"
+    }
+   ]
+  },
+  {
+   "id": "neg-leer",
+   "prompt": "Extrae el texto del docx que te adjunto",
+   "should_activate": false
+  },
+  {
+   "id": "neg-despedida",
+   "prompt": "Gracias por todo",
+   "should_activate": false
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+# Modelos virtuales (P34): `force_model` acepta estos IDs y aplica la receta indicada.
+virtual_models:
+  andromeda/auto: auto
+  andromeda/fast: fast
+  andromeda/code: code
+  andromeda/private: private
+  andromeda/vision: vision

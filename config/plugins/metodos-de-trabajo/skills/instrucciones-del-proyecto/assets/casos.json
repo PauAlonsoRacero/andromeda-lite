@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Revisa el AGENTS.md del proyecto y mejóralo",
+    "invoke": true
+  },
+  {
+    "prompt": "Crea un ANDROMEDA.md para este repositorio",
+    "invoke": true
+  },
+  {
+    "prompt": "Actualiza las instrucciones del proyecto para el agente",
+    "invoke": true
+  },
+  {
+    "prompt": "El CLAUDE.md está desactualizado, ¿lo arreglas?",
+    "invoke": true
+  },
+  {
+    "prompt": "Improve the agent instructions file of this project",
+    "invoke": true
+  },
+  {
+    "prompt": "Mejora las reglas del proyecto que lee el agente",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe el README del proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este código",
+    "invoke": false
+  },
+  {
+    "prompt": "Configura el pipeline de CI",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este documento",
+    "invoke": false
+  },
+  {
+    "prompt": "Diseña la API",
+    "invoke": false
+  }
+]

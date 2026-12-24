@@ -1,0 +1,10 @@
+# Presupuesto de contexto (P47): fracciones de num_ctx por bloque. HIPÓTESIS de partida (Parte IV §4.C): medir y ajustar.
+porcentajes:
+  respuesta: 0.18
+  sistema: 0.04
+  skill: 0.05
+  memoria: 0.05
+  rag: 0.10
+  web: 0.10
+  herramientas: 0.10
+  historial: 0.24

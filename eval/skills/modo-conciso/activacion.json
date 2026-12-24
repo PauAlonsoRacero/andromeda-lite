@@ -1,0 +1,84 @@
+{
+ "skill": "modo-conciso",
+ "nota": "Ronda 5 (15-dic), adaptadas de GitHub: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Sé breve, ve al grano",
+   "should_activate": true
+  },
+  {
+   "query": "Respuestas más cortas, por favor, menos tokens",
+   "should_activate": true
+  },
+  {
+   "query": "Activa el modo conciso",
+   "should_activate": true
+  },
+  {
+   "query": "Contesta sin rodeos y con menos palabras",
+   "should_activate": true
+  },
+  {
+   "query": "Be brief, fewer tokens",
+   "should_activate": true
+  },
+  {
+   "query": "Caveman mode: short answers",
+   "should_activate": true
+  },
+  {
+   "query": "Resume este documento",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame la fotosíntesis desde cero",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo formal",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un informe ejecutivo",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Modo conciso: ahorra tokens",
+   "should_activate": true
+  },
+  {
+   "query": "Concise mode please",
+   "should_activate": true
+  },
+  {
+   "query": "Sigues més breu",
+   "should_activate": true
+  },
+  {
+   "query": "Respuestas cortas y directas a partir de ahora",
+   "should_activate": true
+  },
+  {
+   "query": "Haz una presentación",
+   "should_activate": false
+  },
+  {
+   "query": "Traduce este texto",
+   "should_activate": false
+  },
+  {
+   "query": "Simplifica esta función",
+   "should_activate": false
+  },
+  {
+   "query": "Corrige este error",
+   "should_activate": false
+  }
+ ]
+}

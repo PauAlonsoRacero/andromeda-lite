@@ -1,0 +1,37 @@
+# Perfil CLI «ollama» (solo lectura). DENY gana a ALLOW; lo que no está en ninguna lista se PIDE al usuario (ASK).
+binary: ollama
+label: Ollama
+category: IA local
+description: Ver los modelos instalados, los cargados y su ficha (solo lectura).
+docs: https://github.com/ollama/ollama/blob/main/docs/cli.md
+install: https://ollama.com/download
+deny:
+- sub:
+  - rm
+- sub:
+  - pull
+- sub:
+  - push
+- sub:
+  - create
+- sub:
+  - cp
+- sub:
+  - serve
+- sub:
+  - run
+- sub:
+  - stop
+allow:
+- sub:
+  - list
+- sub:
+  - ps
+- sub:
+  - show
+env_allow:
+- PATH
+- LANG
+- HOME
+- OLLAMA_HOST
+creds: []          # solo lectura dentro del sandbox de CLI (mcp/cli_runner.py)

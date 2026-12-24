@@ -1,0 +1,167 @@
+{
+  "modelo": "qwen3:8b",
+  "resultados": {
+    "estable": {
+      "evaluados_2": 1985,
+      "evaluados_frio": 1984,
+      "ms_2": 1213.6,
+      "ms_frio": 2953.5,
+      "reutilizado": -0.001,
+      "ahorro_tiempo": 0.589,
+      "reps": [
+        {
+          "evaluados_2": 1986,
+          "evaluados_frio": 1984,
+          "ms_2": 83.5,
+          "ms_frio": 3101.6
+        },
+        {
+          "evaluados_2": 1985,
+          "evaluados_frio": 1984,
+          "ms_2": 1213.6,
+          "ms_frio": 2679.3
+        },
+        {
+          "evaluados_2": 1984,
+          "evaluados_frio": 1985,
+          "ms_2": 1191.5,
+          "ms_frio": 2743.0
+        },
+        {
+          "evaluados_2": 1983,
+          "evaluados_frio": 1987,
+          "ms_2": 1275.5,
+          "ms_frio": 2953.5
+        },
+        {
+          "evaluados_2": 1985,
+          "evaluados_frio": 1984,
+          "ms_2": 1223.3,
+          "ms_frio": 2989.1
+        }
+      ]
+    },
+    "diferida_nuevo": {
+      "evaluados_2": 2012,
+      "evaluados_frio": 2010,
+      "ms_2": 1349.7,
+      "ms_frio": 3105.5,
+      "reutilizado": -0.001,
+      "ahorro_tiempo": 0.565,
+      "reps": [
+        {
+          "evaluados_2": 2007,
+          "evaluados_frio": 2014,
+          "ms_2": 1300.9,
+          "ms_frio": 2914.1
+        },
+        {
+          "evaluados_2": 2014,
+          "evaluados_frio": 2010,
+          "ms_2": 1747.4,
+          "ms_frio": 3352.4
+        },
+        {
+          "evaluados_2": 2012,
+          "evaluados_frio": 2014,
+          "ms_2": 1349.7,
+          "ms_frio": 3923.7
+        },
+        {
+          "evaluados_2": 2012,
+          "evaluados_frio": 2008,
+          "ms_2": 1322.5,
+          "ms_frio": 3050.9
+        },
+        {
+          "evaluados_2": 2011,
+          "evaluados_frio": 2007,
+          "ms_2": 1401.0,
+          "ms_frio": 3105.5
+        }
+      ]
+    },
+    "diferida_viejo": {
+      "evaluados_2": 1781,
+      "evaluados_frio": 1782,
+      "ms_2": 672.2,
+      "ms_frio": 3499.5,
+      "reutilizado": 0.001,
+      "ahorro_tiempo": 0.808,
+      "reps": [
+        {
+          "evaluados_2": 1784,
+          "evaluados_frio": 1782,
+          "ms_2": 672.2,
+          "ms_frio": 3805.2
+        },
+        {
+          "evaluados_2": 1781,
+          "evaluados_frio": 1782,
+          "ms_2": 615.1,
+          "ms_frio": 3374.1
+        },
+        {
+          "evaluados_2": 1781,
+          "evaluados_frio": 1783,
+          "ms_2": 703.3,
+          "ms_frio": 4429.2
+        },
+        {
+          "evaluados_2": 1782,
+          "evaluados_frio": 1785,
+          "ms_2": 696.7,
+          "ms_frio": 3363.1
+        },
+        {
+          "evaluados_2": 1780,
+          "evaluados_frio": 1780,
+          "ms_2": 529.6,
+          "ms_frio": 3499.5
+        }
+      ]
+    },
+    "select_cambia": {
+      "evaluados_2": 1871,
+      "evaluados_frio": 1871,
+      "ms_2": 1001.2,
+      "ms_frio": 3478.2,
+      "reutilizado": 0.0,
+      "ahorro_tiempo": 0.712,
+      "reps": [
+        {
+          "evaluados_2": 1872,
+          "evaluados_frio": 1871,
+          "ms_2": 1001.2,
+          "ms_frio": 3618.1
+        },
+        {
+          "evaluados_2": 1871,
+          "evaluados_frio": 1871,
+          "ms_2": 820.3,
+          "ms_frio": 3445.5
+        },
+        {
+          "evaluados_2": 1873,
+          "evaluados_frio": 1871,
+          "ms_2": 835.0,
+          "ms_frio": 3431.0
+        },
+        {
+          "evaluados_2": 1870,
+          "evaluados_frio": 1872,
+          "ms_2": 1045.9,
+          "ms_frio": 3986.9
+        },
+        {
+          "evaluados_2": 1870,
+          "evaluados_frio": 1871,
+          "ms_2": 1009.7,
+          "ms_frio": 3478.2
+        }
+      ]
+    },
+    "_senal_valida": true
+  },
+  "buscar": "buscar_herramientas"
+}

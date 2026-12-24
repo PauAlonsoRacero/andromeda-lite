@@ -1,3 +1,4 @@
+import { ask } from '../services/dialog.js'
 /**
  * ABPanel.jsx — Gestión de experimentos A/B de modelos.
  * Crea experimentos (modelo A vs B con pesos), los activa, y muestra resultados
@@ -56,7 +57,7 @@ export default function ABPanel() {
     load()
   }
   async function remove(id) {
-    if (!confirm(t('ab.delete_confirm'))) return
+    if (!await ask(t('ab.delete_confirm'))) return
     await axios.delete(`/api/ab/${encodeURIComponent(id)}`)
     load()
   }
@@ -126,7 +127,7 @@ export default function ABPanel() {
                   </div>
                   <div style="display:flex;gap:6px">
                     <button class="btn btn-ghost btn-sm" onClick={() => toggleActive(e)}>{e.active ? t('ab.pause') : t('ab.activate')}</button>
-                    <button class="btn btn-ghost btn-sm" style="color:var(--red)" onClick={() => remove(e.id)}>✕</button>
+                    <button class="btn btn-ghost btn-sm" style="color:var(--red)" aria-label={t('a11y.delete')} title={t('a11y.delete')} onClick={() => remove(e.id)}>✕</button>
                   </div>
                 </div>
 

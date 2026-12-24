@@ -1,0 +1,18 @@
+body .expand-search:is(div) {
+  display:flex; align-items:center; box-sizing:border-box; overflow:hidden; min-width:32px;
+  width:32px; height:32px; flex:0 1 auto; max-width:32px; padding:0;
+  background:transparent; color:var(--text-2); border-radius:var(--rad-base); border:0;
+}
+body .expand-search:is(div).open {width:min(280px,48vw); max-width:280px; background:var(--hover-surface)}
+body .expand-search:is(div):focus-within {box-shadow:0 0 0 2px var(--blue)}
+body .expand-search:is(div) button.mac-iconbtn {width:32px;height:32px;flex:none}
+body .expand-search:is(div) input[type=search] {
+  flex:auto; width:0; min-width:0; border:0; background:none; padding:0; opacity:0;
+  color:var(--text-1); font:inherit; outline:none; pointer-events:none;
+}
+body .expand-search:is(div).open input[type=search] {opacity:1;pointer-events:auto}
+.expand-search input::-webkit-search-cancel-button {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.no-anim) div.expand-search {transition:width 240ms ease-in-out,max-width 240ms ease-in-out}
+  body:not(.no-anim) div.expand-search input {transition:opacity 180ms ease-out}
+}

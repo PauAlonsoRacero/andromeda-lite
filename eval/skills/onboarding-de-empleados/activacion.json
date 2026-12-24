@@ -1,0 +1,84 @@
+{
+ "skill": "onboarding-de-empleados",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Diseña el plan de onboarding de un técnico de sistemas que entra el lunes",
+   "should_activate": true
+  },
+  {
+   "query": "Plan de 30-60-90 días para el nuevo responsable de soporte",
+   "should_activate": true
+  },
+  {
+   "query": "Checklist de altas de empleados con accesos aprobados",
+   "should_activate": true
+  },
+  {
+   "query": "Qué hago el primer día de una persona nueva en la empresa",
+   "should_activate": true
+  },
+  {
+   "query": "Checklist de bajas: revocar accesos y recoger el equipo",
+   "should_activate": true
+  },
+  {
+   "query": "Plan de acogida con mentor y formación obligatoria de seguridad",
+   "should_activate": true
+  },
+  {
+   "query": "Explícame el repositorio nuevo, por dónde empiezo",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara una evaluación del nivel técnico",
+   "should_activate": false
+  },
+  {
+   "query": "Crea una política de uso aceptable",
+   "should_activate": false
+  },
+  {
+   "query": "Hazme un plan de estudio",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un correo de bienvenida",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Create an employee onboarding plan with a 30-60-90 day structure",
+   "should_activate": true
+  },
+  {
+   "query": "Proceso de onboarding de personal nuevo con seguimiento y mentor",
+   "should_activate": true
+  },
+  {
+   "query": "Offboarding de un empleado que se va: accesos, equipo y traspaso",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara el pla d'incorporació d'una persona nova amb mentor",
+   "should_activate": true
+  },
+  {
+   "query": "Procedimiento de alta de usuario en el directorio",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el documento",
+   "should_activate": false
+  },
+  {
+   "query": "Define los KPI",
+   "should_activate": false
+  },
+  {
+   "query": "Plan de proyecto con Gantt",
+   "should_activate": false
+  }
+ ]
+}

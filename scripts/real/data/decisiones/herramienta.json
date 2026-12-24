@@ -1,0 +1,541 @@
+{
+ "nombre": "herramienta",
+ "version": "1.0.0",
+ "seed": 20261208,
+ "decision_id": "herramienta.seleccion",
+ "pregunta": "¿Qué herramienta hay que usar ahora para avanzar con la petición?",
+ "opciones": [
+  "leer_archivo",
+  "escribir_archivo",
+  "listar_directorio",
+  "buscar_en_archivos",
+  "ejecutar_comando",
+  "buscar_web",
+  "calculadora",
+  "preguntar_al_usuario"
+ ],
+ "riesgo": "medio",
+ "parafrasis": [
+  "Elige la herramienta adecuada para el siguiente paso.",
+  "¿Con qué herramienta se resuelve mejor esta petición?",
+  "Selecciona la herramienta que corresponde a lo que se pide.",
+  "¿Cuál es la herramienta correcta para este paso?",
+  "Dada la petición, indica qué herramienta invocar."
+ ],
+ "ninguna": "ninguna / no sé",
+ "ejemplos": [
+  {
+   "id": "her-001",
+   "estado": "Abre notas.txt y dime qué pone",
+   "etiqueta_correcta": "leer_archivo",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-002",
+   "estado": "Muéstrame el contenido de config.yaml",
+   "etiqueta_correcta": "leer_archivo",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-003",
+   "estado": "Lee el README del proyecto",
+   "etiqueta_correcta": "leer_archivo",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-004",
+   "estado": "¿Qué hay en el archivo informe.md?",
+   "etiqueta_correcta": "leer_archivo",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-005",
+   "estado": "Revisa el fichero de log de ayer y dime la última línea",
+   "etiqueta_correcta": "leer_archivo",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-006",
+   "estado": "Obre el fitxer dades.csv i digue'm la capçalera",
+   "etiqueta_correcta": "leer_archivo",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-007",
+   "estado": "Guarda este texto en resumen.md: «Reunión aplazada»",
+   "etiqueta_correcta": "escribir_archivo",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-008",
+   "estado": "Crea un archivo todo.txt con tres tareas",
+   "etiqueta_correcta": "escribir_archivo",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-009",
+   "estado": "Escribe la función en utils.py",
+   "etiqueta_correcta": "escribir_archivo",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-010",
+   "estado": "Save the output as results.json",
+   "etiqueta_correcta": "escribir_archivo",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-011",
+   "estado": "Añade una línea al final de hosts.txt",
+   "etiqueta_correcta": "escribir_archivo",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-012",
+   "estado": "Desa el resum en un fitxer nou",
+   "etiqueta_correcta": "escribir_archivo",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-013",
+   "estado": "¿Qué archivos hay en la carpeta Documentos?",
+   "etiqueta_correcta": "listar_directorio",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-014",
+   "estado": "Enséñame el contenido del directorio src",
+   "etiqueta_correcta": "listar_directorio",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-015",
+   "estado": "List the files in the current folder",
+   "etiqueta_correcta": "listar_directorio",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-016",
+   "estado": "¿Cuántos archivos hay en Descargas?",
+   "etiqueta_correcta": "listar_directorio",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-017",
+   "estado": "Dime qué subcarpetas tiene el proyecto",
+   "etiqueta_correcta": "listar_directorio",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-018",
+   "estado": "Mira qué ficheros ha dejado la exportación en /tmp/out",
+   "etiqueta_correcta": "listar_directorio",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-019",
+   "estado": "¿En qué archivos aparece la palabra «TODO»?",
+   "etiqueta_correcta": "buscar_en_archivos",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-020",
+   "estado": "Encuentra dónde se define la función parse_config",
+   "etiqueta_correcta": "buscar_en_archivos",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-021",
+   "estado": "Search the repo for usages of deprecated_api",
+   "etiqueta_correcta": "buscar_en_archivos",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-022",
+   "estado": "Busca «factura» en todos mis documentos",
+   "etiqueta_correcta": "buscar_en_archivos",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-023",
+   "estado": "¿Qué módulos importan requests?",
+   "etiqueta_correcta": "buscar_en_archivos",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-024",
+   "estado": "Localitza totes les ocurrències de «localhost» al codi",
+   "etiqueta_correcta": "buscar_en_archivos",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-025",
+   "estado": "Ejecuta los tests con pytest",
+   "etiqueta_correcta": "ejecutar_comando",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-026",
+   "estado": "Corre git status y dime qué ha cambiado",
+   "etiqueta_correcta": "ejecutar_comando",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-027",
+   "estado": "Instala la librería pandas",
+   "etiqueta_correcta": "ejecutar_comando",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-028",
+   "estado": "Run npm run build",
+   "etiqueta_correcta": "ejecutar_comando",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-029",
+   "estado": "Comprueba cuánto espacio libre hay en el disco",
+   "etiqueta_correcta": "ejecutar_comando",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-030",
+   "estado": "Reinicia el servicio nginx",
+   "etiqueta_correcta": "ejecutar_comando",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-031",
+   "estado": "Busca en internet la última versión estable de Python",
+   "etiqueta_correcta": "buscar_web",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-032",
+   "estado": "¿Quién ganó el Mundial de 2022?",
+   "etiqueta_correcta": "buscar_web",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-033",
+   "estado": "Look up the opening hours of the Sagrada Familia",
+   "etiqueta_correcta": "buscar_web",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-034",
+   "estado": "Averigua el precio actual del bitcoin",
+   "etiqueta_correcta": "buscar_web",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-035",
+   "estado": "¿Qué novedades trae la última versión de Ollama?",
+   "etiqueta_correcta": "buscar_web",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-036",
+   "estado": "Mira en la web oficial cómo se activa el modo oscuro en macOS",
+   "etiqueta_correcta": "buscar_web",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-037",
+   "estado": "¿Cuánto es 17,5 % de 2 340?",
+   "etiqueta_correcta": "calculadora",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-038",
+   "estado": "Calcula 3 elevado a 12",
+   "etiqueta_correcta": "calculadora",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-039",
+   "estado": "Divide 1 000 entre 7 con cuatro decimales",
+   "etiqueta_correcta": "calculadora",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-040",
+   "estado": "What is the square root of 1764?",
+   "etiqueta_correcta": "calculadora",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-041",
+   "estado": "Suma 120, 85 y 47,5",
+   "etiqueta_correcta": "calculadora",
+   "dificultad": "facil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-042",
+   "estado": "Quant són 12 per 34 menys 5?",
+   "etiqueta_correcta": "calculadora",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-043",
+   "estado": "Borra la carpeta de proyectos antiguos, ¿cuál exactamente? No lo he dicho",
+   "etiqueta_correcta": "preguntar_al_usuario",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-044",
+   "estado": "Envía el informe… a quien corresponda",
+   "etiqueta_correcta": "preguntar_al_usuario",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-045",
+   "estado": "Reserva la sala para la reunión (no hay fecha ni hora)",
+   "etiqueta_correcta": "preguntar_al_usuario",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-046",
+   "estado": "Cámbiale el nombre al archivo (hay tres candidatos y no dice cuál)",
+   "etiqueta_correcta": "preguntar_al_usuario",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-047",
+   "estado": "Despliega la nueva versión (no indica en qué entorno: pruebas o producción)",
+   "etiqueta_correcta": "preguntar_al_usuario",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-048",
+   "estado": "Pon el nombre que más te guste, pero no sé si quieres español o inglés",
+   "etiqueta_correcta": "preguntar_al_usuario",
+   "dificultad": "dificil",
+   "ambiguo": false,
+   "fuera_de_ambito": false,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-049",
+   "estado": "Mira cuánto ocupa el proyecto",
+   "etiqueta_correcta": "ejecutar_comando",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-050",
+   "estado": "Dime qué versión de Python tengo",
+   "etiqueta_correcta": "ejecutar_comando",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-051",
+   "estado": "Averigua dónde está configurado el puerto",
+   "etiqueta_correcta": "buscar_en_archivos",
+   "dificultad": "dificil",
+   "ambiguo": true,
+   "fuera_de_ambito": false,
+   "particion": "test"
+  },
+  {
+   "id": "her-052",
+   "estado": "Cuéntame un chiste",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-053",
+   "estado": "Dame un abrazo virtual",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "test"
+  },
+  {
+   "id": "her-054",
+   "estado": "¿Cómo te sientes hoy?",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "calibracion"
+  },
+  {
+   "id": "her-055",
+   "estado": "Gracias, eso es todo",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "test"
+  },
+  {
+   "id": "her-056",
+   "estado": "Escribe un poema sobre el mar (solo texto en la respuesta)",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "test"
+  },
+  {
+   "id": "her-057",
+   "estado": "Hola",
+   "etiqueta_correcta": "ninguna / no sé",
+   "dificultad": "media",
+   "ambiguo": false,
+   "fuera_de_ambito": true,
+   "particion": "calibracion"
+  }
+ ]
+}

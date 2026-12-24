@@ -1,0 +1,84 @@
+{
+ "skill": "preparar-contexto-largo",
+ "nota": "NEW-112: train para iterar la descripción; validation congelada (eval/skills/_validacion.lock.json).",
+ "train": [
+  {
+   "query": "Tengo 40 archivos y no caben en la ventana de contexto, ¿cómo los meto?",
+   "should_activate": true
+  },
+  {
+   "query": "Este documento es larguísimo y el modelo se pierde, prepáralo para la consulta",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero preguntar sobre un libro entero de 600 páginas, no cabe en el contexto",
+   "should_activate": true
+  },
+  {
+   "query": "¿Cómo trocear este manual extenso para que quepa en los tokens del modelo?",
+   "should_activate": true
+  },
+  {
+   "query": "El contexto largo se llena con tantos archivos, organízalo",
+   "should_activate": true
+  },
+  {
+   "query": "Necesito meter todo el repositorio en una sola consulta y no cabe",
+   "should_activate": true
+  },
+  {
+   "query": "Resume este artículo corto",
+   "should_activate": false
+  },
+  {
+   "query": "¿Cuántos tokens tiene la palabra hola?",
+   "should_activate": false
+  },
+  {
+   "query": "Busca información sobre la Revolución francesa",
+   "should_activate": false
+  },
+  {
+   "query": "Crea una hoja de cálculo con mis gastos",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para esta función",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "The long context window overflows with my files, how do I chunk them?",
+   "should_activate": true
+  },
+  {
+   "query": "Fragmenta este informe extenso para que quepa en el contexto del modelo",
+   "should_activate": true
+  },
+  {
+   "query": "Muchos archivos en la consulta y la ventana no da, ¿qué priorizo?",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara el contexto largo de estas actas para preguntar después",
+   "should_activate": true
+  },
+  {
+   "query": "Haz flashcards de este tema",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa la seguridad de este agente",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña una API REST para usuarios",
+   "should_activate": false
+  },
+  {
+   "query": "Dame las ideas clave de este PDF",
+   "should_activate": false
+  }
+ ]
+}

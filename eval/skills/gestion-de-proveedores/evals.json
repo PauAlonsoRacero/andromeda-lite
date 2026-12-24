@@ -1,0 +1,36 @@
+{
+ "skill_name": "gestion-de-proveedores",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "gestion-de-p-1",
+   "prompt": "Proveedor crítico sin cláusula de notificación de incidentes, ¿qué decisión propones?",
+   "expected_output": "Aprobar con condición y revisión",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)condici[oó]n"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)notificaci[oó]n"
+    }
+   ]
+  },
+  {
+   "id": "gestion-de-p-2",
+   "prompt": "¿Qué incluye el plan de salida de un proveedor?",
+   "expected_output": "Transición, datos y alternativa",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)datos"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)alternativa|transici[oó]n"
+    }
+   ]
+  }
+ ]
+}

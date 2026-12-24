@@ -1,0 +1,36 @@
+{
+ "skill_name": "analisis-estadistico",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "analisis-est-1",
+   "prompt": "A: 480 conversiones de 10000; B: 560 de 10000. ¿Es significativa la diferencia?",
+   "expected_output": "z≈2,55, p≈0,011: significativa, con IC y efecto",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "0[,.]01|2[,.]5"
+    },
+    {
+     "type": "regex",
+     "value": "intervalo|IC"
+    },
+    {
+     "type": "regex",
+     "value": "significativ"
+    }
+   ]
+  },
+  {
+   "id": "analisis-est-2",
+   "prompt": "Tiempos de carga muy asimétricos, 12 usuarios por grupo. ¿Qué contraste uso?",
+   "expected_output": "Mann-Whitney U",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "Mann.?Whitney"
+    }
+   ]
+  }
+ ]
+}

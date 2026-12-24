@@ -1,0 +1,262 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+   design12.css — Diseño 1.2 (VIS-01). TODA regla de este archivo va bajo `body.design-12`; las animaciones se llaman
+   `d12-*` y las variables `--d12-*`. 1.2 se apoya en 1.1 (el body lleva design-11 y design-12) y aquí solo se añade
+   lo propio de 1.2. Las reglas de 1.0 y 1.1 están congeladas: tests/manifests/diseno_congelado.json.
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
+
+body.design-12 {
+  --d12-radius-s: 8px;
+  --d12-radius-m: 12px;
+  --d12-radius-l: 16px;
+  --d12-hairline: color-mix(in srgb, var(--text-1, #f5f5f7) 9%, transparent);
+  --d12-surface: color-mix(in srgb, var(--bg-2, #1c1c1e) 92%, var(--accent, #7a78e6) 8%);
+  --d12-raise: 0 1px 0 color-mix(in srgb, #fff 6%, transparent) inset, 0 8px 24px -12px rgba(0, 0, 0, .45);
+  --d12-ease: cubic-bezier(.2, .8, .2, 1);
+  --d12-in: 260ms;
+}
+body.design-12.theme-light {
+  --d12-hairline: color-mix(in srgb, #14151f 10%, transparent);
+  --d12-raise: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 8px 24px -14px rgba(20, 21, 31, .22);
+}
+
+/* Barra lateral: elementos con radio propio y foco con el acento */
+body.design-12 .sb-nav, body.design-12 .sb-chat { border-radius: var(--d12-radius-s); }
+body.design-12 .sb-nav.active, body.design-12 .sb-chat.active {
+  background: color-mix(in srgb, var(--accent, #7a78e6) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #7a78e6) 30%, transparent);
+}
+body.design-12 .sb-section { letter-spacing: .02em; }
+
+/* Tarjetas y burbujas: superficie con un toque de acento, borde fino y relieve suave */
+body.design-12 .card {
+  border-radius: var(--d12-radius-m);
+  border: 1px solid var(--d12-hairline);
+  box-shadow: var(--d12-raise);
+}
+body.design-12 .bubble-user { border-radius: var(--d12-radius-l) var(--d12-radius-l) var(--d12-radius-s) var(--d12-radius-l); }
+body.design-12 .welcome-title { letter-spacing: -.02em; }
+
+/* Foco: anillo con el acento y separado del borde (nunca se quita) */
+body.design-12 :focus-visible {
+  outline: 2px solid var(--accent, #7a78e6);
+  outline-offset: 2px;
+}
+
+/* Paneles que se abren: suben y aparecen (solo opacity/transform) */
+@keyframes d12-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+body.design-12 .card, body.design-12 .sp-island.open { animation: d12-rise var(--d12-in) var(--d12-ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  body.design-12 .card, body.design-12 .sp-island.open { animation: none; }
+}
+
+/* Selector de diseño (miniatura de 1.2) e invitación */
+body .ap-prev-d12 { box-shadow: inset 0 0 0 1px rgba(143, 140, 255, .35); }
+body .d12-invite {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  margin: 6px 0 10px; padding: 8px 10px; border-radius: var(--rad-base);
+  border: 1px solid color-mix(in srgb, var(--accent, #7a78e6) 35%, transparent);
+  font-size: var(--fs-sm); color: var(--text-2);
+}
+body .d12-invite span { flex: 1 1 200px; }
+body .d12-invite button { font: inherit; font-weight: var(--fw-medium); }
+
+/* VIS-09/VIS-10 · contraste ≥ 4,5:1 en 1.2 (medido con axe sobre la galería). 1.0/1.1 quedan congelados: sus casos se
+   declaran en tests/e2e/gallery_flow.py (CONOCIDAS) y en docs/dev/vis03-05-10-escala-estados-galeria.md. */
+body.design-12.theme-light { --text-3: #5a5a5d; }
+body.design-12.theme-light .banner-warn, body.design-12.theme-light .ctx-warn { color: #8a5300; }
+body.design-12.theme-light .banner-error { color: #b3261e; }
+body.design-12.theme-light .banner-ok { color: #1d7a3a; }
+body.design-12 .banner-error { color: #ff7a70; }
+body.design-12.theme-light .banner-error { color: #b3261e; }
+body.design-12 .cust-add:not(.ghost), body.design-12 .btn-primary { background: color-mix(in srgb, var(--accent-fill, #0a84ff) 82%, #000); }
+
+/* VIS-04 · contexto: en 1.2, el modo Code usa la densidad compacta en listas, tablas y tarjetas aunque el chat sea cómodo */
+body.design-12[data-ctx="code"] {
+  --dn-cell-y: 3px; --dn-row-y: 6px; --dn-list-y: 4px; --dn-card-pad: 10px;
+}
+
+/* VIS-02 · materiales de 1.2. El cristal queda SOLO en la capa de controles y navegación (barra lateral y compositor);
+   lo que se lee (ajustes, hojas, tarjetas) es opaco. Desenfoque fijo (no se anima: nunca entra en una transición). */
+body.design-12 {
+  --d12-mat-regular: blur(10px) saturate(1.8);                 /* barra lateral y compositor: el de 1.1, fijo */
+  --d12-mat-opaque: var(--bg-2, #1c1c1e);
+}
+body.design-12 .sidebar-anim, body.design-12 .liquid-glass { backdrop-filter: var(--d12-mat-regular); }
+body.design-12 .cfg-modal, body.design-12 .sheet, body.design-12 .cust-sheet, body.design-12 .memf-modal {
+  backdrop-filter: none; background: var(--d12-mat-opaque);
+}
+body.design-12 .cfg-overlay { backdrop-filter: none; background: rgba(0, 0, 0, .42); }
+body.design-12.theme-light .cfg-overlay { background: rgba(20, 21, 31, .22); }
+
+/* Fondo: styles/andromeda2.css. Ronda 3 (16-dic): la barra lateral y la barra de progreso vuelven a su material de antes. */
+body.design-12.theme-dark:not(.theme-flat):not(.incognito) .sidebar-anim.sidebar-open ,
+body.design-12.theme-dark:not(.theme-flat):not(.incognito) .run-progress {
+  background: rgba(32,34,41,.65);
+  border: 1px solid #ffffff24;
+  box-shadow: inset 0 1px #ffffff0f, 0 8px 26px #100f181c;
+  backdrop-filter: none;
+}
+body.design-12.theme-dark:not(.theme-flat):not(.incognito) .liquid-glass:focus-within {
+  border-color: #efb388aa; box-shadow: 0 0 0 3px #efa87a19;
+}
+body.design-12.theme-dark:not(.theme-flat):not(.incognito) .sb-nav.active ,
+body.design-12.theme-dark:not(.theme-flat):not(.incognito) .sb-chat.active {
+  background: #ffffff19 !important; color: #fff !important; box-shadow: inset 0 0 0 1px #ffffff12;
+}
+body.design-12.theme-dark:not(.theme-flat):not(.incognito) .sb-nav svg { color: #d3dae2; }
+body.design-12.theme-dark:not(.theme-flat):not(.incognito) .sb-section {
+  text-transform: uppercase !important; letter-spacing: .12em !important; color: #bcc3ce;
+}
+body.design-12.theme-dark:not(.theme-flat):not(.incognito) .bubble-user {
+  background: #ffffff17 !important; border: 1px solid #ffffff21;
+}
+body.design-12.theme-dark:not(.theme-flat):not(.incognito) .send-mac.ready {
+  background: #fcf6ef !important; color: #231c19 !important;
+}
+body.design-12 .run-progress {
+  width: fit-content; max-width: 100%; margin: 4px 0 10px; color: var(--text-1);
+  border: 1px solid transparent; border-radius: var(--rad-xl); font-size: 14px;
+}
+body.design-12 .ag-wrap-live .ag-head { cursor: pointer; padding: 10px 14px; min-height: 22px; }
+body.design-12 .ag-wrap-live .ag-head:focus-visible { outline: 2px solid var(--accent); border-radius: var(--rad-lg); }
+body.design-12 .run-progress ol { list-style: none; margin: 0; padding: 0 16px 12px; }
+body.design-12 .run-progress li { padding: 5px 0; overflow-wrap: anywhere; color: var(--text-2); }
+body.design-12 .run-progress li::before { content: '○'; display: inline-block; width: 22px; }
+body.design-12 .run-progress li[data-state="done"]::before ,
+body.design-12 .run-progress li[data-state="ok"]::before { content: '✓'; color: var(--accent); }
+body.design-12 .run-progress li[data-state="error"]::before { content: '!'; color: #e87963; }
+body.design-12 .run-progress li[data-state="active"]::before ,
+body.design-12 .run-progress li[data-state="in_progress"]::before { content: '●'; color: #e78d58; }
+@media (prefers-reduced-motion: no-preference) {
+  body.design-12:not(.no-anim) .run-progress ol { transform-origin: top left; animation: d12-reveal 180ms var(--d12-ease); }
+  body.design-12:not(.no-anim) .send-mac.ready { transition: transform 160ms var(--d12-ease); }
+  body.design-12:not(.no-anim) .send-mac.ready:active { transform: scale(.93,.88); }
+}
+@keyframes d12-reveal { from { opacity: 0; transform: translateY(-4px) scale(.99); } }
+
+body.design-12 .ambient-swatch { background: linear-gradient(150deg,#39566e,#282328 52%,#78432c); }
+body.design-12 button[aria-pressed="true"]:has(.ambient-swatch) { border-color: var(--blue); }
+
+/* Inicio del chat y actividad de otras conversaciones */
+body.design-12 .chat-welcome {
+  min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; padding: clamp(18px, 4vh, 48px) 24px;
+}
+body.design-12 .chat-welcome .welcome-logo {
+  width: clamp(48px,8vh,72px) !important; height: auto !important; margin-bottom: 12px !important;
+  filter: drop-shadow(0 6px 12px #100f1826);
+}
+body.design-12 .chat-welcome .welcome-title { font-size: clamp(30px,4vw,44px) !important; letter-spacing: -.025em !important; }
+body.design-12 .chat-welcome .welcome-chips {
+  width: min(100%, 620px); display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,245px),1fr));
+  gap: 10px;
+}
+body.design-12 .chat-welcome .welcome-chips .prompt-choice {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; cursor: pointer;
+  padding: 14px 16px; text-align: left; min-height: 70px; color: var(--text-1); font: inherit;
+  font-size: var(--fs-base); line-height: 1.4; background: var(--glass) !important;
+  border-radius: var(--rad-xl) !important; border: 1px solid var(--glass-border) !important;
+  box-shadow: inset 0 1px #ffffff12; backdrop-filter: none; animation: none;
+}
+body.design-12 .prompt-choice span:first-child { overflow-wrap: anywhere; }
+body.design-12 .prompt-choice span:last-child { color: var(--text-2); font-size: 17px; }
+body.design-12 .prompt-next {
+  display: inline-flex; gap: 7px; align-items: center; margin-top: 10px; min-height: 38px;
+  padding: 6px 12px; background: transparent; color: var(--text-2); border: none; border-radius: var(--rad-base);
+  cursor: pointer; font-size: 13px;
+}
+body.design-12 .prompt-next:hover { background: var(--glass); color: var(--text-1); }
+body.design-12 .sb-row .sb-chat { display: flex; align-items: center; min-height: 34px; gap: 9px; }
+body.design-12 .request-dot {
+  width: 8px; height: 8px; border-radius: var(--rad-round); flex: none; background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent);
+}
+body.design-12.theme-dark:not(.incognito) .request-dot { background: #ffab73; box-shadow: 0 0 0 3px #ffab7326; }
+@media (prefers-reduced-motion: no-preference) {
+  body.design-12:not(.no-anim) .chat-welcome .welcome-chips .prompt-choice {
+    animation: d12-rise 200ms var(--d12-ease) backwards;
+    transition: background 150ms, transform 180ms var(--d12-ease);
+  }
+  body.design-12:not(.no-anim) .chat-welcome .welcome-chips .prompt-choice:nth-child(2) { animation-delay: 35ms; }
+  body.design-12:not(.no-anim) .chat-welcome .welcome-chips .prompt-choice:nth-child(3) { animation-delay: 70ms; }
+  body.design-12:not(.no-anim) .chat-welcome .welcome-chips .prompt-choice:nth-child(4) { animation-delay: 105ms; }
+  body.design-12:not(.no-anim) .prompt-choice span:last-child { transition: transform 170ms var(--d12-ease); }
+  body.design-12:not(.no-anim) .prompt-choice:hover span:last-child { transform: translate(2px,-2px); }
+  body.design-12:not(.no-anim) .chat-welcome .welcome-chips .prompt-choice:active { transform: scale(.98); }
+  body.design-12:not(.no-anim) .request-dot { animation: d12-running 1.6s ease-in-out infinite alternate; }
+}
+@keyframes d12-running { from { opacity: .58; } to { opacity: 1; } }
+
+/* Cadencia baja observada en la vista web. Evitar desenfoques de superficie y bucles decorativos. */
+body.design-12.slow-frames .sidebar-anim,
+body.design-12.slow-frames .liquid-glass,
+body.design-12.slow-frames .plus-menu,
+body.design-12.slow-frames .sp-menu,
+body.design-12.slow-frames .lang-menu,
+body.design-12.slow-frames .info-pop,
+body.design-12.slow-frames .sm-pop,
+body.design-12.slow-frames .snd-pop {
+  backdrop-filter: none !important;
+  background-color: var(--d12-mat-opaque);
+}
+body.design-12.slow-frames .request-dot,
+body.design-12.slow-frames .chat-welcome .welcome-chips .prompt-choice { animation: none; }
+
+/* Cristal ahumado sobre el fondo azul y cobre, también con cadencia baja. */
+body.design-12.theme-dark:not(.reduce-transparency):not(.theme-flat):not(.incognito) .liquid-glass,
+body.design-12.theme-dark:not(.reduce-transparency):not(.theme-flat):not(.incognito) .sidebar-anim.sidebar-open {
+  background: linear-gradient(136deg,#ffffff0d, #ffffff03), rgba(30,34,41,.52);
+  border: 1px solid #ffffff29;
+  box-shadow: inset 0 1px #ffffff0f, 0 6px 22px #120f161c;
+}
+body.design-12.reduce-transparency .sidebar-anim.sidebar-open,
+body.design-12.reduce-transparency .liquid-glass { background: var(--bg-2) !important; backdrop-filter: none !important; }
+
+/* Barra lateral: el cristal de 1.2 de antes (ronda 3: Pau lo prefiere al refractado) */
+body.design-12.theme-dark:not(.reduce-transparency):not(.theme-flat):not(.incognito) .sidebar-anim.sidebar-open {
+  background: linear-gradient(124deg,#ffffff13,#ffffff05), #151c293d !important;
+  border: 1px solid #ffffff40;
+  box-shadow: inset 0 1px #ffffff18, 0 6px 20px #11101824;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body.design-12:not(.no-anim) .page-enter { animation: d12-arrive 215ms cubic-bezier(.16,.84,.29,1) both; }
+  body.design-12:not(.no-anim) .sb-nav,
+  body.design-12:not(.no-anim) .sb-chat,
+  body.design-12:not(.no-anim) .prompt-choice,
+  body.design-12:not(.no-anim) .pj-card {
+    transition: transform 165ms cubic-bezier(.2,.82,.22,1.14), background-color 135ms, border-color 135ms;
+    transform-origin: 20% 50%;
+  }
+  body.design-12:not(.no-anim) .sb-nav:active,
+  body.design-12:not(.no-anim) .sb-chat:active,
+  body.design-12:not(.no-anim) .prompt-choice:active,
+  body.design-12:not(.no-anim) .pj-card:active { transform: scale(.965,.94); }
+}
+@keyframes d12-arrive { from { opacity: .52; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+/* Ancho fijo del panel. Solo la reserva de espacio cambia al alternar. */
+body.design-12 .sidebar-slot { flex: 0 0 310px; min-width: 0; position: relative; z-index: 2; }
+body.design-12 .sidebar-slot.collapsed { flex-basis: 0; }
+body.design-12 .sidebar-slot .sidebar-anim {
+  position: absolute; inset: 0 auto auto 0; width: 300px; margin: 10px 0 10px 10px;
+  transition: none;
+}
+body.design-12 .sidebar-slot .sidebar-closed { transform: translateX(-310px); pointer-events: none; }
+body.design-12 .sidebar-slot .sidebar-open > * { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  body.design-12:not(.no-anim) .sidebar-slot .sidebar-anim {
+    transition: transform 265ms cubic-bezier(.2,.8,.23,1), opacity 165ms ease;
+  }
+}
+
+body.design-12 .thread-anchor {
+  display:grid; grid-template-columns:20px minmax(0,1fr) auto; align-items:center; text-align:left;
+  gap:4px 8px; width:100%; padding:11px 14px; border-radius:var(--rad-lg); cursor:pointer;
+  background:var(--glass); border:1px solid var(--glass-border); color:var(--text-2); margin:7px 0; font:inherit;
+}
+body.design-12 .thread-anchor:hover { background:var(--glass-hi); }
+body.design-12 .thread-anchor b { font-weight:550; color:var(--text-1); }
+body.design-12 .anchor-preview { grid-column:2/-1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; }

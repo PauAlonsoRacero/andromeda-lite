@@ -1,0 +1,84 @@
+{
+ "skill": "demostracion-matematica",
+ "nota": "Ronda 4 (15-dic), metodos-de-trabajo: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Demuestra que la suma de los n primeros impares es n²",
+   "should_activate": true
+  },
+  {
+   "query": "Comprueba esta demostración por inducción",
+   "should_activate": true
+  },
+  {
+   "query": "Demostrar el teorema: raíz de 2 es irracional",
+   "should_activate": true
+  },
+  {
+   "query": "Resuelve este problema de olimpiada matemática",
+   "should_activate": true
+  },
+  {
+   "query": "Prove that there are infinitely many primes",
+   "should_activate": true
+  },
+  {
+   "query": "Necesito una prueba matemática de este lema",
+   "should_activate": true
+  },
+  {
+   "query": "Calcula el 21 % de 340",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es una derivada",
+   "should_activate": false
+  },
+  {
+   "query": "Analiza estas ventas mensuales",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un gráfico de la evolución",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para esta función",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Demuestra por contradicción que no hay un mayor primo",
+   "should_activate": true
+  },
+  {
+   "query": "Prove this lemma about divisibility",
+   "should_activate": true
+  },
+  {
+   "query": "¿Es correcta esta demostración del teorema?",
+   "should_activate": true
+  },
+  {
+   "query": "Demostra que el producte de dos senars és senar",
+   "should_activate": true
+  },
+  {
+   "query": "Resume este PDF",
+   "should_activate": false
+  },
+  {
+   "query": "¿Cuánto es 15 por 12?",
+   "should_activate": false
+  },
+  {
+   "query": "Planifica mi estudio de matemáticas",
+   "should_activate": false
+  },
+  {
+   "query": "Hazme flashcards de cálculo",
+   "should_activate": false
+  }
+ ]
+}

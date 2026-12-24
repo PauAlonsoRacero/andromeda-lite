@@ -1,0 +1,271 @@
+/* ═══ Andromeda Code, limpieza del 22-dic: un panel derecho plegable, una fila bajo el compositor y las sesiones por carpeta ═══ */
+
+/* ── Panel derecho ──────────────────────────────────────────────────────────────────────────────────────────────────
+   .code-dock reserva el hueco (anima su ancho) y .code-side, anclado a la derecha, entra deslizándose con la misma curva y
+   duración: el borde del panel y el de la conversación se mueven a la vez. Son transiciones, así que si se pulsa el botón a
+   medio camino el movimiento se invierte desde donde esté. */
+.code-dock {
+  --dock-t: 340ms; --dock-ease: cubic-bezier(.32, .72, 0, 1); --dock-gap: 10px;
+  position: relative; flex: 0 0 auto; width: 0; min-width: 0; height: 100%; z-index: 3;
+  transition: width var(--dock-t) var(--dock-ease);
+}
+.code-dock.open { width: var(--dock-w); }
+.code-dock .code-side {
+  position: absolute; top: 6px; bottom: var(--dock-gap); right: var(--dock-gap); width: calc(var(--dock-w) - var(--dock-gap) - 4px);
+  box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; contain: layout paint;
+  border-radius: var(--rad-3xl);
+  transform: translateX(calc(100% + var(--dock-gap))); opacity: 0;
+  transition: transform var(--dock-t) var(--dock-ease), width var(--dock-t) var(--dock-ease), opacity 200ms ease-out;
+}
+.code-dock.open .code-side { transform: none; opacity: 1; }
+.code-dock.dragging, .code-dock.dragging .code-side { transition: none; }
+
+/* Ampliar: el panel crece hacia la izquierda por encima de la conversación, que no se recoloca */
+.code-dock.max .code-side { width: calc(var(--dock-box) - 2 * var(--dock-gap)); }
+.code-main { transition: opacity 180ms ease-out; }
+.code-view.pane-max .code-main { opacity: 0; visibility: hidden; transition: opacity 180ms ease-out, visibility 0s 180ms; }
+
+.code-sep { position: absolute; top: 24px; bottom: 28px; left: -3px; width: 8px; z-index: 2; cursor: col-resize; background: none; outline: none; }
+.code-sep::after { content: ""; position: absolute; inset: 0 3px; border-radius: 2px; background: transparent; transition: background-color 140ms ease-out; }
+.code-sep:hover::after, .code-dock.dragging .code-sep::after { background: var(--text-3); }
+.code-sep:focus-visible::after { background: var(--accent); }
+
+/* Ventana estrecha: cubre la conversación en vez de estrecharla */
+.compact19 .code-dock { position: absolute; inset: 0; width: 100%; z-index: 12; pointer-events: none; }
+.compact19 .code-dock.open { width: 100%; pointer-events: auto; }
+.compact19 .code-dock .code-side { left: var(--dock-gap); width: auto; }
+.compact19 .code-sep { display: none; }
+
+/* Lista de paneles */
+.code-launch { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 2px; padding: 10px 8px; }
+.code-launch h2 { margin: 0; padding: 6px 10px 8px; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--text-2); }
+.code-launch button { flex: none; display: flex; align-items: center; gap: 11px; height: 36px; padding: 0 10px; border: 0; border-radius: var(--rad-lg);
+  background: none; color: var(--text-1); font: inherit; font-size: var(--fs-base); text-align: left; cursor: pointer; transition: background-color 120ms ease-out; }
+.code-launch button:hover { background: var(--hover-surface); }
+.code-launch svg { flex: none; color: var(--text-2); }
+
+/* Botón de la barra superior */
+.code-dock-toggle { position: relative; flex: none; }
+.code-dock-toggle .fill { transition: stroke-width 180ms ease-out; }
+.code-dock-toggle[aria-expanded=true] { color: var(--text-1); }
+.code-dock-toggle[aria-expanded=true] .fill { stroke-width: 2.6; }
+.code-dock-dot { position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: var(--rad-round); background: var(--accent); }
+/* «Progreso» flota en la misma esquina: con el panel abierto, su sitio son las pestañas Tareas y Plan */
+main:has(.code-dock.open) .sp-island { visibility: hidden; pointer-events: none; }   /* no display:none: su ResizeObserver mide el padre */
+
+/* ── Fila bajo el compositor: carpeta ▾ · entorno ▾ ……… permisos ▾ · modelo ▾. Siempre una línea: cede el nombre de la carpeta.
+   Con .studio19 delante porque environments.css se carga bajo demanda, después de esta hoja. ── */
+.studio19 .code-cbar { display: flex; flex-wrap: nowrap; align-items: center; gap: 2px; min-width: 0; margin-top: 6px; padding: 0 6px; font-size: var(--fs-sm); color: var(--text-1); }
+.studio19 .code-cbar-gap { flex: 1 1 8px; }
+.studio19 .code-cbar :is(.lang-menu-wrap.plain, .envpick) { flex: 0 1 auto; min-width: 0; width: auto; max-width: none; }
+.studio19 .code-cbar > .lang-menu-wrap.plain:not(:first-child) { flex-shrink: 0; }   /* permisos: siempre legibles */
+.studio19 .code-cbar :is(.lang-trigger, .envpick-btn, .code-cbar-model) {
+  box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; width: auto; min-width: 0 !important; max-width: 100%; height: 30px; margin: 0; padding: 0 8px;
+  border: 0 !important; border-radius: var(--rad-md); background: none !important; box-shadow: none !important;
+  font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-regular); color: var(--text-1); cursor: pointer; transition: background-color 120ms ease-out;
+}
+.studio19 .code-cbar :is(.lang-trigger, .envpick-btn, .code-cbar-model):is(:hover, [aria-expanded=true]) { background: var(--hover-surface) !important; }
+.studio19 .code-cbar :is(.lang-name, .envpick-name, .code-cbar-model span) { min-width: 0; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: inherit; }
+.studio19 .code-cbar button > svg, .code-cbar .lang-ico { flex: none; color: var(--text-2); }
+.studio19 .code-cbar .lang-ico { display: inline-flex; }
+.studio19 .code-cbar .lang-chev { width: 13px; height: 13px; }
+.studio19 .code-cbar-model { flex: 0 0 auto; max-width: 45%; }
+.studio19 .code-cbar-model i { font-style: normal; color: var(--text-3); white-space: nowrap; }
+.studio19 .code-cbar .lang-menu { min-width: 220px; }
+.studio19 .code-cbar-tools small { display: block; padding: 4px 10px; color: var(--text-3); font-size: var(--fs-xs); }
+.studio19 .code-cbar-tools button span { flex: 1; }
+@container codemain (max-width: 640px) {
+  .studio19 .code-cbar-model i { display: none; }
+  .studio19 .code-cbar .envpick-name { display: none; }
+}
+
+/* ── Sesiones por carpeta (barra lateral en modo Code) ─────────────────────────────────────────────────────────────── */
+.thread-tree { display: flex; flex-direction: column; gap: 6px; }
+.thread-tree .sb-history-link { margin: 6px 0 0; padding: 6px 10px; }
+.thread-head { position: relative; display: flex; align-items: center; border-radius: var(--rad-lg); }
+.thread-head:hover { background: var(--hover-surface); }
+.thread-toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 10px; border: 0; border-radius: inherit; background: none;
+  color: var(--text-2); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.thread-toggle > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thread-toggle > svg:first-child { flex: none; }
+.thread-toggle .sb-chev { opacity: 0; color: var(--text-3); transition: opacity 120ms ease-out, transform .32s cubic-bezier(.32, .72, 0, 1); }
+.thread-head:is(:hover, :focus-within) .sb-chev, .thread-toggle[aria-expanded=false] .sb-chev { opacity: 1; }
+.thread-head .thread-new { flex: none; display: grid; place-items: center; width: 28px; height: 28px; min-height: 0; margin-right: 3px; padding: 0; opacity: 0; transition: opacity 120ms ease-out; }
+.thread-head:is(:hover, :focus-within) .thread-new { opacity: 1; }
+/* Los títulos se alinean con el nombre de la carpeta (10 + icono 16 + 9): la jerarquía la da la sangría, sin raya */
+.sidebar-slot .thread-tree .sb-row.nested { margin-left: 0; border-left: 0; border-radius: var(--rad-lg); min-height: 32px; }
+.sidebar-slot .thread-tree .sb-row.nested .sb-chat { min-height: 32px; padding: 0 6px 0 35px !important; font-family: inherit; }   /* !important: index.css fija el relleno de .sb-chat igual */
+.thread-rest { display: block; width: 100%; height: 30px; padding: 0 10px 0 35px; border: 0; border-radius: var(--rad-lg); background: none; color: var(--text-3); font: inherit; font-size: var(--fs-sm); text-align: left; cursor: pointer; }
+.thread-rest:hover { background: var(--hover-surface); color: var(--text-1); }
+.thread-tree :is(.thread-toggle, .thread-new, .thread-rest):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (hover: none) { .thread-head .thread-new, .thread-toggle .sb-chev { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .code-dock, .code-dock .code-side, .code-main, .code-view.pane-max .code-main { transition: none; }
+}
+body.no-anim :is(.code-dock, .code-dock .code-side, .code-main) { transition: none !important; }
+
+/* ── Pasos del agente: una línea por herramienta; el clic abre su diff o su salida ── */
+.ag-list button.ag-step { font: inherit; font-size: var(--fs-sm); text-align: left; cursor: pointer; user-select: none; -webkit-user-select: none; border-radius: var(--rad-md); }
+.ag-list button.ag-step:hover { background: var(--hover-surface); }
+.ag-list button.ag-step:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ag-stat { flex: none; font-family: var(--mono); font-size: var(--fs-xs); }
+.ag-stat i { font-style: normal; }
+.ag-stat .add { color: var(--green, #4ade80); }
+.ag-stat .del { color: var(--red, #f87171); }
+
+/* ── Permiso: tarjeta sobria; primero qué va a pasar y luego el detalle ── */
+.ag-approve.apc { margin: 8px 0 0; padding: 14px 16px; border: 1px solid var(--hairline); border-radius: var(--rad-2xl); background: var(--inset-surface); }
+.apc .ag-approve-t { display: flex; align-items: center; gap: 8px; }
+.apc .ag-approve-t .apc-risk { margin: 0; padding: 0; border: 0; font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.apc .ag-approve-t .apc-risk:not([data-risk="destructive"], [data-risk="commitment"]) { color: var(--text-1); }
+.apc .ag-approve-t code { color: var(--text-3); font-size: var(--fs-xs); }
+.apc-reason { margin: 4px 0 0; color: var(--text-3); font-size: var(--fs-xs); line-height: 1.5; }
+
+/* En Code el progreso ya se ve en el chat y en su lateral: la pastilla flotante plegada sobra (se abre desde la paleta de comandos). */
+.sp-island.in-code { visibility: hidden; pointer-events: none; }
+.code-main .sub-card { border: 1px solid var(--hairline); background: var(--surface-1); }
+.apc summary { color: var(--text-3); font-size: var(--fs-xs); }
+
+/* ── Actividad en tres niveles: la frase, lo que ha hecho y, al abrir un paso, su tarjeta ── */
+.act-chev { flex: none; color: var(--text-3); transition: transform 220ms cubic-bezier(.32, .72, 0, 1); }
+.act-chev.open { transform: rotate(180deg); }
+.act-fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms cubic-bezier(.32, .72, 0, 1); }
+.act-fold.open { grid-template-rows: 1fr; }
+.act-fold > div { min-height: 0; min-width: 0; overflow: hidden; opacity: 0; transition: opacity 180ms ease-out; }
+.act-fold.open > div { opacity: 1; }
+body.design-12 .flow5 .flow5-list { max-height: none; overflow: visible; margin: 6px 0 10px; padding: 0; border: 0; gap: 4px; }
+.flow5 .ag-head { font-family: inherit; width: auto; max-width: 100%; font-weight: var(--fw-medium); color: var(--text-3); }
+.act-phrase { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.act-title { display: flex; align-items: center; gap: 10px; max-width: 100%; min-height: 34px; padding: 3px 8px 3px 0; border: 0; border-radius: var(--rad-md); background: none;
+  color: var(--text-1); font: inherit; font-size: var(--fs-sm); text-align: left; cursor: pointer; }
+.act-title:hover .act-badge { background: var(--hover-surface); }
+.act-badge { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--hairline); border-radius: var(--rad-md); background: var(--inset-surface);
+  color: var(--text-2); transition: background-color 120ms ease-out; }
+.act-badge svg { width: 14px; height: 14px; }
+.act-title .ag-state.bad { color: var(--red, #f87171); }
+.act-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* La línea vertical baja desde el centro del icono del bloque (24 / 2) */
+.act-rows { margin: 2px 0 4px 12px; padding: 0 0 0 16px; border-left: 1px solid var(--hairline); }
+.flow5 .ag-list button.ag-step { width: 100%; min-height: 32px; padding: 4px 8px 4px 5px; }
+.flow5 .ag-step .act-label { flex: 0 1 auto; }
+.flow5 .ag-step .act-chev { margin-left: auto; }
+.flow5 .act-now { cursor: default; padding-left: 5px; }
+:is(.act-title, .act-img):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ── Agentes: una fila por encargo; abierta, su actividad cuelga de la misma línea que la del chat ── */
+.team { display: grid; gap: 2px; margin: 6px 0 10px; padding: 0; list-style: none; }
+.team-head { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 3px 8px 3px 0; border: 0; border-radius: var(--rad-md); background: none;
+  color: var(--text-1); font: inherit; font-size: var(--fs-sm); text-align: left; cursor: pointer; }
+.team-head:disabled { cursor: default; }
+.team-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.team-mark { flex: none; display: grid; place-items: center; width: 24px; height: 24px; color: var(--text-3); }
+.team-mark:empty::before { content: ''; width: 8px; height: 8px; border: 1.5px solid var(--text-3); border-radius: var(--rad-round); }
+[data-state="running"] > .team-head .team-mark::before { width: 12px; height: 12px; border-color: var(--hairline); border-top-color: var(--accent); animation: team-turn 900ms linear infinite; }
+[data-state="failed"] > .team-head .team-mark { color: var(--red, #f87171); }
+.team-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.team-meta { flex: none; margin-left: auto; color: var(--text-3); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.team-text { margin: 4px 0; color: var(--text-2); font-size: var(--fs-sm); line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+@keyframes team-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .team-mark::before { animation: none !important; } }
+
+.flow5 .act-card.ag-detail { max-height: none; overflow: visible; margin: 4px 0 8px; padding: 10px 14px 9px; gap: 8px; border: 1px solid var(--hairline); border-radius: var(--rad-xl);
+  background: var(--inset-surface); animation: none; }
+.act-card-h { display: flex; align-items: center; gap: 8px; min-height: 24px; color: var(--text-3); font-family: var(--font); font-size: var(--fs-xs); }
+.act-card-h small { font-size: inherit; opacity: .8; }
+.act-card-h .ag-copy { position: static; margin-left: auto; background: none; opacity: .7; }
+.act-card-h .ag-copy:is(:hover, :focus-visible) { opacity: 1; background: var(--hover-surface); }
+.act-card pre { max-height: 340px; font-size: var(--fs-xs); line-height: 1.55; color: var(--text-2); }
+.act-card .act-cmd { color: var(--text-1); }
+.act-card .act-cmd span { color: inherit; }
+.act-cmd > i { font-style: normal; color: var(--text-3); user-select: none; -webkit-user-select: none; }
+.act-card-f { display: flex; align-items: center; justify-content: flex-end; gap: 12px; color: var(--text-3); font-family: var(--font); font-size: var(--fs-xs); }
+.act-card-f .ag-retry { margin-right: auto; }
+.act-verdict { display: inline-flex; align-items: center; gap: 5px; }
+.act-verdict.bad { color: var(--red, #f87171); }
+
+.act-imgs { display: flex; flex-wrap: wrap; gap: 10px; padding: 6px 0; }
+.act-img { flex: 0 1 auto; max-width: 100%; padding: 0; border: 1px solid var(--hairline); border-radius: var(--rad-xl); overflow: hidden; background: var(--inset-surface); cursor: zoom-in; }
+.act-img img { display: block; height: 150px; min-width: 80px; max-width: 260px; object-fit: cover; }
+.act-img.big { flex-basis: 100%; cursor: zoom-out; }
+.act-img.big img { width: 100%; height: auto; max-width: none; max-height: 70vh; object-fit: contain; }
+.act-img:disabled { cursor: default; }
+.act-img-gone { display: inline-flex; align-items: center; gap: 7px; padding: 10px 12px; color: var(--text-3); font-size: var(--fs-xs); }
+
+/* El barrido de una aprobación se dibuja sobre este contenedor */
+.apc-host { position: relative; }
+.apc-host > .acc-card { animation: none; }
+
+/* ── Resumen del lateral: hilos, contexto y paneles ── */
+.code-launch > section { padding: 0 0 12px; margin: 0 0 8px; border-bottom: 1px solid var(--hairline); }
+.code-sec-h { display: flex; align-items: center; gap: 4px; }
+.code-sec-h > button:first-child { flex: 1; min-width: 0; gap: 7px; font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.code-sec-h small { color: var(--text-3); font-size: var(--fs-xs); font-weight: var(--fw-regular, 400); }
+.code-sec-h > button:first-child svg { color: var(--text-3); transform: rotate(-90deg); }
+.code-launch .code-sec-h .ui-icon-btn { width: 28px; height: 28px; padding: 0; justify-content: center; }
+.code-launch .code-sec-row { width: 100%; height: 32px; gap: 10px; font-size: var(--fs-sm); }
+.code-sec-row > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.code-launch nav { display: flex; flex-direction: column; gap: 2px; }
+.code-launch nav .code-badge { margin-left: auto; }
+.code-side-home svg { transform: rotate(90deg); }
+.ctx-none { margin: 0; padding: 2px 10px 4px; color: var(--text-3); font-size: var(--fs-xs); line-height: 1.5; }
+.ctx-use { padding: 4px 10px 2px; }
+.ctx-bar { display: flex; height: 6px; border-radius: var(--rad-pill); overflow: hidden; background: var(--hover-surface); }
+.ctx-bar i { height: 100%; }
+.ctx-sum { display: flex; justify-content: space-between; margin-top: 8px; color: var(--text-3); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.ctx-sum b { color: var(--text-1); font-weight: var(--fw-medium); }
+.ctx-pane { display: flex; flex-direction: column; gap: 14px; padding: 14px 12px; }
+.ctx-pane :is(.ctx-use, .ctx-none) { padding: 0; }
+.ctx-pane h3 { margin: 4px 0 0; font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.ctx-pane > .btn { align-self: flex-start; }
+.ctx-parts { margin: 0; display: flex; flex-direction: column; gap: 9px; font-size: var(--fs-sm); }
+.ctx-parts > div { display: flex; justify-content: space-between; gap: 12px; }
+.ctx-parts dt { display: flex; align-items: center; gap: 9px; color: var(--text-2); }
+.ctx-parts dt i { width: 8px; height: 8px; border-radius: var(--rad-round); }
+.ctx-parts dd { margin: 0; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.ctx-p-instrucciones { background: #7c8aff; } .ctx-p-herramientas { background: #0a7cff; } .ctx-p-skills { background: #a550a7; }
+.ctx-p-memoria { background: #62ba46; } .ctx-p-rag { background: #f7821b; } .ctx-p-historial { background: #8e8e93; }
+.ctx-p-reserve { background: var(--text-3); opacity: .5; } .ctx-p-free { border: 1px solid var(--text-3); box-sizing: border-box; }
+.ctx-files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-sm); color: var(--text-2); }
+.ctx-files li { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.ctx-files svg { flex: none; color: var(--text-3); }
+.ctx-files span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── Un solo material para las barras laterales: la de la app, la de Code y el panel de progreso fijado ── */
+body.design-12 {
+  --side-bg: var(--sidebar-bg); --side-line: rgba(255, 255, 255, .1); --side-blur: var(--d12-mat-regular);
+  --side-rim: 0 12px 40px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+body.design-12.theme-light { --side-line: rgba(0, 0, 0, .08); --side-rim: 0 12px 36px rgba(0, 0, 0, .1), inset 0 1px 0 rgba(255, 255, 255, .8); }
+body.design-12.theme-dark:not(.reduce-transparency, .theme-flat, .incognito) {
+  --side-bg: linear-gradient(124deg, #ffffff13, #ffffff05), #151c293d; --side-line: #ffffff40; --side-blur: none;
+  --side-rim: inset 0 1px #ffffff18, 0 6px 20px #11101824;
+}
+body.design-12.slow-frames { --side-blur: none; }
+body.design-12.slow-frames:is(.theme-light, .theme-flat, .incognito) { --side-bg: var(--d12-mat-opaque); }
+body.design-12.reduce-transparency { --side-bg: var(--bg-2); --side-blur: none; }
+@media (prefers-reduced-transparency: reduce) { body.design-12 { --side-bg: var(--bg-2) !important; --side-blur: none !important; } }
+@media (forced-colors: active) { body.design-12 { --side-bg: Canvas !important; --side-line: CanvasText !important; --side-blur: none !important; } }
+body.design-12 :is(.sidebar-slot .sidebar-anim.sidebar-open, .code-dock .code-side) {
+  background: var(--side-bg) !important; border: 1px solid var(--side-line); box-shadow: var(--side-rim); backdrop-filter: var(--side-blur) !important;
+}
+@media (min-width: 901px) {
+  body.design-12 .sp-island.open.pinned { background: var(--side-bg) !important; border-color: var(--side-line); box-shadow: var(--side-rim); backdrop-filter: var(--side-blur) !important; }
+}
+.studio19 .code-side .code-side-head { background: none; }
+body.design-12 .compact19 .code-dock .code-side { background: var(--bg-1) !important; }   /* aquí tapa la conversación: opaca */
+
+@media (prefers-reduced-motion: reduce) { .act-fold, .act-fold > div, .act-chev { transition: none; } }
+body.no-anim :is(.act-fold, .act-fold > div, .act-chev) { transition: none !important; }
+
+/* ── Panel «Hilos»: mismos botones y campos que el resto del lateral ── */
+.thr .ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 30px; padding: 0 11px; border: 1px solid var(--hairline); border-radius: var(--rad-lg);
+  background: var(--inset-surface); color: var(--text-1); font: inherit; font-size: var(--fs-sm); cursor: pointer; transition: background-color 120ms ease-out; }
+.thr .ui-btn:is(:hover, [aria-pressed=true], [aria-expanded=true]) { background: var(--hover-surface); }
+.thr .ui-btn.primary { border-color: transparent; background: var(--ctl-accent); color: var(--ctl-accent-text); }
+.thr .ui-btn:disabled { opacity: .5; cursor: default; }
+.thr :is(textarea, input[type=search], input[type=text], input:not([type])) { padding: 8px 11px; border: 1px solid var(--hairline); border-radius: var(--rad-lg); background: var(--inset-surface);
+  color: var(--text-1); font: inherit; font-size: var(--fs-sm); outline: none; resize: vertical; }
+.thr :is(textarea, input):focus-visible { border-color: var(--accent); }
+.thr .thr-new { padding: 0; border: 0; }
+.thr-search .ui-btn { flex: none; }

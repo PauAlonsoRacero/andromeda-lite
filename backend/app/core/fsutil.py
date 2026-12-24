@@ -1,19 +1,6 @@
-"""fsutil.py — Escritura segura de archivos pequeños de estado."""
-from __future__ import annotations
+"""Compatibilidad con app.platform_support.fsutil."""
+import sys
 
-import os
-from pathlib import Path
+from app.platform_support import fsutil as _implementation
 
-
-def atomic_write_text(path: str | Path, text: str, encoding: str = "utf-8") -> None:
-    """Escribe en un temporal y lo renombra: nunca deja el archivo a medias.
-
-    Si la app se cierra durante una escritura directa, el archivo queda
-    truncado y al volver a abrir se pierde su contenido (preferencias, estado).
-    El renombrado es atómico en el mismo sistema de archivos.
-    """
-    destino = Path(path)
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    tmp = destino.with_name(destino.name + ".tmp")
-    tmp.write_text(text, encoding=encoding)
-    os.replace(tmp, destino)
+sys.modules[__name__] = _implementation

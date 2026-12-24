@@ -1,0 +1,55 @@
+/* ux-n.css — lote N (agente A): UX-004 Descubrir, UX-012 Configuración de LLM, UX-007/008 «Ir al paso», reintentar,
+   resaltado y aparición de los pasos. Solo tokens (UX-014): radios --rad-*, colores de tema; sin emojis. */
+
+/* UX-007: geometría del raíl en CSS; el salto animado de ProgressSteps.jsx lee --rail-x y --rail-y de aquí */
+.sp-list { --rail-y: 17px; }
+.sp-goto { opacity: 0; transition: opacity .12s; }
+.sp-it:hover .sp-goto, .sp-it:focus-within .sp-goto { opacity: 1; }
+
+/* UX-008: código de la entrada con resaltado ligero, copiar y reintentar */
+.ag-code { position: relative; }
+.ag-copy { position: absolute; top: 6px; right: 6px; border: 0; background: var(--hover-surface); color: var(--text-2);
+  border-radius: var(--rad-sm); padding: 3px 5px; cursor: pointer; opacity: 0; transition: opacity .12s; }
+.ag-code:hover .ag-copy, .ag-copy:focus-visible { opacity: 1; }
+.hl-kw { color: var(--violet, var(--accent)); }
+.hl-str { color: var(--green); }
+.hl-num { color: var(--amber, var(--text-1)); }
+.hl-com { color: var(--text-3); font-style: italic; }
+.hl-tag { color: var(--blue, var(--accent)); }
+.hl-add { color: var(--green); }
+.hl-del { color: var(--red); }
+.ag-retry { margin-left: 8px; border: 1px solid var(--border); background: transparent; color: var(--text-1);
+  border-radius: var(--rad-sm); padding: 1px 8px; font: inherit; font-size: var(--fs-xs, 11px); cursor: pointer; }
+.ag-retry:hover { background: var(--hover-surface); }
+.ag-reveal { animation: ux-reveal .18s ease-out; }
+@keyframes ux-reveal { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ag-reveal { animation: none; } .sp-goto { transition: none; } }
+
+/* UX-004: Descubrir */
+.disc-head { display: flex; align-items: center; justify-content: space-between; }
+.disc-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.disc-2l { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.disc-bar { display: flex; align-items: center; gap: 12px; margin: 4px 0 10px; }
+.disc-title { margin: 0; font-size: var(--fs-md); font-weight: var(--fw-semibold, 600); color: var(--text-1); }
+.disc-tools { display: flex; gap: 8px; margin-bottom: 10px; }
+.disc-tools .cust-search { flex: 1; }
+.disc-rows { display: flex; flex-direction: column; gap: 2px; }
+.disc-row { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: var(--rad-md); }
+.disc-row:hover { background: var(--hover-surface); }
+.disc-row-main { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border: 0; background: none;
+  color: inherit; font: inherit; text-align: left; cursor: pointer; min-width: 0; }
+.disc-pages { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; color: var(--text-2); }
+.disc-pages button { border: 1px solid var(--border); background: transparent; color: var(--text-1); border-radius: var(--rad-sm);
+  padding: 2px 10px; cursor: pointer; }
+.disc-pages button:disabled { opacity: .4; cursor: default; }
+
+/* UX-012: Configuración de LLM */
+.power-levels { margin-bottom: 16px; }
+.pl-rows { display: grid; gap: 8px; margin-top: 10px; }
+.pl-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); align-items: center; gap: 4px 12px; }
+.pl-name { color: var(--text-1); font-weight: var(--fw-semibold, 600); }
+.pl-tiers { color: var(--text-3); font-weight: var(--fw-regular); margin-left: 6px; font-size: var(--fs-xs, 11px); }
+.pl-row select { min-width: 0; }
+.pl-hint, .pl-err { grid-column: 2; font-size: var(--fs-xs, 11px); }
+.pl-hint { color: var(--text-3); }
+.pl-err { color: var(--red); }

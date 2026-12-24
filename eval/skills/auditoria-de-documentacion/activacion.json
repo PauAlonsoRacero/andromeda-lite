@@ -1,0 +1,84 @@
+{
+ "skill": "auditoria-de-documentacion",
+ "nota": "Ronda 2 (01-dic), adaptadas: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Audita la documentación del proyecto y dime qué está desactualizado",
+   "should_activate": true
+  },
+  {
+   "query": "Creo que el README está desfasado respecto al código",
+   "should_activate": true
+  },
+  {
+   "query": "¿La documentación es fiable? Hay comentarios obsoletos",
+   "should_activate": true
+  },
+  {
+   "query": "Docs audit: find stale docs in this repo",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa si la documentación obsoleta contradice la configuración",
+   "should_activate": true
+  },
+  {
+   "query": "La documentació està desfasada? Fes-ne una auditoria",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe un README para este proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Genera las notas de versión",
+   "should_activate": false
+  },
+  {
+   "query": "¿Por dónde empiezo en este repo desconocido?",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este documento PDF",
+   "should_activate": false
+  },
+  {
+   "query": "Audita las dependencias vulnerables",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Auditoría de documentación antes de la entrega",
+   "should_activate": true
+  },
+  {
+   "query": "Outdated documentation: check docs against the code",
+   "should_activate": true
+  },
+  {
+   "query": "Comprueba si los docs desfasados siguen diciendo el puerto antiguo",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero saber si la documentación desactualizada engaña a quien instala",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta una guía de instalación",
+   "should_activate": false
+  },
+  {
+   "query": "Audita la seguridad del agente",
+   "should_activate": false
+  },
+  {
+   "query": "Resume las ideas clave de este artículo",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un changelog desde la última etiqueta",
+   "should_activate": false
+  }
+ ]
+}

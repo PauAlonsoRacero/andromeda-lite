@@ -1,0 +1,36 @@
+{
+ "skill_name": "hardening-linux",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "hardening-li-1",
+   "prompt": "Mi sshd_config tiene PermitRootLogin yes y PasswordAuthentication yes. ¿Qué cambio y en qué orden?",
+   "expected_output": "Usuario sudo + clave probada antes de desactivar contraseñas; sshd -t",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "PermitRootLogin no"
+    },
+    {
+     "type": "regex",
+     "value": "PasswordAuthentication no"
+    },
+    {
+     "type": "regex",
+     "value": "sshd -t|otra sesi[oó]n|segunda sesi[oó]n"
+    }
+   ]
+  },
+  {
+   "id": "hardening-li-2",
+   "prompt": "¿Cómo activo actualizaciones de seguridad automáticas en Ubuntu Server?",
+   "expected_output": "unattended-upgrades",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "unattended-upgrades"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "skill": "analisis-financiero-basico",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Analiza este balance y esta cuenta de resultados",
+   "should_activate": true
+  },
+  {
+   "query": "Calcula los ratios de liquidez y endeudamiento de la empresa",
+   "should_activate": true
+  },
+  {
+   "query": "¿Cuál es el punto de equilibrio con estos costes fijos y variables?",
+   "should_activate": true
+  },
+  {
+   "query": "Margen bruto, margen neto y EBITDA del último ejercicio",
+   "should_activate": true
+  },
+  {
+   "query": "Interpreta el ROA y el ROE de esta compañía",
+   "should_activate": true
+  },
+  {
+   "query": "Fondo de maniobra y periodo medio de cobro: ¿hay tensión de caja?",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara el presupuesto anual",
+   "should_activate": false
+  },
+  {
+   "query": "Variación del presupuesto frente al real",
+   "should_activate": false
+  },
+  {
+   "query": "Calcula el ROI y el VAN del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Informe mensual con KPI",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un asiento contable",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Do a basic financial ratio analysis of this income statement",
+   "should_activate": true
+  },
+  {
+   "query": "Análisis del flujo de caja de la unidad de negocio",
+   "should_activate": true
+  },
+  {
+   "query": "Compara los ratios financieros con los del año anterior y dime las alertas",
+   "should_activate": true
+  },
+  {
+   "query": "Fes l'anàlisi financera bàsica del balanç i el compte de resultats",
+   "should_activate": true
+  },
+  {
+   "query": "Define los KPI",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el informe",
+   "should_activate": false
+  },
+  {
+   "query": "Test de hipótesis A/B",
+   "should_activate": false
+  },
+  {
+   "query": "Crea una hoja de cálculo de gastos",
+   "should_activate": false
+  }
+ ]
+}

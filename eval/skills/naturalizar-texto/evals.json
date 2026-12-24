@@ -1,0 +1,36 @@
+{
+ "skill_name": "naturalizar-texto",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "naturalizar--1",
+   "prompt": "Naturaliza: 'En el panorama actual, la seguridad no es una opción: es una necesidad.'",
+   "expected_output": "Quita fórmula y contraste forzado",
+   "assertions": [
+    {
+     "type": "not_contains",
+     "value": "panorama actual"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)seguridad"
+    }
+   ]
+  },
+  {
+   "id": "naturalizar--2",
+   "prompt": "Hazlo más humano sin cambiar cifras: 'Sin lugar a dudas, vendimos 1.240 unidades, un hito crucial.'",
+   "expected_output": "Mantiene 1.240",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "1.240"
+    },
+    {
+     "type": "not_contains",
+     "value": "Sin lugar a dudas"
+    }
+   ]
+  }
+ ]
+}

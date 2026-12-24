@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Reduce el historial conservando los criterios de aceptación",
+    "invoke": true,
+    "expected": "lista restricciones y fuentes recuperables"
+  },
+  {
+    "prompt": "Consulta breve independiente",
+    "invoke": false
+  }
+]

@@ -1,0 +1,32 @@
+{
+ "skill_name": "propuesta-comercial",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "propuesta-co-1",
+   "prompt": "Oferta de 24.500 euros más IVA, ¿qué debe incluir la sección de inversión?",
+   "expected_output": "Desglose, impuestos aparte, validez y pago",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)validez"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)desglose"
+    }
+   ]
+  },
+  {
+   "id": "propuesta-co-2",
+   "prompt": "¿Qué escribo en alcance y exclusiones?",
+   "expected_output": "Qué incluye y qué queda fuera",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)excluye|fuera|exclusi"
+    }
+   ]
+  }
+ ]
+}

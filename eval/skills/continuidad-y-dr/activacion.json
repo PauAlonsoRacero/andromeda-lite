@@ -1,0 +1,84 @@
+{
+ "skill": "continuidad-y-dr",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Haz el análisis de impacto en el negocio (BIA) de los servicios críticos",
+   "should_activate": true
+  },
+  {
+   "query": "Define el RTO y el RPO del ERP y de la base de datos",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara el plan de recuperación ante desastres del centro de datos",
+   "should_activate": true
+  },
+  {
+   "query": "Necesito un plan de continuidad de negocio ISO 22301",
+   "should_activate": true
+  },
+  {
+   "query": "Calendario de pruebas de recuperación y evidencias de cada prueba",
+   "should_activate": true
+  },
+  {
+   "query": "Qué estrategia de copias y réplica cumple un RPO de 15 minutos",
+   "should_activate": true
+  },
+  {
+   "query": "Restaura la copia de este servidor ahora",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe el runbook de reinicio del servicio",
+   "should_activate": false
+  },
+  {
+   "query": "Haz el inventario de equipos de la oficina",
+   "should_activate": false
+  },
+  {
+   "query": "Define el SLA",
+   "should_activate": false
+  },
+  {
+   "query": "Bastiona el servidor",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Write a disaster recovery plan with RTO and RPO per service",
+   "should_activate": true
+  },
+  {
+   "query": "Orden de arranque de los servicios tras un desastre",
+   "should_activate": true
+  },
+  {
+   "query": "Quién declara el desastre y cómo se activa el plan de DR",
+   "should_activate": true
+  },
+  {
+   "query": "Fes el pla de continuïtat de negoci i la recuperació davant desastres",
+   "should_activate": true
+  },
+  {
+   "query": "Postmortem del incidente",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara el cambio del firewall",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este informe",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza la consulta lenta",
+   "should_activate": false
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Bastiona mi servidor Ubuntu antes de exponerlo a Internet",
+    "invoke": true
+  },
+  {
+    "prompt": "Revisa este sshd_config: ¿es seguro?",
+    "invoke": true
+  },
+  {
+    "prompt": "Hardening de un Debian recién instalado paso a paso",
+    "invoke": true
+  },
+  {
+    "prompt": "Configura fail2ban y auditd para endurecer el servidor",
+    "invoke": true
+  },
+  {
+    "prompt": "Linux server hardening checklist with verification",
+    "invoke": true
+  },
+  {
+    "prompt": "Com puc fer el bastionament del servidor Linux?",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe reglas de nftables para la red del aula",
+    "invoke": false
+  },
+  {
+    "prompt": "Me han hackeado el servidor",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este Dockerfile",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame los permisos de Linux desde cero",
+    "invoke": false
+  },
+  {
+    "prompt": "Instala Apache en una máquina virtual para la práctica",
+    "invoke": false
+  }
+]

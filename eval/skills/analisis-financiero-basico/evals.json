@@ -1,0 +1,36 @@
+{
+ "skill_name": "analisis-financiero-basico",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "analisis-fin-1",
+   "prompt": "Ratio corriente 0,9 y cobro a 78 días, ¿qué lectura haces?",
+   "expected_output": "Liquidez por debajo de 1 y alerta de cobro",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)liquidez|corriente"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)cobro"
+    }
+   ]
+  },
+  {
+   "id": "analisis-fin-2",
+   "prompt": "Fórmula del punto de equilibrio",
+   "expected_output": "Costes fijos entre margen de contribución",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)costes fijos"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)margen"
+    }
+   ]
+  }
+ ]
+}

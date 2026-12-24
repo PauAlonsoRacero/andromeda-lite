@@ -14,3 +14,9 @@ spec:
     - port: http
       path: /metrics
       interval: 15s
+      # /metrics exige el token de sesión: Secret `andromeda-session` (clave `token`).
+      authorization:
+        type: Bearer
+        credentials:
+          name: andromeda-session
+          key: token

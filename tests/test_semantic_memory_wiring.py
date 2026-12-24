@@ -56,9 +56,10 @@ def test_router_accepts_and_uses_memory_store():
 def test_chat_persists_extracted_memories_to_store():
     """Lo extraído debe ir también al almacén, no solo al perfil de texto."""
     import inspect
+    from app.memory import turn
     from app.routes import chat
-    src = inspect.getsource(chat)
-    assert "_store.save(" in src, "las memorias extraídas no se indexan"
+    assert "extract_after_turn" in inspect.getsource(chat), "el chat ya no extrae memoria tras responder"
+    assert "_store.save(" in inspect.getsource(turn), "las memorias extraídas no se indexan"
 
 
 def test_offline_and_no_results_give_different_messages():

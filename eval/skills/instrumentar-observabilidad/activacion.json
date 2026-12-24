@@ -1,0 +1,84 @@
+{
+ "skill": "instrumentar-observabilidad",
+ "nota": "Ronda 5 (15-dic), adaptadas de GitHub: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Añade logs estructurados y métricas a este servicio",
+   "should_activate": true
+  },
+  {
+   "query": "Instrumenta el código con OpenTelemetry",
+   "should_activate": true
+  },
+  {
+   "query": "No sabemos qué pasó en producción, ¿qué telemetría añadimos?",
+   "should_activate": true
+  },
+  {
+   "query": "Añadir trazas entre el API y la cola",
+   "should_activate": true
+  },
+  {
+   "query": "Add structured logging and metrics to this code",
+   "should_activate": true
+  },
+  {
+   "query": "Qué métricas de Prometheus pongo en el endpoint de pagos",
+   "should_activate": true
+  },
+  {
+   "query": "Define los SLO del servicio",
+   "should_activate": false
+  },
+  {
+   "query": "El servicio está caído ahora mismo",
+   "should_activate": false
+  },
+  {
+   "query": "Analiza estos logs en busca de intrusiones",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el informe",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Instrument this service with tracing",
+   "should_activate": true
+  },
+  {
+   "query": "Afegir logs al servei de comandes",
+   "should_activate": true
+  },
+  {
+   "query": "Logging estructurado sin datos personales en el backend",
+   "should_activate": true
+  },
+  {
+   "query": "Añade métricas de latencia y errores al servicio",
+   "should_activate": true
+  },
+  {
+   "query": "Explícame qué es Prometheus",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un gráfico de ventas",
+   "should_activate": false
+  },
+  {
+   "query": "Configura el firewall",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo",
+   "should_activate": false
+  }
+ ]
+}

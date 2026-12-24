@@ -1,0 +1,32 @@
+{
+ "skill_name": "definicion-de-kpis",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "definicion-d-1",
+   "prompt": "Define el KPI de resolución en plazo del soporte con su fórmula",
+   "expected_output": "Fórmula, fuente, frecuencia, propietario, meta, umbrales",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)f[oó]rmula"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)fuente"
+    }
+   ]
+  },
+  {
+   "id": "definicion-d-2",
+   "prompt": "¿Cuántos KPI conviene por área y qué lleva cada ficha?",
+   "expected_output": "5 a 7 con fórmula, fuente y propietario",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)propietario"
+    }
+   ]
+  }
+ ]
+}

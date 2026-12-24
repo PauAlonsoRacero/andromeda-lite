@@ -1,0 +1,40 @@
+{
+ "skill_name": "seguimiento-de-experimentos",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "seguimiento--1",
+   "prompt": "¿Qué tengo que registrar en cada ejecución de MLflow para poder reproducirla?",
+   "expected_output": "Parámetros, semilla, métricas, artefactos, datos, commit, entorno",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "semilla|seed"
+    },
+    {
+     "type": "regex",
+     "value": "commit"
+    },
+    {
+     "type": "regex",
+     "value": "datos|dataset"
+    }
+   ]
+  },
+  {
+   "id": "seguimiento--2",
+   "prompt": "Run A: val 0,81 test 0,79. Run B: val 0,80 test 0,82. ¿Cuál elijo?",
+   "expected_output": "Elegir por validación, no por prueba",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "validaci[oó]n"
+    },
+    {
+     "type": "regex",
+     "value": "no .{0,40}(prueba|test)|nunca .{0,40}(prueba|test)"
+    }
+   ]
+  }
+ ]
+}

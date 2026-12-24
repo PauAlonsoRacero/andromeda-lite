@@ -1,0 +1,11 @@
+.art-review { position:absolute;z-index:18;inset:52px 10px 10px auto;display:flex;flex-direction:column;gap:10px;width:min(350px,calc(100% - 20px));padding:15px;box-sizing:border-box;border:1px solid var(--border);border-radius:16px;background:var(--bg-1);background:color-mix(in srgb,var(--bg-1) 96%,transparent);backdrop-filter:blur(16px);box-shadow:0 12px 42px #0003;font-size:13px;color:var(--text-1);overflow:auto }
+.art-review header,.ar-actions{ display:flex;gap:6px;flex-wrap:wrap;align-items:center }
+.art-review header span { margin-left:auto }
+.art-review button,.art-review select,.art-review input{ border-radius:8px;min-height:30px;font:inherit;color:inherit;padding:5px 9px;border:1px solid var(--border);background:rgb(128 145 171 / .08);max-width:100% }
+.art-review button,.art-review summary {cursor:pointer}
+.art-review button:hover,.art-review button[aria-pressed=true]{background:rgb(98 148 228 / .23)}
+.art-review small,.art-review summary span {color:var(--text-2);line-height:1.55;overflow-wrap:anywhere}
+.ar-list {overflow:auto;min-height:90px;flex:1}
+.ar-list details {padding:10px 2px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.ar-list pre {white-space:pre-wrap;user-select:text;font:12px/1.6 ui-monospace,monospace}
+@media(prefers-reduced-motion:no-preference){.art-review{animation:review-in .18s ease-out}@keyframes review-in{from{opacity:0;transform:translateX(10px)}}}

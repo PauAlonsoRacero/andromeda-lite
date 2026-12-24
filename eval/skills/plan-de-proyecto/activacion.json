@@ -1,0 +1,84 @@
+{
+ "skill": "plan-de-proyecto",
+ "nota": "Ronda 3 (01-dic): re-acotada a plan (EDT, Gantt, RACI) al nacer oficina-de-proyectos; validación re-congelada con ADR.",
+ "train": [
+  {
+   "query": "Hazme el plan del proyecto de migración con hitos y fechas",
+   "should_activate": true
+  },
+  {
+   "query": "Necesito un diagrama de Gantt con dependencias para la migración",
+   "should_activate": true
+  },
+  {
+   "query": "Desglosa el proyecto en una EDT con paquetes de trabajo",
+   "should_activate": true
+  },
+  {
+   "query": "Matriz RACI para los entregables del proyecto",
+   "should_activate": true
+  },
+  {
+   "query": "Write a project plan with milestones and critical path",
+   "should_activate": true
+  },
+  {
+   "query": "Fes el pla de projecte amb el cronograma",
+   "should_activate": true
+  },
+  {
+   "query": "Organízame las tareas de hoy por prioridad",
+   "should_activate": false
+  },
+  {
+   "query": "Prioriza este backlog con RICE",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe la especificación de la funcionalidad de chat",
+   "should_activate": false
+  },
+  {
+   "query": "Resume la reunión de ayer en acciones",
+   "should_activate": false
+  },
+  {
+   "query": "Hazme un plan de estudio para septiembre",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Gestión de proyectos: EDT y cronograma de la implantación del ERP",
+   "should_activate": true
+  },
+  {
+   "query": "Project management plan with milestones and dependencies",
+   "should_activate": true
+  },
+  {
+   "query": "Calcula el camino crítico y los márgenes del cronograma",
+   "should_activate": true
+  },
+  {
+   "query": "Planifica el proyecto con hitos, responsables y RACI",
+   "should_activate": true
+  },
+  {
+   "query": "Informe de estado del proyecto con semáforo para dirección",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta el acta de constitución del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Crea el registro de riesgos del proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña el esquema de base de datos",
+   "should_activate": false
+  }
+ ]
+}

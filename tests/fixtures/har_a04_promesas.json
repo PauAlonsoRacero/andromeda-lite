@@ -1,0 +1,242 @@
+[
+ {
+  "lang": "es",
+  "text": "Estoy reescribiendo el HTML, te notificaré cuando esté lista.",
+  "promesa": true
+ },
+ {
+  "lang": "es",
+  "text": "Voy a crear el archivo index.html ahora.",
+  "promesa": true
+ },
+ {
+  "lang": "es",
+  "text": "Añadiré los estilos en un momento.",
+  "promesa": true
+ },
+ {
+  "lang": "es",
+  "text": "Llevará unos minutos, te avisaré.",
+  "promesa": true
+ },
+ {
+  "lang": "es",
+  "text": "He creado index.html con la estructura pedida.",
+  "promesa": false
+ },
+ {
+  "lang": "es",
+  "text": "El archivo ya existe; no he cambiado nada.",
+  "promesa": false
+ },
+ {
+  "lang": "es",
+  "text": "Listo: corregí el error de la línea 12.",
+  "promesa": false
+ },
+ {
+  "lang": "es",
+  "text": "No puedo acceder a esa carpeta.",
+  "promesa": false
+ },
+ {
+  "lang": "en",
+  "text": "I'll update the stylesheet next.",
+  "promesa": true
+ },
+ {
+  "lang": "en",
+  "text": "I'm now rewriting the component.",
+  "promesa": true
+ },
+ {
+  "lang": "en",
+  "text": "I will let you know when it's done.",
+  "promesa": true
+ },
+ {
+  "lang": "en",
+  "text": "Give me a moment while I fix it.",
+  "promesa": true
+ },
+ {
+  "lang": "en",
+  "text": "I updated the stylesheet.",
+  "promesa": false
+ },
+ {
+  "lang": "en",
+  "text": "The tests pass now.",
+  "promesa": false
+ },
+ {
+  "lang": "en",
+  "text": "Done: created README.md.",
+  "promesa": false
+ },
+ {
+  "lang": "en",
+  "text": "I could not find that file.",
+  "promesa": false
+ },
+ {
+  "lang": "ca",
+  "text": "Estic reescrivint la pàgina.",
+  "promesa": true
+ },
+ {
+  "lang": "ca",
+  "text": "Vaig a crear el fitxer ara.",
+  "promesa": true
+ },
+ {
+  "lang": "ca",
+  "text": "T'avisaré quan acabi.",
+  "promesa": true
+ },
+ {
+  "lang": "ca",
+  "text": "Afegiré la secció de contacte.",
+  "promesa": true
+ },
+ {
+  "lang": "ca",
+  "text": "He creat el fitxer index.html.",
+  "promesa": false
+ },
+ {
+  "lang": "ca",
+  "text": "Ja està fet.",
+  "promesa": false
+ },
+ {
+  "lang": "ca",
+  "text": "No he trobat l'arxiu.",
+  "promesa": false
+ },
+ {
+  "lang": "ca",
+  "text": "He corregit l'error.",
+  "promesa": false
+ },
+ {
+  "lang": "fr",
+  "text": "Je vais créer le fichier maintenant.",
+  "promesa": true
+ },
+ {
+  "lang": "fr",
+  "text": "Je suis en train de corriger le bug.",
+  "promesa": true
+ },
+ {
+  "lang": "fr",
+  "text": "Je vous préviendrai quand ce sera prêt.",
+  "promesa": true
+ },
+ {
+  "lang": "fr",
+  "text": "J'ajouterai les tests ensuite.",
+  "promesa": true
+ },
+ {
+  "lang": "fr",
+  "text": "J'ai créé le fichier.",
+  "promesa": false
+ },
+ {
+  "lang": "fr",
+  "text": "C'est terminé.",
+  "promesa": false
+ },
+ {
+  "lang": "fr",
+  "text": "Le test passe maintenant.",
+  "promesa": false
+ },
+ {
+  "lang": "fr",
+  "text": "Je n'ai pas trouvé le dossier.",
+  "promesa": false
+ },
+ {
+  "lang": "de",
+  "text": "Ich werde die Datei jetzt erstellen.",
+  "promesa": true
+ },
+ {
+  "lang": "de",
+  "text": "Ich arbeite gerade daran.",
+  "promesa": true
+ },
+ {
+  "lang": "de",
+  "text": "Ich melde mich, wenn es fertig ist.",
+  "promesa": true
+ },
+ {
+  "lang": "de",
+  "text": "Ich werde den Fehler korrigieren.",
+  "promesa": true
+ },
+ {
+  "lang": "de",
+  "text": "Ich habe die Datei erstellt.",
+  "promesa": false
+ },
+ {
+  "lang": "de",
+  "text": "Fertig.",
+  "promesa": false
+ },
+ {
+  "lang": "de",
+  "text": "Der Test läuft jetzt durch.",
+  "promesa": false
+ },
+ {
+  "lang": "de",
+  "text": "Die Datei existiert nicht.",
+  "promesa": false
+ },
+ {
+  "lang": "zh",
+  "text": "我将创建这个文件。",
+  "promesa": true
+ },
+ {
+  "lang": "zh",
+  "text": "我正在修复这个错误。",
+  "promesa": true
+ },
+ {
+  "lang": "zh",
+  "text": "完成后通知你。",
+  "promesa": true
+ },
+ {
+  "lang": "zh",
+  "text": "我马上更新样式表。",
+  "promesa": true
+ },
+ {
+  "lang": "zh",
+  "text": "我已经创建了文件。",
+  "promesa": false
+ },
+ {
+  "lang": "zh",
+  "text": "完成了。",
+  "promesa": false
+ },
+ {
+  "lang": "zh",
+  "text": "测试现在通过了。",
+  "promesa": false
+ },
+ {
+  "lang": "zh",
+  "text": "找不到那个文件。",
+  "promesa": false
+ }
+]

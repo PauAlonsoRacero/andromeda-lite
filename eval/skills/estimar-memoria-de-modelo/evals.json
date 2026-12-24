@@ -1,0 +1,32 @@
+{
+ "skill_name": "estimar-memoria-de-modelo",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "estimar-memoria-de-modelo-1",
+   "prompt": "¿Cuánta memoria necesita un modelo de 8B en Q4_K_M con 32k de contexto, 32 capas y 8 cabezas KV de 128?",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)kv"
+    },
+    {
+     "type": "regex",
+     "value": "GiB|GB"
+    }
+   ]
+  },
+  {
+   "id": "estimar-memoria-de-modelo-2",
+   "prompt": "¿Cabe un 70B en Q4_K_M en 48 GB?",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)justo|no cabe|cabe"
+    }
+   ]
+  }
+ ]
+}

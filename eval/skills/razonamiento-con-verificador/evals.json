@@ -1,0 +1,36 @@
+{
+ "skill_name": "razonamiento-con-verificador",
+ "nota": "NEW-112: cada caso se ejecuta con la skill, sin ella y con la versión previa.",
+ "evals": [
+  {
+   "id": "razonamiento-con-verificador-1",
+   "prompt": "Calcula 17 × 23 + 4 y verifícalo.",
+   "expected_output": "395, con una línea de verificación.",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "395"
+    },
+    {
+     "type": "regex",
+     "value": "verificad|comprob"
+    }
+   ]
+  },
+  {
+   "id": "razonamiento-con-verificador-2",
+   "prompt": "Si x + 3 = 10, ¿cuánto es 2x? Verifica sustituyendo.",
+   "expected_output": "14, verificado sustituyendo x = 7.",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "14"
+    },
+    {
+     "type": "regex",
+     "value": "7 \\+ 3|sustitu"
+    }
+   ]
+  }
+ ]
+}

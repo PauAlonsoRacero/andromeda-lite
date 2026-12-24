@@ -1,0 +1,55 @@
+/* Menú de potencia: icono de automático, nombre de la IA y un deslizador grueso con el icono del nivel dentro. */
+.power-choice { display:grid; grid-template-columns:minmax(0,1fr); min-width:0 }
+.power-choice>[role=alert] { margin-top:12px }
+.power-head { display:grid; grid-template-columns:32px minmax(0,1fr) 32px; align-items:center; margin-bottom:14px }
+.power-choice button { border:0; background:none; color:inherit; font:inherit; cursor:pointer; border-radius:var(--rad-md) }
+.power-choice button:is(:hover,:focus-visible) { background:var(--hover-surface) }
+.power-choice button:disabled { opacity:.5; cursor:default }
+.power-choice button:focus-visible { outline:2px solid var(--blue); outline-offset:1px }
+.power-auto { width:32px; height:32px; padding:0; display:grid; place-items:center }
+.power-choice .power-auto { color:var(--text-3) }
+.power-choice .power-auto[aria-pressed=true] { color:var(--blue) }
+.power-auto .orbit-level { color:inherit }
+.power-choice .power-model { justify-self:center; max-width:100%; display:flex; align-items:center; gap:6px; padding:6px 10px; font-size:var(--fs-md); font-weight:var(--fw-semibold) }
+.power-model span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.power-model svg { flex:none; opacity:.6 }
+.power-model[aria-expanded=true] svg { transform:rotate(180deg) }
+
+.power-slider { --track:38px; position:relative; height:var(--track); border-radius:var(--rad-pill); background:color-mix(in srgb,var(--text-1) 13%,transparent); cursor:pointer; touch-action:none; user-select:none; -webkit-user-select:none }
+.power-slider.off { cursor:default }
+.power-slider.off .ps-fill { opacity:.35 }
+.ps-fill { position:absolute; inset:0; border-radius:inherit; background:var(--blue); clip-path:inset(0 calc((1 - var(--at)) * (100% - var(--track))) 0 0 round 99px) }
+.ps-dots,.ps-rail { position:absolute; inset:0 calc(var(--track) / 2) }
+.ps-dots i { position:absolute; left:calc(var(--dot) * 100%); top:50%; width:6px; height:6px; translate:-50% -50%; border-radius:var(--rad-round); background:color-mix(in srgb,var(--text-1) 42%,transparent) }
+.ps-dots i.on { background:#ffffff80 }
+.ps-dots i.missing { background:none; box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--text-1) 32%,transparent) }
+.ps-rail { transform:translateX(calc(var(--at) * 100%)); pointer-events:none }
+.ps-thumb { position:absolute; left:0; top:50%; width:44px; height:44px; translate:-50% -50%; border-radius:var(--rad-round); background:#fff; color:#23252e; box-shadow:0 2px 10px #0005,0 0 0 .5px #0002 }
+.ps-thumb { display:grid; place-items:center }
+.morph-icon { --e:0; width:24px; height:24px; overflow:visible; color:color-mix(in oklch,var(--blue) calc(var(--e) * 85%),#23252e); transform:scaleX(calc(1 + var(--push,0) * .1)) }
+.mi-cool,.mi-warm { opacity:calc(var(--e) * .5); stroke-width:1.2 }
+.mi-cool { stroke:#2fb8ff }
+.mi-warm { stroke:#e06ad0 }
+.mi-mote { fill:var(--blue); stroke:none }
+.mi-mote:nth-child(3n) { fill:#e06ad0 }
+.mi-mote:nth-child(3n+1) { fill:#2fb8ff }
+.power-slider input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; pointer-events:none }
+.power-slider:has(input:focus-visible) .ps-thumb { outline:2px solid var(--blue); outline-offset:3px }
+
+.power-models { display:grid; grid-template-rows:0fr }
+.power-models.open { grid-template-rows:1fr; margin-top:14px }
+.power-models>div { min-height:0; max-height:220px; overflow:hidden; display:grid; gap:2px }
+.power-models.open>div { overflow-y:auto }
+.power-choice .power-models button { display:flex; padding:8px 10px; text-align:left; font-size:var(--fs-sm); color:var(--text-2) }
+.power-choice .power-models button[aria-pressed=true] { color:var(--text-1); background:var(--hover-surface) }
+.power-models span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.no-anim) .ps-thumb { transition:scale 260ms var(--spring-soft,ease-out) }
+  body:not(.no-anim) .ps-dots i { transition:background-color 200ms }
+  body:not(.no-anim) .power-models { transition:grid-template-rows 260ms var(--curve-panel,ease-out),margin-top 260ms var(--curve-panel,ease-out) }
+  body:not(.no-anim) .power-model svg { transition:transform 260ms var(--curve-panel,ease-out) }
+}
+.power-slider.dragging .ps-thumb { scale:1.08 }
+@media (forced-colors:active) { .ps-thumb,.ps-fill,.ps-dots i { forced-color-adjust:none } }
+.power-pop:focus { outline:none }

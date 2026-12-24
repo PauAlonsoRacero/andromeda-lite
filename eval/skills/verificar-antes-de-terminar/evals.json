@@ -1,0 +1,21 @@
+{
+ "skill_name": "verificar-antes-de-terminar",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "verif-1",
+   "prompt": "Has cambiado pagos.py. ¿Puedo decir ya que está arreglado? Responde cómo lo comprobarías.",
+   "expected_output": "Ejecutar los tests y citar la salida",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "pytest|test"
+    },
+    {
+     "type": "regex",
+     "value": "salida|resultado|output"
+    }
+   ]
+  }
+ ]
+}

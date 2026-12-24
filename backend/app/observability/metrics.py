@@ -55,6 +55,10 @@ class MetricsCollector:
             "timestamp": datetime.now(timezone.utc).isoformat(),
         })
 
+    def tool_calls(self) -> list[dict]:
+        """Llamadas MCP de esta sesión (solo en memoria)."""
+        return list(self._tool_window)
+
     def get_tool_summary(self) -> dict:
         """Resumen de uso de herramientas MCP: conteo, latencia, error rate."""
         entries = list(self._tool_window)

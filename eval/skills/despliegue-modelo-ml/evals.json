@@ -1,0 +1,21 @@
+{
+ "skill_name": "despliegue-modelo-ml",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "ml-1",
+   "prompt": "PSI semanal: edad 0,08, plan 0,23. ¿Qué hago?",
+   "expected_output": "plan con deriva significativa",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "plan"
+    },
+    {
+     "type": "regex",
+     "value": "deriva|drift"
+    }
+   ]
+  }
+ ]
+}

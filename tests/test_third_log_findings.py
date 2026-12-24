@@ -139,7 +139,7 @@ def test_created_files_can_be_opened_from_chat(tmp_path, monkeypatch):
                              settings=c.app.state.settings, incognito=False)
     assert r[0]["path"] == "a.html"
     bubble = (ROOT / "frontend/src/components/MessageBubble.jsx").read_text(encoding="utf-8")
-    assert "openPreview(fa.path)" in bubble
+    assert "openPreview(fa.path" in bubble
 
 
 # ── Interfaz ──────────────────────────────────────────────────────────────
@@ -152,7 +152,7 @@ def test_scroll_is_not_forced_while_streaming():
     """Se forzaba el desplazamiento con cada token: imposible subir a leer."""
     chat = _src("components/Chat.jsx")
     assert "scrollIntoView({ behavior:'smooth', block:'end' })" not in chat
-    assert "if (pegado)" in chat and "jump-bottom" in chat
+    assert "if (pegado && " in chat and "jump-bottom" in chat
 
 
 def test_lite_hides_pro_badges():

@@ -1,0 +1,84 @@
+{
+ "skill": "triaje-de-issues",
+ "nota": "Ronda 6 (15-dic), a partir de los zips de Pau: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Haz triaje de los issues abiertos del repositorio",
+   "should_activate": true
+  },
+  {
+   "query": "Revisa los reportes de bug entrantes y clasifícalos",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara este issue para que lo haga un agente",
+   "should_activate": true
+  },
+  {
+   "query": "¿Este issue es un bug o una mejora? Haz el triaje",
+   "should_activate": true
+  },
+  {
+   "query": "Triage the incoming issues",
+   "should_activate": true
+  },
+  {
+   "query": "Issues pendientes de revisar: ¿cuáles necesitan información?",
+   "should_activate": true
+  },
+  {
+   "query": "La incidencia P1 del service desk",
+   "should_activate": false
+  },
+  {
+   "query": "Depura este error",
+   "should_activate": false
+  },
+  {
+   "query": "El servidor está caído",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el documento",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Triage issue #42 and write an agent brief",
+   "should_activate": true
+  },
+  {
+   "query": "Triatge d'issues del projecte",
+   "should_activate": true
+  },
+  {
+   "query": "Marca como needs-info los issues sin pasos",
+   "should_activate": true
+  },
+  {
+   "query": "Brief para el agente a partir del issue",
+   "should_activate": true
+  },
+  {
+   "query": "Explícame qué es GitHub",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un plan de proyecto",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo",
+   "should_activate": false
+  },
+  {
+   "query": "Crea un repositorio",
+   "should_activate": false
+  }
+ ]
+}

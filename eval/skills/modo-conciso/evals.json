@@ -1,0 +1,32 @@
+{
+ "skill_name": "modo-conciso",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "modo-conciso-1",
+   "prompt": "Modo conciso: ¿cómo listo archivos ocultos en Linux?",
+   "expected_output": "ls -a, sin rodeos",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "ls -a"
+    },
+    {
+     "type": "not_contains",
+     "value": "¡Claro"
+    }
+   ]
+  },
+  {
+   "id": "modo-conciso-2",
+   "prompt": "Sé breve: ¿Python 3.12 soporta match?",
+   "expected_output": "Sí, desde 3.10",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "3\\.10"
+    }
+   ]
+  }
+ ]
+}

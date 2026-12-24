@@ -1,0 +1,9 @@
+{
+  "_comentario": "F83: versión de Ollama FIJADA y su SHA-256. scripts/fetch_redist.py falla si el hash falta o no coincide. Para actualizar: cambia version y url y ejecuta python scripts/pin_redist_hash.py packaging/ollama.lock.json (calcula y escribe el hash; contrástalo con la release oficial) o hazlo a mano con sha256sum / Get-FileHash. Hash de la 0.40.20 (1.980.834.808 bytes) calculado el 5 dic 2026 descargando la URL oficial de GitHub (confianza en el primer uso: contrástalo con la release).",
+  "version": "0.40.20",
+  "windows": {
+    "url": "https://github.com/ollama/ollama/releases/download/v0.40.20/OllamaSetup.exe",
+    "filename": "OllamaSetup.exe",
+    "sha256": "9bad5bb70e724b74c084e924fc4e89e99aafca0f90b6dee95c39b05dd58edd26"
+  }
+}

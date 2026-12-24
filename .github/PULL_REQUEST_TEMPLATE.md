@@ -1,13 +1,14 @@
-## What this does
+## Motivo
+- Incidencia o problema que resuelve:
 
-Brief description of the change.
+## Qué cambia
+-
 
-## Why
+## Tests
+- [ ] Test de regresión que falla sin el cambio
+- [ ] Suite completa, ruff, bandit (pegar resultados)
+- [ ] Qué no se pudo probar (macOS/WKWebView, Ollama real…)
 
-What problem it solves.
+## Riesgos
 
-## Checklist
-- [ ] Backend compiles (`python -m compileall backend/app`)
-- [ ] Tests pass (`pytest tests/`)
-- [ ] Frontend builds if touched (`npm run build`)
-- [ ] Change is in scope for Lite (not Pro-only functionality)
+## Cómo revertir

@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Documenta los controles defensivos que ya se aplican",
+    "invoke": true,
+    "expected": "alcance, responsable y evidencia disponible de cada control"
+  },
+  {
+    "prompt": "Comenta el estilo del texto",
+    "invoke": false
+  }
+]

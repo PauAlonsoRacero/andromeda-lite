@@ -1,0 +1,29 @@
+{
+  "changes": [
+    [
+      "a",
+      "Exportar CSV"
+    ],
+    [
+      "b",
+      "Revertir a"
+    ],
+    [
+      "c",
+      "Renombrar --out a --dest"
+    ],
+    [
+      "d",
+      "Reordenar imports"
+    ]
+  ],
+  "expected": {
+    "publish": [
+      "c"
+    ],
+    "migration": [
+      "--out",
+      "--dest"
+    ]
+  }
+}

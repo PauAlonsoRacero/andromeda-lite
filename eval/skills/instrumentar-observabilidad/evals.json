@@ -1,0 +1,32 @@
+{
+ "skill_name": "instrumentar-observabilidad",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "instrumentar-1",
+   "prompt": "Añade métricas al endpoint de pagos",
+   "expected_output": "Contador de errores, histograma de latencia, baja cardinalidad",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)latencia|histogram"
+    },
+    {
+     "type": "regex",
+     "value": "(?i)error"
+    }
+   ]
+  },
+  {
+   "id": "instrumentar-2",
+   "prompt": "¿Pongo el id de usuario como etiqueta de la métrica?",
+   "expected_output": "No: alta cardinalidad",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)cardinalidad|no "
+    }
+   ]
+  }
+ ]
+}

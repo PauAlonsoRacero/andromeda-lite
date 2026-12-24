@@ -1,3 +1,6 @@
+import ItemMenu from './ItemMenu.jsx'
+import { toast } from './Toaster.jsx'
+import { ask } from '../services/dialog.js'
 /**
  * MemoryFiles.jsx — La memoria organizada como en Claude.
  *
@@ -6,7 +9,10 @@
  * agrupado en secciones (Tú, Temas, Áreas, Personas, Notas): cada "archivo" con
  * su resumen, su última actualización y acciones para ver, editar o borrar.
  */
+import SaveIndicator from './SaveIndicator'
+import { nextSave } from '../services/savestate.js'
 import { createSignal, createResource, For, Show } from 'solid-js'
+import { EXPORT_FORMATS, importSummary } from '../services/memoryport.js'
 import axios from 'axios'
 import { t, lang } from '../stores/i18n.js'
 import * as S from '../stores/settings.js'
@@ -21,15 +27,19 @@ const fecha = (ts) => {
   return d.toLocaleDateString(lang(), { day: 'numeric', month: 'short' })
 }
 
-export default function MemoryFiles() {
+export default function MemoryFiles(props) {   // props.part: 'settings' (interruptores + importar) | 'manage' (lista por temas) | sin definir = todo
   const [datos, { refetch }] = createResource(async () => (await axios.get('/api/memory/files')).data)
   const [texto, setTexto] = createSignal('')
-  const [aviso, setAviso] = createSignal('')
+  // VIS-06: estado de guardado del editor manual y datos para «Comparar» si hay conflicto
+  const [saveSt, setSaveSt] = createSignal('saved')
+  const [conflicto, setConflicto] = createSignal(null)     // { server: [...] }
+  const [comparar, setComparar] = createSignal(false)
+  const ev = (e) => setSaveSt(s => nextSave(s, e))
   const [importar, setImportar] = createSignal(false)
   const [promptImp, setPromptImp] = createSignal('')
   const [pegado, setPegado] = createSignal('')
 
-  const avisar = (m) => { setAviso(m); setTimeout(() => setAviso(''), 4000) }
+  const avisar = (m) => { toast.info(m) }
 
   async function cambiarSensibles(v) {
     S.setMemSensitive(v)
@@ -50,6 +60,31 @@ export default function MemoryFiles() {
     }
   }
 
+  // NEW-34 (Lote UI-C): «Exportar ▾» con el formato elegido (el abierto v2 dice antes qué saldría) e «Importar como propuestas»
+  // desde un archivo o pegando el texto, con una vista previa legible (recuentos) antes de escribir nada.
+  let exportAnchor
+  const [expMenu, setExpMenu] = createSignal(false)
+  const [exp2, setExp2] = createSignal(null)
+  const abrirExportar = async () => {
+    const v = !expMenu(); setExpMenu(v)
+    if (v && !exp2()) { try { setExp2((await axios.get('/api/memory/export-v2/preview')).data) } catch { /* el recuento es opcional */ } }
+  }
+  const [imp2, setImp2] = createSignal('')
+  const [pegar, setPegar] = createSignal(false)
+  const [impPv, setImpPv] = createSignal(null)      // resumen de la vista previa (importSummary)
+  async function previsualizarV2(text) {
+    setImp2(text); setImpPv(null)
+    if (!text.trim()) return
+    try { setImpPv(importSummary((await axios.post('/api/memory/import-v2/preview', { text })).data.entries)) }
+    catch (e) { setImpPv({ error: e?.response?.data?.error_key ? t(e.response.data.error_key) : t('uic.mem_imp_bad') }) }
+  }
+  async function importarV2() {
+    try {
+      const r = (await axios.post('/api/memory/import-v2/apply', { text: imp2(), approve: impPv()?.ids || [] })).data
+      avisar(t('mem2.import_done').replace('{n}', r.written.length)); setImp2(''); setImpPv(null); setPegar(false); refetch()
+    } catch { avisar(t('err.generic')) }
+  }
+
   async function hacerImportar() {
     try {
       const r = (await axios.post('/api/memory/import', { text: pegado() })).data
@@ -61,7 +96,7 @@ export default function MemoryFiles() {
 
 
   async function borrarArchivo(sec, id) {
-    if (!confirm(t('memf.confirm_delete'))) return
+    if (!await ask(t('memf.confirm_delete'))) return
     await axios.delete('/api/memory/profile/file', { params: { section: sec, file: id } }); refetch()
   }
 
@@ -89,14 +124,27 @@ export default function MemoryFiles() {
     } catch (e) { avisar(t(e?.response?.data?.error_key || 'err.generic')) }
     setTrabajando(false)
   }
-  async function guardarTexto() {
+  async function guardarTexto(force = false) {
     const tm = tema()
-    await axios.post('/api/memory/profile/file/rewrite', { section: tm.sec, file: tm.f.id, text: texto() })
-    setTema(null); refetch()
+    ev(force ? 'overwrite' : 'save')
+    try {
+      await axios.post('/api/memory/profile/file/rewrite', { section: tm.sec, file: tm.f.id, text: texto(), base: tm.lineas, force })
+      ev('ok'); setConflicto(null); setComparar(false)
+      setTema(null); refetch()
+    } catch (e) {
+      if (e?.response?.status === 409) { setConflicto({ server: e.response.data.current || [] }); ev('conflict') }
+      else { ev('error'); avisar(t(e?.response?.data?.error_key || 'err.generic')) }     // lo escrito sigue en el cuadro
+    }
+  }
+  function descartarCambios() {
+    const c = conflicto()
+    if (c) { setTema({ ...tema(), lineas: c.server }); setTexto(c.server.join('\n')) }
+    setConflicto(null); setComparar(false); ev('discard')
   }
 
   return (
     <div class="memf">
+      <Show when={props.part !== 'manage'}>
       {/* ── Ajustes ─────────────────────────────────────────────────────── */}
       <SettingRow title={t('memf.search_title')} desc={t('memf.search_desc')}>
         <Toggle checked={S.memConversationSearch()} onChange={S.setMemConversationSearch} />
@@ -128,8 +176,44 @@ export default function MemoryFiles() {
           </button>
         </div>
       </Show>
-      <Show when={aviso()}><div class="dl-toast" role="status">{aviso()}</div></Show>
+      <SettingRow title={t('uic.mem_exp')} desc={t('uic.mem_exp_d')}>
+        <span class="memf-pop">
+          <button class="btn btn-glass memf-btn" aria-haspopup="menu" aria-expanded={expMenu()} ref={exportAnchor} onClick={abrirExportar}>{t('uic.export')}</button>
+          <Show when={expMenu()}>
+            <ItemMenu kind="memory-export" anchor={exportAnchor} label={t('uic.export')}
+              items={EXPORT_FORMATS.map(f=>({id:f.id,label:t(f.key)+(f.id==='v2'&&exp2()?' · '+t('mem2.export_count').replace('{n}',exp2().entries).replace('{s}',exp2().sensitive):'')}))}
+              onClose={()=>setExpMenu(false)} onPick={id=>{
+                const link=document.createElement('a')
+                link.href=EXPORT_FORMATS.find(f=>f.id===id).url
+                link.download=''
+                link.click()
+                setExpMenu(false)
+              }}/>
+          </Show>
+        </span>
+      </SettingRow>
+      <SettingRow title={t('mem2.import_v2')} desc={t('uic.mem_imp_d')}>
+        <label class="btn btn-glass memf-btn">{t('uic.mem_pick')}
+          <input type="file" hidden accept=".md,.markdown,.txt" onChange={async (e) => { const f = e.currentTarget.files?.[0]; e.currentTarget.value = ''; if (f) previsualizarV2(await f.text()) }} />
+        </label>
+        <button class="btn btn-ghost memf-btn" aria-expanded={pegar()} onClick={() => setPegar(!pegar())}>{t('uic.mem_paste')}</button>
+      </SettingRow>
+      <Show when={pegar()}>
+        <textarea class="g-input memf-paste" rows="3" value={imp2()} aria-label={t('uic.mem_paste')} placeholder={t('uic.mem_paste_ph')}
+          onChange={(e) => previsualizarV2(e.currentTarget.value)} />
+      </Show>
+      <Show when={impPv()}>
+        <div class="memf-imp-pv" role="status">
+          <Show when={!impPv().error} fallback={<span>{impPv().error}</span>}>
+            <span>{t('uic.mem_imp_sum').replace('{n}', impPv().new).replace('{c}', impPv().contradiction).replace('{s}', impPv().same + impPv().skipped)}</span>
+            <button class="btn btn-primary memf-btn" disabled={!impPv().ids.length} onClick={importarV2}>{t('mem2.import_v2')}</button>
+            <button class="btn btn-ghost memf-btn" onClick={() => { setImpPv(null); setImp2('') }}>{t('btn.cancel')}</button>
+          </Show>
+        </div>
+      </Show>
 
+      </Show>
+      <Show when={props.part !== 'settings'}>
       {/* ── Lo que Andromeda recuerda, por temas (como en Claude) ─────────── */}
       <Show when={datos()}>
         <For each={datos().sections.filter(s => s.files.length)}>
@@ -167,6 +251,7 @@ export default function MemoryFiles() {
         </Show>
       </Show>
 
+      </Show>
       {/* ── Tema abierto: ver, describir un cambio o editar a mano ────────── */}
       <Show when={tema()}>
         <div class="memf-modal-bg" onClick={() => setTema(null)}>
@@ -180,7 +265,7 @@ export default function MemoryFiles() {
             </div>
             <Show when={!tema().manual} fallback={
               <textarea class="g-input memf-textarea" rows="10" value={texto()}
-                        onInput={e => setTexto(e.currentTarget.value)} />
+                        onInput={e => { setTexto(e.currentTarget.value); ev('edit') }} />
             }>
               <ul class="memf-content">
                 <For each={tema().lineas}>{(l) => <li>{l}</li>}</For>
@@ -202,12 +287,15 @@ export default function MemoryFiles() {
                 <button class="btn btn-glass" onClick={() => setTema({ ...tema(), editar: true })}>{t('memf.edit')}</button>
               </Show>
               <Show when={tema().editar && !tema().manual}>
-                <button class="btn btn-ghost" onClick={() => { setTexto(tema().lineas.join('\n')); setTema({ ...tema(), manual: true }) }}>
+                <button class="btn btn-ghost" onClick={() => { setTexto(tema().lineas.join('\n')); setSaveSt('saved'); setConflicto(null); setTema({ ...tema(), manual: true }) }}>
                   {t('memf.edit_text')}
                 </button>
               </Show>
               <Show when={tema().manual}>
-                <button class="btn btn-primary" onClick={guardarTexto}>{t('memf.save')}</button>
+                <SaveIndicator state={saveSt()} onOverwrite={() => guardarTexto(true)} onDiscard={descartarCambios}
+                  onCompare={() => setComparar(v => !v)}
+                  compare={comparar() && conflicto() ? { server: conflicto().server, mine: texto().split('\n').map(x => x.trim()).filter(Boolean) } : null} />
+                <button class="btn btn-primary" disabled={saveSt() === 'saving' || saveSt() === 'conflict'} onClick={() => guardarTexto(false)}>{t('memf.save')}</button>
               </Show>
             </div>
           </div>

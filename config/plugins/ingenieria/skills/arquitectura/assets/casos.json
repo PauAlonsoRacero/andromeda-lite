@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Compara dos diseños de colas",
+    "invoke": true,
+    "expected": "incluye decisión y alternativa descartada"
+  },
+  {
+    "prompt": "Corrige formato",
+    "invoke": false
+  }
+]

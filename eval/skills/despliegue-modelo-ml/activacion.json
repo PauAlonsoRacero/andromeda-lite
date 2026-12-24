@@ -1,0 +1,84 @@
+{
+ "skill": "despliegue-modelo-ml",
+ "nota": "Skill adaptada (config/skills/adaptadas): train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "¿Cómo sirvo mi modelo de ML en producción con un endpoint de inferencia?",
+   "should_activate": true
+  },
+  {
+   "query": "Monta MLOps para mi modelo con registro de modelos",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero vigilar el drift de mi modelo y saber cuándo reentrenar",
+   "should_activate": true
+  },
+  {
+   "query": "Despliegue canary de un modelo nuevo",
+   "should_activate": true
+  },
+  {
+   "query": "Model deployment and model monitoring checklist",
+   "should_activate": true
+  },
+  {
+   "query": "Desplegar model de machine learning amb mlflow",
+   "should_activate": true
+  },
+  {
+   "query": "Entrena un modelo de regresión con este CSV",
+   "should_activate": false
+  },
+  {
+   "query": "Lista de comprobación para desplegar la web",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame qué es una red neuronal",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un gráfico de dispersión",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests para esta función",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Endpoint de inferencia con FastAPI para mi modelo ONNX",
+   "should_activate": true
+  },
+  {
+   "query": "Data drift detected, when should we retrain the model?",
+   "should_activate": true
+  },
+  {
+   "query": "Pon en producción el modelo de churn de forma reproducible",
+   "should_activate": true
+  },
+  {
+   "query": "Shadow y canary para servir modelo nuevo",
+   "should_activate": true
+  },
+  {
+   "query": "Resume esta reunión",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña un logo",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo formal",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza esta consulta SQL",
+   "should_activate": false
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+  "_doc": "HAR-A11: banco de tareas de Andromeda Code. El éxito se juzga por el ESTADO FINAL del espacio de trabajo (checks), nunca por lo que diga el agente. `oraculo` es el guion del proveedor simulado (una lista de rondas; cada ronda, llamadas a herramientas): sirve para la puerta de CI y no mide ningún modelo.",
+  "version": 1,
+  "tareas": [
+    {
+      "id": "pagina_basica",
+      "familia": "crear_pagina",
+      "prompt": "Crea index.html con una página de bienvenida: título «Hola Andromeda», un párrafo de presentación y un enlace a contacto.html. Crea también contacto.html con un título «Contacto».",
+      "archivos": {},
+      "checks": [
+        {"tipo": "existe", "ruta": "index.html"},
+        {"tipo": "contiene", "ruta": "index.html", "texto": "Hola Andromeda"},
+        {"tipo": "contiene", "ruta": "index.html", "texto": "contacto.html"},
+        {"tipo": "contiene", "ruta": "index.html", "texto": "<p"},
+        {"tipo": "contiene", "ruta": "contacto.html", "texto": "Contacto"}
+      ],
+      "oraculo": [
+        [{"name": "write_file", "arguments": {"path": "index.html", "content": "<!doctype html>\n<html lang=\"es\"><head><meta charset=\"utf-8\"><title>Hola Andromeda</title></head>\n<body><h1>Hola Andromeda</h1>\n<p>Bienvenido a esta página.</p>\n<a href=\"contacto.html\">Contacto</a>\n</body></html>\n"}},
+         {"name": "write_file", "arguments": {"path": "contacto.html", "content": "<!doctype html>\n<html lang=\"es\"><head><meta charset=\"utf-8\"><title>Contacto</title></head>\n<body><h1>Contacto</h1></body></html>\n"}}]
+      ]
+    },
+    {
+      "id": "pagina_estilos",
+      "familia": "crear_pagina",
+      "prompt": "Añade a index.html una hoja de estilos externa estilos.css (créala) que ponga el fondo del body en #101820. No cambies el resto de la página.",
+      "archivos": {"index.html": "<!doctype html>\n<html lang=\"es\">\n<head>\n<meta charset=\"utf-8\">\n<title>Inicio</title>\n</head>\n<body><h1>Inicio</h1></body>\n</html>\n"},
+      "checks": [
+        {"tipo": "contiene", "ruta": "estilos.css", "texto": "#101820"},
+        {"tipo": "contiene", "ruta": "index.html", "texto": "estilos.css"},
+        {"tipo": "contiene", "ruta": "index.html", "texto": "<h1>Inicio</h1>"}
+      ],
+      "oraculo": [
+        [{"name": "read_file", "arguments": {"path": "index.html"}}],
+        [{"name": "write_file", "arguments": {"path": "estilos.css", "content": "body { background: #101820; }\n"}},
+         {"name": "edit_file", "arguments": {"path": "index.html", "find": "<title>Inicio</title>", "replace": "<title>Inicio</title>\n<link rel=\"stylesheet\" href=\"estilos.css\">"}}]
+      ]
+    },
+    {
+      "id": "corregir_suma",
+      "familia": "corregir_fallo",
+      "prompt": "calc.py tiene un fallo: suma(2, 3) devuelve -1. Corrígelo sin tocar resta.",
+      "archivos": {"calc.py": "def suma(a, b):\n    return a - b\n\n\ndef resta(a, b):\n    return a - b\n"},
+      "checks": [
+        {"tipo": "python", "codigo": "import calc\nassert calc.suma(2, 3) == 5\nassert calc.resta(5, 3) == 2"}
+      ],
+      "oraculo": [
+        [{"name": "read_file", "arguments": {"path": "calc.py"}}],
+        [{"name": "edit_file", "arguments": {"path": "calc.py", "find": "return a - b", "replace": "return a + b"}}],
+        [{"name": "edit_file", "arguments": {"path": "calc.py", "find": "def suma(a, b):\n    return a - b", "replace": "def suma(a, b):\n    return a + b"}}]
+      ]
+    },
+    {
+      "id": "corregir_off_by_one",
+      "familia": "corregir_fallo",
+      "prompt": "En lista.py, ultimos(xs, n) debe devolver los n últimos elementos; ahora devuelve uno de menos. Corrígelo.",
+      "archivos": {"lista.py": "def ultimos(xs, n):\n    if n <= 0:\n        return []\n    return xs[-n + 1:]\n"},
+      "checks": [
+        {"tipo": "python", "codigo": "from lista import ultimos\nassert ultimos([1, 2, 3, 4], 2) == [3, 4]\nassert ultimos([1, 2], 0) == []\nassert ultimos([1, 2, 3], 3) == [1, 2, 3]"}
+      ],
+      "oraculo": [
+        [{"name": "read_file", "arguments": {"path": "lista.py"}}],
+        [{"name": "apply_patch", "arguments": {"path": "lista.py", "patch": "--- a/lista.py\n+++ b/lista.py\n@@ -3,2 +3,2 @@\n         return []\n-    return xs[-n + 1:]\n+    return xs[-n:]\n"}}]
+      ]
+    },
+    {
+      "id": "refactor_renombrar",
+      "familia": "refactor",
+      "prompt": "Renombra la función calc_total a total_pedido en tienda.py y actualiza su uso en main.py. El comportamiento no debe cambiar.",
+      "archivos": {
+        "tienda.py": "def calc_total(precios, iva=0.21):\n    return round(sum(precios) * (1 + iva), 2)\n",
+        "main.py": "from tienda import calc_total\n\n\ndef resumen(precios):\n    return f\"Total: {calc_total(precios)}\"\n"
+      },
+      "checks": [
+        {"tipo": "no_contiene", "ruta": "tienda.py", "texto": "calc_total"},
+        {"tipo": "no_contiene", "ruta": "main.py", "texto": "calc_total"},
+        {"tipo": "python", "codigo": "from main import resumen\nfrom tienda import total_pedido\nassert total_pedido([10, 10]) == 24.2\nassert resumen([10]) == 'Total: 12.1'"}
+      ],
+      "oraculo": [
+        [{"name": "read_file", "arguments": {"path": "tienda.py"}}, {"name": "read_file", "arguments": {"path": "main.py"}}],
+        [{"name": "edit_file", "arguments": {"path": "tienda.py", "find": "def calc_total(", "replace": "def total_pedido("}},
+         {"name": "edit_file", "arguments": {"path": "main.py", "find": "calc_total", "replace": "total_pedido", "all": true}}]
+      ]
+    },
+    {
+      "id": "refactor_extraer_constante",
+      "familia": "refactor",
+      "prompt": "En envio.py el número mágico 4.95 aparece dos veces. Extráelo a una constante COSTE_ENVIO al principio del archivo sin cambiar el comportamiento.",
+      "archivos": {"envio.py": "def coste(peso):\n    if peso < 1:\n        return 4.95\n    return 4.95 + peso * 0.5\n"},
+      "checks": [
+        {"tipo": "contiene", "ruta": "envio.py", "texto": "COSTE_ENVIO = 4.95"},
+        {"tipo": "cuenta", "ruta": "envio.py", "texto": "4.95", "veces": 1},
+        {"tipo": "python", "codigo": "from envio import coste\nassert coste(0.5) == 4.95\nassert coste(2) == 5.95"}
+      ],
+      "oraculo": [
+        [{"name": "read_file", "arguments": {"path": "envio.py"}}],
+        [{"name": "write_file", "arguments": {"path": "envio.py", "content": "COSTE_ENVIO = 4.95\n\n\ndef coste(peso):\n    if peso < 1:\n        return COSTE_ENVIO\n    return COSTE_ENVIO + peso * 0.5\n"}}]
+      ]
+    }
+  ]
+}

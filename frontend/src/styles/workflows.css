@@ -1,0 +1,20 @@
+/* NEW-52: constructor visual de workflows (tarjetas de paso anidadas, sin librerías) */
+.wfb { display: grid; gap: var(--sp-2); }
+.wfb-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.wfb-row .input { flex: 1 1 9rem; min-width: 0; }
+.wfb-list { display: grid; gap: var(--sp-2); padding-left: var(--sp-3); border-left: 2px solid var(--glass-border); }
+.wfb-node { display: grid; gap: var(--sp-1); padding: var(--sp-2); border: .5px solid var(--glass-border); border-radius: var(--rad-md);
+  background: var(--inset-surface); }
+.wfb-node.wfb-bad, .wfb-bad { border-color: var(--danger, #ff6b6b); }
+.wfb-head { display: flex; align-items: center; gap: var(--sp-2); }
+.wfb-id { flex: 0 1 8rem; min-width: 0; }
+.wfb-num { flex: 0 0 5rem; }
+.wfb-type { font-size: var(--fs-xs); color: var(--text-2); }
+.wfb-tools { margin-left: auto; display: flex; gap: var(--sp-1); }
+.wfb-sub { margin: 0; font-size: var(--fs-xs); color: var(--text-3); }
+.wfb-branch { padding-top: var(--sp-1); }
+.wfb-warn { margin: 0; font-size: var(--fs-xs); color: var(--danger, #ff6b6b); }
+.wfb-msg { margin: 0; font-size: var(--fs-sm); color: var(--text-2); }
+.wfb-trace, .wfb-versions { margin: 0; padding-left: var(--sp-5); font-size: var(--fs-sm); color: var(--text-2); }
+.wfb-diff { max-height: 16rem; overflow: auto; margin: 0; padding: var(--sp-2); font-size: var(--fs-xs); white-space: pre-wrap;
+  background: var(--inset-surface); border-radius: var(--rad-sm); }

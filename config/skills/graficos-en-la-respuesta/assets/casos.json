@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Grafica enero 2, febrero sin dato y marzo 4",
+    "invoke": true,
+    "expected": "febrero aparece como hueco"
+  },
+  {
+    "prompt": "Calcula la media",
+    "invoke": false
+  }
+]

@@ -38,6 +38,9 @@ HEAVY_STRATEGIES = {"confidence_weighted", "quality_first", "iterative_refine"}
 # VRAM overhead del sistema (Ollama + OS + buffer seguridad)
 SYSTEM_VRAM_OVERHEAD_GB = 2.0
 
+# Orden de los niveles de potencia, de menor a mayor (la bajada recorre este orden en sentido inverso).
+_LEVEL_ORDER = ["low", "mid", "high", "ultra"]
+
 _FALLBACK_POLICIES: dict[int, dict] = {
     1: {
         "max_parallel": 1, "recommended_quant": "Q4_K_M",
@@ -102,6 +105,13 @@ class PolicyEngine:
             with path.open("r", encoding="utf-8") as f:
                 data = yaml.safe_load(f)
             policies = {}
+            try:
+                from app.providers import unified_memory
+                unified_memory.configure(data.get("unified_memory"))
+                from app.providers import memory_profile
+                memory_profile.configure(data.get("memory_budget"))
+            except Exception as exc:  # noqa: BLE001 — sin esa sección rigen los valores de seguridad del módulo
+                logger.debug(f"unified_memory sin configurar: {exc}")
             for key, value in data.items():
                 if key.startswith("tier_"):
                     policies[int(key.split("_")[1])] = value
@@ -131,6 +141,7 @@ class PolicyEngine:
         available_specialists: list[SpecialistProfile],
         base_policy: HardwarePolicy | None = None,
         registry=None,
+        memory: dict | None = None,
     ) -> RuntimePolicy:
         """
         Deriva la política de ejecución para este request concreto.
@@ -140,11 +151,18 @@ class PolicyEngine:
           - Respeta parallel_policy del request (auto/max2/max1/max_hardware)
           - Respeta max_parallel del request (override manual)
           - Respeta specialist_levels del request (override de nivel por IA)
+
+        `memory`: instantánea de `hardware.unified_memory` (solo Apple Silicon). Si llega, la VRAM
+        libre es la que quedará tras descargar los LLM residentes, la presión reduce el presupuesto
+        y `degraded` solo se marca si el modelo que se usará no cabe.
         """
         if base_policy is None:
             base_policy = self.get_policy(hardware)
 
-        vram_free = self._detector.get_current_vram_free()
+        if memory:
+            vram_free = float(memory["free_after_evict_gb"])
+        else:
+            vram_free = self._detector.get_current_vram_free()
         # En CPU-only vram_free = 0, usar RAM como proxy
         if vram_free == 0 and hardware.acceleration == "cpu":
             vram_free = hardware.ram_available_gb * 0.5
@@ -169,7 +187,9 @@ class PolicyEngine:
 
         # ── 2. Calcular cuántas IAs caben según VRAM real ─────────────────────
         specialist_levels = getattr(request, 'specialist_levels', {}) or {}
-        vram_budget = max(0, vram_free - SYSTEM_VRAM_OVERHEAD_GB)
+        budget_raw = max(0, vram_free - SYSTEM_VRAM_OVERHEAD_GB)
+        pressure_f = float(memory.get("budget_factor", 1.0)) if memory else 1.0
+        vram_budget = budget_raw * pressure_f
 
         # Si el usuario fuerza N IAs, priorizar CUMPLIR el recuento bajando
         # niveles (reparto del presupuesto), en vez de 1 IA grande.
@@ -186,15 +206,23 @@ class PolicyEngine:
 
         # ── 3. Degradación si no hay VRAM suficiente para ninguna IA ─────────
         if not selected:
+            # Lo que necesita de verdad el nivel más bajo (no un valor fijo).
+            lo_ligero = 0.0
+            if available_specialists:
+                lo_ligero, _ = self._get_specialist_vram(
+                    specialist_id=available_specialists[0].id, registry=registry,
+                    hardware_tier=hardware.max_tier, vram_free=vram_budget, override_level="low",
+                )
             reason = (
-                f"VRAM libre insuficiente ({vram_free:.1f}GB) para cualquier modelo. "
-                f"Usando el especialista más ligero disponible."
+                f"VRAM libre {vram_free:.1f}GB (presupuesto {vram_budget:.1f}GB tras reservar "
+                f"{SYSTEM_VRAM_OVERHEAD_GB:.1f}GB) no alcanza para el nivel más bajo "
+                f"({lo_ligero:.1f}GB). Se usa igualmente el especialista más ligero disponible."
             )
             logger.warning(f"[DEGRADACIÓN CRÍTICA] {reason}")
             # Forzar el especialista más ligero
             if available_specialists:
                 selected = [available_specialists[0]]
-                total_vram_needed = 3.0
+                total_vram_needed = lo_ligero
             else:
                 return RuntimePolicy(
                     effective_parallel=0,
@@ -212,7 +240,30 @@ class PolicyEngine:
         degradation_reason = None
         threshold = base_policy.safe_vram_threshold_gb
 
-        if vram_free > 0 and vram_free < threshold:
+        if memory:
+            # Memoria unificada: degradado = el modelo que se usará no cabe, o la presión del sistema
+            # obligó a bajar de nivel. Bajar de nivel porque el previsto no cabe NO es degradar.
+            if total_vram_needed > vram_budget:
+                degraded = True
+                degradation_reason = (
+                    f"El modelo elegido necesita {total_vram_needed:.1f}GB y el presupuesto es "
+                    f"{vram_budget:.1f}GB (libre tras descargar {vram_free:.1f}GB, presión {memory.get('pressure')})."
+                )
+            elif pressure_f < 1.0:
+                _, _, level_sin_presion = self._fit_specialists_to_vram(
+                    specialists=available_specialists, max_count=policy_cap, vram_budget_gb=budget_raw,
+                    registry=registry, hardware_tier=hardware.max_tier,
+                    specialist_level_overrides=specialist_levels, prefer_count=prefer_count,
+                )
+                if level_sin_presion != level_used:
+                    degraded = True
+                    degradation_reason = (
+                        f"Presión de memoria {memory.get('pressure')}: nivel reducido "
+                        f"({level_sin_presion} → {level_used})."
+                    )
+            if degraded:
+                logger.warning(f"[DEGRADACIÓN] {degradation_reason}")
+        elif vram_free > 0 and vram_free < threshold:
             degraded = True
             degradation_reason = (
                 f"VRAM libre {vram_free:.1f}GB < umbral {threshold:.1f}GB. "
@@ -304,23 +355,31 @@ class PolicyEngine:
                     f"→ total {total_vram:.1f}/{vram_budget_gb:.1f}GB"
                 )
             else:
-                # No cabe con el nivel actual — intentar bajar nivel
-                lower_vram, lower_level = self._get_specialist_vram(
-                    specialist_id=spec.id,
-                    registry=registry,
-                    hardware_tier=hardware_tier,
-                    vram_free=vram_budget_gb - total_vram,
-                    override_level="low",  # Forzar al nivel más bajo
-                )
-                if total_vram + lower_vram <= vram_budget_gb:
-                    selected.append(spec)
-                    total_vram += lower_vram
-                    levels_used[spec.id] = f"{lower_level}↓"  # ↓ indica que se bajó el nivel
-                    logger.info(
-                        f"  ↓ {spec.id} bajado a {lower_level} ({lower_vram:.1f}GB) "
-                        f"por falta de VRAM"
+                # No cabe con el nivel actual — bajar de forma escalonada (ultra → high → mid → low):
+                # el primero que quepa. Nunca se salta directamente al más bajo.
+                actual = (level_name or "").rstrip("↓")
+                pos = _LEVEL_ORDER.index(actual) if actual in _LEVEL_ORDER else _LEVEL_ORDER.index("mid") + 1
+                colocado = False
+                lower_vram, lower_level = vram_needed, level_name
+                for candidato in reversed(_LEVEL_ORDER[:pos]):
+                    lower_vram, lower_level = self._get_specialist_vram(
+                        specialist_id=spec.id,
+                        registry=registry,
+                        hardware_tier=hardware_tier,
+                        vram_free=vram_budget_gb - total_vram,
+                        override_level=candidato,
                     )
-                else:
+                    if total_vram + lower_vram <= vram_budget_gb:
+                        selected.append(spec)
+                        total_vram += lower_vram
+                        levels_used[spec.id] = f"{lower_level}↓"  # ↓ indica que se bajó el nivel
+                        logger.info(
+                            f"  ↓ {spec.id} bajado a {lower_level} ({lower_vram:.1f}GB) "
+                            f"por falta de VRAM"
+                        )
+                        colocado = True
+                        break
+                if not colocado:
                     logger.debug(
                         f"  ✗ {spec.id} no cabe ni en nivel low "
                         f"({lower_vram:.1f}GB > presupuesto restante "
@@ -342,7 +401,8 @@ class PolicyEngine:
         Usa el registry si está disponible, sino usa estimaciones.
         """
         if registry is None:
-            return (LEVEL_VRAM_ESTIMATE.get("mid", 5.0), "mid")
+            nivel = override_level if override_level in LEVEL_VRAM_ESTIMATE else "mid"
+            return (LEVEL_VRAM_ESTIMATE[nivel], nivel)
 
         try:
             if override_level:

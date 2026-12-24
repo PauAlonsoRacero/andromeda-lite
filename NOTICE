@@ -1,0 +1,20 @@
+Andromeda Lite
+Copyright (c) 2026 Pau (Pablo Alonso)
+
+Este producto se distribuye bajo la licencia MIT (ver LICENSE).
+
+Incluye o utiliza software de terceros bajo sus propias licencias; la lista
+completa, con versión y licencia de cada componente, está en
+THIRD_PARTY_LICENSES.md (generada con scripts/gen_third_party.py).
+
+Componentes a destacar:
+  - Ollama (MIT) — motor de modelos locales. Se instala como programa aparte;
+    Andromeda se comunica con él por HTTP local y no lo modifica.
+  - Fuente Bitstream Vera (vía ReportLab) — se incrusta en los PDF que genera la
+    aplicación. Licencia de la fuente: permite uso y redistribución.
+  - Fuentes @fontsource (Inter, Inter Tight, JetBrains Mono, Playfair Display) —
+    SIL Open Font License 1.1.
+
+Los modelos de lenguaje que el usuario descarga con Ollama NO forman parte de
+Andromeda y tienen sus propias licencias; consúltalas antes de usarlos en otros
+contextos.

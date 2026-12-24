@@ -1,0 +1,40 @@
+{
+ "skill_name": "docker-y-compose",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "docker-y-com-1",
+   "prompt": "FROM python:latest\nCOPY . .\nRUN pip install -r requirements.txt\nCMD python app.py\n¿Qué cambiarías?",
+   "expected_output": "Fijar versión, copiar requisitos antes, usuario no root, CMD en lista",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "slim|3\\.1[0-9]"
+    },
+    {
+     "type": "contains",
+     "value": "requirements.txt"
+    },
+    {
+     "type": "regex",
+     "value": "USER|root"
+    }
+   ]
+  },
+  {
+   "id": "docker-y-com-2",
+   "prompt": "En mi compose la base de datos tiene ports: 5432:5432 y la contraseña escrita en el YAML. ¿Problema?",
+   "expected_output": "No publicar el puerto y sacar el secreto a .env",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "puerto|ports"
+    },
+    {
+     "type": "regex",
+     "value": "\\.env|secreto|variable"
+    }
+   ]
+  }
+ ]
+}

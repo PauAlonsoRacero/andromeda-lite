@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Devuelve tres importes como números JSON",
+    "invoke": true,
+    "expected": "vector de longitud 3 sin cadenas"
+  },
+  {
+    "prompt": "Contesta en prosa",
+    "invoke": false
+  }
+]

@@ -161,15 +161,14 @@ async def test_builtin_file_operations(tmp_path, monkeypatch):
 async def test_builtin_path_traversal_blocked(tmp_path, monkeypatch):
     """SEGURIDAD: no se puede leer fuera del workspace con ../"""
     monkeypatch.setenv("ANDROMEDA_WORKSPACE", str(tmp_path))
-    from app.mcp.builtin_tools import call_builtin, _safe_path
-    # Un escape se reancla dentro del root
-    p = _safe_path("../../../etc/passwd")
-    assert str(tmp_path) in str(p)
-    assert "etc/passwd" not in str(p) or str(p).startswith(str(tmp_path))
-    # Leerlo no devuelve el passwd del sistema
+    from app.mcp.builtin_tools import call_builtin, _safe_path, PathOutsideWorkspace
+    # F36: un escape ya no se reancla en silencio: falla de forma explícita
+    with pytest.raises(PathOutsideWorkspace):
+        _safe_path("../../../etc/passwd")
+    # Leerlo no devuelve el passwd del sistema y el error es claro
     r = await call_builtin("read_file", {"path": "../../../etc/passwd"})
-    text = r.content[0]["text"] if r.content else ""
-    assert "root:x:0:0" not in text
+    assert r.is_error and "fuera del workspace" in r.error_msg.lower()
+    assert "root:x:0:0" not in (r.content[0]["text"] if r.content else "")
 
 
 @pytest.mark.asyncio

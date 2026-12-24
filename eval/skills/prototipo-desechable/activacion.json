@@ -1,0 +1,84 @@
+{
+ "skill": "prototipo-desechable",
+ "nota": "Ronda 6 (15-dic), a partir de los zips de Pau: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Haz un prototipo rápido para probar la máquina de estados del pedido",
+   "should_activate": true
+  },
+  {
+   "query": "Prototipo desechable de la pantalla de ajustes con varias variantes",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero probar si este modelo de estados tiene sentido antes de programarlo",
+   "should_activate": true
+  },
+  {
+   "query": "Build a throwaway prototype to sanity check the logic",
+   "should_activate": true
+  },
+  {
+   "query": "Enséñame tres variantes de la pantalla de inicio para elegir",
+   "should_activate": true
+  },
+  {
+   "query": "Maqueta interactiva para probar el flujo de reservas",
+   "should_activate": true
+  },
+  {
+   "query": "Implementa la funcionalidad de reservas",
+   "should_activate": false
+  },
+  {
+   "query": "Crea una página web definitiva",
+   "should_activate": false
+  },
+  {
+   "query": "Prueba mi web local con Playwright",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe tests",
+   "should_activate": false
+  },
+  {
+   "query": "Resume el documento",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Prototype UI variants for the dashboard",
+   "should_activate": true
+  },
+  {
+   "query": "Prototip ràpid de la lògica de pagaments",
+   "should_activate": true
+  },
+  {
+   "query": "Prototipo para ver varias opciones de diseño del panel",
+   "should_activate": true
+  },
+  {
+   "query": "Prototipo de la lógica de suscripciones",
+   "should_activate": true
+  },
+  {
+   "query": "Explícame qué es un prototipo",
+   "should_activate": false
+  },
+  {
+   "query": "Haz una presentación",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza el rendimiento",
+   "should_activate": false
+  },
+  {
+   "query": "Redacta un correo",
+   "should_activate": false
+  }
+ ]
+}

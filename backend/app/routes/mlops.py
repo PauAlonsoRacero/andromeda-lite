@@ -8,6 +8,7 @@ Endpoints:
   POST /api/mlops/eval            → lanzar una evaluación manual de un especialista
 """
 
+from app.core.db import open_db
 import logging
 import time
 import uuid
@@ -74,7 +75,7 @@ async def get_runs(request: Request, limit: int = 20) -> JSONResponse:
     tracker = getattr(request.app.state, "mlops_tracker", None)
 
     try:
-        conn = sqlite3.connect(tracker.db_path)
+        conn = open_db(tracker.db_path)
         conn.row_factory = sqlite3.Row
         rows = conn.execute("""
             SELECT r.run_id, r.request_id, r.start_time, r.end_time,
@@ -95,7 +96,8 @@ async def get_runs(request: Request, limit: int = 20) -> JSONResponse:
             "count": len(rows),
         })
     except Exception as exc:
-        return JSONResponse(status_code=500, content={"error": str(exc)})
+        from app.security.errors import public_error
+        return public_error(exc, status=500, context="mlops")  # CORE-06
 
 
 @router.post("/eval/{specialist_id}")
@@ -141,6 +143,7 @@ async def eval_specialist(specialist_id: str, request: Request) -> JSONResponse:
 
     t_start = time.perf_counter()
     try:
+        await __import__("app.providers.single_model", fromlist=["ensure_logged"]).ensure_logged(settings.ollama_base_url, specialist.model_name, donde="evaluar especialista")   # un solo LLM
         async with httpx.AsyncClient(trust_env=False) as client:
             resp = await client.post(
                 f"{settings.ollama_base_url}/api/chat",
@@ -186,7 +189,8 @@ async def eval_specialist(specialist_id: str, request: Request) -> JSONResponse:
         latency_ms = round((time.perf_counter() - t_start) * 1000, 0)
         tracker.log_metrics(run_id, {"latency_ms": latency_ms, "success": 0.0})
         tracker.end_run(run_id, success=False)
-        return JSONResponse(status_code=503, content={"success": False, "error": str(exc)})
+        from app.security.errors import public_error
+        return public_error(exc, status=503, context="mlops")  # CORE-06
 
 
 @router.get("/percentiles")
@@ -264,3 +268,4 @@ async def export_prometheus(request: Request):
     if not tracker:
         return PlainTextResponse("# error: MLOps no disponible")
     return PlainTextResponse(tracker.export_prometheus())
+

@@ -1,0 +1,66 @@
+{
+ "categoria": "plugin:datos-y-negocio",
+ "skills": {
+  "analisis-financiero-basico": {
+   "adaptacion": "reescrita para Andromeda (no es copia literal)",
+   "autor": "Alireza Rezvani",
+   "commit": "b0f2dfc1c27038155a910f7bc045d68b6e583a93",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "licencia_origen": "MIT",
+   "origen": "externa-adaptada",
+   "plantilla_ok": true,
+   "red": "none",
+   "repositorio": "alirezarezvani/claude-skills",
+   "ruta_origen": "finance/skills/financial-analyst",
+   "sha256": "8d4388414be14c25b9e6103f1787349a9b3a1c28bbd008170aa69fef85cdfaaa",
+   "url": "https://github.com/alirezarezvani/claude-skills",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "definicion-de-kpis": {
+   "autoria": "propia: escrita desde cero para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "fe6a85e174f7c6887410b623e5d8ed005be437ef28c14fb0be2e95383e2fefbe",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "forecast-y-presupuesto": {
+   "adaptacion": "reescrita para Andromeda (no es copia literal)",
+   "autor": "Alireza Rezvani",
+   "commit": "b0f2dfc1c27038155a910f7bc045d68b6e583a93",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "licencia_origen": "MIT",
+   "origen": "externa-adaptada",
+   "plantilla_ok": true,
+   "red": "none",
+   "repositorio": "alirezarezvani/claude-skills",
+   "ruta_origen": "finance/skills/financial-analyst",
+   "sha256": "30e76523c322e798f5c27a78e5e5681baa645f7c91f685615c198381cc631bec",
+   "url": "https://github.com/alirezarezvani/claude-skills",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "informe-de-negocio": {
+   "autoria": "propia: escrita desde cero para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "9b85cdfd243fb57015e98de524b7bcf9876674aab22d1da6c2a04e7a2a80699a",
+   "verificada": true,
+   "version": "1.0.0"
+  }
+ },
+ "version": 1
+}

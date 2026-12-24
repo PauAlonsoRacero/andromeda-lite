@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Hazlo con TDD: test primero y luego el código",
+    "invoke": true
+  },
+  {
+    "prompt": "Quiero seguir red-green-refactor para esta función",
+    "invoke": true
+  },
+  {
+    "prompt": "Demuestra con un test que el bug está arreglado",
+    "invoke": true
+  },
+  {
+    "prompt": "Escribe primero el test que falla y luego el arreglo",
+    "invoke": true
+  },
+  {
+    "prompt": "Let's do test-first development for this parser",
+    "invoke": true
+  },
+  {
+    "prompt": "Fes-ho amb desenvolupament guiat per proves",
+    "invoke": true
+  },
+  {
+    "prompt": "Añade tests de cobertura a este módulo que ya funciona",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es un mock",
+    "invoke": false
+  },
+  {
+    "prompt": "Revisa este código antes del merge",
+    "invoke": false
+  },
+  {
+    "prompt": "Hazme un plan de estudio",
+    "invoke": false
+  },
+  {
+    "prompt": "Corrige la ortografía de este texto",
+    "invoke": false
+  }
+]

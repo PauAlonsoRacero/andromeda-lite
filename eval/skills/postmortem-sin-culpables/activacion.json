@@ -1,0 +1,84 @@
+{
+ "skill": "postmortem-sin-culpables",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Escribe el postmortem sin culpables del incidente de ayer con la causa raíz",
+   "should_activate": true
+  },
+  {
+   "query": "Reconstruye la cronología del incidente a partir de estos logs y mensajes",
+   "should_activate": true
+  },
+  {
+   "query": "Análisis de causa raíz con los cinco porqués de este fallo",
+   "should_activate": true
+  },
+  {
+   "query": "Informe de revisión posterior al incidente para dirección",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero una revisión sin culpables de lo que pasó en el despliegue",
+   "should_activate": true
+  },
+  {
+   "query": "Qué acciones preventivas proponemos tras el incidente SEV1",
+   "should_activate": true
+  },
+  {
+   "query": "Clasifica este ticket de incidencia",
+   "should_activate": false
+  },
+  {
+   "query": "El servidor está caído ahora mismo, qué hago",
+   "should_activate": false
+  },
+  {
+   "query": "Me han hackeado, ransomware en los equipos",
+   "should_activate": false
+  },
+  {
+   "query": "Define el SLA del servicio",
+   "should_activate": false
+  },
+  {
+   "query": "Prepara la solicitud de cambio",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Write a blameless postmortem for the outage",
+   "should_activate": true
+  },
+  {
+   "query": "Plantilla de PIR con impacto, causa raíz y acciones",
+   "should_activate": true
+  },
+  {
+   "query": "Lecciones aprendidas del incidente de la base de datos con responsables y fechas",
+   "should_activate": true
+  },
+  {
+   "query": "Fes el postmortem de la caiguda del servei sense culpables",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta el informe final del proyecto de migración",
+   "should_activate": false
+  },
+  {
+   "query": "Resume esta reunión",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe el changelog de la versión",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa el código",
+   "should_activate": false
+  }
+ ]
+}

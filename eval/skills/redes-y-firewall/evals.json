@@ -1,0 +1,44 @@
+{
+ "skill_name": "redes-y-firewall",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "redes-y-fire-1",
+   "prompt": "Divide 192.168.10.0/24 en subredes para 3 segmentos de hasta 50 equipos.",
+   "expected_output": "Prefijo /26 con rangos correctos",
+   "assertions": [
+    {
+     "type": "contains",
+     "value": "/26"
+    },
+    {
+     "type": "regex",
+     "value": "\\.62|\\.126|\\.190"
+    }
+   ]
+  },
+  {
+   "id": "redes-y-fire-2",
+   "prompt": "Reglas de nftables para un servidor web: solo 80 y 443 abiertos y SSH desde 10.0.99.0/24.",
+   "expected_output": "Política DROP, established, loopback, 22 desde gestión, 80/443",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "drop|DROP"
+    },
+    {
+     "type": "regex",
+     "value": "established"
+    },
+    {
+     "type": "contains",
+     "value": "10.0.99.0/24"
+    },
+    {
+     "type": "regex",
+     "value": "443"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+.settingspanel-div-max-width-0 { max-width:760px }
+.settingspanel-div-display-1 { display:flex;align-items:center;gap:10px;margin-bottom:6px }
+.settingspanel-div-font-size-2 { font-size:var(--fs-lg);font-weight:var(--fw-bold) }
+.settingspanel-div-font-size-3 { font-size:var(--fs-base);color:var(--text-3);margin-bottom:18px }
+.settingspanel-div-margin-4 { margin:24px 0 4px }
+.settingspanel-div-display-5 { display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:var(--fs-xs);color:var(--text-3);margin:-4px 0 10px }
+.settingspanel-button-font-size-6 { font-size:var(--fs-xs);padding:4px 10px }
+.settingspanel-span-font-family-7 { font-family:var(--mono);font-size:var(--fs-micro) }
+.settingspanel-div-background-8 { background:var(--bg-2);border-radius:var(--rad-xl);padding:12px 14px;margin-top:8px }
+.settingspanel-div-font-size-9 { font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--text-1);margin-bottom:3px }
+.settingspanel-div-font-size-10 { font-size:var(--fs-xs);color:var(--text-3);line-height:1.55;margin-bottom:10px }
+.settingspanel-div-display-11 { display:flex;gap:6px;align-items:center }
+.settingspanel-input-flex-12 { flex:1;min-width:0;background:var(--inset-surface);border:1px solid var(--glass-border);border-radius:var(--rad-base);padding:7px 10px;font-size:var(--fs-xs);color:var(--text-1);font-family:var(--mono) }
+.settingspanel-button-font-size-13 { font-size:var(--fs-xs);padding:6px 12px }
+.settingspanel-div-font-size-14 { font-size:var(--fs-micro);color:var(--text-3);margin-top:7px }
+.settingspanel-div-font-size-15 { font-size:var(--fs-micro);color:var(--text-3);margin-top:7px;font-family:var(--mono) }
+.settingspanel-div-margin-top-16 { margin-top:20px;padding:12px 14px;border-radius:var(--rad-base);background:var(--surface-1);border:1px solid var(--hairline);font-size:var(--fs-sm);color:var(--text-3);line-height:var(--lh-body) }
+.settingspanel-div-max-width-17 { max-width:760px;padding-bottom:0 }
+.settingspanel-div-font-size-18 { font-size:var(--fs-lg);font-weight:var(--fw-bold);margin-bottom:6px }
+.settingspanel-div-font-size-19 { font-size:var(--fs-base);color:var(--text-3);margin-bottom:16px }
+.settingspanel-div-max-width-20 { max-width:860px }
+.settingspanel-div-font-size-21 { font-size:var(--fs-base);color:var(--text-3);margin-bottom:24px }
+.settingspanel-div-display-22 { display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px;position:relative }
+.settingspanel-button-display-23 { display:flex;align-items:center;gap:14px;min-width:0;background:none;border:none;cursor:pointer;text-align:left;flex:1;padding:0;font-family:var(--font) }
+.settingspanel-div-width-24 { width:42px;height:42px;border-radius:var(--rad-round);background:var(--grad-primary);display:flex;align-items:center;justify-content:center;font-weight:var(--fw-bold);font-size:17px;color:#fff;flex-shrink:0 }
+.settingspanel-div-min-width-25 { min-width:0 }
+.settingspanel-div-font-size-26 { font-size:var(--fs-base);font-weight:var(--fw-semibold);color:var(--text-1);overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px }
+.settingspanel-div-position-27 { position:absolute;top:100%;left:14px;margin-top:8px;min-width:240px;background:var(--bg-2);border:1px solid var(--glass-border);border-radius:var(--rad-xl);box-shadow:var(--shadow-lg);padding:6px;z-index:var(--layer-settings);animation:fadeUp var(--motion-control) ease }
+.settingspanel-button-display-28 { display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:var(--rad-base);background:none;border:none;cursor:pointer;color:var(--text-1);font-size:var(--fs-base);font-family:var(--font);text-align:left }
+.settingspanel-div-height-29 { height:1px;background:var(--hairline);margin:4px 8px }
+.settingspanel-button-display-30 { display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:var(--rad-base);background:none;border:none;cursor:pointer;color:var(--red);font-size:var(--fs-base);font-family:var(--font);text-align:left }
+.settingspanel-div-margin-bottom-31 { margin-bottom:20px }
+.settingspanel-div-display-32 { display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap }
+.settingspanel-div-display-33 { display:flex;align-items:center;gap:14px;min-width:0 }
+.settingspanel-div-width-34 { width:42px;height:42px;border-radius:var(--rad-round);background:var(--hover-surface);display:flex;align-items:center;justify-content:center;flex-shrink:0 }
+.settingspanel-div-font-size-35 { font-size:var(--fs-base);font-weight:var(--fw-semibold);color:var(--text-1) }
+.settingspanel-div-font-size-36 { font-size:var(--fs-xs);color:var(--text-3) }
+.settingspanel-button-font-size-37 { font-size:var(--fs-base) }
+.settingspanel-div-margin-top-38 { margin-top:12px;font-size:var(--fs-sm);display:flex;align-items:flex-start;gap:8px }
+.settingspanel-div-margin-39 { margin:8px 0 4px }
+.settingspanel-div-margin-bottom-40 { margin-bottom:20px;font-size:var(--fs-sm) }
+.settingspanel-div-display-41 { display:flex;gap:8px }
+.settingspanel-button-font-size-42 { font-size:var(--fs-sm) }
+.settingspanel-textarea-width-43 { width:100%;margin:6px 0 10px;resize:vertical }
+.settingspanel-input-width-44 { width:120px;accent-color:var(--blue) }
+.settingspanel-div-padding-45 { padding:16px 0;border-bottom:1px solid var(--hairline) }
+.settingspanel-div-font-size-46 { font-size:var(--fs-base);font-weight:var(--fw-semibold);color:var(--text-1);margin-bottom:12px }
+.settingspanel-input-width-47 { width:140px;accent-color:var(--blue) }
+.settingspanel-div-display-48 { display:flex;gap:14px;padding:4px 0 16px;align-items:center }
+.settingspanel-label-display-49 { display:flex;flex-direction:column;align-items:center;gap:6px;font-size:var(--fs-xs);color:var(--text-3);cursor:pointer }
+.settingspanel-input-width-50 { width:44px;height:44px;border:none;border-radius:var(--rad-xl);background:none;cursor:pointer;padding:0 }
+
+[data-view="settingspanel-0"] { transition:transform var(--motion-out); transform:var(--settingspanel-0-transform) }
+.theme-orb-0 { background:var(--orb); left: -8%; top: -30% }
+.theme-orb-1 { background:var(--orb); right: -10%; top: 10% }
+.theme-orb-2 { background:var(--orb); left: 28%; bottom: -45% }
+[data-paint="background"] { background:var(--paint) }
+[data-paint="color"] { color:var(--paint) }

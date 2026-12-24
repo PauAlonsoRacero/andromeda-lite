@@ -1,0 +1,11 @@
+[
+  {
+    "prompt": "Resume las obligaciones de cada parte",
+    "invoke": true,
+    "expected": "parte, obligación, condición, plazo y referencia a la cláusula"
+  },
+  {
+    "prompt": "Redacta una invitación",
+    "invoke": false
+  }
+]

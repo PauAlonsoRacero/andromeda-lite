@@ -1,0 +1,29 @@
+# Perfil CLI «aws» (Fase 13 · H4). Solo lectura. DENY gana a ALLOW; lo que no está en ninguna lista se PIDE al usuario (ASK).
+binary: aws
+label: AWS CLI
+category: Nube
+description: "Consultar recursos de AWS (solo lectura): identidad, EC2, S3, IAM."
+docs: https://docs.aws.amazon.com/cli/
+install: brew install awscli
+deny:            # subcomandos/flags que nunca se ejecutan
+  - {sub: ["iam", "create-*"]}
+  - {sub: ["iam", "delete-*"]}
+  - {sub: ["iam", "put-*"]}
+  - {sub: ["iam", "attach-*"]}
+  - {sub: ["s3", "rm"]}
+  - {sub: ["s3", "rb"]}
+  - {sub: ["ec2", "terminate-*"]}
+  - {sub: ["ec2", "run-instances"]}
+  - {sub: ["configure"]}
+  - {flag: "--profile"}          # no cambiar de credenciales
+  - {flag: "--endpoint-url"}     # no desviar el tráfico
+allow:           # solo lectura
+  - {sub: ["sts", "get-caller-identity"]}
+  - {sub: ["ec2", "describe-*"]}
+  - {sub: ["s3", "ls"]}
+  - {sub: ["s3api", "list-*"]}
+  - {sub: ["s3api", "get-bucket-*"]}
+  - {sub: ["iam", "list-*"]}
+  - {sub: ["iam", "get-*"]}
+env_allow: [AWS_REGION, AWS_DEFAULT_REGION, PATH, LANG]     # el resto se elimina (AWS_SECRET_*, tokens…)
+creds: ['.aws']          # solo lectura dentro del sandbox de CLI (mcp/cli_runner.py)

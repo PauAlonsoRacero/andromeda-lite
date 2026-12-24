@@ -29,6 +29,23 @@ CANDIDATE_URLS = [
     "http://gateway.docker.internal:11434",# algunas versiones de Docker
 ]
 
+OLLAMA_PORT = 11434
+
+
+def is_ollama_url(url: str | None) -> bool:
+    """¿Esta URL apunta al puerto de Ollama? (para no repetir el número en otros módulos)."""
+    return f":{OLLAMA_PORT}" in (url or "")
+
+
+def ollama_url(settings=None) -> str:
+    """LA URL de Ollama (B5): la configurada en `settings.ollama_base_url`; si no, la última que respondió; si no, el primer candidato.
+
+    Es el único sitio que conoce un valor por defecto: el resto de la app llama a esta función en vez de repetir la URL.
+    """
+    configurada = (getattr(settings, "ollama_base_url", "") or "").strip().rstrip("/")
+    return configurada or _resolved_url or CANDIDATE_URLS[0]
+
+
 _resolved_url: str | None = None
 # Opener que IGNORA proxies del sistema (clave en Windows con VPN/proxy: si no,
 # las peticiones a localhost se enrutan por el proxy y fallan).
@@ -77,6 +94,12 @@ async def _probe(url: str, timeout: float | None = None) -> dict | None:
 # la interfaz consulta el estado cada 3 segundos.
 _last_failure: float = 0.0
 _FAILURE_CACHE_S = 5.0
+# PERF: lo mismo con el ÉXITO. El chat llamaba a resolve_ollama_url dos veces por mensaje (y la interfaz cada 3 s) y cada
+# llamada era un GET /api/tags completo, que en Ollama recorre los manifiestos de todos los modelos instalados. Si la URL
+# respondió hace menos de esto, se da por buena. Si Ollama cae justo en ese intervalo, la petición siguiente falla con el
+# error de conexión normal (ya tratado) y la caché se olvida con reset_cache()/el fallo siguiente.
+_last_success: float = 0.0
+_SUCCESS_CACHE_S = 3.0
 
 
 async def resolve_ollama_url(preferred: str | None = None) -> str | None:
@@ -86,7 +109,7 @@ async def resolve_ollama_url(preferred: str | None = None) -> str | None:
     sondear: Ollama no aparece de un segundo a otro, y reprobar en cada
     petición hace que toda la interfaz vaya lenta cuando está apagado.
     """
-    global _resolved_url, _last_failure
+    global _resolved_url, _last_failure, _last_success
 
     import time as _t
     # Si la última búsqueda falló hace menos de _FAILURE_CACHE_S, no se vuelve a
@@ -95,6 +118,9 @@ async def resolve_ollama_url(preferred: str | None = None) -> str | None:
     # `reset_cache()` la invalida cuando el usuario cambia la configuración.
     if not _resolved_url and (_t.monotonic() - _last_failure) < _FAILURE_CACHE_S:
         return None
+    if (_resolved_url and (not preferred or preferred.rstrip("/") == _resolved_url.rstrip("/"))
+            and (_t.monotonic() - _last_success) < _SUCCESS_CACHE_S):
+        return _resolved_url
 
     urls = []
     if _resolved_url:
@@ -108,9 +134,11 @@ async def resolve_ollama_url(preferred: str | None = None) -> str | None:
             if _resolved_url != url:
                 logger.info(f"Ollama encontrado en: {url}")
             _resolved_url = url
+            _last_success = _t.monotonic()
             return url
 
     _resolved_url = None
+    _last_success = 0.0
     _last_failure = _t.monotonic()
     logger.warning("Ollama no encontrado en ninguna URL candidata")
     return None
@@ -137,6 +165,44 @@ async def resolve_with_models(preferred: str | None = None) -> tuple[str | None,
     return None, []
 
 
+ESPERA_MAX_S = 60.0          # cuánto se espera a que Ollama esté listo al arrancar
+ESPERA_PRIMERA_S = 1.0       # primera espera entre intentos
+ESPERA_FACTOR = 1.6          # cada espera es esta vez mayor que la anterior
+ESPERA_TOPE_S = 8.0          # ninguna espera pasa de esto
+_waiting = False
+
+
+def is_waiting() -> bool:
+    """True mientras Andromeda espera a que Ollama responda tras arrancar (los fallos de red son esperados)."""
+    return _waiting
+
+
+async def wait_for_ollama(preferred: str | None = None, *, max_s: float = ESPERA_MAX_S,
+                          sleep=None) -> tuple[str | None, list[str]]:
+    """Reintenta con espera creciente hasta `max_s`. Devuelve (url, modelos) o (None, []).
+
+    No arranca Ollama nunca: solo espera a que el usuario, el sistema o desktop.py (ajuste «Arrancar Ollama», SEC-11) lo arranque.
+    Silencioso: no escribe warnings ni errores mientras espera.
+    """
+    global _waiting
+    import asyncio as _aio
+    sleep = sleep or _aio.sleep
+    _waiting = True
+    try:
+        espera, esperado = ESPERA_PRIMERA_S, 0.0
+        while True:
+            url, models = await resolve_with_models(preferred)
+            if url:
+                return url, models
+            if esperado + espera > max_s:
+                return None, []
+            await sleep(espera)
+            esperado += espera
+            espera = min(espera * ESPERA_FACTOR, ESPERA_TOPE_S)
+    finally:
+        _waiting = False
+
+
 def get_cached_url() -> str | None:
     return _resolved_url
 
@@ -147,6 +213,7 @@ def reset_cache() -> None:
     Necesario cuando cambia la configuración de Ollama o entre pruebas: sin
     esto, un fallo cacheado hace que no se detecte un servidor que sí está.
     """
-    global _resolved_url, _last_failure
+    global _resolved_url, _last_failure, _last_success
     _resolved_url = None
     _last_failure = 0.0
+    _last_success = 0.0

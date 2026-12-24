@@ -1,0 +1,66 @@
+{
+ "categoria": "plugin:diseno-y-comunicacion",
+ "skills": {
+  "arte-generativo": {
+   "autoria": "propia: texto escrito para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "37dfae2924cdb62bbd97f11dcd821d177fc9f89110113f2055bdd23a487be8f9",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "comunicacion-interna": {
+   "autoria": "propia: texto escrito para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "a787af084e5f89d7f7f639fcf869211ca66f9d47dbdaed3cd1bd2ab51ac3f2c2",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "direccion-visual": {
+   "autoria": "propia: texto escrito para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "4ad1bb60ee0d46c1aedc5197f34b3acab7b168c61730b9e222a57fd042a74cc5",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "segunda-mirada": {
+   "autoria": "propia: texto escrito para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "0999dcd7a94438b7a455220c6f11acc770ddce8afbecebd3d307d115aaf18466",
+   "verificada": true,
+   "version": "1.0.0"
+  },
+  "temas-visuales": {
+   "autoria": "propia: texto escrito para Andromeda (licencia del proyecto)",
+   "ejecutable": false,
+   "evaluacion_casos": 21,
+   "licencia": "MIT",
+   "origen": "andromeda",
+   "plantilla_ok": true,
+   "red": "none",
+   "sha256": "8f53b14ce6a020c34dad5c945187e1e126a529fa4d42ef5fd495c2264b9fca35",
+   "verificada": true,
+   "version": "1.0.0"
+  }
+ },
+ "version": 1
+}

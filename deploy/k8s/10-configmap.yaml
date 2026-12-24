@@ -6,10 +6,9 @@ metadata:
 data:
   ANDROMEDA_ENVIRONMENT: "production"
   ANDROMEDA_PORT: "8000"
+  # REL-03: datos en el volumen montado en /app/data (sin esto se resolvía una carpeta de usuario inexistente en la imagen).
+  ANDROMEDA_DATA_DIR: "/app/data"
   # El backend habla con Ollama por el Service interno del clúster.
   ANDROMEDA_OLLAMA_BASE_URL: "http://ollama:11434"
-  ANDROMEDA_MAX_PARALLEL_SPECIALISTS: "3"
   ANDROMEDA_TELEMETRY_ENABLED: "true"
-  ANDROMEDA_MLOPS_ENABLED: "true"
-  # Monitorización: el endpoint /metrics queda expuesto para Prometheus.
-  ANDROMEDA_METRICS_ENABLED: "true"
+  # /metrics requiere el token de sesión (Secret andromeda-session); ver docs/observability.md.

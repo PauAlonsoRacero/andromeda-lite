@@ -8,8 +8,6 @@ resources:
   - 30-backend.yaml
   - 40-frontend.yaml
   - 50-ingress.yaml
-  - 60-hpa.yaml
-  - 70-pdb.yaml
   - 90-networkpolicy.yaml
   # 80-servicemonitor.yaml requiere el CRD del Prometheus Operator; se aplica
   # aparte si kube-prometheus-stack está instalado:

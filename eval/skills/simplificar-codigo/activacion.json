@@ -1,0 +1,84 @@
+{
+ "skill": "simplificar-codigo",
+ "nota": "Ronda 4 (15-dic), metodos-de-trabajo: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Simplifica el código que acabo de escribir",
+   "should_activate": true
+  },
+  {
+   "query": "Esta función tiene demasiados if anidados, simplifícala",
+   "should_activate": true
+  },
+  {
+   "query": "Pule el cambio reciente para que sea más legible",
+   "should_activate": true
+  },
+  {
+   "query": "Reduce la complejidad de esta función sin cambiar lo que hace",
+   "should_activate": true
+  },
+  {
+   "query": "Simplify this code, it has too many nested ifs",
+   "should_activate": true
+  },
+  {
+   "query": "Limpia el código muerto del último cambio",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe tests para esta función",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este PR",
+   "should_activate": false
+  },
+  {
+   "query": "La app lanza un TypeError al guardar",
+   "should_activate": false
+  },
+  {
+   "query": "Diseña la API de pedidos",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este documento",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Haz más simple este código con early return",
+   "should_activate": true
+  },
+  {
+   "query": "Simplifica-ho, que hi ha massa anidació",
+   "should_activate": true
+  },
+  {
+   "query": "Make this function more readable and simple",
+   "should_activate": true
+  },
+  {
+   "query": "Simplifica esta función, tiene variables que no se usan",
+   "should_activate": true
+  },
+  {
+   "query": "Explícame qué es un decorador",
+   "should_activate": false
+  },
+  {
+   "query": "Optimiza esta consulta SQL lenta",
+   "should_activate": false
+  },
+  {
+   "query": "Junta estos PDF",
+   "should_activate": false
+  },
+  {
+   "query": "Planifica el proyecto",
+   "should_activate": false
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+/* 13-dic · Configuración estilo macOS 27: transiciones suaves entre secciones, selectores emergentes,
+   pestañas con cristal y el nuevo panel de LLM de Lite. Todo respeta reduce-motion y body.no-anim. */
+
+/* Entrada de cada sección */
+@keyframes cfg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; filter: none; } }
+.cfg-content.cfg-enter > * { animation: cfg-in .18s var(--ease-mac, cubic-bezier(.32,.72,0,1)) both; }
+.fade-in { animation: cfg-in .32s var(--ease-mac, cubic-bezier(.32,.72,0,1)) both; }
+
+/* Navegación lateral: selección con cristal y transición suave */
+.cfg-item { transition: background-color .22s var(--ease-mac, ease), color .22s, transform .18s var(--ease-mac, ease); }
+.cfg-item:active { transform: scale(.98); }
+.cfg-item.on { box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--text-1, #fff) 10%, transparent), 0 1px 2px rgba(0,0,0,.18); }
+.cfg-item.on .cfg-ico { transform: scale(1.06); }
+
+/* Grupos de filas: hover sutil y separadores limpios */
+.cfg-content .set-row { transition: background-color .2s var(--ease-mac, ease); }
+.cfg-content .set-row:hover { background-color: color-mix(in srgb, var(--surface-2) 88%, var(--text-1, #fff) 3%); }
+.cfg-subsection { scroll-margin-top: 16px; }
+.cfg-subhead { font-size: var(--fs-sm); font-weight: var(--fw-semibold, 600); color: var(--text-3); margin: 26px 0 2px 14px; letter-spacing: 0; text-transform: none; }
+
+/* Selector emergente tipo macOS (pop-up button) */
+.mac-select { appearance: none; -webkit-appearance: none; font: inherit; font-size: var(--fs-sm); color: var(--text-1); cursor: pointer;
+  min-width: 150px; max-width: 260px; padding: 5px 28px 5px 11px; border-radius: var(--rad-md); border: .5px solid var(--hairline);
+  background: var(--field-bg, var(--inset-surface)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14' viewBox='0 0 10 14'%3E%3Cpath d='M2 5l3-3 3 3M2 9l3 3 3-3' fill='none' stroke='%23a1a1aa' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 9px center;
+  box-shadow: 0 1px 1.5px rgba(0,0,0,.18); transition: border-color .2s, box-shadow .2s, background-color .2s; text-overflow: ellipsis; }
+.mac-select:hover:not(:disabled) { border-color: color-mix(in srgb, var(--text-1, #fff) 22%, transparent); }
+.mac-select:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-vivid, var(--accent, #0a84ff)) 45%, transparent); }
+.mac-select:disabled { opacity: .45; cursor: default; }
+.mac-select option { background: var(--bg-2, #1c1c20); color: var(--text-1); }
+
+/* Panel de LLM de Lite */
+.llm-lite { max-width: 720px; }
+.llm-loading { padding: 40px; text-align: center; color: var(--text-3); }
+.llm-level .set-row-title { display: flex; align-items: center; gap: 8px; }
+.llm-level { gap: 14px; transition: opacity .2s; }
+.llm-level.busy { opacity: .6; }
+.llm-tiers { font-size: var(--fs-micro, 11px); color: var(--text-3); font-weight: var(--fw-medium); padding: 1px 6px; border-radius: var(--rad-sm); background: var(--inset-surface); }
+.llm-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 16px; flex: none; }
+.llm-bars i { width: 3px; border-radius: 1.5px; background: color-mix(in srgb, var(--text-1, #fff) 16%, transparent); transition: background-color .3s; }
+.llm-bars i:nth-child(1) { height: 5px; } .llm-bars i:nth-child(2) { height: 8px; } .llm-bars i:nth-child(3) { height: 12px; } .llm-bars i:nth-child(4) { height: 16px; }
+.llm-bars i.on { background: var(--accent-vivid, var(--accent, #0a84ff)); }
+.llm-miss { color: var(--amber, #f5a524); }
+.llm-note { font-size: var(--fs-sm); color: var(--text-3); margin: -4px 0 8px 14px; }
+.llm-warn .set-row-title { color: var(--amber, #f5a524); }
+.llm-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 32px 20px; border-radius: var(--rad-xl, 16px);
+  background: var(--surface-2); border: 1px solid var(--hairline); margin-top: 12px; }
+.llm-empty > .card, .llm-empty > section { width: 100%; text-align: left; }
+.llm-empty-title { font-size: var(--fs-lg); font-weight: var(--fw-semibold, 600); color: var(--text-1); }
+.llm-empty-sub { font-size: var(--fs-sm); color: var(--text-3); max-width: 440px; line-height: 1.5; }
+.llm-more { margin: 4px 0 12px; font-size: var(--fs-sm); color: var(--text-3); }
+.llm-more > summary { cursor: pointer; padding: 4px 14px; list-style: none; color: var(--accent-vivid, var(--accent)); }
+.llm-more > summary::-webkit-details-marker { display: none; }
+.llm-more[open] > *:not(summary) { animation: cfg-in .3s var(--ease-mac, ease) both; }
+.llm-detail { padding: 3px 14px; font-size: var(--fs-sm); color: var(--text-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cfg-content.cfg-enter > *, .fade-in, .llm-more[open] > *:not(summary) { animation: none; }
+  .cfg-item, .cfg-content .set-row, .mac-select { transition: none; }
+}
+body.no-anim .cfg-content.cfg-enter > *, body.no-anim .fade-in { animation: none; }
+/* Subsecciones de General: título de grupo alineado con las filas, sin el corte de línea pesado */
+.cfg-content .cfg-subsection { margin-top: 10px; padding-top: 14px; }
+.cfg-content .cfg-subsection > .cfg-subhead { max-width: 760px; margin: 12px auto 0; padding: 0 14px; box-sizing: border-box; }

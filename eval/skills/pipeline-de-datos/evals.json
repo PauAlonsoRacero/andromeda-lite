@@ -1,0 +1,36 @@
+{
+ "skill_name": "pipeline-de-datos",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "pipeline-de--1",
+   "prompt": "Mi DAG diario escribe en modo append y al relanzarlo duplica las ventas. ¿Cómo lo arreglo?",
+   "expected_output": "Sobrescribir la partición (idempotencia) y control de unicidad",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "idempot|sobrescrib|reemplaz|overwrite"
+    },
+    {
+     "type": "regex",
+     "value": "partici"
+    }
+   ]
+  },
+  {
+   "id": "pipeline-de--2",
+   "prompt": "Una columna 'edad' tiene valores 'N/A' y 0. ¿Cuenta como completa?",
+   "expected_output": "Nulos disfrazados: no",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "nul"
+    },
+    {
+     "type": "regex",
+     "value": "N/A|disfraz|falso"
+    }
+   ]
+  }
+ ]
+}

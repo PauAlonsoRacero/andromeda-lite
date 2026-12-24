@@ -37,6 +37,32 @@ router = APIRouter()
 _MAX_BYTES = 20 * 1024 * 1024      # 20 MB: suficiente para texto y documentos
 _SAFE_NAME = re.compile(r"[^A-Za-z0-9._-]")
 _MAX_NAME_BYTES = 200      # margen bajo el límite de 255 del sistema de ficheros
+# SEC (2-dic): un texto generado por un modelo (o inyectado en un documento) no debe poder dejar en Descargas algo que se ejecute
+# con doble clic en macOS o Windows. Esas extensiones se guardan con `.txt` añadido (el contenido no cambia, se puede renombrar).
+# No se tocan .py/.js/.sh/.json…: son código que el usuario pide guardar y que NO se lanza al abrirlo.
+_LAUNCHABLE_BASE = frozenset({
+    "command", "terminal", "scpt", "workflow", "action", "app", "pkg", "dmg", "mpkg", "webloc", "inetloc",   # macOS
+    "bat", "cmd", "ps1", "psm1", "vbs", "vbe", "wsf", "wsh", "hta", "scr", "pif", "com", "exe", "msi", "msp",
+    "lnk", "url", "reg", "jar", "jnlp", "cpl", "gadget", "appref-ms",                                        # Windows y Java
+})
+
+
+# Decisión de 2-dic (test_audit6_02dic): scripts de shell y .js son código que la persona pide guardar y NO se lanza al abrirlo.
+# Ola 6 (4-dic): .py/.pyw/.pl/.rb/.php y .html/.htm/.svg también son contenido que la persona pide guardar (se bloquean para «abrir con la
+# app del sistema», no para guardar). Los formatos de macros/accesos (docm, xlsm, pptm, rdp, wsc, sct, slk, iqy, pyz) SÍ se neutralizan.
+_CODIGO_QUE_SE_GUARDA = frozenset({"sh", "bash", "zsh", "csh", "js", "py", "pyw", "pl", "rb", "php", "html", "htm", "svg"})
+
+
+def _launchable() -> frozenset:
+    from app.routes.files import OPEN_BLOCKED_EXTS        # auditoría 3-dic #16: superconjunto de lo que «abrir» bloquea
+    return _LAUNCHABLE_BASE | (OPEN_BLOCKED_EXTS - _CODIGO_QUE_SE_GUARDA)
+
+
+def _neutralizar_extension(name: str) -> tuple[str, bool]:
+    ext = name.rpartition(".")[2].lower() if "." in name else ""
+    if ext in _launchable() or ext in _LAUNCHABLE_BASE:
+        return f"{name}.txt", True
+    return name, False
 
 
 def _downloads_dir() -> Path:
@@ -98,6 +124,13 @@ async def save_file(request: Request) -> JSONResponse:
         stem = stem.encode("utf-8")[:keep].decode("utf-8", "ignore")
         name = f"{stem}{ext}" or "andromeda.txt"
 
+    # Ola 6 (4-dic): nombres de dispositivo de Windows (CON, NUL, COM1…; con o sin extensión) o con punto/espacio final: se renombran con un
+    # prefijo «_» en TODOS los sistemas (un archivo `aux.txt` en Descargas no se puede mover/comprimir/borrar bien desde Windows).
+    from app.core.workspace import nombre_nuevo_problem
+    name = name.rstrip(" .") or "andromeda.txt"
+    if nombre_nuevo_problem(name):
+        name = f"_{name}"
+    name, renombrado = _neutralizar_extension(name)
     try:
         target = _unique_path(_downloads_dir(), name)
         target.write_text(content, encoding="utf-8")
@@ -106,4 +139,4 @@ async def save_file(request: Request) -> JSONResponse:
         return JSONResponse(status_code=500, content={"error": f"No se pudo guardar: {exc}"})
 
     logger.info(f"Archivo guardado: {target}")
-    return JSONResponse(content={"saved": True, "path": str(target), "name": target.name})
+    return JSONResponse(content={"saved": True, "path": str(target), "name": target.name, "neutralized": renombrado})

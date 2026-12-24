@@ -1,0 +1,84 @@
+{
+ "skill": "propuesta-comercial",
+ "nota": "Ronda 3 (01-dic), enfoque empresa: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Redacta una propuesta comercial para migrar el correo de un cliente",
+   "should_activate": true
+  },
+  {
+   "query": "Oferta de servicios gestionados con alcance, entregables y precio",
+   "should_activate": true
+  },
+  {
+   "query": "Prepara la propuesta técnico-económica para el cliente",
+   "should_activate": true
+  },
+  {
+   "query": "Estructura de una propuesta con resumen ejecutivo, inversión y condiciones",
+   "should_activate": true
+  },
+  {
+   "query": "Cómo presento el alcance y las exclusiones en la oferta al cliente",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe la oferta económica con desglose por fases y validez",
+   "should_activate": true
+  },
+  {
+   "query": "Responde a esta licitación pública y al pliego",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa las cláusulas del contrato",
+   "should_activate": false
+  },
+  {
+   "query": "Escribe un correo de seguimiento al cliente",
+   "should_activate": false
+  },
+  {
+   "query": "Prepárame la llamada con el cliente",
+   "should_activate": false
+  },
+  {
+   "query": "Responde a la queja del cliente",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Write a business proposal for managed IT services",
+   "should_activate": true
+  },
+  {
+   "query": "Propuesta de valor y siguientes pasos para el cliente",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero una oferta con calendario, equipo y condiciones comerciales para un cliente nuevo",
+   "should_activate": true
+  },
+  {
+   "query": "Redacta la proposta comercial per a un client nou",
+   "should_activate": true
+  },
+  {
+   "query": "Informe ejecutivo",
+   "should_activate": false
+  },
+  {
+   "query": "Presupuesto anual del departamento",
+   "should_activate": false
+  },
+  {
+   "query": "Haz una presentación comercial en PowerPoint",
+   "should_activate": false
+  },
+  {
+   "query": "Define los KPI",
+   "should_activate": false
+  }
+ ]
+}

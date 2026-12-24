@@ -1,0 +1,28 @@
+{
+ "skill_name": "modelado-de-dominio",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "modelado-de-dominio-1",
+   "prompt": "En el sistema de pedidos decimos cuenta, cliente y usuario indistintamente. Ayúdame con el glosario",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)evitar"
+    }
+   ]
+  },
+  {
+   "id": "modelado-de-dominio-2",
+   "prompt": "¿Merece un ADR usar la librería X de fechas?",
+   "expected_output": "sigue el método de la skill",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "(?i)revertir|no merece|no hace falta"
+    }
+   ]
+  }
+ ]
+}

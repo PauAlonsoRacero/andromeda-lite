@@ -1,0 +1,46 @@
+[
+  {
+    "prompt": "Queremos retirar la API antigua, ¿cómo migramos a los clientes?",
+    "invoke": true
+  },
+  {
+    "prompt": "Plan para deprecar este servicio legacy",
+    "invoke": true
+  },
+  {
+    "prompt": "Renombra la columna email sin parada del servicio",
+    "invoke": true
+  },
+  {
+    "prompt": "Sustituir la librería vieja por la nueva por partes",
+    "invoke": true
+  },
+  {
+    "prompt": "Deprecation plan for the old endpoint",
+    "invoke": true
+  },
+  {
+    "prompt": "Migrar a la nueva versión con el patrón strangler",
+    "invoke": true
+  },
+  {
+    "prompt": "Diseña el esquema de la base de datos",
+    "invoke": false
+  },
+  {
+    "prompt": "Refactoriza esta función",
+    "invoke": false
+  },
+  {
+    "prompt": "Haz un plan de proyecto",
+    "invoke": false
+  },
+  {
+    "prompt": "Explícame qué es una API",
+    "invoke": false
+  },
+  {
+    "prompt": "Resume este documento",
+    "invoke": false
+  }
+]

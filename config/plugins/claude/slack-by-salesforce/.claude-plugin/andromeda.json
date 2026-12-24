@@ -1,0 +1,10 @@
+{
+ "source": "knowledge-work-plugins",
+ "modes": [
+  "chat"
+ ],
+ "category": "ai",
+ "license": "MIT",
+ "author": "Salesforce",
+ "upstream": "https://github.com/anthropics/knowledge-work-plugins/tree/main/partner-built/slack"
+}

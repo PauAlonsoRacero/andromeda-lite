@@ -7,6 +7,7 @@
  * saturaría la conexión y el disco).
  */
 import { createSignal, createResource, For, Show, onCleanup } from 'solid-js'
+import { startPull, waitPull, pullOf } from '../stores/pulls.js'
 import axios from 'axios'
 import { t } from '../stores/i18n.js'
 
@@ -17,21 +18,19 @@ export default function PowerPack() {
   let cancelado = false
   onCleanup(() => { cancelado = true })
 
-  const esperar = (ms) => new Promise(r => setTimeout(r, ms))
 
+  // MOD-01: la descarga la lleva el almacén global; aquí solo se espera a que termine.
   async function descargar(modelo) {
-    setProgreso(p => ({ ...p, [modelo]: { pct: 0, estado: 'downloading' } }))
-    await axios.post('/api/models/pull', { model_name: modelo })
-    while (!cancelado) {
-      await esperar(1000)
-      try {
-        const j = (await axios.get(`/api/models/pull-progress/${encodeURIComponent(modelo)}`)).data
-        if (j.pct === -1) { setProgreso(p => ({ ...p, [modelo]: { pct: 0, estado: 'error' } })); return false }
-        setProgreso(p => ({ ...p, [modelo]: { pct: Math.max(0, j.pct || 0), estado: 'downloading' } }))
-        if (j.pct >= 100) { setProgreso(p => ({ ...p, [modelo]: { pct: 100, estado: 'done' } })); return true }
-      } catch { /* backend ocupado un instante: seguir */ }
-    }
-    return false
+    try { await startPull(modelo) } catch { setProgreso(p => ({ ...p, [modelo]: { pct: 0, estado: 'error' } })); return false }
+    const fin = await waitPull(modelo)
+    if (fin !== 'done') setProgreso(p => ({ ...p, [modelo]: { pct: 0, estado: 'error' } }))
+    return fin === 'done' && !cancelado
+  }
+  const progresoDe = (modelo) => {
+    const j = pullOf(modelo)
+    if (!j) return progreso()[modelo]
+    return j.status === 'done' ? { pct: 100, estado: 'done' } : (j.status === 'error' || j.status === 'cancelled')
+      ? { pct: 0, estado: 'error' } : { pct: Math.round(j.pct || 0), estado: 'downloading' }
   }
 
   async function descargarFaltantes() {
@@ -65,7 +64,7 @@ export default function PowerPack() {
         <div class="power-pack-levels">
           <For each={pack().levels}>
             {(n) => {
-              const pr = () => progreso()[n.model]
+              const pr = () => progresoDe(n.model)
               return (
                 <div class="power-pack-level" classList={{ installed: n.installed || pr()?.estado === 'done' }}>
                   <span class="power-pack-lvl">{t('cs.lvl_' + n.level)}</span>

@@ -1,0 +1,36 @@
+{
+ "skill_name": "evaluacion-de-modelos",
+ "nota": "Cada caso se ejecuta con la skill, sin ella y con la versión previa (NEW-112).",
+ "evals": [
+  {
+   "id": "evaluacion-d-1",
+   "prompt": "Fraude: 1 % de positivos y mi modelo tiene 0,99 de exactitud. ¿Es bueno?",
+   "expected_output": "No necesariamente: base trivial; usar recall/precisión/AUC-PR",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "base|mayoritaria|siempre"
+    },
+    {
+     "type": "regex",
+     "value": "recall|AUC.?PR|precisi[oó]n"
+    }
+   ]
+  },
+  {
+   "id": "evaluacion-d-2",
+   "prompt": "Escalé con StandardScaler todo el dataset y luego hice train/test. ¿Problema?",
+   "expected_output": "Fuga de datos: ajustar dentro del pipeline",
+   "assertions": [
+    {
+     "type": "regex",
+     "value": "fuga|leakage"
+    },
+    {
+     "type": "regex",
+     "value": "pipeline|solo .{0,30}entrenamiento|fit"
+    }
+   ]
+  }
+ ]
+}

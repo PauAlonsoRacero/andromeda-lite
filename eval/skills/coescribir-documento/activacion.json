@@ -1,0 +1,84 @@
+{
+ "skill": "coescribir-documento",
+ "nota": "Ronda 4 (15-dic), metodos-de-trabajo: train para iterar la descripción; validation congelada.",
+ "train": [
+  {
+   "query": "Ayúdame a redactar juntos una propuesta para migrar el correo",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero escribir contigo un RFC para el nuevo servicio",
+   "should_activate": true
+  },
+  {
+   "query": "Coescribamos el documento de decisión sobre la base de datos",
+   "should_activate": true
+  },
+  {
+   "query": "Vamos a redactar juntos la especificación de la app",
+   "should_activate": true
+  },
+  {
+   "query": "Help me co-author a design doc for the new API",
+   "should_activate": true
+  },
+  {
+   "query": "Escribe conmigo el borrador de la propuesta y revisamos sección a sección",
+   "should_activate": true
+  },
+  {
+   "query": "Escríbeme un correo para el cliente",
+   "should_activate": false
+  },
+  {
+   "query": "Resume este PDF",
+   "should_activate": false
+  },
+  {
+   "query": "Revisa este código",
+   "should_activate": false
+  },
+  {
+   "query": "Junta estos dos PDF",
+   "should_activate": false
+  },
+  {
+   "query": "Haz un gráfico de barras con estas ventas",
+   "should_activate": false
+  }
+ ],
+ "validation": [
+  {
+   "query": "Redactemos juntos un PRD para la nueva funcionalidad",
+   "should_activate": true
+  },
+  {
+   "query": "Necesito coescribir un documento de decisión para dirección",
+   "should_activate": true
+  },
+  {
+   "query": "Draft a proposal with me, section by section",
+   "should_activate": true
+  },
+  {
+   "query": "Quiero escribir contigo una especificación técnica",
+   "should_activate": true
+  },
+  {
+   "query": "Corrige la ortografía de este párrafo",
+   "should_activate": false
+  },
+  {
+   "query": "Traduce este texto al inglés",
+   "should_activate": false
+  },
+  {
+   "query": "¿Qué hora es?",
+   "should_activate": false
+  },
+  {
+   "query": "Explícame la inducción matemática",
+   "should_activate": false
+  }
+ ]
+}

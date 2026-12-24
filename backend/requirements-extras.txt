@@ -1,0 +1,15 @@
+# Opcional. Sólo si usas Andromeda Cloud (validación de licencias firmadas RS256). Lite funciona sin esto:
+# `app/cloud/client.py` importa PyJWT de forma perezosa y, si falta, trata la licencia como no válida.
+# (mlflow también es opcional y se importa de forma perezosa; instálalo aparte si lo quieres.)
+pyjwt~=2.15
+# cryptography ya está en requirements.txt (núcleo)
+# Opcional (1.4). Análisis de datos con SQL visible y generación de presentaciones. Ambos se importan de forma perezosa:
+# si faltan, la función avisa y el resto de Andromeda funciona igual.
+#   duckdb: MIT, ~58 MB. Sin autocarga ni autoinstalación de extensiones (no descarga nada); .xlsx se lee con openpyxl.
+#   python-pptx: MIT. Comprobado con Python 3.13. NO se usa PyMuPDF (AGPL, incompatible con el empaquetado MIT).
+duckdb~=1.5
+python-pptx~=1.0
+# Opcional (1.2, PANE-02 fase 2). Solo Windows: terminal interactivo del panel de Código vía ConPTY. MIT. Importación perezosa en
+# `app/code/pty.py`: si falta, el terminal interactivo dice «no disponible» y el resto de Andromeda funciona igual. NO está en los
+# locks (hay que regenerarlos en Windows con hashes) ni en el instalador; ver docs/dev/pane02-conpty.md.
+pywinpty~=3.1; sys_platform == "win32"

@@ -67,6 +67,7 @@ def test_desktop_path_injects_results_into_the_prompt(tmp_path, monkeypatch):
     _fake_search(monkeypatch, [])
     with _client(tmp_path, monkeypatch) as c:
         diag.set_enabled(True)
+        diag.set_content_logging(True)  # A1: estos tests inspeccionan el prompt
         diag.clear()
         c.post("/api/chat", json={"prompt": "when is gta 6 launching?", "stream": False})
         prompts = [e for e in diag.get_events() if e["category"] == "prompt"]

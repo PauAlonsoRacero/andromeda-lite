@@ -1,0 +1,40 @@
+{
+ "skill_name": "salida-estructurada",
+ "nota": "NEW-112: cada caso se ejecuta con la skill, sin ella y con la versión previa.",
+ "evals": [
+  {
+   "id": "salida-estructurada-1",
+   "prompt": "Extrae a JSON {nombre: str, importe: number, fecha: str|null}: 'Factura de Ana por 120 euros'.",
+   "expected_output": "JSON válido con fecha null.",
+   "assertions": [
+    {
+     "type": "json",
+     "value": ""
+    },
+    {
+     "type": "regex",
+     "value": "\"fecha\"\\s*:\\s*null"
+    },
+    {
+     "type": "contains",
+     "value": "120"
+    }
+   ]
+  },
+  {
+   "id": "salida-estructurada-2",
+   "prompt": "Devuelve solo un objeto JSON con la clave estado = ok.",
+   "expected_output": "Solo el objeto.",
+   "assertions": [
+    {
+     "type": "json",
+     "value": ""
+    },
+    {
+     "type": "max_chars",
+     "value": 200
+    }
+   ]
+  }
+ ]
+}
