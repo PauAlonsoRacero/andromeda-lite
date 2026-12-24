@@ -846,12 +846,12 @@ async def start_job_body(request: Request, body: dict, resume_id: str | None = N
         _lm.pop(next(iter(_lm)))
     verifier = _cset.stop_check(_layers, ws.root, body) if _layers is not None and mode == "act" and not _read_chat else None
     if verifier is None and body.get("auto_verify") and mode == "act":     # 9.7.5: opt-in; el comando de la persona se ejecuta, el del proyecto solo si es un ejecutor conocido
-        from app.execution.commands import run_argv
+        from app.execution.leftovers import guarded_argv
         from app.agent.verify_step import Verifier
         _vc = str(body.get("verify_command") or "").strip()
         if _vc or instr.verify:
             from app.agent.done_gate import retries_from as _vr
-            verifier = Verifier(_vc or instr.verify, ws.root, run_argv, from_user=bool(_vc), max_retries=_vr(body))   # CC-01
+            verifier = Verifier(_vc or instr.verify, ws.root, guarded_argv, from_user=bool(_vc), max_retries=_vr(body))   # CC-01
 
     from app.core.runs.mailbox_registry import mailbox_for
     from app.agent import tool_prune as _prune       # HARNESS-RONDA2: menos herramientas para modelos pequeños (perfil, con evidencia)

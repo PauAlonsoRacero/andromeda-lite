@@ -578,5 +578,8 @@ export default {
     'pmn.shot_desktop': "桌面",
     'pmn.shot_mobile': "手机",
     'pmn.agent_editor': "编辑",
+    'pmn.left_title': "该命令留下了这些文件",
+    'pmn.left_keep': "保留",
+    'pmn.left_undo': "撤销",
     'pmn.gate_ok': "继续",
 }

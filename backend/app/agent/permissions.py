@@ -557,12 +557,11 @@ class PermissionEngine:
                 return Decision("deny", f"esa ruta está FUERA de la carpeta de trabajo ({self.ws.root}): solo puedo escribir ahí. Usa una ruta relativa o pide al usuario que cambie la carpeta en Ajustes → Almacenamiento")
             return Decision("ask", "fuera del proyecto")
         n = tool.name
-        if _toca_git_interno(rutas):                     # SA2-06: ni «aceptar ediciones» ni «archivo nuevo» lo dejan pasar solo
+        from app.security import exec_config as _ec
+        if _toca_git_interno(rutas := _ec.reales(rutas, self.ws.root)):      # SA2-06: ni «aceptar ediciones» lo deja pasar
             return Decision("ask", "modifica la carpeta interna de git (.git): puede hacer que git ejecute programas")
-        if n in ("write_file", "edit_file", "apply_patch", "copy", "move"):      # auditoría 3-dic #3: configuración que ejecuta código
-            from app.agent.exec_config import toca_config_ejecutable
-            if (cfg := toca_config_ejecutable(rutas)):
-                return Decision("ask", f"escribe un archivo que ejecuta código al abrir el IDE, usar git, npm, pytest o el CI ({cfg})")
+        if n in ("write_file", "edit_file", "apply_patch", "copy", "move") and (why := _ec.motivo(rutas, self.ws.root)):   # 3-dic #3
+            return Decision("ask", why)
         if self.mode in ("accept_edits", "auto") and n in ("write_file", "edit_file", "apply_patch", "copy", "move"):
             return Decision("allow", "aceptar ediciones")
         if n == "write_file":

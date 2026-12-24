@@ -21,3 +21,5 @@ flowchart TD
 ```
 
 **Texto equivalente.** Implementado en `core/permissions.py` (`PIPELINE`): nivel 0 reglas del usuario (deny gana) → nivel 1 lecturas → nivel 2 escritura en workspace sin contaminación → nivel 3 guard (P49). Las denegaciones las cuenta `core/agent_loop.DenialCounter` (3 seguidas / 20 en total).
+
+**Después de un comando.** `execution/leftovers.py` compara la carpeta antes y después: ganchos y configuración de git que ejecuta programas, carpetas del IDE y de otros asistentes, programas y `.pth` de los entornos de Python y `node_modules/.bin`. Si algo cambió, `harness/command_review.py` lo desactiva y pregunta (`command_leftovers`): dejarlo lo vuelve a poner; denegar, caducar o no tener a nadie lo deja en la papelera. Las comprobaciones automáticas lo deshacen sin preguntar. No se mira el código normal del proyecto ni el interior de los paquetes instalados; un comando en segundo plano se revisa al leerlo, detenerlo o lanzar otro.
