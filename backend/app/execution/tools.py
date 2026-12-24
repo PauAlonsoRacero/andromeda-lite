@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from app.execution.tool_schema import _compact_params, _obj as _obj, _str as _str
 from app.providers.tool_arguments import PLACEHOLDER_PATHS, coerce_args, example_for, suggestion_text, unwrap_args, validate_args
 from app.core.workspace import _LIST_IGNORED, _RESERVED_DIRS, Workspace, WorkspaceError, _resolve_inside
 
@@ -100,6 +101,9 @@ class Tool:
     danger: str = ""              # "destructive" | "network" | "": la interfaz y los permisos la tratan distinto (§4.18-4)
     external: bool = False        # su resultado es contenido externo (web/MCP): se envuelve y contamina el turno
     timeout: float | None = None  # AND-88: plazo propio (s) declarado en el manifiesto; None = el del bucle (60 s por defecto)
+    # Quien registra la herramienta puede adaptarla al turno (`ctx.extra`) sin que el bucle sepa de su producto:
+    shape: Callable[[dict, dict], dict] | None = None                    # (esquema, extra) → esquema que ve el modelo
+    prepare: Callable[[dict, dict], tuple[dict, str]] | None = None      # (argumentos, extra) → (argumentos, qué corregir o "")
 
     def schema(self, compact: bool = False) -> dict:
         if not compact:
@@ -113,23 +117,6 @@ class Tool:
         d = self.description
         i = d.find(". ")
         return (d[:i + 1] if 0 < i < 200 else d[:160]).strip()
-
-
-def _compact_params(p: dict) -> dict:
-    """Mismo esquema sin las descripciones de parámetros (nombres, tipos, enums y obligatorios se conservan)."""
-    props = {}
-    for k, v in p.get("properties", {}).items():
-        props[k] = {kk: (_compact_params(vv) if kk == "items" and isinstance(vv, dict) and vv.get("type") == "object" else vv)
-                    for kk, vv in v.items() if kk != "description"}
-    return {"type": "object", "properties": props, "required": p.get("required", [])}
-
-
-def _obj(props: dict, required: list[str] | None = None) -> dict:
-    return {"type": "object", "properties": props, "required": required or []}
-
-
-def _str(desc: str) -> dict:
-    return {"type": "string", "description": desc}
 
 
 # 30-nov: archivos Windows-1252/Latin-1 se editan en su codificación; esta opción explícita los convierte si el texto no cabe.

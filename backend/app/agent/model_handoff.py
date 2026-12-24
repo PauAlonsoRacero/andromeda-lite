@@ -204,7 +204,7 @@ class FallbackChat:
         except asyncio.CancelledError:
             raise
         except Exception as exc:                                  # noqa: BLE001 — el receptor cayó: se reanuda con el capaz
-            from app.agent.loop_support import Cancelled
+            from app.platform_support.cancel import Cancelled
             if isinstance(exc, Cancelled):
                 raise
             self.reverted = True

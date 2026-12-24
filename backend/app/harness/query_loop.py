@@ -810,9 +810,7 @@ class AgentLoop:
                 schemas = sorted(schemas, key=lambda s: s["function"]["name"] not in front)
         if getattr(self, "phase_router", None) is not None:              # 17-dic: la fase solo retira (verificar/salida no editan)
             schemas = self.phase_router.filter_schemas(self, schemas)
-        if extra.get("slide_count") and extra.get("slide_ideas"):
-            from app.artifacts.tools import draft_schemas
-            schemas = draft_schemas(schemas, extra)
+        schemas = [t.shape(s, extra) if (t := self.registry.get(s["function"]["name"])) and t.shape else s for s in schemas]
         schemas = self._stable_order(schemas)
         self._offered = {s["function"]["name"] for s in schemas}
         return schemas
@@ -2205,12 +2203,9 @@ class AgentLoop:
                     return (f"Error: los argumentos de «{name}» no son un JSON válido y no se ha ejecutado nada. "
                             "Vuelve a llamar a la herramienta con un objeto JSON completo.")
                 args = res.value
-        if name == "artifact_patch" and isinstance(args, dict) and self.ctx.extra.get("artifact_scope"):
-            from app.artifacts.tools import prepare_editor_patch
-            args, feedback = prepare_editor_patch(args, self.ctx.extra.get("slide_count"),
-                                                   kind=self.ctx.extra.get("artifact_kind", ""),
-                                                   ideas=self.ctx.extra.get("slide_ideas"),
-                                                   numbers=self.ctx.extra.get("sheet_numbers"))
+        preparar = getattr(self.registry.get(name), "prepare", None)
+        if preparar is not None and isinstance(args, dict):
+            args, feedback = preparar(args, self.ctx.extra)
             if feedback:
                 self._emit(type="tool", name=name, args=args, ok=False, result=feedback)
                 return "Error: no se aplicó ningún cambio. " + feedback
