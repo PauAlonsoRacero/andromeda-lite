@@ -1,4 +1,5 @@
 import { fetchChatModels } from '../services/chatModels.js'
+import IncognitoIntro from './IncognitoIntro.jsx'
 import '../styles/Chat.css'
 import { approvalWipe } from '../services/approvalWipe.js'
 import { t as t17 } from './../stores/i18n.js'
@@ -1226,9 +1227,7 @@ export default function Chat(props) {
                   </Show>
                 </Show>
                 <Show when={sysOk() && specOk()}>
-                  <Show when={isPro()} fallback={t('incognito.subtitle')}>
-                    {t('chat.pro_subtitle')}
-                  </Show>
+                  <IncognitoIntro on={props.incognito?.()} />
                 </Show>
               </div>
 

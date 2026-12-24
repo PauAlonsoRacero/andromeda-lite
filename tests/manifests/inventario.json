@@ -755,6 +755,10 @@
    "estado": "cubierta",
    "prueba": "tests/test_e2e_import_wizard.py::test_asistente_de_importacion_flujo_completo"
   },
+  "frontend/src/components/IncognitoIntro.jsx": {
+   "estado": "cubierta",
+   "prueba": "tests/test_e2e_incognito_rastro.py::test_aviso_solo_en_incognito"
+  },
   "frontend/src/components/InferenceHealth.jsx": {
    "estado": "sin_revisar"
   },

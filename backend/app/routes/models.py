@@ -24,6 +24,7 @@ from pydantic import BaseModel
 logger = logging.getLogger("andromeda.routes.models")
 
 from app.providers.hardware_limits import memory_for_models as _memoria_para_modelos
+from app.core.ollama_disk import con_rastro
 
 router = APIRouter()
 
@@ -98,25 +99,24 @@ async def get_models_status(request: Request) -> JSONResponse:
 
 @router.get("/ollama")
 async def get_ollama_models(request: Request) -> JSONResponse:
-    """Retorna los modelos disponibles en Ollama ahora mismo."""
+    """Modelos disponibles en Ollama ahora mismo."""
     settings = request.app.state.settings
     from app.ollama_resolver import resolve_ollama_url
     working_url = await resolve_ollama_url(settings.ollama_base_url)
     if working_url:
         try:
             async with httpx.AsyncClient(trust_env=False) as client:
-                resp = await client.get(
-                    f"{working_url}/api/tags", timeout=5.0
-                )
+                resp = await client.get(f"{working_url}/api/tags", timeout=5.0)
                 if resp.status_code == 200:
-                    data = resp.json()
-                    models = [m["name"] for m in data.get("models", [])]
+                    tags = resp.json().get("models", [])
+                    models = [m["name"] for m in tags]
                     return JSONResponse(content={
                         "models": models,
                         "count": len(models),
                         "reachable": True,
                         "url": working_url,
-                        "classes": await _model_classes(working_url, data.get("models", [])),
+                        "classes": await _model_classes(working_url, tags),
+                        "disk_trace": await con_rastro(working_url, tags),
                     })
         except Exception:
             logger.debug("error ignorado a propósito", exc_info=True)
