@@ -19,7 +19,7 @@ def _alive(pid: int) -> bool:
     except ProcessLookupError:
         return False
     try:
-        with open(f"/proc/{pid}/status") as fh:                     # un zombi ya no cuenta como vivo
+        with open(f"/proc/{pid}/status", encoding="utf-8") as fh:                     # un zombi ya no cuenta como vivo
             return "State:\tZ" not in fh.read()
     except OSError:
         return True

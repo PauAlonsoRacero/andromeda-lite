@@ -6,13 +6,13 @@ import sys
 
 modo, ruta = sys.argv[1], sys.argv[2]
 try:
-    E = json.load(open(ruta))
+    E = json.load(open(ruta, encoding="utf-8"))
 except (OSError, ValueError):
     E = {"tasks": {}, "calls": 0, "results": 0, "cancels": 0, "n": 0, "client_replies": []}
 
 
 def guardar():
-    json.dump(E, open(ruta, "w"))
+    json.dump(E, open(ruta, "w", encoding="utf-8"))
 
 
 def send(i, result=None, error=None):

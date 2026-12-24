@@ -29,7 +29,7 @@ def _app_con_fallos():
     @app.get("/a_mano")
     async def a_mano():
         try:
-            open(f"{casa}/no/existe/secreto.txt")
+            open(f"{casa}/no/existe/secreto.txt", encoding="utf-8")
         except Exception as exc:                                          # noqa: BLE001
             return JSONResponse(status_code=500, content={"error": str(exc), "trace": "Traceback (most recent call last):\n  File \"/x/y.py\", line 3"})
 

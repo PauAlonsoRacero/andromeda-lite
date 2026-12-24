@@ -21,7 +21,7 @@ def _vivo(pid):
     except ProcessLookupError:
         return False
     st = Path(f"/proc/{pid}/status")
-    if st.exists() and "\nState:\tZ" in st.read_text():
+    if st.exists() and "\nState:\tZ" in st.read_text(encoding="utf-8"):
         return False                                   # zombi: terminó (en un contenedor el init no siempre lo recoge)
     try:
         return os.waitpid(pid, os.WNOHANG)[0] == 0

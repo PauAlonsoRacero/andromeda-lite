@@ -70,7 +70,7 @@ def test_proceso_descendiente_muere_al_expirar_y_al_cancelar(tmp_path, monkeypat
         except ProcessLookupError:
             return False
         try:
-            return "Z" not in Path(f"/proc/{pid}/status").read_text().split("State:")[1][:4]
+            return "Z" not in Path(f"/proc/{pid}/status").read_text(encoding="utf-8").split("State:")[1][:4]
         except OSError:
             return True                                     # sin /proc (macOS): basta con kill(0)
 
