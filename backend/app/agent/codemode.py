@@ -155,7 +155,7 @@ async def run(script: str, tools: list[ToolSpec], resolver: Resolver, *, max_sec
                     return CodeResult(False, "", 0, f"nombre de entrada no válido: {nombre[:40]}")
                 with open(os.path.join(tmp, "inputs", nombre), "wb") as fh:
                     fh.write(datos)
-        argv = [sys.executable, "-I", "-c", codigo]
+        argv = [sys.executable, "-I", "-X", "utf8", "-c", codigo]     # -I no hace caso de PYTHONIOENCODING
         # Auditoría 3-dic #2: falla cerrado (AND-05). Sin aislamiento del SO NO se ejecuta, salvo ANDROMEDA_SANDBOX=off explícito.
         from app.execution import sandbox
         info = sandbox.detect()

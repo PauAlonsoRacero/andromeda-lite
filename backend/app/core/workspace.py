@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from app.platform_support import paths as _paths
 from app.platform_support import text_encoding as _te
+from app.platform_support.fsutil import rmtree as _rmtree
 import contextlib
 import logging
 import os
@@ -508,14 +509,13 @@ class Workspace:
             return "", False
         if not items:
             return "", False
-        # Más recientes primero
         items.sort(key=lambda f: f.modified, reverse=True)
         names = [f.path for f in items[:max_files]]
         block = ["ARCHIVOS EN TU ESPACIO DE TRABAJO (puedes leerlos y MODIFICARLOS "
                  "por su nombre; para editar uno, vuelve a emitir andromeda:write con "
                  "el MISMO path y el contenido completo ya modificado):"]
         block.append(", ".join(names))
-        # Incluir contenido de los archivos de texto más recientes
+        # Contenido de los textos más recientes
         text_exts = (".html", ".htm", ".txt", ".md", ".css", ".js", ".json",
                      ".py", ".csv", ".xml", ".yaml", ".yml")
         shown = 0
@@ -819,7 +819,7 @@ class Workspace:
 
         if permanent:
             if p.is_dir():
-                shutil.rmtree(p)
+                _rmtree(p)
             else:
                 p.unlink()
             return {"deleted": rel_path, "permanent": True}

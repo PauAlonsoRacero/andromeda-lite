@@ -2040,12 +2040,8 @@ class AgentLoop:
 
     def _rel(self, target: str) -> str:
         """HAR-A12/UX-008: rutas relativas al espacio de trabajo; nunca /Users/… en la interfaz."""
-        root = str(getattr(getattr(self.ctx, "workspace", None), "root", "") or "")
-        if root and target.startswith(root.rstrip("/") + "/"):
-            return target[len(root.rstrip("/")) + 1:]
-        import os
-        home = os.path.expanduser("~")
-        return "~" + target[len(home):] if home and home != "/" and target.startswith(home + "/") else target
+        from app.platform_support.paths import display
+        return display(target, getattr(getattr(self.ctx, "workspace", None), "root", None))
 
     @staticmethod
     def _step_fields(ev: dict) -> dict:

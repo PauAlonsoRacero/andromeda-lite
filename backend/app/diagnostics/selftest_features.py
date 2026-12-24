@@ -11,6 +11,7 @@ from pathlib import Path
 
 from app.diagnostics.selftest import FAIL, OK, WARN, Skip
 from app.diagnostics.selftest_steps import Ctx
+from app.platform_support.fsutil import rmtree
 
 Z = "zzselftest"
 
@@ -580,9 +581,9 @@ async def git_y_mcp(x: Ctx) -> Trace:
             creadas.remove(fid)
     finally:
         await _limpiar_carpetas(x, creadas)
-        # Ambos directorios son temporales y propios de este escenario.
-        await asyncio.to_thread(shutil.rmtree, wt, ignore_errors=True)
-        await asyncio.to_thread(shutil.rmtree, repo, ignore_errors=True)
+        # Son temporales y propios.
+        await asyncio.to_thread(rmtree, wt, ignore_errors=True)
+        await asyncio.to_thread(rmtree, repo, ignore_errors=True)
     return t
 
 

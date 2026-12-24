@@ -99,6 +99,7 @@ jobs:
         env:
           ANDROMEDA_ENVIRONMENT: test
           PYTHONPATH: backend
+          PYTHONUTF8: "1"
           # QA-01: registro de las rutas HTTP realmente llamadas (tests/_rutas_llamadas.py)
           ANDROMEDA_QA_ROUTES_OUT: ${{ runner.temp }}/rutas-llamadas.json
 

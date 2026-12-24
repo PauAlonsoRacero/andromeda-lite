@@ -131,7 +131,7 @@ def test_apply_escribe_tras_permiso_con_diff():
     prompt(ag, out, sid, "dame código", mid=10)
     prompt(ag, out, sid, "/apply a.py", mid=11)
     perm = next(p for m, p in ed.calls if m == "session/request_permission")
-    assert perm["toolCall"]["kind"] == "edit" and perm["toolCall"]["content"][0] == {"type": "diff", "path": "/proj/a.py", "newText": "print(1)\n", "oldText": "viejo"}
+    assert perm["toolCall"]["kind"] == "edit" and perm["toolCall"]["content"][0] == {"type": "diff", "path": os.path.normpath(CWD + "/a.py"), "newText": "print(1)\n", "oldText": "viejo"}
     assert ed.files["/proj/a.py"] == "print(1)\n" and "Escrito a.py" in texto(ed)
     assert ed.updates[-1].get("status") == "completed" or any(u.get("status") == "completed" for u in ed.updates)
 

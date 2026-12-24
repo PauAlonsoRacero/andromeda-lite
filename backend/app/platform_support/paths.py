@@ -125,6 +125,16 @@ def config_path(name: str, **kw) -> Path:
     return data_dir(**kw) / rel
 
 
+def display(target: str, root=None) -> str:
+    """Una ruta para enseñarla: relativa a `root` o con `~`, siempre con «/». Lo que no es una ruta de ahí se queda igual."""
+    t = target.replace(os.sep, "/")
+    for base, pre in ((str(root or ""), ""), (os.path.expanduser("~"), "~/")):
+        base = base.replace(os.sep, "/").rstrip("/")
+        if base and t.startswith(base + "/"):
+            return pre + t[len(base) + 1:]
+    return target
+
+
 # ── ejecutables ──────────────────────────────────────────────────────────────
 # Una app abierta desde el Finder o el Explorador hereda un PATH mínimo y no ve Homebrew, ~/.local/bin, nvm…
 _UNIX_DIRS = ("/opt/homebrew/bin", "/opt/homebrew/sbin", "/usr/local/bin", "/usr/local/sbin", "/usr/bin", "/bin",

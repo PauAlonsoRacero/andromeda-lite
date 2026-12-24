@@ -1,6 +1,7 @@
 """HAR-01 (Plan Maestro v10): matriz de permisos generada desde el motor; una herramienta nueva sin riesgo declarado
 hace fallar la prueba (falla cerrado)."""
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -16,8 +17,8 @@ MAN = json.loads((RAIZ / "tests/manifests/riesgo_herramientas.json").read_text(e
 
 
 def test_documento_y_manifiesto_al_dia():
-    r = subprocess.run([sys.executable, str(RAIZ / "scripts/permission_matrix.py"), "--check"], capture_output=True, text=True,
-                       env={"PATH": "/usr/bin:/bin", "ANDROMEDA_ENVIRONMENT": "test", "HOME": str(RAIZ)}, timeout=120)
+    r = subprocess.run([sys.executable, str(RAIZ / "scripts/permission_matrix.py"), "--check"], capture_output=True, text=True, encoding="utf-8",
+                       env={"PATH": "/usr/bin:/bin", "ANDROMEDA_ENVIRONMENT": "test", "HOME": str(RAIZ), "SYSTEMROOT": os.environ.get("SYSTEMROOT", "")}, timeout=120)
     assert r.returncode == 0, r.stdout + r.stderr
 
 

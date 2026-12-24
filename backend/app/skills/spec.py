@@ -306,7 +306,7 @@ def parse_skill_file(path: Path | str) -> ParseResult:
             blob = fh.read(ZIP_MAX_FILE + 1)
         if len(blob) > ZIP_MAX_FILE:
             return ParseResult(errors=[Issue("archivo", f"demasiado grande (> {ZIP_MAX_FILE} bytes)", p.name)])
-        raw = blob.decode("utf-8")
+        raw = blob.decode("utf-8").replace("\r\n", "\n")     # los cortes por párrafos y secciones buscan «\n»
     except (OSError, UnicodeDecodeError) as exc:
         return ParseResult(errors=[Issue("archivo", f"no se pudo leer: {exc}", p.name)])
     return parse_text(raw, p.parent.name, p.name)

@@ -40,7 +40,7 @@ def open_read_only(path: str | Path) -> sqlite3.Connection:
 
 
 def table_storage_bytes(conn: sqlite3.Connection, names: tuple[str, ...]) -> int | None:
-    """Bytes de las tablas y sus índices, si SQLite ofrece la extensión dbstat."""
+    """Bytes de las tablas y sus índices, según la extensión dbstat; sin ella, las del archivo entero."""
     placeholders = ",".join("?" for _ in names)
     try:
         row = conn.execute(
@@ -50,5 +50,7 @@ def table_storage_bytes(conn: sqlite3.Connection, names: tuple[str, ...]) -> int
     except sqlite3.OperationalError as exc:
         if "no such table: dbstat" not in str(exc):
             raise
-        return None
+        # El SQLite de Python para Windows no trae dbstat: páginas en uso de todo el archivo
+        paginas, libres, tam = (conn.execute(f"PRAGMA {p}").fetchone()[0] for p in ("page_count", "freelist_count", "page_size"))
+        return (paginas - libres) * tam
     return int(row[0])

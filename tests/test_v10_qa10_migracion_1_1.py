@@ -158,7 +158,8 @@ def test_proceso_muerto_de_verdad_a_mitad_de_la_importacion_no_deja_medias_y_se_
         "st.ChatStore._upsert = muere\n"
         "d = Path(%r)\nrun_migrations(d / 'chats.db', st.CHAT_MIGRATIONS, backup_root=d / 'backups')\n"
         "st.import_legacy_ui_state(st.ChatStore(d / 'chats.db'), d / 'ui_state.json', d / 'backups')\n" % (str(ROOT / "backend"), str(d)))
-    env = {"PATH": os.environ.get("PATH", ""), "HOME": str(tmp_path), "ANDROMEDA_DATA_DIR": str(d)}
+    env = {"PATH": os.environ.get("PATH", ""), "HOME": str(tmp_path), "ANDROMEDA_DATA_DIR": str(d),
+           "SYSTEMROOT": os.environ.get("SYSTEMROOT", "")}
     r = subprocess.run([sys.executable, "-I", "-c", guion], env=env, capture_output=True, text=True, timeout=120)  # nosec B603
     assert r.returncode == 9, r.stderr[-400:]
     assert sqlite3.connect(d / "chats.db").execute("SELECT COUNT(*) FROM conversations").fetchone()[0] == 0      # la transacción no se confirmó
@@ -215,7 +216,8 @@ def test_proceso_muerto_de_verdad_a_mitad_de_la_migracion_de_memoria_se_completa
         "def muere(conn):\n    real(conn)\n    os._exit(9)          # tras tocar el esquema, antes de confirmar\n"
         "ms._m2_hechos_y_log = muere\n"
         "ms.SemanticMemoryStore(db_path=%r, ollama_url='http://127.0.0.1:9')\n" % (str(ROOT / "backend"), str(d / "memory.db")))
-    env = {"PATH": os.environ.get("PATH", ""), "HOME": str(tmp_path), "ANDROMEDA_DATA_DIR": str(d)}
+    env = {"PATH": os.environ.get("PATH", ""), "HOME": str(tmp_path), "ANDROMEDA_DATA_DIR": str(d),
+           "SYSTEMROOT": os.environ.get("SYSTEMROOT", "")}
     r = subprocess.run([sys.executable, "-I", "-c", guion], env=env, capture_output=True, text=True, timeout=120)  # nosec B603
     assert r.returncode == 9, r.stderr[-400:]
     con = sqlite3.connect(d / "memory.db")

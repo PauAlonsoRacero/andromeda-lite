@@ -78,7 +78,7 @@ def test_flujo_visual_se_ejecuta_igual_que_el_textual(entorno):
     for x in (a, b):
         x["trace"][-1]["args"]["path"] = "out/N.md"
         if x.get("checkpoint"):                                  # los pasos guardados citan el destino de cada ejecución
-            x["checkpoint"] = json.loads(re.sub(r"out/[01]\.md", "out/N.md", json.dumps(x["checkpoint"])))
+            x["checkpoint"] = json.loads(re.sub(r"out(?:/|\\\\)[01]\.md", "out/N.md", json.dumps(x["checkpoint"])))
     assert _sin_tiempos(a) == _sin_tiempos(b)
     assert au["pending"][0]["fingerprint"] == bu["pending"][0]["fingerprint"]
 

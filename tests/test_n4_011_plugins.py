@@ -1,6 +1,7 @@
 """N4-011 — un plugin mal tipado no tumba el catálogo ni amplía permisos. N4-001 (plugins.py) — solo se cargan paquetes
 cuyo contenido REAL en disco es el digest autorizado."""
 import json
+from pathlib import Path
 
 import pytest
 
@@ -43,7 +44,7 @@ def test_claude_plugin_con_modos_o_keywords_mal_tipados_se_rechaza(tmp_path):
         (d / "plugin.json").write_text(json.dumps({"name": pid, **meta}), encoding="utf-8")
         (d / "andromeda.json").write_text(json.dumps(extra), encoding="utf-8")
     assert [p["id"] for p in pl.catalog(tmp_path)] == ["bien"]
-    assert {e["dir"].rsplit("/", 1)[-1] for e in pl.catalog_errors()} == {"malmodo", "malkw"}
+    assert {Path(e["dir"]).name for e in pl.catalog_errors()} == {"malmodo", "malkw"}
 
 
 def test_estado_mal_tipado_no_activa_ni_ensancha_modos(tmp_path):

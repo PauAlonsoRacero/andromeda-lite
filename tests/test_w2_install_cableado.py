@@ -2,6 +2,7 @@
 rutas HTTP de /api/install/* e /api/import-preview, y actualización que sustituye al manifiesto antiguo."""
 import base64
 import json
+import os
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -178,7 +179,7 @@ def test_actualizar_sustituye_el_manifiesto_antiguo(ctx):
     assert [m["install_id"] for m in vig] == [r2["install_id"]]                         # solo la nueva está vigente
     old = im.load_manifest(ctx["sd"], m1[0]["install_id"])
     assert old["status"] == "superseded" and old["superseded_by"] == r2["install_id"]
-    assert len(im.owners(ctx["sd"])[str(ctx["root"] / "skills/a/SKILL.md")]) == 1
+    assert len(im.owners(ctx["sd"])[os.path.normcase(ctx["root"] / "skills/a/SKILL.md")]) == 1
     assert (ctx["root"] / "skills/a/SKILL.md").read_text() == "v2\n"
     assert tx.doctor(state_dir=ctx["sd"])["ok"] is True
     # desinstalar vuelve al estado ORIGINAL (no al de la v1): el archivo lo creó la v1

@@ -401,9 +401,9 @@ async def terminal(fid: str, request: Request) -> JSONResponse:
         code, output, timed_out = await commands.run_argv(argv, cwd, timeout)
     except ToolError as exc:
         raise HTTPException(400, str(exc)) from exc
-    info = await asyncio.to_thread(sandbox.detect)            # DBG-040: las sondas (subprocess, hasta 8 s) no corren en el bucle
+    info = await asyncio.to_thread(sandbox.detect)            # DBG-040: las sondas (hasta 8 s) no corren en el bucle
     return JSONResponse({"code": code, "output": output, "timed_out": timed_out, "sandbox": info.kind, "sandbox_detail": info.detail,
-                         "cwd": str(cwd.relative_to(root)) if cwd != root else ""})
+                         "cwd": cwd.relative_to(root).as_posix() if cwd != root else ""})
 
 
 # ── terminal interactiva (PTY por WebSocket, PANE-02) ───────────────────────
