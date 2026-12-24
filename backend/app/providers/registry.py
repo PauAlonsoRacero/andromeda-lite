@@ -9,7 +9,8 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-import yaml
+from app.platform_support.fastyaml import safe_load
+
 
 from .base import ModelProvider, ProviderError
 from .ollama import OllamaProvider
@@ -85,7 +86,7 @@ def registry(reload: bool = False) -> ProviderRegistry:
     if _REG is None or reload:
         entries = []
         try:
-            entries = (yaml.safe_load(_config_path().read_text(encoding="utf-8")) or {}).get("providers") or []
+            entries = (safe_load(_config_path().read_text(encoding="utf-8")) or {}).get("providers") or []
         except (OSError, ValueError):
             pass
         _REG = ProviderRegistry(entries)

@@ -10,6 +10,8 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from app.platform_support.fastyaml import safe_load
+
 DEFAULT = {"low": [1], "mid": [1, 2], "high": [3, 4], "ultra": [4]}
 LEVELS = ("low", "mid", "high", "ultra")
 _RUTA = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[3])) / "config" / "power_tiers.yaml"
@@ -17,8 +19,7 @@ _RUTA = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[3])) / "c
 
 def load(path: Path | None = None) -> dict[str, list[int]]:
     try:
-        import yaml
-        data = yaml.safe_load((path or _RUTA).read_text(encoding="utf-8")) or {}
+        data = safe_load((path or _RUTA).read_text(encoding="utf-8")) or {}
         lv = data.get("levels") or {}
         out = {k: sorted({int(x) for x in (lv.get(k) or [])}) for k in LEVELS}
         return out if all(out.values()) else dict(DEFAULT)

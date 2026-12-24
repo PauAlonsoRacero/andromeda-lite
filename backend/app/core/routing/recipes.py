@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import yaml
 
+from app.platform_support.fastyaml import safe_load
 from app.platform_support.paths import bundle_config
 
 RAIZ = bundle_config().parent
@@ -63,7 +63,7 @@ def validate(recipe: dict) -> list[str]:
 def load(path: Path | None = None) -> tuple[list[dict], list[str]]:
     p = path or RAIZ / "config" / "recipes.yaml"
     try:
-        data = yaml.safe_load(Path(p).read_text(encoding="utf-8")) or {}
+        data = safe_load(Path(p).read_text(encoding="utf-8")) or {}
     except (OSError, ValueError) as exc:
         return [], [f"recipes.yaml ilegible: {exc}"]
     ok, avisos = [], []
@@ -76,7 +76,7 @@ def load(path: Path | None = None) -> tuple[list[dict], list[str]]:
 def virtual_models(path: Path | None = None) -> dict[str, str]:
     p = path or RAIZ / "config" / "virtual_models.yaml"
     try:
-        return {**VIRTUALES_DEF, **((yaml.safe_load(Path(p).read_text(encoding="utf-8")) or {}).get("virtual_models") or {})}
+        return {**VIRTUALES_DEF, **((safe_load(Path(p).read_text(encoding="utf-8")) or {}).get("virtual_models") or {})}
     except (OSError, ValueError):
         return dict(VIRTUALES_DEF)
 

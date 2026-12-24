@@ -17,8 +17,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Awaitable, Callable
 
-import yaml
 
+from app.platform_support.fastyaml import safe_load
 from app.platform_support.paths import bundle_config
 
 RAIZ = bundle_config().parent
@@ -39,7 +39,7 @@ AVISO_MEMORIA = ("Voy a resumir la parte antigua de la conversación para ahorra
 
 def load_config(path: Path | None = None) -> dict:
     try:
-        d = yaml.safe_load((path or RAIZ / "config" / "context.yaml").read_text(encoding="utf-8")) or {}
+        d = safe_load((path or RAIZ / "config" / "context.yaml").read_text(encoding="utf-8")) or {}
     except (OSError, ValueError):
         d = {}
     cfg = json.loads(json.dumps(DEFAULTS))

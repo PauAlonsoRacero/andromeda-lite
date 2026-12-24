@@ -11,8 +11,8 @@ import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import yaml
 
+from app.platform_support.fastyaml import safe_load
 from app.platform_support.paths import bundle_config
 
 RAIZ = bundle_config().parent
@@ -93,7 +93,7 @@ def load_pct(path: Path | None = None) -> dict:
         firma = (st.st_mtime_ns, st.st_size)
         hit = _PCT_CACHE.get(str(p))
         if hit is None or hit[0] != firma:
-            d = yaml.safe_load(Path(p).read_text(encoding="utf-8")) or {}
+            d = safe_load(Path(p).read_text(encoding="utf-8")) or {}
             hit = (firma, {**DEFAULT_PCT, **(d.get("porcentajes") or {})})
             _PCT_CACHE[str(p)] = hit
         return dict(hit[1])

@@ -24,6 +24,7 @@ import re
 import threading
 import time
 from dataclasses import asdict, dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -100,6 +101,12 @@ def _stems(text: str) -> set[str]:
     return {_stem(w) for w in _norm(text)}
 
 
+@lru_cache(maxsize=2048)
+def _catalog_stems(text: str) -> frozenset[str]:
+    """Raíces de un texto del CATÁLOGO, que casi nunca cambia entre turnos. Lo que escribe la persona no pasa por aquí: no se retiene."""
+    return frozenset(_stems(text))
+
+
 def _clean(text: str, n: int = MAX_DESC) -> str:
     t = re.sub("[\\x00-\\x1f\\x7f\\u200b-\\u200f\\u202a-\\u202e\\u2066-\\u2069]", " ", str(text or ""))
     t = " ".join(t.split())
@@ -119,10 +126,19 @@ def _name_tokens(*names: str) -> tuple[str, ...]:
 
 # ── candidatos (todo local) ───────────────────────────────────────────────────────────────────────────────────────
 def _skill_desc(plugin_dir: str, skill: str) -> str:
+    path = os.path.join(str(plugin_dir), "skills", skill, "SKILL.md")
     try:
-        head = (Path(plugin_dir) / "skills" / skill / "SKILL.md").read_text(encoding="utf-8", errors="replace")[:3000]
+        st = os.stat(path)
+        return _read_desc(path, st.st_mtime_ns, st.st_size)
     except OSError:
         return ""
+
+
+@lru_cache(maxsize=1024)
+def _read_desc(path: str, _mtime: int, _size: int) -> str:
+    """Se vuelve a leer solo si el archivo cambia."""
+    with open(path, encoding="utf-8", errors="replace") as f:
+        head = f.read(3000)
     m = re.search(r"^description:\s*[\"']?(.+?)[\"']?\s*$", head, flags=re.M)
     return m.group(1) if m else ""
 
@@ -150,9 +166,16 @@ def plugin_candidates(plugins_dir: Path, data_dir: Path) -> list[Candidate]:
 
 def _quarantined(p: dict) -> bool:
     try:
-        return bool(json.loads((Path(p["dir"]) / ".claude-plugin" / "andromeda.json").read_text(encoding="utf-8")).get("quarantine"))
+        path = os.path.join(str(p["dir"]), ".claude-plugin", "andromeda.json")
+        st = os.stat(path)
+        return _read_quarantine(path, st.st_mtime_ns, st.st_size)
     except (OSError, ValueError, KeyError):
         return False
+
+
+@lru_cache(maxsize=1024)
+def _read_quarantine(path: str, _mtime: int, _size: int) -> bool:
+    return bool(json.loads(Path(path).read_text(encoding="utf-8")).get("quarantine"))
 
 
 def mcp_candidates(entries: list[dict] | None = None, installed: set[str] | None = None) -> list[Candidate]:
@@ -241,7 +264,7 @@ def _host_match(hosts, domains) -> str:
 def _generic_stems(cands: list[Candidate]) -> frozenset[str]:
     cuenta: dict[str, int] = {}
     for c in cands:
-        for w in _stems(f"{c.name} {c.description}"):
+        for w in _catalog_stems(f"{c.name} {c.description}"):
             cuenta[w] = cuenta.get(w, 0) + 1
     umbral = max(4, len(cands) // 10)
     return frozenset(w for w, n in cuenta.items() if n >= umbral)
@@ -261,7 +284,7 @@ def score(query: str, c: Candidate, *, generic: frozenset[str] = frozenset(), ho
 
 def _score(palabras, qs, c, generic, hosts, missing_tools):
     # Los nombres son menciones exactas. La raíz de «contexto» también es la de Context7.
-    propias = sorted({w for w in qs & _stems(f"{c.name} {c.description} {c.keywords}") if w not in generic})
+    propias = sorted({w for w in qs & _catalog_stems(f"{c.name} {c.description} {c.keywords}") if w not in generic})
     nombre = next((n for n in c.names if n in palabras), "")
     host = _host_match(hosts, c.domains)
     falta = next((t for t in missing_tools or () if any(n in t.lower() for n in c.names)), "")
