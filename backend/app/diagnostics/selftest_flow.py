@@ -218,6 +218,8 @@ async def main(run: Run) -> None:
         except Exception as e:                                        # noqa: BLE001
             core.logger.exception("no se pudo guardar el informe")
             run.error = (run.error or "") + f" informe: {type(e).__name__}: {e}"
+        finally:
+            run.closed = True
 
 
 def start(app, passes: int = 2, scope: str = "completa", base_url: str = "http://testserver", fwd_headers: dict | None = None) -> Run:

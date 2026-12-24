@@ -128,3 +128,12 @@ def test_modulos_nuevos_estan_enlazados_en_el_orden_pedido():
     src = (Path(__file__).resolve().parents[1] / "backend/app/diagnostics/selftest_flow.py").read_text(encoding="utf-8")
     orden = [src.index(f"await {n}(x)") for n in ("modelos", "memoria_unificada", "seguridad", "escala", "interfaz", "embeddings")]
     assert orden == sorted(orden)
+
+
+def test_el_final_se_anuncia_con_el_informe_ya_guardado():
+    from app.diagnostics.selftest import Run
+    run = Run(None, 1, "rapida")
+    run.status = "done"
+    assert run.view()["status"] == "running"
+    run.closed = True
+    assert run.view()["status"] == "done"

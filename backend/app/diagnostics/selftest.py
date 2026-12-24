@@ -167,6 +167,7 @@ class Run:
         self.total_est = 0
         self.passno = 0
         self.report_paths: dict = {}
+        self.closed = False                 # True cuando el informe ya está guardado (o ha fallado)
         self.error: str | None = None
         self.cancel = asyncio.Event()
         self.sampler: Sampler | None = None
@@ -178,7 +179,9 @@ class Run:
     # ── instantánea para la interfaz ──
     def view(self, since: int = 0) -> dict:
         c = {k: sum(1 for r in self.results if r["status"] == k) for k in (OK, WARN, FAIL, SKIP)}
-        return {"id": self.id, "status": self.status, "passes": self.passes, "pass": self.passno, "scope": self.scope,
+        # el final se anuncia cuando el informe ya se puede abrir, no antes
+        status = "running" if self.status in ("done", "error", "cancelled") and not self.closed else self.status
+        return {"id": self.id, "status": status, "passes": self.passes, "pass": self.passno, "scope": self.scope,
                 "current": self.current, "counts": c, "done": len(self.results), "total_est": self.total_est,
                 "elapsed_s": round((self.finished or time.time()) - self.started, 1), "error": self.error,
                 "results": self.results[since:], "next": len(self.results), "report": self.report_paths}

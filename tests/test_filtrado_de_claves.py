@@ -50,7 +50,9 @@ def test_la_clave_privada_se_tapa_entera(corte):
     "def suma(a, b):\n    return a + b", "commit 405e3ce1b2c3d4e5f60718293a4b5c6d7e8f90123", "El secreto está en la masa",
     "token = os.environ.get('MI_TOKEN')", "Basic information about the project", "http://localhost:8000/ruta",
 ])
-def test_el_texto_normal_no_cambia(texto):
+def test_el_texto_normal_no_cambia(texto, monkeypatch):
+    from app.security import credentials
+    monkeypatch.setattr(credentials, "_LIVE", set())          # las credenciales que otras pruebas hayan usado en este proceso
     assert redact_secrets(texto) == (texto, 0)
 
 
