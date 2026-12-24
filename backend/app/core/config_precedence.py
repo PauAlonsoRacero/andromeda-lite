@@ -59,7 +59,7 @@ def project_findings(project_root) -> list[dict]:
             p = base / name
             try:
                 if p.is_file():
-                    out.append({"file": str(p.relative_to(root)), "key": name, "action": "ignorado",
+                    out.append({"file": p.relative_to(root).as_posix(), "key": name, "action": "ignorado",
                                 "why": f"«{name}» solo se lee de la carpeta de datos del usuario: un repositorio no puede traer esa configuración"})
             except OSError:
                 pass

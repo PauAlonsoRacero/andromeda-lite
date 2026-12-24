@@ -3,6 +3,7 @@ cierran el árbol y el Job una vez), N41-016 (Job fallido: sin handles filtrados
 neutralizado (`NONE`) para que valga en cualquier Linux; Windows/AppContainer/ConPTY reales NO se prueban aquí."""
 import asyncio
 import os
+import subprocess
 import sys
 import tracemalloc
 from types import SimpleNamespace
@@ -27,6 +28,9 @@ def run(argv, tmp_path, timeout=30, stdin=None):
 
 
 def _vivo(pid):
+    if os.name == "nt":
+        r = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True, errors="replace")
+        return str(pid) in r.stdout
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
@@ -70,7 +74,7 @@ def test_stdin_grande_con_salida_grande_no_provoca_interbloqueo(tmp_path):
 
 
 def test_stdin_llega_integro_al_hijo(tmp_path):
-    code, out, _ = run([PY, "-c", "import sys; print(sys.stdin.read().upper())"], tmp_path, stdin="hola ñ".encode())
+    code, out, _ = run([PY, "-X", "utf8", "-c", "import sys; print(sys.stdin.read().upper())"], tmp_path, stdin="hola ñ".encode())
     assert code == 0 and out.strip() == "HOLA Ñ"
 
 

@@ -346,7 +346,7 @@ def test_removal_script_leaves_lite_clean_and_working(tmp_path):
         "c=TestClient(create_app(),base_url='http://127.0.0.1',client=('127.0.0.1',5));c.__enter__();"
         "print(c.get('/api/health').status_code, c.get('/api/advdiag/state',headers={'X-Andromeda-Token':'t'}).status_code)"
     )
-    env = {**{k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "TMPDIR")},
+    env = {**{k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "TMPDIR", "SYSTEMROOT")},
            "PYTHONPATH": str(copy / "backend"), "ANDROMEDA_DATA_DIR": str(tmp_path / "data")}
     p = subprocess.run([sys.executable, "-c", code], cwd=copy, env=env, capture_output=True, text=True, timeout=240)
     assert p.returncode == 0, p.stderr[-2000:]
@@ -449,7 +449,7 @@ def lite_client(tmp_path, monkeypatch):
     monkeypatch.setenv("ANDROMEDA_OLLAMA_BASE_URL", fo.url)
     from app import advanced_diag, create_app
     monkeypatch.setattr(advanced_diag, "_ollama_url", lambda: fo.url)
-    with TestClient(create_app(), base_url="http://127.0.0.1", client=("127.0.0.1", 5)) as c:
+    with TestClient(create_app(), base_url="http://127.0.0.1:9", client=("127.0.0.1", 5)) as c:     # puerto cerrado: en proceso
         yield c, fo
         advanced_diag.shutdown()
     fo.stop()

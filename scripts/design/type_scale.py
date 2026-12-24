@@ -57,7 +57,7 @@ def inventory() -> dict:
 
 
 def inline_counts() -> dict[str, int]:
-    return {str(f.relative_to(ROOT)): n for f in sorted(SRC.rglob("*.jsx"))
+    return {f.relative_to(ROOT).as_posix(): n for f in sorted(SRC.rglob("*.jsx"))
             if (n := sum(len(INLINE.findall(m)) for m in re.findall(r'style=(?:"[^"]*"|\{`[^`]*`\})', f.read_text(encoding="utf-8"))))}
 
 
@@ -117,7 +117,7 @@ def main(argv: list[str]) -> int:
             return 1
         return 1 if malos else 0
     REPORT.write_text(texto, encoding="utf-8")
-    print(f"informe: {REPORT.relative_to(ROOT)} · estilos en línea literales: {sum(inl.values())}")
+    print(f"informe: {REPORT.relative_to(ROOT).as_posix()} · estilos en línea literales: {sum(inl.values())}")
     return 0
 
 

@@ -97,7 +97,7 @@ class LiteChat:
                     cl.stream("POST", f"{self.base}/api/chat", json=body,
                               headers={"x-andromeda-token": self.token, "Accept": "text/event-stream"}) as r:
                 if r.status_code != 200:
-                    return {"http": r.status_code, "error": r.read()[:300].decode("utf-8", "replace")}
+                    return {"http": r.status_code, "error": r.read()[:300].decode("utf-8", "replace") or f"HTTP {r.status_code}"}
                 res = _parse_sse(r.iter_lines(), t0, cancel)
                 res["ttft_real"] = True
                 return res

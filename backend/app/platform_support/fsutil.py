@@ -14,6 +14,7 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import sys
 import tempfile
 import threading
 import weakref
@@ -109,3 +110,21 @@ def read_json_or(path: str | Path, default: Any) -> Any:
             os.replace(p, destino)
         logging.getLogger("andromeda.fsutil").warning("%s estaba dañado: apartado como %s", p.name, destino.name)
         return default
+
+
+def rmtree(path: str | Path, *, ignore_errors: bool = False) -> None:
+    """`shutil.rmtree` que también borra los archivos de solo lectura: en Windows no se pueden borrar y git deja así sus objetos."""
+    import shutil
+    import stat
+
+    def quitar(fn, p, _exc):
+        try:
+            os.chmod(p, stat.S_IWRITE)
+            fn(p)
+        except OSError:
+            if not ignore_errors:
+                raise
+    if os.name == "nt":
+        shutil.rmtree(path, **{"onexc" if sys.version_info >= (3, 12) else "onerror": quitar})
+    else:
+        shutil.rmtree(path, ignore_errors=ignore_errors)

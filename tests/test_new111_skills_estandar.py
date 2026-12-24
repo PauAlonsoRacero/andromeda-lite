@@ -106,7 +106,7 @@ def test_de_un_script_solo_entra_su_salida(tmp_path, monkeypatch):
     tools.call("use_skill", {"name": "actas"}, ctx)
     out = tools.call("skill_script", {"name": "actas", "file": "scripts/contar.py"}, ctx)
     assert "salida-del-script" in out and "CODIGO_FUENTE" not in out
-    assert visto["argv"][:2] == ["python3", "scripts/contar.py"]
+    assert visto["argv"][0] in ("python3", "python") and visto["argv"][1] == "scripts/contar.py"
 
 
 def _zip(name: str, front_extra: str = "") -> bytes:

@@ -314,7 +314,7 @@ class PackageStore:
             os.replace(folder, dest)                               # la instantánea verificada pasa a ser la instalada
         caps = capabilities(v["manifest"])
         entrada = {"version": ver, "digest": dg, "capabilities": caps, "format": v["format"], "unsupported": v["unsupported"],
-                   "author": author, "files": sorted(str(p.relative_to(dest)) for p in _files(dest)),
+                   "author": author, "files": sorted(p.relative_to(dest).as_posix() for p in _files(dest)),
                    "integrity": {k: integ[k] for k in ("status", "publisher", "key_id")}}
         if cur is None:
             st["packages"][name] = {**entrada, "authorized": None, "active": {"global": False, "projects": []},
@@ -440,7 +440,7 @@ class PackageStore:
                 kept.extend(str(x) for x in sorted(vdir.rglob("*")) if x.is_file())
                 continue
             for p in sorted((x for x in vdir.rglob("*") if x.is_file()), reverse=True):
-                rel = str(p.relative_to(vdir))
+                rel = p.relative_to(vdir).as_posix()
                 if rel in propios:
                     p.unlink()
                     removed += 1

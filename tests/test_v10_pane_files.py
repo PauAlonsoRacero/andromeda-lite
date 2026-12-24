@@ -129,7 +129,7 @@ def test_open_in_con_carpeta_de_code_y_sin_salirse(cli, proj, monkeypatch):
     monkeypatch.setattr("subprocess.Popen", lambda argv, **k: lanzados.append(argv))
     monkeypatch.setattr("app.routes.files._open_in_argv", lambda app_id, target: ["abrir", str(target)])
     ok = cli.post("/api/files/open-in", json={"path": "src/app.py", "app": "reveal", "folder": fid})
-    assert ok.status_code == 200 and lanzados and lanzados[0][1].endswith("src/app.py")
+    assert ok.status_code == 200 and lanzados and lanzados[0][1].replace("\\", "/").endswith("src/app.py")
     assert cli.post("/api/files/open-in", json={"path": "../fuera", "app": "default", "folder": fid}).status_code in (400, 404)
     assert cli.post("/api/files/open-in", json={"path": "x", "app": "default", "folder": "nope"}).status_code == 404
 

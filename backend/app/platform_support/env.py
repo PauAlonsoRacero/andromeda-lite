@@ -45,6 +45,8 @@ def build_child_env(purpose: str, allow: tuple | list = (), extra: dict | None =
         env.pop(k, None)
         for kk in [x for x in env if x.upper() == k]:
             env.pop(kk, None)
+    if os.name == "nt":
+        env.setdefault("PYTHONUTF8", "1")               # la salida de los hijos se lee como UTF-8; Python en Windows escribiría en cp1252
     env.update({k: str(v) for k, v in (extra or {}).items()})
     return env
 

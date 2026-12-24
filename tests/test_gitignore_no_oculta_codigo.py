@@ -23,8 +23,8 @@ def test_ningun_fuente_queda_ignorado():
         for f in fuentes:
             (tmp / f).parent.mkdir(parents=True, exist_ok=True)
             (tmp / f).write_text("", encoding="utf-8")
-        r = subprocess.run(["git", "check-ignore", "--stdin"], cwd=tmp, input="\n".join(fuentes), capture_output=True, text=True)  # nosec B603 B607
-        ignorados = [x for x in r.stdout.splitlines() if x]
+        r = subprocess.run(["git", "check-ignore", "--stdin"], cwd=tmp, input="\n".join(fuentes).encode(), capture_output=True)  # nosec B603 B607
+        ignorados = [x for x in r.stdout.decode().splitlines() if x]
     assert not ignorados, f".gitignore oculta código fuente: {ignorados[:10]}"
 
 
@@ -42,7 +42,7 @@ def test_las_fuentes_de_la_calibracion_mod03_no_quedan_ignoradas():
         for f in citadas + ["eval/results/otro-resultado-local.json"]:
             (tmp / f).parent.mkdir(parents=True, exist_ok=True)
             (tmp / f).write_text("", encoding="utf-8")
-        r = subprocess.run(["git", "check-ignore", "--stdin"], cwd=tmp, input="\n".join(citadas + ["eval/results/otro-resultado-local.json"]),
-                           capture_output=True, text=True)  # nosec B603 B607
-        ignorados = [x for x in r.stdout.splitlines() if x]
+        r = subprocess.run(["git", "check-ignore", "--stdin"], cwd=tmp, input="\n".join(citadas + ["eval/results/otro-resultado-local.json"]).encode(),
+                           capture_output=True)  # nosec B603 B607
+        ignorados = [x for x in r.stdout.decode().splitlines() if x]
     assert ignorados == ["eval/results/otro-resultado-local.json"], f"fuentes de calibración ignoradas: {ignorados}"
