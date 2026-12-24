@@ -106,7 +106,7 @@ def build_child_env(extra: dict | None = None, source: dict | None = None) -> di
     """
     import os
     source = os.environ if source is None else source
-    env: dict[str, str] = {}
+    env: dict[str, str] = {"PYTHONUTF8": "1"} if os.name == "nt" else {}  # MCP es UTF-8, no cp1252
     for key, value in source.items():
         up = key.upper()
         if up in _FROZEN_VARS:
@@ -282,7 +282,7 @@ class MCPStdioClient:
                     "clientInfo":      {"name": "andromeda", "version": "1.0.0"},
                 }, timeout=_to.get("MCP_START_S"))
             if not resp and not descubierto and (self.last_rpc_error or {}).get("code") == UNSUPPORTED_VERSION_CODE:
-                # 13-dic (informe de diagnóstico: pandoc): el servidor es sin estado (2026-07-28) pero tardó en arrancar y el
+                # 13-dic (pandoc): el servidor es sin estado (2026-07-28) pero tardó en arrancar y el
                 # `server/discover` corto caducó; luego rechazó `initialize` con -32022. Se repite el descubrimiento con el
                 # plazo de arranque en vez de dar el servidor por roto.
                 from app.platform_support import timeouts as _to
@@ -297,10 +297,8 @@ class MCPStdioClient:
             if not resp and descubierto:
                 resp = {"protocolVersion": descubierto, "serverInfo": self.server_info}   # sin estado: no hay initialize
             if not resp:
-                # El proceso arrancó pero no completó el handshake. Su stderr
-                # suele decir exactamente por qué (falta una clave, paquete no
-                # encontrado, versión incompatible…). Sin esto el usuario solo
-                # ve "sin conectar" y no tiene ninguna pista.
+                # El proceso arrancó pero no completó el handshake. Su stderr suele decir por qué
+                # (falta una clave, paquete no encontrado, versión incompatible…): se enseña.
                 await asyncio.sleep(0.2)                    # deja que el drenaje recoja lo último que escribió
                 detail = self.stderr_text()[-600:].strip()
                 self.last_error = detail.splitlines()[-1][:200] if detail else (

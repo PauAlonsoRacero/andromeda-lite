@@ -1,6 +1,7 @@
 """F45 — Alcance de credenciales: cada conector MCP solo ve lo que necesita."""
 import asyncio
 import os
+import sys
 
 import pytest
 
@@ -106,3 +107,12 @@ async def test_connect_no_ve_la_clave_de_otro_conector(monkeypatch):
     env = capturado["env"]
     assert env.get("FIGMA_API_KEY") == "clave-de-figma"
     assert "NOTION_API_KEY" not in env
+
+
+def test_en_windows_los_servidores_python_escriben_en_utf8(monkeypatch):
+    """Sin esto, un servidor con acentos en sus descripciones conectaba pero salía sin herramientas."""
+    from types import SimpleNamespace
+
+    import app.mcp.protocol as pr
+    monkeypatch.setitem(sys.modules, "os", SimpleNamespace(name="nt", environ={}, path=os.path, getenv=os.getenv))
+    assert pr.build_child_env({}, source={"PATH": "x"})["PYTHONUTF8"] == "1"
