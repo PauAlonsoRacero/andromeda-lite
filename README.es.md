@@ -19,15 +19,7 @@ Chat, un agente de programación y siete entornos para archivos de verdad, con m
 
 </div>
 
-<!-- HUECO PARA EL VÍDEO.
-     En github.com: edita este archivo, arrastra el .mp4 al editor (100 MB como máximo, 10 MB con el plan gratuito) y GitHub inserta
-     un enlace al vídeo subido. Deja ese enlace solo en su línea, en lugar del <p> de abajo.
-     En YouTube: cambia el <p> por
-     [![Ver Andromeda 1.2](docs/media/video-cover.png)](https://youtu.be/VIDEO_ID)
-     y cambia «Video coming soon» en docs/media/generar_graficos_readme.py. -->
-<p align="center">
-  <img src="docs/media/video-cover.png" alt="Presentamos Andromeda 1.2. Vídeo próximamente." width="880">
-</p>
+https://github.com/user-attachments/assets/803cca6e-5188-4b74-bee8-f908bc7378f9
 
 > **Estado: <!-- version:series -->1.2.x<!-- /version --> beta.** Los instaladores aún no están firmados y casi todas las pruebas se han hecho en Linux. Los [límites conocidos](#límites-conocidos) dicen qué falta por probar.
 

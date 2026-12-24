@@ -2,7 +2,8 @@
 
 | File | What it is |
 |---|---|
-| `banner.png`, `video-cover.png` | Header and video cover |
+| `banner.png` | Header |
+| `video-cover.png` | Cover for sharing the video outside GitHub. The README plays the video itself |
 | `social-preview.png` | Image shown when the repository is shared (GitHub: Settings → General → Social preview) |
 | `shot-*.jpg` | Screenshots of the app |
 | `chart-*-light.png`, `chart-*-dark.png` | Charts, one per GitHub theme |

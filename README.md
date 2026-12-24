@@ -19,15 +19,7 @@ Chat, a coding agent and seven environments for real files, on local models. Ope
 
 </div>
 
-<!-- VIDEO SLOT.
-     On github.com: edit this file, drag the .mp4 into the editor (100 MB at most, 10 MB on a free plan) and GitHub inserts
-     a link to the uploaded video. Put that link alone on its own line, in place of the <p> below.
-     On YouTube: replace the <p> with
-     [![Watch Andromeda 1.2](docs/media/video-cover.png)](https://youtu.be/VIDEO_ID)
-     and change "Video coming soon" in docs/media/generar_graficos_readme.py. -->
-<p align="center">
-  <img src="docs/media/video-cover.png" alt="Introducing Andromeda 1.2. Video coming soon." width="880">
-</p>
+https://github.com/user-attachments/assets/803cca6e-5188-4b74-bee8-f908bc7378f9
 
 > **Status: <!-- version:series -->1.2.x<!-- /version --> beta.** Installers are not signed yet, and most testing so far is on Linux. The [known limits](#known-limits) say what has not been tried.
 
