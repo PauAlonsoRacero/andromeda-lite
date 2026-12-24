@@ -12,7 +12,7 @@ cimientos, bibliotecas, Continuum (registro), Aegis (permisos y ejecución aisla
 
 El reparto es una decisión y no una medida: mover un módulo de grupo se revisa como cualquier cambio de diseño. No vale subir un módulo de grupo solo para que la regla pase.
 
-Deuda conocida: `skills/drafts.py` pide el catálogo completo de herramientas a `control_plane/tool_registry.py`.
+No queda ninguna dependencia en contra. Los nombres de las herramientas que valida una skill son una lista en `skills/drafts.py`, y una prueba exige que coincida con el registro real.
 
 Cómo se resuelve una dependencia hacia arriba, por orden de preferencia:
 

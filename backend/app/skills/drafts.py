@@ -36,12 +36,21 @@ _ABS_HOME = re.compile(r"(?<![\w])~/[^\s`'\")]+")
 _TOOLISH = re.compile(r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)+$")             # snake_case sin puntos ni barras: lo que parece una herramienta
 
 
+# Herramientas integradas, con todas las familias activadas y también las que solo se registran si está su programa o biblioteca:
+# una skill que las nombra es válida aunque en este equipo falten. Lista escrita para no cargar el agente al validar una skill;
+# `test_la_lista_de_herramientas_coincide_con_el_registro` falla si se queda atrás.
+TOOL_NAMES = frozenset("""
+    artifact_check artifact_create artifact_export artifact_patch artifact_read artifact_templates buscar_en_documentos cli
+    command_output command_stop context_stats copy create_document create_presentation current_time delete edit_document
+    edit_file edit_memory env_create_blueprint env_inspect env_patch_section env_visual_check fetch_url find_files find_symbol
+    grafo_proyecto grep_en_documentos leer_documento list_dir memory_create memory_edit memory_forget memory_read memory_replace
+    memory_search memory_view memory_write move query_data read_doc_chunk read_document read_file read_symbol read_tool_result
+    run_analysis run_command search_chats search_docs search_files update_plan web_search write_file
+""".split())
+
+
 def known_tool_names() -> set[str]:
-    """Herramientas integradas reales (con todas las familias activadas). Incluye las que solo se registran si está su biblioteca:
-    una skill que las nombra es válida aunque en este equipo falte (python-pptx, duckdb)."""
-    from app.control_plane.tool_registry import build_registry
-    reg = build_registry(run_command=True, web=True, documents=True, memory=True, memory_write=True)
-    return set(reg.names("act")) | set(reg.names("plan")) | {"create_presentation", "query_data"}
+    return set(TOOL_NAMES)
 
 
 def validate_draft(name: str, description: str, body: str, tools: set[str] | None = None) -> list[str]:

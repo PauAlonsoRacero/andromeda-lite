@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-**Layers that hold.** Every backend module now belongs to one engine, and an engine can only use the ones below it. The map is in `docs/dev/arch-engines.json`, `scripts/import_graph.py` checks it and the tests require it. Three dependencies that pointed the wrong way were fixed: language detection and cancellation moved down, and an artifact now prepares its own tool instead of the agent loop knowing about it. `docs/dev/adr-motores-y-duplicados.md` records which piece stays where there are two.
+**Layers that hold.** Every backend module now belongs to one engine, and an engine can only use the ones below it. The map is in `docs/dev/arch-engines.json`, `scripts/import_graph.py` checks it and the tests require it. The four dependencies that pointed the wrong way were fixed: language detection and cancellation moved down, an artifact now prepares its own tool instead of the agent loop knowing about it, and checking a skill no longer loads the agent. `docs/dev/adr-motores-y-duplicados.md` records which piece stays where there are two.
 
 **Faster turns and startup.** The plugin suggestion at the end of each turn remembers the catalog (never the message), configuration files are read with libyaml, and garbage collection waits until the backend has loaded. Same results, measured on Linux without a real model.
 
