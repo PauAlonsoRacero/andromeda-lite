@@ -241,6 +241,7 @@ def test_cada_fallo_cierra_exactamente_lo_que_se_abrio(falla, esperado_cerrados)
     assert _cerrados(k) == esperado_cerrados                       # antes: OpenProcess/handle del proceso se filtraba
 
 
+@pytest.mark.skipif(os.name == "nt", reason="en Windows metería a pytest en el Job, con su tope de memoria y procesos")
 def test_apply_job_fuera_de_windows_sigue_devolviendo_none():
     assert sandbox.apply_job(os.getpid()) is None and sandbox.try_apply_job(os.getpid()) == (None, None)
     sandbox.close_job(None)
