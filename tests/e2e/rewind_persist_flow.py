@@ -82,6 +82,9 @@ with sync_playwright() as p:
     expect(pg.locator(".msg-user")).to_have_count(2, timeout=15000)       # vuelve la conversación retirada
     esperar_archivo(b"nuevo\n")                                           # y el código
     expect(pg.get_by_test_id("rewind-redo")).to_have_count(0)
+    limite = time.time() + 10                                             # se borra tras pintar la interfaz: se espera al archivo
+    while (DATA / "rewind_queue.json").exists() and time.time() < limite:
+        time.sleep(0.1)
     assert not (DATA / "rewind_queue.json").exists(), "rehacer consume la cola"
     assert not errs, errs
     b.close()
