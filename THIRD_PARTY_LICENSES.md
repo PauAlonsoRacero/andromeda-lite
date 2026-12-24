@@ -12,7 +12,7 @@ Andromeda Lite es MIT (ver `LICENSE`). Este archivo lo genera `scripts/gen_third
 | anyio | 4.15.1 | MIT |
 | arrow | 1.4.0 | Apache Software License |
 | attrs | 26.1.0 | MIT |
-| av | 19.0.1 | BSD-3-Clause |
+| av | 19.0.2 | BSD-3-Clause |
 | babel | 2.18.0 | BSD License |
 | boolean-py | 5.0 | BSD-2-Clause |
 | bottle | 0.13.4 | MIT License |

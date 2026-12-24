@@ -149,7 +149,7 @@ def comprobar(bin_: str | None, espera: float = 90.0, bundle: Path | None = None
         C.append({"id": id_, "estado": estado, "detalle": detalle})
         return estado == "ok"
 
-    with tempfile.TemporaryDirectory(prefix="andromeda-qa09-") as td:
+    with tempfile.TemporaryDirectory(prefix="andromeda-qa09-", ignore_cleanup_errors=True) as td:
         tmp = Path(td)
         inst = Instancia(bin_, tmp, espera)
         try:

@@ -14,7 +14,7 @@ def alturas(ch):
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = p.chromium.launch(args=["--disable-3d-apis"])      # sin GPU, el fondo animado (WebGL por software) deja la interfaz a 2-8 fps: se prueba con el fondo fijo
     pg = b.new_page(viewport={"width": 1400, "height": 1000}, accept_downloads=True, device_scale_factor=2)
     errs, pedidos = [], []
     pg.on("pageerror", lambda e: errs.append(str(e)))

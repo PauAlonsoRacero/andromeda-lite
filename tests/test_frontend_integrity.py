@@ -6,6 +6,7 @@ Pau "Can't find variable: PromptCatalog" y el menú "settings.prompts".
 from _i18n import i18n_text  # VIS-11: textos en frontend/src/i18n/<idioma>.js
 import glob
 import re
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -32,7 +33,9 @@ def test_eslint_finds_no_undefined_names():
     eslint = FRONT / "node_modules/.bin/eslint"
     if not eslint.exists() or not shutil.which("node"):
         return   # sin dependencias del frontend en este entorno; la CI lo cubre
-    r = subprocess.run([str(eslint), "src"], cwd=FRONT, capture_output=True, text=True, timeout=240)
+    if os.name == "nt":
+        eslint = eslint.with_suffix(".cmd")
+    r = subprocess.run([str(eslint), "src"], cwd=FRONT, capture_output=True, text=True, encoding="utf-8", timeout=240)
     assert r.returncode == 0, r.stdout[-3000:]
 
 

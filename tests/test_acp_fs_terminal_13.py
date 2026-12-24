@@ -2,6 +2,7 @@
 import importlib.util
 import io
 import json
+import os
 import threading
 from pathlib import Path
 
@@ -12,7 +13,14 @@ spec = importlib.util.spec_from_file_location("andromeda_cli_acp2", ROOT / "cli"
 cli = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cli)
 
-CWD = "/proj"
+UNIDAD = "C:" if os.name == "nt" else ""          # en Windows una ruta absoluta lleva unidad
+CWD = UNIDAD + "/proj"
+URI = f"file:///{UNIDAD}/" if UNIDAD else "file:///"
+
+
+def _posix(params):
+    """Las rutas que recibe el editor, sin unidad y con «/», para compararlas igual en todos los sistemas."""
+    return {k: v.replace("\\", "/").removeprefix(UNIDAD) if k in ("path", "cwd") and isinstance(v, str) else v for k, v in params.items()}
 
 
 class Editor:
@@ -36,7 +44,7 @@ class Editor:
         ag.send = send
 
     def _answer(self, req):
-        m, p = req["method"], req["params"]
+        m, p = req["method"], _posix(req["params"])
         self.calls.append((m, p))
         res = {}
         if m == "fs/read_text_file":
@@ -111,9 +119,9 @@ def test_resource_link_y_embebido_van_al_prompt():
     vistos = []
     ag, ed, out, sid = montar(files={"/proj/a.py": "def f(): pass"})
     ag.stream = lambda u, p, t, c, e: (vistos.append(p), c({}))
-    prompt(ag, out, sid, "", blocks=[{"type": "text", "text": "explica"}, {"type": "resource_link", "uri": "file:///proj/a.py", "name": "a.py"},
-                                     {"type": "resource", "resource": {"uri": "file:///proj/b.py", "text": "BBB"}},
-                                     {"type": "resource_link", "uri": "file:///proj/.env", "name": ".env"}])
+    prompt(ag, out, sid, "", blocks=[{"type": "text", "text": "explica"}, {"type": "resource_link", "uri": URI + "proj/a.py", "name": "a.py"},
+                                     {"type": "resource", "resource": {"uri": URI + "proj/b.py", "text": "BBB"}},
+                                     {"type": "resource_link", "uri": URI + "proj/.env", "name": ".env"}])
     p = vistos[0]["prompt"]
     assert "def f(): pass" in p and "BBB" in p and "S=1" not in p and "[recurso mencionado: .env]" in p
 
@@ -123,7 +131,7 @@ def test_apply_escribe_tras_permiso_con_diff():
     prompt(ag, out, sid, "dame código", mid=10)
     prompt(ag, out, sid, "/apply a.py", mid=11)
     perm = next(p for m, p in ed.calls if m == "session/request_permission")
-    assert perm["toolCall"]["kind"] == "edit" and perm["toolCall"]["content"][0] == {"type": "diff", "path": "/proj/a.py", "newText": "print(1)\n", "oldText": "viejo"}
+    assert perm["toolCall"]["kind"] == "edit" and perm["toolCall"]["content"][0] == {"type": "diff", "path": os.path.normpath(CWD + "/a.py"), "newText": "print(1)\n", "oldText": "viejo"}
     assert ed.files["/proj/a.py"] == "print(1)\n" and "Escrito a.py" in texto(ed)
     assert ed.updates[-1].get("status") == "completed" or any(u.get("status") == "completed" for u in ed.updates)
 
@@ -149,7 +157,7 @@ def test_run_pide_permiso_usa_el_terminal_y_guarda_la_salida():
     t = ed.tools()
     assert t.index("session/request_permission") < t.index("terminal/create") < t.index("terminal/output") < t.index("terminal/release")
     crea = next(p for m, p in ed.calls if m == "terminal/create")
-    assert crea["command"] == "pytest" and crea["args"] == ["-q", "mi carpeta"] and crea["cwd"] == CWD
+    assert crea["command"] == "pytest" and crea["args"] == ["-q", "mi carpeta"] and crea["cwd"] == "/proj"
     assert "código 0" in texto(ed) and "3 passed" in ag.sessions[sid]["history"][-1]["content"]
 
 
@@ -193,8 +201,8 @@ def test_editor_que_se_va_no_cuelga_al_agente():
 
 
 def test_rutas_uri():
-    assert cli.acp_resolve_path("/proj", "file:///proj/a%20b.py") == "/proj/a b.py"
-    assert cli.acp_resolve_path("/proj", "") is None and cli.acp_resolve_path("/proj", "/proj") is None
+    assert cli.acp_resolve_path(CWD, URI + "proj/a%20b.py") == os.path.normpath(CWD + "/a b.py")
+    assert cli.acp_resolve_path(CWD, "") is None and cli.acp_resolve_path(CWD, CWD) is None
 
 
 def test_ruta_assess_del_backend(tmp_path, monkeypatch):

@@ -64,7 +64,10 @@ def _walk(root: Path):
 
 def _sig(path) -> tuple[int, int, int] | None:
     """C3: firma barata de un archivo de la copia (tamaño, mtime_ns, ctime_ns). ctime no se puede fijar desde fuera:
-    cualquier escritura del hijo la cambia, así que una firma igual a la tomada al copiar implica contenido intacto."""
+    cualquier escritura del hijo la cambia, así que una firma igual a la tomada al copiar implica contenido intacto. En Windows ctime es
+    la fecha de creación y no sirve: sin firma, siempre se compara el contenido."""
+    if os.name == "nt":
+        return None
     try:
         st = os.stat(path, follow_symlinks=False)
     except OSError:

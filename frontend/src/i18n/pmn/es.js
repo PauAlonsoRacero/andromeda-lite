@@ -578,5 +578,8 @@ export default {
     'pmn.shot_desktop': "Escritorio",
     'pmn.shot_mobile': "Móvil",
     'pmn.agent_editor': "Editor",
+    'pmn.left_title': "El comando ha dejado esto",
+    'pmn.left_keep': "Dejarlos",
+    'pmn.left_undo': "Deshacer",
     'pmn.gate_ok': "Seguir",
 }

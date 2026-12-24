@@ -79,7 +79,7 @@ def evaluate(dataset_path: Path) -> dict:
     hw = _hardware()
     active = reg.get_active()
 
-    cases = [json.loads(line) for line in dataset_path.read_text().splitlines() if line.strip()]
+    cases = [json.loads(line) for line in dataset_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     rows = []
     dom_ok = spec_ok = tier_ok = 0
     tier_err_sum = 0

@@ -9,13 +9,13 @@ import sys
 
 ruta = sys.argv[1]
 try:
-    E = json.load(open(ruta))
+    E = json.load(open(ruta, encoding="utf-8"))
 except (OSError, ValueError):
     E = {"llamadas": [], "tasks": {}, "n": 0}
 
 
 def guardar():
-    json.dump(E, open(ruta, "w"))
+    json.dump(E, open(ruta, "w", encoding="utf-8"))
 
 
 def send(i, result=None, error=None):

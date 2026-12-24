@@ -3,6 +3,7 @@ cierran el árbol y el Job una vez), N41-016 (Job fallido: sin handles filtrados
 neutralizado (`NONE`) para que valga en cualquier Linux; Windows/AppContainer/ConPTY reales NO se prueban aquí."""
 import asyncio
 import os
+import subprocess
 import sys
 import tracemalloc
 from types import SimpleNamespace
@@ -27,12 +28,15 @@ def run(argv, tmp_path, timeout=30, stdin=None):
 
 
 def _vivo(pid):
+    if os.name == "nt":
+        r = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True, errors="replace")
+        return str(pid) in r.stdout
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
         return False
     try:                                                         # un zombi aún «existe»: se mira su estado
-        return open(f"/proc/{pid}/stat").read().split(")")[-1].split()[0] != "Z"
+        return open(f"/proc/{pid}/stat", encoding="utf-8").read().split(")")[-1].split()[0] != "Z"
     except OSError:
         return False
 
@@ -70,7 +74,7 @@ def test_stdin_grande_con_salida_grande_no_provoca_interbloqueo(tmp_path):
 
 
 def test_stdin_llega_integro_al_hijo(tmp_path):
-    code, out, _ = run([PY, "-c", "import sys; print(sys.stdin.read().upper())"], tmp_path, stdin="hola ñ".encode())
+    code, out, _ = run([PY, "-X", "utf8", "-c", "import sys; print(sys.stdin.read().upper())"], tmp_path, stdin="hola ñ".encode())
     assert code == 0 and out.strip() == "HOLA Ñ"
 
 
@@ -241,6 +245,7 @@ def test_cada_fallo_cierra_exactamente_lo_que_se_abrio(falla, esperado_cerrados)
     assert _cerrados(k) == esperado_cerrados                       # antes: OpenProcess/handle del proceso se filtraba
 
 
+@pytest.mark.skipif(os.name == "nt", reason="en Windows metería a pytest en el Job, con su tope de memoria y procesos")
 def test_apply_job_fuera_de_windows_sigue_devolviendo_none():
     assert sandbox.apply_job(os.getpid()) is None and sandbox.try_apply_job(os.getpid()) == (None, None)
     sandbox.close_job(None)

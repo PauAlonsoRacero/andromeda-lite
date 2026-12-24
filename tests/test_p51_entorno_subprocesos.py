@@ -1,6 +1,7 @@
 """P51 · el entorno de los subprocesos no lleva secretos del padre; lo marcado deny no pasa nunca; S5 sin sudo."""
 import inspect
 import json
+import os
 
 from app.core import envutil
 
@@ -10,7 +11,7 @@ PADRE = {"PATH": "/usr/bin", "HOME": "/h", "LANG": "es_ES.UTF-8", "OPENAI_API_KE
 
 def test_entorno_minimo_sin_secretos():
     env = envutil.build_child_env("x", source=PADRE)
-    assert env == {"PATH": "/usr/bin", "HOME": "/h", "LANG": "es_ES.UTF-8"}
+    assert env == {"PATH": "/usr/bin", "HOME": "/h", "LANG": "es_ES.UTF-8", **({"PYTHONUTF8": "1"} if os.name == "nt" else {})}
     assert envutil.build_child_env("x", network=True, source=PADRE)["HTTPS_PROXY"] == "http://p"
     assert envutil.build_child_env("x", allow=("GITHUB_TOKEN",), source=PADRE)["GITHUB_TOKEN"] == "ghp_x"
 

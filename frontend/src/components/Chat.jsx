@@ -1,3 +1,5 @@
+import { fetchChatModels } from '../services/chatModels.js'
+import IncognitoIntro from './IncognitoIntro.jsx'
 import '../styles/Chat.css'
 import { approvalWipe } from '../services/approvalWipe.js'
 import { t as t17 } from './../stores/i18n.js'
@@ -341,20 +343,17 @@ export default function Chat(props) {
   // Cargar modelos disponibles en Ollama para el selector manual.
   // Se refresca cada 20s para que un modelo recién descargado aparezca solo,
   // sin reiniciar Andromeda (plug & play).
+  const loadModels = async () => {
+    const list = await fetchChatModels()
+    if (!list) return
+    setOllamaModels(list)
+    const names = list.map(m => m?.name ?? m)
+    const fm = untrack(forceModel)
+    if (fm && names.length && !names.includes(fm)) setForceModel('')   // el forzado ya no existe
+  }
   createEffect(() => {
-    const load = () => fetch('/api/models/ollama')
-      .then(r => r.json())
-      .then(d => {
-        // Solo modelos con los que se puede conversar (los de embeddings no sirven) y, si el forzado ya no existe, vuelve a automático
-        const list = (d.models || []).filter(m => !/embed|bge|nomic|minilm|e5-|rerank/i.test(String(m?.name ?? m)))
-        setOllamaModels(list)
-        const names = list.map(m => m?.name ?? m)
-        const fm = untrack(forceModel)
-        if (fm && names.length && !names.includes(fm)) setForceModel('')
-      })
-      .catch(() => {})
-    load()
-    const id = setInterval(() => { if (!document.hidden) load() }, 20000)   // en segundo plano no se sondea
+    loadModels()
+    const id = setInterval(() => { if (!document.hidden) loadModels() }, 20000)   // en segundo plano no se sondea
     onCleanup(() => clearInterval(id))
   })
 
@@ -642,7 +641,8 @@ export default function Chat(props) {
     if (props.codeView && !code.folderId) { failMessage(reqId, `${t('code.pick_first')}`); return }
 
     if (useAgent) {                                     // ── Modo agente: /api/agent/jobs con pasos y aprobaciones
-      const model = selectedAgent
+      const model = selectedAgent || (await loadModels(), ollamaModels()[0])   // recién abierta: espera la lista
+      if (!selectedAgent) { if (!isRequestLive(reqId)) return; agentContext.power = selectedBoost || boostLevel(model) || undefined }
       if (!model) { failMessage(reqId, `${t('ag.no_model')}`); return }
       const hist = props.codeView ? codeHistory(histSnap, prompt, privateChat ? null : compactOf(sendConv)) : histSnap
         .filter(m => !m.streaming && !m.error && m.content && m.role)
@@ -1227,9 +1227,7 @@ export default function Chat(props) {
                   </Show>
                 </Show>
                 <Show when={sysOk() && specOk()}>
-                  <Show when={isPro()} fallback={t('incognito.subtitle')}>
-                    {t('chat.pro_subtitle')}
-                  </Show>
+                  <IncognitoIntro on={props.incognito?.()} />
                 </Show>
               </div>
 

@@ -18,7 +18,9 @@ Changes in each public release, newest first. The format follows [Keep a Changel
 
 **A new engine.** The backend is now organised in layers, every action goes through one permission gate, and long results stay on disk so the context stays small. Memory search is about ten times faster than in 1.1.
 
-The installers are not signed yet. What has not been tested is in the README, under *Known limits*.
+**Files that run on their own.** Andromeda asks before writing files that another program runs later, such as Python environments, git hooks and the settings of your editor or of other assistants. After each command it also checks whether the command left any: it switches them off first, then you choose *Keep them* or *Undo*. If nobody answers, they stay undone, in the folder's trash. Installing packages or creating an environment with its usual command does not ask again.
+
+The installers are not signed yet, and the one for Windows is a beta. What has not been tested is in the README, under *Known limits*.
 
 ## [1.1.0] — 2026-09-26
 

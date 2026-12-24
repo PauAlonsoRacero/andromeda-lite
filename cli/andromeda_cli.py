@@ -2371,9 +2371,9 @@ def acp_resolve_path(cwd: str, ref: str) -> str | None:
 
 class AcpAgent:
     """`harness=True` (NEW-59, lo que usa `andromeda acp` salvo `--chat`): el prompt va al MISMO agente que la app
-    (/api/agent/jobs, modo «ask»), sus aprobaciones se preguntan al editor y /apply y /run consultan antes la política del
+    (/api/agent/jobs, modo «ask»), sus aprobaciones se preguntan al editor y /apply y /run consultan la política del
     harness (/api/agent/acp/check). El ámbito es la carpeta registrada en Andromeda que coincide con el `cwd` del editor; si no
-    hay ninguna, el espacio de trabajo de Andromeda (nunca una ruta libre). `harness=False`: modo antiguo, solo chat."""
+    hay ninguna, el espacio de trabajo de Andromeda. `harness=False`: modo antiguo, solo chat."""
 
     def __init__(self, base_url: str, out=None, stream=None, post=None, get=None, harness: bool = False, poll: float = 0.6):
         self.base_url, self.out, self.stream = base_url, out or sys.stdout, stream or _stream_post
@@ -2671,7 +2671,7 @@ class AcpAgent:
             return f"Escrito {os.path.relpath(path, ses['cwd'])}."
         # run
         try:
-            argv = shlex.split(arg, posix=(os.name != "nt"))
+            argv = shlex.split(arg.replace("\\", "\\\\") if os.name == "nt" else arg)
         except ValueError as exc:
             return f"Comando mal formado: {exc}"
         if not argv:

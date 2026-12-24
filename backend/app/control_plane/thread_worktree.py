@@ -128,6 +128,13 @@ def _merge3(ours: bytes, base: bytes, theirs: bytes) -> bytes | None:
         return (Path(d) / "ours").read_bytes()
 
 
+def _same_eol(ours: bytes | None, data: bytes | None) -> bytes | None:
+    """`data` con los finales de línea de la carpeta. Git para Windows guarda LF y deja CRLF en los archivos: no es un cambio de la persona."""
+    if ours is None or data is None or b"\0" in data[:8000] or b"\r\n" not in ours or b"\r\n" in data:
+        return data
+    return data.replace(b"\n", b"\r\n")
+
+
 def _base_bytes(top: Path, base: str, path: str) -> bytes | None:
     import subprocess
     try:                                                               # binario: `cg.run` decodifica texto
@@ -159,6 +166,7 @@ def apply(wt: dict, folder: Path, conv: str, label: str) -> dict:
         base = _base_bytes(top, wt["base"], path)
         theirs = src.read_bytes() if op == "write" else None
         ours = dst.read_bytes() if dst.is_file() else None
+        base, theirs = _same_eol(ours, base), _same_eol(ours, theirs)
         if ours == theirs:
             continue
         if ours == base:

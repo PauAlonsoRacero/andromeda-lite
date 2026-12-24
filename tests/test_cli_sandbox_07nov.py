@@ -57,7 +57,7 @@ def test_path_ampliado_encuentra_homebrew(monkeypatch, tmp_path):
     b.mkdir()
     (b / "gh").write_text("#!/bin/sh\n")
     (b / "gh").chmod(0o755)
-    monkeypatch.setenv("PATH", "/usr/bin:/bin")                         # PATH de una app abierta desde el Finder
+    monkeypatch.setenv("PATH", str(tmp_path / "sistema"))               # como desde el Finder: sin las carpetas de Homebrew (ni un `gh` del equipo)
     from app.core import paths
     monkeypatch.setattr(paths, "_UNIX_DIRS", (str(b),))                 # CORE-01: la lista vive en core/paths.py
     assert cr.which("gh") == str(b / "gh")

@@ -363,7 +363,7 @@ def _harness_json(p: Path, sha_tools: str, perfil=None):
     us.append({"modelo": "a:8b", "tool_mode": "native", "suite": "tools", "tarea": "x", "rep": 1, "exito": False, "no_aplicable": True,
                "errores": {}})
     p.write_text(json.dumps({"herramienta": "eval.harness_multi", "fecha_inicio": "2026-11-24", "unidades": us,
-                             "parametros": {"perfil": perfil}, "comparabilidad": {"tareas_sha": {"tools": sha_tools, "code": "c1"}}}))
+                             "parametros": {"perfil": perfil}, "comparabilidad": {"tareas_sha": {"tools": sha_tools, "code": "c1"}}}), encoding="utf-8")
 
 
 def test_6_comparar_harness_con_evaluacion_y_marcar_lo_no_comparable(tmp_path):

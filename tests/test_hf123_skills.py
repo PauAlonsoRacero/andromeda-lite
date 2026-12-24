@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import http.server
 import json
+import os
 import subprocess
 import sys
 import threading
@@ -283,8 +284,8 @@ def test_los_non_triggers_no_bloquean_peticiones_legitimas(prompt, sid):
 
 
 def _correr(sid, *args):
-    r = subprocess.run([sys.executable, "-I", "-B", str(SCRIPT[sid]), *map(str, args)], capture_output=True, text=True, timeout=60, encoding="utf-8",
-                       env={"PATH": "/usr/bin:/bin", "PYTHONIOENCODING": "utf-8"}, check=False)
+    r = subprocess.run([sys.executable, "-I", "-X", "utf8", "-B", str(SCRIPT[sid]), *map(str, args)], capture_output=True, text=True, timeout=60, encoding="utf-8",
+                       env={"PATH": "/usr/bin:/bin", "SYSTEMROOT": os.environ.get("SYSTEMROOT", "")}, check=False)
     return r.returncode, r.stdout
 
 

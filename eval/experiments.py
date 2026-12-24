@@ -506,7 +506,7 @@ class Experiment:
             row["staging"] = []
             for k, v in staged.items():
                 for name, text in (v.items() if isinstance(v, dict) else [(f"{k}.txt", v)]):
-                    row["staging"].append(str(self.write_staging(cand["id"], str(name), str(text)).relative_to(self.dir)))
+                    row["staging"].append(self.write_staging(cand["id"], str(name), str(text)).relative_to(self.dir).as_posix())
             row["staging_note"] = "scripts/plugins en staging: sin ejecutar ni medir; requieren revisión humana"
         cfg = apply_changes(incumbent, ch)
         row["changes"] = ch

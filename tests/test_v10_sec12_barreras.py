@@ -52,8 +52,9 @@ def test_B_ENV_1_el_entorno_de_los_procesos_hijos_no_lleva_token_ni_claves(monke
         monkeypatch.setenv(k, v)
     env = minimal_env()
     assert not any("CANARIO" in v for v in env.values()), sorted(env)
-    assert set(env) <= {"PATH", "HOME", "USERPROFILE", "SYSTEMROOT", "LANG", "TEMP", "TMP", "TMPDIR", "LC_ALL", "LC_CTYPE", "TERM",
-                        "SHELL", "USER", "LOGNAME", "PYTHONIOENCODING", "PYTHONUTF8", "COMSPEC", "PATHEXT", "WINDIR"} | {k for k in env if k.startswith("LC_")}
+    assert {k.upper() for k in env} <= {"PATH", "HOME", "USERPROFILE", "SYSTEMROOT", "LANG", "TEMP", "TMP", "TMPDIR", "LC_ALL", "LC_CTYPE", "TERM",
+                        "SHELL", "USER", "LOGNAME", "PYTHONIOENCODING", "PYTHONUTF8", "COMSPEC", "PATHEXT", "WINDIR", "APPDATA", "LOCALAPPDATA",
+                        "PROGRAMDATA", "PROGRAMFILES", "PROGRAMFILES(X86)", "SYSTEMDRIVE", "HOMEDRIVE", "HOMEPATH"} | {k for k in env if k.startswith("LC_")}
 
 
 @pytest.mark.skipif(os.name == "nt", reason="crear enlaces simbólicos en Windows exige privilegios")

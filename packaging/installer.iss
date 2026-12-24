@@ -99,7 +99,7 @@ begin
 end;
 
 // Al desinstalar, preguntar si borrar también los datos del usuario (memorias,
-// conversaciones, configuración). Por defecto NO se borran.
+// conversaciones, configuración). Por defecto, y si se desinstala en silencio, NO se borran.
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   DataDir: String;
@@ -109,9 +109,9 @@ begin
     DataDir := ExpandConstant('{userappdata}\Andromeda');
     if DirExists(DataDir) then
     begin
-      if MsgBox('¿Borrar también tus datos de Andromeda (memorias, conversaciones y ajustes)?'
+      if SuppressibleMsgBox('¿Borrar también tus datos de Andromeda (memorias, conversaciones y ajustes)?'
                 + #13#10 + 'Si eliges No, se conservarán para una futura reinstalación.',
-                mbConfirmation, MB_YESNO) = IDYES then
+                mbConfirmation, MB_YESNO, IDNO) = IDYES then
         DelTree(DataDir, True, True, True);
     end;
   end;

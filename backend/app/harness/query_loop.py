@@ -15,8 +15,8 @@ from collections.abc import Awaitable, Callable
 
 from app.agent import budget
 from app.harness.engine import QUERY_ENGINE, QueryContext
-from app.agent import progress   # NOPROG (30-nov)
-from app.agent import result_check as _result_check   # TC-RES (1-dic)
+from app.agent import progress, result_check as _result_check
+from app.harness import command_review as _review
 from app.agent.resume import replay_class
 from app.execution.tools import STEP_INFO, ToolArgError, ToolContext, ToolError, ToolRegistry
 from app.providers.tool_parse import _THINK_ANY_RE, _THINK_RE, MAX_CALLS_PER_ROUND, _cargar_tolerante, _como_llamada, _primer_objeto, parse_structured, parse_structured_rescatando, rescue_calls, sin_think, strip_fence, textos_no_del_modelo
@@ -25,7 +25,7 @@ SUBTASK_ROUNDS, SUBTASK_TOKENS, SUBTASK_SECONDS, SUBTASK_CHARS = 6, 8000, 90.0, 
 
 
 def _reflexion_activa() -> bool:
-    """TC-REF: reflexión estructurada tras errores repetidos de herramienta. Apagado: `ANDROMEDA_REFLECT=0`."""
+    """TC-REF: reflexión tras errores. Apagado: `ANDROMEDA_REFLECT=0`."""
     import os
     return os.environ.get("ANDROMEDA_REFLECT", "").strip().lower() not in ("0", "false", "no", "off")
 
@@ -2040,12 +2040,8 @@ class AgentLoop:
 
     def _rel(self, target: str) -> str:
         """HAR-A12/UX-008: rutas relativas al espacio de trabajo; nunca /Users/… en la interfaz."""
-        root = str(getattr(getattr(self.ctx, "workspace", None), "root", "") or "")
-        if root and target.startswith(root.rstrip("/") + "/"):
-            return target[len(root.rstrip("/")) + 1:]
-        import os
-        home = os.path.expanduser("~")
-        return "~" + target[len(home):] if home and home != "/" and target.startswith(home + "/") else target
+        from app.platform_support.paths import display
+        return display(target, getattr(getattr(self.ctx, "workspace", None), "root", None))
 
     @staticmethod
     def _step_fields(ev: dict) -> dict:
@@ -2340,7 +2336,7 @@ class AgentLoop:
                     if self.engine is not None:                              # AND-70: solo lo que pasó el pipeline puede pedir credenciales acotadas
                         self.ctx.extra["permission_decision"] = "allow"
                     try:
-                        res = await self._exec_tool(name, args, tool)
+                        res = await _review.run(self, name, args, tool)
                     finally:
                         self.ctx.extra.pop("permission_decision", None)
             except Cancelled:

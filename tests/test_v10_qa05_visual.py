@@ -81,7 +81,7 @@ def test_plan_de_combos_cubre_diseños_temas_e_incognito():
 def test_la_clave_de_plataforma_separa_las_bases():
     k = vr.platform_key()
     assert k.endswith("-chromium") and k.split("-")[0] in ("linux", "macos", "windows")
-    assert str(vr.BASE_ROOT).endswith("tests/visual/app")
+    assert vr.BASE_ROOT.as_posix().endswith("tests/visual/app")
 
 
 # ── app real ───────────────────────────────────────────────────────────────────────────────────

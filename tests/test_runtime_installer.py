@@ -22,9 +22,10 @@ def test_search_path_includes_common_install_dirs(monkeypatch):
     import os
     from app.mcp import runtime_installer as ri
     monkeypatch.setattr(ri.os.path, "isdir", lambda p: True)
-    path = ri.search_path()
-    assert os.path.expanduser("~/.local/bin") in path
-    assert os.path.expanduser("~/.cargo/bin") in path
+    path = ri.search_path().replace("\\", "/")
+    casa = os.path.expanduser("~").replace("\\", "/")
+    assert f"{casa}/.local/bin" in path
+    assert f"{casa}/.cargo/bin" in path
 
 
 def test_ensure_path_is_idempotent():

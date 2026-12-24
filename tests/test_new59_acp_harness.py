@@ -3,10 +3,14 @@ aprobaciones del harness se preguntan al editor y una acción denegada no se eje
 (/api/agent/acp/check) antes de pedir permiso al editor. Backend simulado en el lado CLI; ruta real con TestClient."""
 import io
 import json
+import os
 import threading
 import time
 
 import cli.andromeda_cli as cli
+
+
+PROJ = os.path.abspath("/proj")
 
 
 def _lineas(out):
@@ -38,7 +42,7 @@ class Backend:
 
     def get(self, url, timeout=0):
         if "/api/code/folders" in url:
-            return {"folders": [{"id": "f1", "path": "/proj"}]}
+            return {"folders": [{"id": "f1", "path": PROJ}]}
         if "/api/models/ollama" in url:
             return {"models": ["m1"]}
         if not self.approved.is_set():
@@ -52,7 +56,7 @@ def _agente(be, opcion):
     out = io.StringIO()
     ag = cli.AcpAgent("http://b", out=out, stream=lambda *a: None, post=be.post, get=be.get, harness=True, poll=0.01)
     ag.handle({"jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {"protocolVersion": 1, "clientCapabilities": {}}})
-    ag.handle({"jsonrpc": "2.0", "id": 1, "method": "session/new", "params": {"cwd": "/proj", "mcpServers": []}})
+    ag.handle({"jsonrpc": "2.0", "id": 1, "method": "session/new", "params": {"cwd": PROJ, "mcpServers": []}})
     sid = _lineas(out)[1]["result"]["sessionId"]
     ag.handle({"jsonrpc": "2.0", "id": 2, "method": "session/prompt", "params": {"sessionId": sid, "prompt": [{"type": "text", "text": "crea a.txt"}]}})
     for _ in range(300):                                          # el editor contesta la petición de permiso
@@ -87,7 +91,7 @@ def test_apply_y_run_pasan_por_la_politica():
     ag = cli.AcpAgent("http://b", out=out, stream=lambda *a: None, post=be.post, get=be.get, harness=True)
     ag.client_caps = {"fs": {"readTextFile": False, "writeTextFile": True}, "terminal": True}
     ses = {"history": [{"role": "assistant", "content": "```py\nprint(1)\n```"}], "cancel": threading.Event(), "busy": False,
-           "cwd": "/proj", "folder_id": "f1"}
+           "cwd": PROJ, "folder_id": "f1"}
     assert "política" in ag._command("s", ses, "/apply a.py")
     assert "política" in ag._command("s", ses, "/run ls")
     assert not any(m.get("method") == "session/request_permission" for m in _lineas(out))     # denegado: ni se pregunta

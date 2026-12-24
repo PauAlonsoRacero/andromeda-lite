@@ -193,6 +193,17 @@ def test_project_menu_follows_trigger(tmp_path):
         }""", timeout=3500)
         p.keyboard.press("Escape")
         expect(trigger).to_be_focused()
+        # con el ratón de vuelta sobre el botón, su etiqueta no debe salir: se quedaba ella el Escape y el menú seguía abierto
+        for _ in range(3):
+            trigger.click()
+            expect(p.locator(".ctxm")).to_be_visible()
+            p.mouse.move(5, 5)
+            p.wait_for_timeout(200)
+            trigger.hover()
+            p.wait_for_timeout(800)
+            expect(p.locator(".and-tooltip")).to_have_count(0)
+            p.keyboard.press("Escape")
+            expect(trigger).to_be_focused()
         trigger.click()
         p.locator(".ctxm-it").filter(has_text="Fijar").click()
         expect(p.locator(".sb-group-label").filter(has_text="Árbol")).to_be_visible()

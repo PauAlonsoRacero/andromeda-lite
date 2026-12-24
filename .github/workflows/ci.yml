@@ -60,17 +60,27 @@ jobs:
           npm ci
           npm run build
 
+      # El aislamiento de comandos en Linux usa bubblewrap, y Ubuntu limita los espacios de nombres sin privilegios que necesita.
+      - name: Aislamiento de Linux (bubblewrap)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q bubblewrap
+          if [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0; fi
+          bwrap --ro-bind / / --unshare-all true
+
       - name: Install dependencies (lock con hashes)
         if: matrix.locked
         run: |
           python -m pip install --upgrade pip
-          pip install --require-hashes -r backend/locks/dev-${{ matrix.lock }}.txt
+          python -m pip install --require-hashes -r backend/locks/dev-${{ matrix.lock }}.txt
 
       - name: Install dependencies (rangos, sin lock)
         if: ${{ !matrix.locked }}
         run: |
           python -m pip install --upgrade pip
-          pip install -r backend/requirements-dev.txt
+          python -m pip install -r backend/requirements-dev.txt
 
       - name: Show environment (diagnostics)
         run: |
@@ -89,6 +99,7 @@ jobs:
         env:
           ANDROMEDA_ENVIRONMENT: test
           PYTHONPATH: backend
+          PYTHONUTF8: "1"
           # QA-01: registro de las rutas HTTP realmente llamadas (tests/_rutas_llamadas.py)
           ANDROMEDA_QA_ROUTES_OUT: ${{ runner.temp }}/rutas-llamadas.json
 
@@ -135,7 +146,7 @@ jobs:
           cache: "pip"
 
       - name: Install linters (versión fijada por el lock)
-        run: pip install --require-hashes -r backend/locks/dev-linux.txt
+        run: python -m pip install --require-hashes -r backend/locks/dev-linux.txt
 
       # V2-CI-03: también tests/ y eval/ (línea base limpia con las reglas de ruff.toml; no se amplía el conjunto de reglas
       # ni se tapa nada con noqa).
@@ -177,7 +188,7 @@ jobs:
           cache: "pip"
 
       - name: Install dependencies (lock con hashes)
-        run: pip install --require-hashes -r backend/locks/server-linux.txt
+        run: python -m pip install --require-hashes -r backend/locks/server-linux.txt
 
       # AND-89: linter estático de esquemas/descripciones de herramientas nativas. Falla con un ERROR nuevo fuera de
       # docs/dev/schema-lint-baseline.json; no cambia ninguna descripción. Va en eval-ci porque importa el registro de herramientas (necesita las dependencias del backend).
@@ -320,11 +331,11 @@ jobs:
           python-version: "3.13"
       - name: Licencias de terceros (sin copyleft sin ADR)
         run: |
-          pip install --require-hashes -r backend/locks/desktop-linux.txt
+          python -m pip install --require-hashes -r backend/locks/desktop-linux.txt
           python scripts/gen_third_party.py --check
       - name: pip-audit (sobre los locks que se distribuyen)
         run: |
-          pip install --require-hashes -r backend/locks/dev-linux.txt
+          python -m pip install --require-hashes -r backend/locks/dev-linux.txt
           for f in server-linux desktop-linux desktop-windows desktop-macos; do
             # GHSA-rr9w-vmjp-9cg9 (Pillow, sin versión corregida): solo afecta a ImageMath, que Andromeda no usa. Quitar al publicarse el arreglo.
             pip-audit -r backend/locks/$f.txt --no-deps --disable-pip --require-hashes --ignore-vuln GHSA-rr9w-vmjp-9cg9
@@ -369,7 +380,7 @@ jobs:
   # regenerar y axe-core (accesibilidad). Chromium NO es WKWebView/WebView2: lo que depende de pywebview va en la lista manual de la release.
   e2e-ui:
     name: UI e2e (Chromium)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04          # Playwright 1.56 aún no admite la 26.04 de ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
         with:
@@ -378,11 +389,21 @@ jobs:
         with: { python-version: "3.13" }
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
         with: { node-version: "22" }
+      # El aislamiento de comandos en Linux usa bubblewrap, y Ubuntu limita los espacios de nombres sin privilegios que necesita.
+      - name: Aislamiento de Linux (bubblewrap)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q bubblewrap
+          if [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0; fi
+          bwrap --ro-bind / / --unshare-all true
+
       - name: Backend deps (lock con hashes) + Playwright (lock con hashes, solo para estas pruebas)
         run: |
           python -m pip install --upgrade pip
-          pip install --require-hashes -r backend/locks/dev-linux.txt
-          pip install --require-hashes -r backend/locks/e2e-linux.txt
+          python -m pip install --require-hashes -r backend/locks/dev-linux.txt
+          python -m pip install --require-hashes -r backend/locks/e2e-linux.txt
           python -m playwright install --with-deps chromium
       - name: Frontend build (+ axe-core)
         working-directory: frontend
@@ -438,7 +459,14 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           # pyobjc (macOS) y pythonnet (Windows) van en el lock de escritorio: sin pyobjc la app se genera pero no abre.
-          pip install --require-hashes -r backend/locks/desktop-${{ matrix.lock }}.txt
+          # onnxruntime va en un archivo aparte en macOS (ver backend/locks/overrides-macos.txt); el lock ya trae todo lo demás.
+          if [ "$RUNNER_OS" = macOS ]; then
+            python -m pip install --no-deps --require-hashes -r backend/locks/desktop-macos.txt
+            python -m pip install --no-deps --require-hashes -r packaging/onnxruntime-macos.txt
+            python -m pip check
+          else
+            python -m pip install --require-hashes -r backend/locks/desktop-${{ matrix.lock }}.txt
+          fi
 
       - name: Verify pyobjc imports (macOS)
         if: runner.os == 'macOS'

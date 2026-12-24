@@ -1,3 +1,4 @@
+import IncognitoIntro from './IncognitoIntro.jsx'
 import CodeActivity from './CodeActivity.jsx'
 /**
  * CodeStart.jsx — Estado vacío de Andromeda Code (sustituye al héroe del chat), como Claude Code: un único bloque centrado.
@@ -58,7 +59,7 @@ export default function CodeStart(props) {
           <Show when={props.needsModel}><button class="code-start-link" onClick={() => props.onOpenModels?.()}>{t('ui2.go_models')}</button></Show>
         </div>
       </Show>
-      <Show when={!props.privateMode}><CodeActivity /></Show>
+      <Show when={!props.privateMode} fallback={<IncognitoIntro on noteOnly />}><CodeActivity /></Show>
     </div>
   )
 }

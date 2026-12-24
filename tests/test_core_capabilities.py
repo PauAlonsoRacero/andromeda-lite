@@ -102,7 +102,7 @@ def test_file_creation_works_end_to_end(monkeypatch):
     assert resultados and resultados[0].ok
     destino = os.path.join(ws, "hola.txt")
     assert os.path.exists(destino)
-    assert open(destino).read().strip() == "contenido de prueba"
+    assert open(destino, encoding="utf-8").read().strip() == "contenido de prueba"
 
 
 def test_file_instructions_reach_the_model():

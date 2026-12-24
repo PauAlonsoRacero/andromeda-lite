@@ -332,9 +332,8 @@ def seatbelt_profile(cwd: Path, *, home: str | None = None, network: bool = Fals
          "(literal \"/dev/null\") (literal \"/dev/tty\") (literal \"/dev/dtracehelper\"))"]
     # DBG-027: con `(allow default)` estos binarios actuarían fuera del proyecto (AppleScript, abrir apps, launchd): no se ejecutan.
     L.append("(deny process-exec " + " ".join(f"(literal {_sb_quote(b)})" for b in _SB_DENY_EXEC) + ")")
-    if not network:
-        L.append("(deny network*)")
-        L.append("(allow network* (local unix))")
+    from app.execution import unix_sockets as us
+    L += us.reglas(network, [root, *(extra_rw or [])])
     for h in casas:
         for s in SENSITIVE_HOME:
             for ruta in path_forms(h + '/' + s):

@@ -36,10 +36,10 @@ def cap_rounds(res: dict, rounds: int) -> int:
 
 
 def edit_checks(res: dict):
-    from app.execution.commands import run_argv
+    from app.execution.leftovers import guarded_argv
     from app.harness.edit_checks import EditChecks
     commands, mine = layers.checks(res, "checks.after_edit")
-    return EditChecks(commands, mine, run_argv) if commands else None
+    return EditChecks(commands, mine, guarded_argv) if commands else None
 
 
 def stop_check(res: dict, cwd: Path, body: dict):
@@ -49,5 +49,5 @@ def stop_check(res: dict, cwd: Path, body: dict):
         return None
     from app.agent.done_gate import retries_from
     from app.agent.verify_step import Verifier
-    from app.execution.commands import run_argv
-    return Verifier(commands[0], cwd, run_argv, from_user=mine, max_retries=retries_from(body))
+    from app.execution.leftovers import guarded_argv
+    return Verifier(commands[0], cwd, guarded_argv, from_user=mine, max_retries=retries_from(body))

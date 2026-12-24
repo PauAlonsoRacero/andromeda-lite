@@ -55,6 +55,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 # QA-01 (v10): registro opcional de rutas llamadas (ANDROMEDA_QA_ROUTES_OUT); sin la variable no hace nada.
 pytest_plugins = ["_rutas_llamadas", "_turbotest"]      # _turbotest (1.2): cuarentena, orden al azar y mapa de `andromeda test`
 
+import _windows
 import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
@@ -65,6 +66,9 @@ from httpx import ASGITransport, AsyncClient
 # que quiera probar la ausencia o un token erróneo lo sobrescribe pasando
 # headers={"X-Andromeda-Token": ""} al crear el cliente.
 os.environ.setdefault("ANDROMEDA_SESSION_TOKEN", "andromeda-test-session-token")
+
+
+_windows.textos_con_lf()
 
 
 def _con_token_por_defecto(cls):
@@ -304,9 +308,17 @@ def _reset_ollama_cache():
 def pytest_collection_modifyitems(config, items):
     """Los tests que lanzan un navegador (tests/test_e2e_*.py) llevan la marca `e2e` sin tocar cada archivo."""
     import pytest
+    _windows.marcar(items)
     for it in items:
         if os.path.basename(str(it.fspath)).startswith("test_e2e_"):
             it.add_marker(pytest.mark.e2e)
+
+
+@pytest.fixture(autouse=True)
+def _aislamiento_parcial_en_windows(request, monkeypatch):
+    if _windows.acepta_parcial(request.node):
+        monkeypatch.setenv("ANDROMEDA_SANDBOX_ALLOW_PARTIAL", "1")
+    yield
 
 
 @pytest.fixture(autouse=True)
@@ -326,6 +338,36 @@ def _registro_como_estaba():
     yield
     if diag._enabled != antes:
         diag.set_enabled(antes)
+
+
+@pytest.fixture(autouse=True)
+def _equipo_neutro():
+    """Batería y carga reales del equipo quedan en objetos únicos del proceso: sin esto, una app de prueba abierta antes en un portátil
+    sin enchufar pausaba el trabajo de fondo de las pruebas siguientes."""
+    from app.core.power_policy import POLICY
+    from app.hardware.sysmon import SAMPLER
+    POLICY.configure(None)
+    POLICY.set_power("unknown")
+    POLICY._suspended, POLICY._resumed_at, POLICY._suspended_at = False, None, None
+    SAMPLER.ring.clear()
+    yield
+
+
+@pytest.fixture(autouse=True)
+def _red_como_estaba():
+    """La política de red es única en el proceso: una prueba que deja puesto «Sin red» hacía fallar a otras según el orden."""
+    from app.security.netpolicy import policy
+    claves = ("_forced_offline", "_allow", "_block_private", "_block_metadata")
+    antes, estaba, so = {k: getattr(policy, k) for k in claves if hasattr(policy, k)}, policy.offline(), os.name
+    yield
+    os.name = so                                           # una prueba que simula otro sistema aún no lo ha devuelto y pathlib fallaría
+    for k in claves:
+        if k in antes:
+            setattr(policy, k, antes[k])
+        elif hasattr(policy, k):
+            delattr(policy, k)
+    if policy.offline() and not estaba:                    # lo apagó en los ajustes de una app de prueba que ya no existe
+        policy.configure(None)
 
 
 @pytest.fixture(autouse=True)
@@ -380,13 +422,13 @@ def sin_red(monkeypatch):
     orig_connect, orig_ex, orig_cc, orig_gai = _s.socket.connect, _s.socket.connect_ex, _s.create_connection, _s.getaddrinfo
 
     def connect(self, addr):
-        if self.family == _s.AF_UNIX or _loop(_dir(addr)):
+        if self.family == getattr(_s, "AF_UNIX", None) or _loop(_dir(addr)):
             return orig_connect(self, addr)
         intentos.append(f"connect:{_dir(addr)}")
         raise OSError("red cortada por la prueba (sin_red)")
 
     def connect_ex(self, addr):
-        if self.family == _s.AF_UNIX or _loop(_dir(addr)):
+        if self.family == getattr(_s, "AF_UNIX", None) or _loop(_dir(addr)):
             return orig_ex(self, addr)
         intentos.append(f"connect_ex:{_dir(addr)}")
         return 101                                           # ENETUNREACH

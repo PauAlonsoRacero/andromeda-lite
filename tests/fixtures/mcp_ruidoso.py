@@ -4,7 +4,7 @@ import subprocess
 import sys
 
 hijo = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"])  # noqa: S603
-open(sys.argv[1], "w").write(str(hijo.pid))
+open(sys.argv[1], "w", encoding="utf-8").write(str(hijo.pid))
 sys.stderr.write("ruido " * 40000)                 # ~240 KB: sin drenaje, el pipe se llena y el servidor se bloquea
 sys.stderr.flush()
 for linea in sys.stdin:

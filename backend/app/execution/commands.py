@@ -11,12 +11,11 @@ import asyncio
 import contextlib
 import os
 import re
-import shlex
 import time
 
 from app.execution.tools import MAX_STEP_IMAGES, Tool, ToolContext, ToolError, ToolRegistry, VIEWABLE_EXTS, note_output, note_step
 
-from app.platform_support import timeouts as _to  # noqa: E402
+from app.platform_support import cmdline, timeouts as _to  # noqa: E402
 IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg")
 TIMEOUT_S = _to.get("AGENT_COMMAND_S")    # CORE-08: mapa único de plazos
 MAX_OUTPUT = 8000
@@ -55,7 +54,7 @@ def _with_profile(env: dict[str, str], extra: dict | None) -> dict[str, str]:
 
 def parse_command(command: str) -> list[str]:
     try:
-        argv = shlex.split(command, posix=(os.name != "nt"))
+        argv = cmdline.split(command)
     except ValueError as exc:
         raise ToolError(f"comando mal formado: {exc}") from exc
     if not argv:
@@ -312,9 +311,7 @@ _SPLIT_OPS = {";", "&&", "||", "|", "&", "\n"}
 def _split_line(text: str) -> list[list[str]]:
     """Trocea el texto de un `sh -c` en órdenes (aprox.: ; && || | &). Basta para ver qué programas lanza."""
     try:
-        lex = shlex.shlex(text, posix=True, punctuation_chars=";&|")
-        lex.whitespace_split = True
-        toks = list(lex)
+        toks = cmdline.split(text, punct=";&|")
     except ValueError:
         toks = text.replace(";", " ; ").split()
     out, cur = [], []

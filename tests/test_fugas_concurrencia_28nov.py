@@ -77,7 +77,8 @@ def test_leer_versiones_mientras_otro_hilo_cierra_la_conexion(tmp_path):
     «Cannot operate on a closed database» o directamente un segfault de sqlite3: por eso corre en un proceso aparte."""
     import subprocess
     backend = str(Path(__file__).resolve().parents[1] / "backend")
-    env = {"PATH": os.environ.get("PATH", ""), "ANDROMEDA_DATA_DIR": str(tmp_path / "datos"), "HOME": str(tmp_path)}
+    env = {"PATH": os.environ.get("PATH", ""), "ANDROMEDA_DATA_DIR": str(tmp_path / "datos"), "HOME": str(tmp_path),
+           "SYSTEMROOT": os.environ.get("SYSTEMROOT", "")}
     r = subprocess.run([sys.executable, "-c", _CARRERA, str(tmp_path), backend], capture_output=True, text=True,  # nosec B603
                        timeout=60, env=env)
     assert r.returncode == 0, f"código {r.returncode}: {r.stdout[-300:]} {r.stderr[-300:]}"
