@@ -84,7 +84,7 @@ jobs:
           mkdir -p evidence
           printf '{"os": "%s", "sha": "%s", "result": "success"}\n' "${{ matrix.so }}" "${GITHUB_SHA}" > "evidence/tests-${{ matrix.so }}.json"
 
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: evidence-${{ matrix.so }}
           path: evidence/tests-${{ matrix.so }}.json
@@ -165,7 +165,7 @@ jobs:
           "signed" | Out-File dist\installer\signing-windows.txt -Encoding ascii
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: andromeda-windows
           path: |
@@ -249,7 +249,7 @@ jobs:
           ditto -c -k --norsrc --noextattr --keepParent Andromeda.app Andromeda-macos.zip   # sin archivos «._» del sistema
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: andromeda-macos
           path: |
