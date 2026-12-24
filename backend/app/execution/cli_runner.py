@@ -79,7 +79,8 @@ def seatbelt_profile(work: Path, profile: dict, *, home: str | None = None) -> s
             for ruta in _sb.path_forms(c):
                 L.append(f"(allow file-read* (subpath {_sb._sb_quote(ruta)}))")
     if profile.get("network") is False:
-        L += ["(deny network*)", "(allow network* (local unix))"]
+        from app.execution import unix_sockets
+        L += unix_sockets.sin_red([w])
     return "\n".join(L) + "\n"
 
 
