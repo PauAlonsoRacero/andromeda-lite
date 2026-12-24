@@ -330,3 +330,14 @@ def test_el_trabajador_hereda_las_rutas_de_paquetes_del_padre(tmp_path, monkeypa
     code = cmd[cmd.index("-c") + 1].split(";from app")[0] + ";import modulo_de_usuario;print(modulo_de_usuario.VALOR)"
     out = subprocess.run([sys.executable, "-I", "-c", code, cmd[-4], cmd[-3], "x", "0"], capture_output=True, text=True)
     assert out.stdout.strip() == "42", out.stderr
+
+
+def test_la_orden_del_lector_no_crece_con_rutas_repetidas(tmp_path, monkeypatch):
+    """Windows rechaza órdenes de más de 32.767 caracteres: una ruta repetida en sys.path se pasa una sola vez."""
+    import sys
+
+    from app.core import doc_reader
+    antes = len(" ".join(doc_reader._worker_command("a.md", False)))
+    monkeypatch.setattr(sys, "path", sys.path + [str(tmp_path)] * 2000)
+    orden = " ".join(doc_reader._worker_command("a.md", False))
+    assert len(orden) < antes + 2 * len(str(tmp_path)) + 50

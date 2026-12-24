@@ -329,7 +329,8 @@ def _worker_command(path: str, tables: bool) -> list[str]:
     # `-I` ignora el «site» del usuario (pip install --user) y el entorno filtrado quita APPDATA: en Windows con Python
     # instalado para todos los usuarios eso dejaba al trabajador sin python-docx/pypdf (rc≠0). Se le pasan las rutas de
     # paquetes del propio proceso padre (de confianza), nunca el directorio actual.
-    libs = json.dumps([q for q in sys.path if q and os.path.isabs(q) and os.path.isdir(q)])
+    # Sin repetidas: Windows no admite órdenes de más de 32.767 caracteres.
+    libs = json.dumps([q for q in dict.fromkeys(sys.path) if q and os.path.isabs(q) and os.path.isdir(q)])
     code = ("import sys,json;sys.path[:0]=[sys.argv[1]]+json.loads(sys.argv[2]);"
             "from app.core.doc_reader import worker_main;raise SystemExit(worker_main(sys.argv[3:]))")
     return [sys.executable, "-I", "-c", code, here, libs, path, flag]
