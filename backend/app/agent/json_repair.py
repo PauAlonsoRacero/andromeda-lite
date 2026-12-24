@@ -15,6 +15,8 @@ import re
 from dataclasses import dataclass, field
 
 MAX_CHARS = 400_000
+MAX_DEPTH = 500
+_CADENA = re.compile(r'"(?:[^"\\]|\\.)*"', re.S)
 _IDENT = re.compile(r"[^\W\d][\w$\-]*")
 _PYLIT = {"True": "true", "False": "false", "None": "null", "undefined": "null", "NaN": "null"}
 
@@ -145,6 +147,17 @@ def _close(txt: str) -> str | None:
     return t + "".join(reversed(stack))
 
 
+def _loads(t: str):
+    """json.loads con profundidad acotada: desde Python 3.14 el tope depende de la pila y dejaba pasar 100.000 niveles."""
+    if t.count("[") + t.count("{") > MAX_DEPTH:
+        hondo = 0
+        for c in re.findall(r"[\[\]{}]", _CADENA.sub("", t)):
+            hondo += 1 if c in "[{" else -1
+            if hondo > MAX_DEPTH:
+                raise RecursionError("anidamiento excesivo")
+    return json.loads(t)
+
+
 def parse_json(text: str, *, mode: str = "repair") -> RepairResult:
     """Estricto primero. mode: «repair» (por defecto) o «strict» (rechaza lo no válido)."""
     if not isinstance(text, str):
@@ -153,7 +166,7 @@ def parse_json(text: str, *, mode: str = "repair") -> RepairResult:
     if len(t) > MAX_CHARS:
         return RepairResult(False, error="demasiado largo")
     try:
-        return RepairResult(True, json.loads(t))
+        return RepairResult(True, _loads(t))
     except RecursionError:
         return RepairResult(False, error="anidamiento excesivo")     # AME-043: profundidad acotada, no revienta el bucle
     except ValueError as exc:
@@ -176,7 +189,7 @@ def parse_json(text: str, *, mode: str = "repair") -> RepairResult:
             cands.append(_close(cut) or "")
     for c in cands:
         try:
-            v = json.loads(c)
+            v = _loads(c)
         except (ValueError, RecursionError):
             continue
         if isinstance(v, (dict, list)):
