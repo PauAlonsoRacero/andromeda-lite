@@ -35,6 +35,7 @@ with sync_playwright() as p:
             pg.wait_for_timeout(150)
 
     # Se cae Ollama: un aviso, y ninguno más mientras siga caído
+    lecturas(2)                                      # solo se avisa si antes se vio conectado: esa lectura buena tiene que haber llegado
     estado["reachable"] = False
     lecturas(2)
     expect(vistos.filter(has_text=LOST)).to_have_count(1)

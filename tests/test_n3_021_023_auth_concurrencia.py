@@ -8,6 +8,8 @@ import httpx
 import pytest
 from fastapi import FastAPI
 
+from _sin_esperas import sin_esperas
+
 
 @pytest.fixture
 def auth(tmp_path, monkeypatch):
@@ -48,9 +50,7 @@ async def test_n3_021_dos_altas_iniciales_simultaneas_solo_una(auth, monkeypatch
 
 # ── N3-022 ───────────────────────────────────────────────────────────────────────────────────────────────────────
 async def test_n3_022_change_password_usa_bloqueo_progresivo(auth, monkeypatch):
-    async def _nada(*a, **k):
-        return None
-    monkeypatch.setattr(auth.asyncio, "sleep", _nada)
+    sin_esperas(monkeypatch, "app.routes.auth")
     async with _cliente(auth) as c:
         tok = (await c.post("/api/auth/register", json={"username": "pau", "password": "clave-larga-1"})).json()["token"]
         h = {"Authorization": f"Bearer {tok}"}

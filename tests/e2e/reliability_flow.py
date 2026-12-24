@@ -22,8 +22,9 @@ with sync_playwright() as p:
         expect(lite).to_be_visible()
         expect(lite.locator("select.mac-select")).to_have_count(4)
         expect(lite.locator(".llm-hw")).to_have_count(0)
-        labels = lite.locator("select.mac-select").evaluate_all("els=>els.map(e=>e.getAttribute('aria-label'))")
-        assert len(set(labels))==4 and all(labels), labels
+        # la lista se repinta al llegar los datos: se espera a que las cuatro etiquetas estén a la vez, no se lee una sola foto
+        pg.wait_for_function("""()=>{const l=[...document.querySelectorAll('.llm-lite select.mac-select')].map(e=>e.getAttribute('aria-label'));
+            return l.length===4 && l.every(Boolean) && new Set(l).size===4}""", timeout=10000)
         pg.screenshot(path=str(OUT / "niveles-lite.png"))
         assert not errs, errs
     else:

@@ -6,6 +6,8 @@ Trazabilidad completa en tests/manifests/trazabilidad.json.
 """
 import pytest
 
+from _sin_esperas import sin_esperas
+
 CANARIO = "CANARIO-qa04-91c2"
 
 
@@ -26,19 +28,15 @@ def test_G068_un_token_en_la_consulta_no_llega_al_diagnostico():
 
 @pytest.mark.asyncio
 async def test_G026_intentos_fallidos_seguidos_bloquean_el_usuario(app_client, tmp_path, monkeypatch):
-    import asyncio
     from app.routes import auth
     monkeypatch.setenv("ANDROMEDA_DATA_DIR", str(tmp_path))               # users.db temporal
     monkeypatch.setattr(auth, "_FALLOS", {})                              # el bloqueo no se arrastra a otras pruebas
-    monkeypatch.setattr(auth.asyncio, "sleep", _sin_espera) if hasattr(auth, "asyncio") else monkeypatch.setattr(asyncio, "sleep", _sin_espera)
+    sin_esperas(monkeypatch, "app.routes.auth")
     await app_client.post("/api/auth/register", json={"username": "pau", "password": "correcta-larga-123"})
     codigos = [(await app_client.post("/api/auth/login", json={"username": "pau", "password": f"mala-{i}"})).status_code
                for i in range(12)]
     assert 429 in codigos or 423 in codigos, codigos
 
-
-async def _sin_espera(*a, **k):
-    return None
 
 
 @pytest.mark.asyncio

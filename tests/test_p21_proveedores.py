@@ -9,6 +9,7 @@ from app.providers import Capabilities, ProviderError
 from app.providers.ollama import OllamaProvider
 from app.providers.openai_compat import OpenAICompatProvider
 from app.providers.registry import ProviderRegistry
+from _sin_esperas import sin_esperas
 
 
 def _ollama_falso(vistos):
@@ -83,15 +84,12 @@ def test_ollama_reintenta_solo_errores_de_conexion(monkeypatch):
     def caido(req):
         n.append(1)
         raise httpx.ConnectError("no")
-    monkeypatch.setattr(asyncio, "sleep", lambda *_: asyncio.ensure_future(asyncio.sleep(0)) if False else _nada())
+    sin_esperas(monkeypatch, "app.providers.ollama")
     p = OllamaProvider("http://falso", transport=httpx.MockTransport(caido))
     with pytest.raises(ProviderError):
         asyncio.run(p.chat("m", []))
     assert len(n) == 3
 
-
-async def _nada():
-    return None
 
 
 def _openai_falso(vistos):

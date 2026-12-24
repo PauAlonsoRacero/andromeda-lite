@@ -2,16 +2,15 @@
 borrado de cuenta cloud con segundo paso. El modo sin cuenta no cambia."""
 import pytest
 
+from _sin_esperas import sin_esperas
+
 
 @pytest.fixture
 def aislado(tmp_path, monkeypatch):
     from app.routes import auth
     monkeypatch.setenv("ANDROMEDA_DATA_DIR", str(tmp_path))
     monkeypatch.setattr(auth, "_FALLOS", {})
-
-    async def _nada(*a, **k):
-        return None
-    monkeypatch.setattr(auth.asyncio, "sleep", _nada)
+    sin_esperas(monkeypatch, "app.routes.auth")
     return auth
 
 
