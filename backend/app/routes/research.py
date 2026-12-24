@@ -284,16 +284,16 @@ def status(rid: str) -> JSONResponse:
 @router.get("/{rid}/events")
 async def events(rid: str) -> StreamingResponse:
     """El estado cada vez que cambia, hasta que acaba. Cerrar la conexión no para nada; al volver a abrirla se recibe el estado de ahora."""
-    primero = _view(rid)
+    _view(rid)                                                      # 404 o 409 antes de empezar a enviar
 
     async def flujo():
         aviso = asyncio.Event()
         _WATCH.setdefault(rid, set()).add(aviso)
         try:
-            v = primero
             while True:
-                yield f"data: {json.dumps(v, ensure_ascii=False)}\n\n"
-                if rid not in _RUNS:
+                viva = rid in _RUNS                                 # antes de leer el estado: si acaba durante el envío, falta mandar el final
+                yield f"data: {json.dumps(_view(rid), ensure_ascii=False)}\n\n"
+                if not viva:
                     return
                 while True:
                     try:
@@ -303,7 +303,6 @@ async def events(rid: str) -> StreamingResponse:
                         yield ": sigue\n\n"
                 await asyncio.sleep(0.08)                           # varios cambios seguidos van en uno
                 aviso.clear()
-                v = _view(rid)
         finally:
             _WATCH.get(rid, set()).discard(aviso)
             if not _WATCH.get(rid):
