@@ -210,7 +210,10 @@ def cross_fragments(texts: list[str]) -> set[int]:
     for f in _scan(joined):
         if f.level < 3:
             continue
-        tocados = {i for i, s in enumerate(starts) if s < f.end and f.start < s + len(texts[i])}
+        fin = f.end
+        if f.kind == "clave_privada" and "-----END" not in joined[f.start:f.end]:      # sin cierre: cuenta la cabecera, no el mensaje siguiente
+            fin = joined.find("-----", f.start + 10) + 5
+        tocados = {i for i, s in enumerate(starts) if s < fin and f.start < s + len(texts[i])}
         if len(tocados) > 1:
             hit |= tocados
     return hit
