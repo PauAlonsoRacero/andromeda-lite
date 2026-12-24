@@ -29,6 +29,7 @@ _ATTR = re.compile(r"^(class|id|style|alt|title|width|height|role|lang|dir|tabin
                    r"readonly|selected|name|for|colspan|rowspan|open|rows|cols|href|src|x|y|x1|y1|x2|y2|cx|cy|r|rx|ry|d|points|fill|stroke|stroke-width|stroke-linecap|"
                    r"stroke-linejoin|opacity|transform|viewbox|xmlns|offset|stop-color|stop-opacity|font-size|font-family|font-weight|text-anchor|dominant-baseline|dy|"
                    r"preserveaspectratio|low|high|optimum)$", re.I)
+_CONTROL = re.compile(r"[\x00-\x08\x0b\x0e-\x1f\x7f]")
 _IMG = re.compile(r"^data:image/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$")
 _INPUT_TYPES = {"text", "number", "range", "checkbox", "radio", "button", "date", "color", "search", "email", "hidden"}
 # APIs de red, navegación, almacenamiento y evaluación dinámica que un script de página NO necesita (CSP ya las bloquea; esto rechaza antes).
@@ -134,8 +135,8 @@ def parse(source: str):
         raise PageError("«html» debe ser texto")
     if len(source.encode("utf-8")) > MAX_HTML:
         raise PageError(f"la página pesa más de {MAX_HTML // 1000} KB")
-    if "\x00" in source:
-        raise PageError("la página contiene bytes nulos")
+    if _CONTROL.search(source):                             # HTML no los admite
+        raise PageError("la página contiene caracteres de control")
     try:
         return lh.fromstring('<div id="__r">' + source + "</div>")
     except (etree.ParserError, etree.XMLSyntaxError, ValueError) as exc:

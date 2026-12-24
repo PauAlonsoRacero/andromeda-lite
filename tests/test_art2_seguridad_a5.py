@@ -120,6 +120,12 @@ def test_mutacion_de_mayusculas_y_entidades_no_burla_la_validacion():
         assert pk.validate_html(h), h
 
 
+def test_los_caracteres_de_control_no_entran_en_una_pagina():
+    for c in "\x01\x0b\x0e\x1f\x7f":
+        assert pk.validate_html(f"<p>a{c}b</p>"), repr(c)
+    assert not pk.validate_html("<p>a\tb\r\nc\x0cd</p>")
+
+
 def test_lo_que_se_sirve_es_el_arbol_validado_no_el_texto_original():
     html = pk.build_document({"html": "<p>a</p><p>b</p>", "libs": ["andromeda-page"]}, "N0nce_x")
     assert "<p>a</p><p>b</p>" in html and html.count("nonce=") == 1
