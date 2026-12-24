@@ -312,9 +312,9 @@ def test_el_cliente_httpx_no_se_crea_por_peticion_en_las_rutas_calientes():
     import re
     from pathlib import Path
     for f in ("app/inference/backend.py", "app/core/warmup.py"):
-        src = Path("backend", f).read_text()
+        src = Path("backend", f).read_text(encoding="utf-8")
         assert not re.search(r"httpx\.AsyncClient\(", src), f
-    stream = Path("backend/app/harness/chat_stream.py").read_text()
+    stream = Path("backend/app/harness/chat_stream.py").read_text(encoding="utf-8")
     assert "httpx.AsyncClient(trust_env=False) as client:\n                diag.log" not in stream
 
 

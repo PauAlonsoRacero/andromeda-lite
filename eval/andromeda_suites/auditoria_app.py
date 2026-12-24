@@ -213,7 +213,7 @@ def ejecutar_brazo(modelo: str, base: str, casos: list[dict], brazo: str, *, log
     from fastapi.testclient import TestClient
 
     cfg = BRAZOS[brazo]
-    with tempfile.TemporaryDirectory(prefix="andromeda-aud-") as td_s:
+    with tempfile.TemporaryDirectory(prefix="andromeda-aud-", ignore_cleanup_errors=True) as td_s:
         td = Path(td_s)
         with _entorno(td, cfg.get("router", True)):
             import app.routes.agent as ar

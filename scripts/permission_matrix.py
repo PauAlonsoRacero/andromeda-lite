@@ -33,7 +33,7 @@ def _registro():
 def matriz() -> list[dict]:
     import os
     previo = os.environ.get("ANDROMEDA_DATA_DIR")
-    with tempfile.TemporaryDirectory() as datos:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as datos:      # Windows no borra index.db mientras siga abierto
         # Datos vacíos y propios: la matriz describe la configuración DE SERIE, no la de quien la genera.
         os.environ["ANDROMEDA_DATA_DIR"] = datos
         from app.core import search_settings as _ss

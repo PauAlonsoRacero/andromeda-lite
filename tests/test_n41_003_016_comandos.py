@@ -32,7 +32,7 @@ def _vivo(pid):
     except ProcessLookupError:
         return False
     try:                                                         # un zombi aún «existe»: se mira su estado
-        return open(f"/proc/{pid}/stat").read().split(")")[-1].split()[0] != "Z"
+        return open(f"/proc/{pid}/stat", encoding="utf-8").read().split(")")[-1].split()[0] != "Z"
     except OSError:
         return False
 

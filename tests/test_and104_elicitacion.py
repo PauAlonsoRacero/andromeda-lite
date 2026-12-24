@@ -193,7 +193,7 @@ def test_registro_de_auditoria_sin_valores(tmp_path):
     from app.core import permissions as P
     E.ELICITATION.set_handler(lambda req: asyncio.sleep(0, {"action": "accept", "content": {"ciudad": "VALOR-PRIVADO-123"}}))
     _ask(tmp_path, FORM)
-    log = Path(P.audit().path).read_text()
+    log = Path(P.audit().path).read_text(encoding="utf-8")
     assert "elicitation/create" in log and "VALOR-PRIVADO-123" not in log and "ciudad" in log
 
 

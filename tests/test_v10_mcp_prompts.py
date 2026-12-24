@@ -28,7 +28,7 @@ def _run(modo, coro, log=""):
 
 
 def _metodos(log):
-    return [json.loads(x)["m"] for x in Path(log).read_text().splitlines()] if Path(log).exists() else []
+    return [json.loads(x)["m"] for x in Path(log).read_text(encoding="utf-8").splitlines()] if Path(log).exists() else []
 
 
 # ── cliente ──

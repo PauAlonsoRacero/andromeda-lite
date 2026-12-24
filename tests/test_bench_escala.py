@@ -397,7 +397,7 @@ def test_gpqa_no_guarda_ids_ni_textos(tmp_path):
     import csv
     p = tmp_path / "gpqa" / "gpqa_diamond.csv"
     p.parent.mkdir(parents=True)
-    with open(p, "w", newline="") as f:
+    with open(p, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, ["Record ID", "Question", "Correct Answer", "Incorrect Answer 1", "Incorrect Answer 2", "Incorrect Answer 3"])
         w.writeheader()
         w.writerow({"Record ID": "recINVENTADO", "Question": "INVENTADO ¿2+2?", "Correct Answer": "4", "Incorrect Answer 1": "3",

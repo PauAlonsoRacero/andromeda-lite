@@ -39,7 +39,7 @@ def _tool(c, name):
 
 
 def _srv(estado):
-    return json.loads(Path(estado).read_text())
+    return json.loads(Path(estado).read_text(encoding="utf-8"))
 
 
 def test_soporte_se_lee_de_capacidades_negociadas_no_del_nombre(tmp_path):
@@ -125,7 +125,7 @@ def test_expiracion_y_tarea_olvidada_por_el_servidor(tmp_path):
         assert st.get("anon", v["id"])["expired"] is True
         s = _srv(estado)
         s["tasks"].clear()
-        Path(estado).write_text(json.dumps(s))
+        Path(estado).write_text(json.dumps(s), encoding="utf-8")
         await c.disconnect()
         await conecta()                                           # servidor reiniciado sin la tarea
         r = await st.refresh("anon", v["id"])

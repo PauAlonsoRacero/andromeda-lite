@@ -16,7 +16,7 @@ def _vivo(pid: int) -> bool:
     except OSError:
         return False
     try:                                            # zombi = ya terminado
-        return Path(f"/proc/{pid}/stat").read_text().split()[2] != "Z"
+        return Path(f"/proc/{pid}/stat").read_text(encoding="utf-8").split()[2] != "Z"
     except OSError:
         return True
 

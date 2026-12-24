@@ -639,9 +639,8 @@ class Workspace:
     @staticmethod
     def _atomic_write_bytes(p: Path, data: bytes, root: Path | None = None) -> None:
         """Temporal en el mismo directorio + fsync + os.replace. TOCTOU (4-dic): tras crear el temporal se comprueba POR DESCRIPTOR que
-        quedó dentro de `root` (si un componente de la ruta pasó a ser un symlink tras `_resolve_inside`, el temporal habría caído fuera:
-        se borra y se aborta) y que el destino no es un enlace ni un archivo no regular (os.replace sustituiría el enlace, no el objetivo,
-        pero así el error es explícito)."""
+        quedó dentro de `root` (un componente de la ruta pudo pasar a ser un symlink tras `_resolve_inside`: se borra y se aborta) y que
+        el destino no es un enlace ni un archivo no regular."""
         from app.data.version_store import target_mode
         fd, tmp = tempfile.mkstemp(prefix=f".{p.name}.", suffix=".tmp", dir=str(p.parent))
         try:
@@ -655,12 +654,15 @@ class Workspace:
             with contextlib.suppress(OSError):            # AUD-FILES-01: conserva +x y respeta la umask (mkstemp crea 0600)
                 os.chmod(tmp, target_mode(p))
             with os.fdopen(fd, "wb") as f:
+                fd = -1                          # desde aquí lo cierra `f`
                 f.write(data)
                 f.flush()
                 os.fsync(f.fileno())
             os.replace(tmp, p)
         except BaseException:
             try:
+                if fd >= 0:
+                    os.close(fd)                 # abierto, Windows no borra el temporal
                 os.unlink(tmp)
             except OSError:
                 pass
