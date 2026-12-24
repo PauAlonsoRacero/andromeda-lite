@@ -20,3 +20,29 @@ python -m eval.runner --suite calidad-golden --provider andromeda --model gemma3
 `calidad-golden` (eval/golden_set.jsonl), `loaders.import_cli_suite` (baterías de `andromeda eval`), `loaders.import_incidents` (P52). Los bancos de P12/P17/P24/P40 se añaden como archivos en `eval/runner/suites/`.
 
 **Honestidad:** con `--provider sim` no se mide ningún modelo; las cifras con modelo real solo salen de tu máquina.
+
+## Tareas reales: ¿este cambio mejora Andromeda?
+
+`eval/tareas_reales.py` pasa 30 encargos fijos (`eval/tareas_reales.yaml`: 8 de chat, 8 de código, 7 de herramientas y 7 de documentos)
+por el backend completo y anota aciertos, tiempo, tokens, errores de herramientas y las veces que dice «hecho» sin estarlo. Es la
+prueba que decide si un motor o un cambio entra. Los demás bancos miden una pieza; este, el encargo entero.
+
+```bash
+python -m eval.tareas_reales --modelo gemma4:12b --estimar                      # qué haría y cuánto puede tardar
+python -m eval.tareas_reales --modelo gemma4:12b                                # 30 tareas × 3 pasadas
+python -m eval.tareas_reales --modelo auto                                      # el modelo lo elige Andromeda
+python -m eval.tareas_reales --modelo gemma4:12b --variante base --variante "sin-descarga ANDROMEDA_OFFLOAD=0"
+python -m eval.tareas_reales --modelo gemma4:12b --variante "antes app=../otra-carpeta" --variante ahora
+python -m eval.tareas_reales --comparar ANTES.json DESPUES.json
+python -m eval.tareas_reales --simulado --ci                                    # sin modelo: 30 soluciones escritas a mano
+```
+
+- **Antes de lanzarla:** cierra Andromeda y deja Ollama abierto. Ocupa la GPU todo el rato. Usa datos y carpetas temporales.
+- **Aciertos:** los decide el archivo o la respuesta final, con comprobaciones que el modelo no ve. No hay modelo juez.
+- **Comparar:** las variantes se alternan en cada pasada. El veredicto es `mejora`, `empeora` o `sin diferencia demostrada`, con un margen
+  del 95 % que remuestrea tareas, no intentos. Con 30 tareas, un cambio pequeño saldrá casi siempre «sin diferencia demostrada».
+- **Regla para los motores nuevos:** entra el que da `mejora`, o el que no empeora los aciertos y baja claramente el tiempo.
+- **Si se corta:** `--continuar RESULTADO.json`. **Si cambias una tarea,** cambia su huella y los resultados anteriores dejan de valer.
+- **Permisos:** se aprueban solo cambios de archivos en las carpetas temporales; los comandos que Andromeda preguntaría se deniegan. La
+  web queda apagada. El resultado guarda las respuestas (los encargos son inventados), sin rutas ni nombres del equipo.
+- **Límites:** las tareas están escritas a mano, no salen del uso de nadie. No cubren imágenes, voz, web ni conversaciones largas.
