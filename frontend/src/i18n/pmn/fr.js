@@ -578,5 +578,8 @@ export default {
     'pmn.shot_desktop': "Ordinateur",
     'pmn.shot_mobile': "Mobile",
     'pmn.agent_editor': "Éditeur",
+    'pmn.left_title': "La commande a laissé ceci",
+    'pmn.left_keep': "Les garder",
+    'pmn.left_undo': "Annuler",
     'pmn.gate_ok': "Continuer",
 }

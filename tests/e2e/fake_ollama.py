@@ -180,6 +180,10 @@ class H(BaseHTTPRequestHandler):
                 if turns == 0:
                     return self._send(_call("write_file", {"path": "resumen.txt", "content": "Calculadora que suma y resta.\n"}))
                 return self._send({"message": {"role": "assistant", "content": FINAL}, "done": True, "prompt_eval_count": 50, "eval_count": 5})
+            if "[[rastro]]" in ultimo:                                                  # 24-dic: un comando deja un archivo que otro programa ejecuta
+                if turns == 0:
+                    return self._send(_call("run_command", {"command": "python3 x.py"}))
+                return self._send({"message": {"role": "assistant", "content": FINAL}, "done": True, "prompt_eval_count": 50, "eval_count": 5})
             if "[[aprobar]]" in ultimo:                                                 # CODE-05: sobrescribe un archivo existente → pide aprobación
                 if turns == 0:
                     return self._send(_call("write_file", {"path": "existente.txt", "content": "nuevo\n"}))

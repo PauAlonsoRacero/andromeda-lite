@@ -578,5 +578,8 @@ export default {
     'pmn.shot_desktop': "Escriptori",
     'pmn.shot_mobile': "Mòbil",
     'pmn.agent_editor': "Editor",
+    'pmn.left_title': "L'ordre ha deixat això",
+    'pmn.left_keep': "Deixar-los",
+    'pmn.left_undo': "Desfer",
     'pmn.gate_ok': "Continuar",
 }

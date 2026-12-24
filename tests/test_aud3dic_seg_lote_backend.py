@@ -63,7 +63,7 @@ def test_codemode_off_explicito_ejecuta(monkeypatch):
 
 
 def test_exec_config():
-    from app.agent.exec_config import toca_config_ejecutable as t
+    from app.security.exec_config import toca_config_ejecutable as t
     for p in (".vscode/tasks.json", ".envrc", "sub/conftest.py", "Makefile", "package.json", ".github/workflows/x.yml",
               ".husky/pre-commit", ".pre-commit-config.yaml", "pyproject.toml", "setup.py", "tox.ini", "noxfile.py",
               "Dockerfile", "docker-compose.dev.yml", ".gitlab-ci.yml", ".GitHub/Workflows/ci.yml"):
