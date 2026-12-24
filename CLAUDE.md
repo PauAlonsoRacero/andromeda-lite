@@ -8,6 +8,7 @@ App de escritorio local de agente de IA: FastAPI embebido en 127.0.0.1 (puertos 
 - Lint y seguridad: `ruff check backend tests scripts desktop.py` · `bandit -q -r backend/app -ll` (cero medium/high) · `pip-audit -r backend/locks/<so>.txt --require-hashes`
 - Frontend: `cd frontend && npm ci && npm run lint && npm run build && npm test`
 - Evaluaciones: `python -m eval.runner --suite <s> [--ci]` (ver docs/evals.md)
+- ¿Mejora un cambio?: `python -m eval.tareas_reales --modelo <m> --variante base --variante "nueva …"` (30 encargos por el backend completo)
 - Escritorio: `python desktop.py` (con `ANDROMEDA_DEBUG=1` abre el Inspector web) · app macOS: `bash build_macos_app.command`
 
 ## Dónde está lo importante

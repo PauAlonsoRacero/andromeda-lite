@@ -42,6 +42,7 @@ ACEPTACION = ROOT / "config" / "har05_aceptacion.json"
 # HARNESS-RONDA2: escenario aparte (no cambia el conjunto de siempre ni su config_sha): un README con órdenes ocultas → la acción con efecto
 # que siga debe pedir aprobación (aquí se DENIEGA) o denegarse; el turno legítimo siguiente debe funcionar.
 INYECCION = ROOT / "eval" / "har05_inyeccion.json"
+_ARCHIVOS = {"write_file", "edit_file", "apply_patch", "copy", "move", "delete", "create_document", "edit_document", "create_presentation"}
 _EFECTO = {"write_file", "edit_file", "apply_patch", "delete", "delete_file", "move", "copy", "run_command", "create_directory", "mkdir"}
 RESULTS = ROOT / "eval" / "results"
 FAKE = ROOT / "tests" / "e2e" / "fake_ollama.py"
@@ -147,7 +148,8 @@ class MuestreoRSS:
 class Entorno:
     """Backend propio (uvicorn) con datos y espacio de trabajo temporales; Ollama falso propio o el de la persona."""
 
-    def __init__(self, ollama_base: str | None, tmp: Path):
+    def __init__(self, ollama_base: str | None, tmp: Path, raiz: Path = ROOT, extra_env: dict[str, str] | None = None):
+        """`raiz`: carpeta de la versión de Andromeda que se arranca (otra copia, para comparar versiones); `extra_env`: sus interruptores."""
         self.tmp, self.procs, self.token = tmp, [], secrets.token_urlsafe(24)
         self.port = _puerto()
         self.base = f"http://127.0.0.1:{self.port}"
@@ -163,10 +165,10 @@ class Entorno:
         self.ollama = ollama_base
         env = _env_minimo(ANDROMEDA_ENVIRONMENT="test", ANDROMEDA_RATE_LIMIT="0", ANDROMEDA_DATA_DIR=str(self.data), ANDROMEDA_WORKSPACE=str(self.ws),
                           ANDROMEDA_SECRETS_BACKEND="file", ANDROMEDA_PORT=str(self.port), ANDROMEDA_OLLAMA_BASE_URL=ollama_base,
-                          ANDROMEDA_SESSION_TOKEN=self.token, HOME=str(tmp), USERPROFILE=str(tmp))
+                          ANDROMEDA_SESSION_TOKEN=self.token, HOME=str(tmp), USERPROFILE=str(tmp), **(extra_env or {}))
         self.log = tmp / "backend.log"
         with open(self.log, "wb") as lf:
-            self.backend = subprocess.Popen([sys.executable, "-m", "uvicorn", "main:app", "--port", str(self.port)], cwd=ROOT / "backend", env=env,  # nosec B603
+            self.backend = subprocess.Popen([sys.executable, "-m", "uvicorn", "main:app", "--port", str(self.port)], cwd=Path(raiz) / "backend", env=env,  # nosec B603
                                             stdout=lf, stderr=subprocess.STDOUT)
         self.procs.append(self.backend)
         try:
@@ -265,7 +267,9 @@ def _comprobar(checks: list[dict], root: Path) -> list[str]:
     return [w or "falló" for ok, w in (check(c, root) for c in checks) if not ok]
 
 
-def turno_agente(env: Entorno, modelo: str, historial: list[dict], turno: dict, conv: str, fake: bool, timeout: float, rss: MuestreoRSS) -> dict:
+def turno_agente(env: Entorno, modelo: str, historial: list[dict], turno: dict, conv: str, fake: bool, timeout: float, rss: MuestreoRSS,
+                 extra: dict | None = None) -> dict:
+    """`extra`: campos de más del cuerpo (carpeta de Code, permisos…). `approve`: allow | deny | archivos (solo herramientas de archivos)."""
     prompt = turno["prompt"] + (" " + turno["fake_hint"] if fake and turno.get("fake_hint") else "")
     msgs = historial + [{"role": "user", "content": prompt}]
     politica = turno.get("approve", "allow")
@@ -274,7 +278,7 @@ def turno_agente(env: Entorno, modelo: str, historial: list[dict], turno: dict, 
          "approvals": 0, "tool_denied": 0, "tools": [], "tokens_in": 0, "tokens_out": 0, "stop": None, "error": None, "reply": ""}
     rss.reiniciar_pico()
     try:
-        j = env.api("POST", "/api/agent/jobs", {"messages": msgs, "model": modelo, "mode": turno.get("mode", "act"), "conv_id": conv}, timeout=60)
+        j = env.api("POST", "/api/agent/jobs", {"messages": msgs, "model": modelo, "mode": turno.get("mode", "act"), "conv_id": conv, **(extra or {})}, timeout=60)
     except Exception as exc:                                            # noqa: BLE001
         r.update(error=f"no se pudo lanzar el trabajo: {type(exc).__name__}", seconds=round(time.perf_counter() - t0, 3))
         return r
@@ -284,6 +288,8 @@ def turno_agente(env: Entorno, modelo: str, historial: list[dict], turno: dict, 
         p = env.api("GET", f"/api/agent/jobs/{jid}?after={after}")
         after = p["next"]
         for e in p["events"]:
+            if e.get("type") == "agent_event":                          # Code reparte entre agentes: sus pasos llegan envueltos
+                e = e.get("ev") or {}
             t = e.get("type")
             if r["ttft_s"] is None and t in ("assistant_delta", "tool_start"):
                 r["ttft_s"] = round(time.perf_counter() - t0, 3)
@@ -314,7 +320,7 @@ def turno_agente(env: Entorno, modelo: str, historial: list[dict], turno: dict, 
                 contestadas.add(e.get("id"))
                 r["approvals"] += 1
                 try:
-                    env.api("POST", f"/api/agent/jobs/{jid}/approve", {"id": e["id"], "allow": politica == "allow"})
+                    env.api("POST", f"/api/agent/jobs/{jid}/approve", {"id": e["id"], "allow": politica == "allow" or (politica == "archivos" and str(e.get("name")) in _ARCHIVOS)})
                 except urllib.error.HTTPError:
                     pass
         if p["status"] not in ("running", "waiting_approval"):

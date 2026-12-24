@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+**Real-task benchmark.** `python -m eval.tareas_reales` runs 30 fixed jobs (chat, code, tools and documents) through the whole backend and compares models, settings or versions of Andromeda, with a margin of error. For development only: the app itself does not change.
+
 ## [1.2.0] — 2026-12-24
 
 **Environments.** Seven editors that create and edit real files: documents, slides, spreadsheets, designs, whiteboards, data dashboards and web pages. Start from an outline, edit by asking or by hand, and undo any change. Existing Word, PowerPoint and Excel files can be changed too. *Only with my sources* cites every figure by page or cell, *Create from this* makes a two-voice audio summary, a calculator, a dashboard, flashcards or a quiz, and nine themes, a brand file or a `DESIGN.md` keep the look consistent.
