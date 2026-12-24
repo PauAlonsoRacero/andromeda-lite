@@ -234,26 +234,36 @@ def main(argv=None) -> int:
         # 4. concurrencia (GET de lectura + turnos del agente)
         def f_conc():
             out = {}
+            fallos: dict[str, int] = {}
             for k in (1, 8, 32):
                 lat: list[float] = []
                 err = [0]
+                sin_ollama = [0]
                 lock = threading.Lock()
                 nreq = 40 if not full else 120
 
                 def w():
                     cc = app.client()
                     for i in range(nreq):
-                        st, ms, _, _ = cc.get(RUTAS[i % 12])
+                        ruta = RUTAS[i % 12]
+                        st, ms, _, raw = cc.get(ruta)
+                        # En modo de pruebas la app solo espera 0,25 s a Ollama (2,5 s en la real): con esta carga puede no llegar y
+                        # /api/health lo dice con un 503 bien formado. No es un error del servidor: se cuenta aparte.
+                        aparte = st == 503 and ruta == "/api/health" and b'"reachable": false' in raw.replace(b'":false', b'": false')
                         with lock:
                             lat.append(ms)
-                            err[0] += st == 0 or st >= 500
+                            sin_ollama[0] += aparte
+                            if not aparte and (st == 0 or st >= 500):
+                                err[0] += 1
+                                fallos[f"{st} {ruta}"] = fallos.get(f"{st} {ruta}", 0) + 1
                     cc.close()
                 t0 = time.perf_counter()
                 ths = [threading.Thread(target=w) for _ in range(k)]
                 [t.start() for t in ths]
                 [t.join() for t in ths]
                 dt = time.perf_counter() - t0
-                out[f"c{k}"] = {"rps": round(len(lat) / dt, 1), "p50_ms": pct(lat, 50), "p95_ms": pct(lat, 95), "p99_ms": pct(lat, 99), "errores": err[0]}
+                out[f"c{k}"] = {"rps": round(len(lat) / dt, 1), "p50_ms": pct(lat, 50), "p95_ms": pct(lat, 95), "p99_ms": pct(lat, 99), "errores": err[0],
+                               "ollama_sin_respuesta": sin_ollama[0]}
             # turnos concurrentes
             res = []
             def read_turn(i):
@@ -272,7 +282,7 @@ def main(argv=None) -> int:
             errs = sum(v.get("errores", 0) for v in out.values() if isinstance(v, dict))
             complete = out["turnos_8_paralelos"]["ok"] == 8
             return errs == 0 and complete, {"rps_c32": out["c32"]["rps"], "p95_c32_ms": out["c32"]["p95_ms"], "errores": errs,
-                               "turnos_par_ok": out["turnos_8_paralelos"]["ok"]}, "" if complete else "Faltan turnos independientes"
+                               "turnos_par_ok": out["turnos_8_paralelos"]["ok"]}, (f"peticiones con error: {fallos}" if fallos else "") if complete else "Faltan turnos independientes"
         _fase(run, "concurrencia", f_conc, ["perf", "carga"])
 
         # 5. Latencia hasta el final de cada turno y fugas

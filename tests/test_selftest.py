@@ -14,7 +14,8 @@ def test_prueba_completa_sin_ollama_genera_informe(monkeypatch, tmp_path):
         assert r.status_code == 200 and r.json()["status"] in ("starting", "running")
         assert c.post("/api/diagnostics/selftest", json={}).status_code == 409          # ya hay una en marcha
         t0, v = time.time(), {}
-        while time.time() - t0 < 150:
+        # Sin Ollama, cada conexión rechazada tarda unos 2 s en Windows (en Linux y macOS es inmediata): unos 150 s en total.
+        while time.time() - t0 < 280:
             v = c.get("/api/diagnostics/selftest").json()
             if v["status"] in ("done", "error", "cancelled"):
                 break
