@@ -1,7 +1,7 @@
 # ============================================================
 # ANDROMEDA — CI/CD Pipeline
 # Runs on: push a main/develop/beta-*/release/* y etiquetas v*, pull requests a main/beta-*, y a mano (workflow_dispatch).
-# Este workflow NO publica nada (permisos de solo lectura): la publicación vive en release.yml.
+# macOS va en ci-macos.yml. Este workflow NO publica nada (permisos de solo lectura): la publicación vive en release.yml.
 # ============================================================
 
 name: CI
@@ -36,7 +36,6 @@ jobs:
         # `artifact` (V2-CI-02): sufijo ÚNICO por combinación para los artefactos (upload-artifact v4 rechaza nombres repetidos;
         # dos Ubuntu con Python distinto compartían `…-ubuntu-latest`).
           - { os: ubuntu-latest,  lock: linux,   python: "3.13", locked: true,  artifact: ubuntu-py3.13-lock }
-          - { os: macos-latest,   lock: macos,   python: "3.13", locked: true,  artifact: macos-py3.13-lock }
           - { os: windows-latest, lock: windows, python: "3.13", locked: true,  artifact: windows-py3.13-lock }
           - { os: ubuntu-latest,  lock: linux,   python: "3.14", locked: false, artifact: ubuntu-py3.14-ranges }
 
@@ -419,7 +418,7 @@ jobs:
 
   # ── Summary ───────────────────────────────────────────────────────────────
   # ── Empaquetado de escritorio ──────────────────────────────────────────────
-  # Verifica que PyInstaller produce un ejecutable en macOS y Windows. No firma
+  # Verifica que PyInstaller produce un ejecutable en Windows (macOS, en ci-macos.yml). No firma
   # ni publica nada: solo comprueba que el build no revienta, que es justo lo
   # que fallaba y solo se descubría al intentar generar la app a mano.
   build-desktop:
@@ -429,7 +428,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-latest,   lock: macos }
           - { os: windows-latest, lock: windows }
 
     steps:
@@ -458,19 +456,7 @@ jobs:
         shell: bash
         run: |
           python -m pip install --upgrade pip
-          # pyobjc (macOS) y pythonnet (Windows) van en el lock de escritorio: sin pyobjc la app se genera pero no abre.
-          # onnxruntime va en un archivo aparte en macOS (ver backend/locks/overrides-macos.txt); el lock ya trae todo lo demás.
-          if [ "$RUNNER_OS" = macOS ]; then
-            python -m pip install --no-deps --require-hashes -r backend/locks/desktop-macos.txt
-            python -m pip install --no-deps --require-hashes -r packaging/onnxruntime-macos.txt
-            python -m pip check
-          else
-            python -m pip install --require-hashes -r backend/locks/desktop-${{ matrix.lock }}.txt
-          fi
-
-      - name: Verify pyobjc imports (macOS)
-        if: runner.os == 'macOS'
-        run: python -c "import objc, Cocoa, WebKit; print('pyobjc OK')"
+          python -m pip install --require-hashes -r backend/locks/desktop-${{ matrix.lock }}.txt
 
       - name: Package with PyInstaller
         run: python -m PyInstaller build_desktop.spec --noconfirm --clean
@@ -478,13 +464,8 @@ jobs:
       - name: Check the bundle exists
         shell: bash
         run: |
-          if [ "$RUNNER_OS" == "macOS" ]; then
-            test -d dist/Andromeda.app || { echo "No se genero Andromeda.app"; ls -la dist; exit 1; }
-            echo "Andromeda.app generado correctamente"
-          else
-            test -f dist/Andromeda/Andromeda.exe || test -f dist/Andromeda.exe || { echo "No se genero el ejecutable"; ls -la dist; exit 1; }
-            echo "Ejecutable generado correctamente"
-          fi
+          test -f dist/Andromeda/Andromeda.exe || test -f dist/Andromeda.exe || { echo "No se genero el ejecutable"; ls -la dist; exit 1; }
+          echo "Ejecutable generado correctamente"
 
   # V2-CI-01: el resumen depende de TODOS los trabajos y solo es verde si todos terminan en `success` (`skipped` no cuenta).
   # La protección de rama que lo exige como comprobación obligatoria se configura en GitHub, fuera de este archivo.

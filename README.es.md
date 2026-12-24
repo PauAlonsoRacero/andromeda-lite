@@ -253,6 +253,7 @@ Andromeda elige uno de tus modelos instalados para cada mensaje: uno pequeño pa
 - La 1.2 se ha probado en Linux y Chromium. Faltan pruebas a fondo de las ventanas de macOS y Windows, y del aislamiento de comandos en esos sistemas. Los pasos de instalación aún no se han verificado en una máquina limpia.
 - Las pruebas automáticas usan un modelo simulado. Los resultados dependen del modelo que instales.
 - La investigación en la web, las voces locales y los archivos abiertos en las apps reales de Office necesitan más pruebas.
+- La insignia «CI» cubre Linux y Windows, no macOS. Las comprobaciones de macOS van en [CI macOS](https://github.com/PauAlonsoRacero/andromeda-lite/actions/workflows/ci-macos.yml): GitHub a menudo no tiene un Mac libre para ejecutarlas y, en los suyos, más lentos, algunas pruebas aún agotan el tiempo.
 - La terminal integrada no está disponible en Windows. La extensión de VS Code es una vista previa y solo está como código fuente.
 - La interfaz en catalán es una traducción automática.
 

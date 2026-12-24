@@ -65,32 +65,43 @@ def test_memory_profile_survives_unwritable_disk():
 
 # ── Cobertura del CI ───────────────────────────────────────────────────────
 
-def _ci():
+def _ci(archivo="ci.yml"):
     import yaml
-    return yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
+    return yaml.safe_load((ROOT / ".github/workflows" / archivo).read_text(encoding="utf-8"))
+
+
+def _sistemas(trabajo):
+    """Dónde se ejecuta: la matriz de ci.yml más ci-macos.yml, que va aparte porque GitHub lo deja a menudo sin máquina."""
+    return [i["os"] for i in _ci()["jobs"][trabajo]["strategy"]["matrix"]["include"]] + [_ci("ci-macos.yml")["jobs"][trabajo]["runs-on"]]
 
 
 def test_ci_tests_on_all_three_platforms():
     """El producto es una app de escritorio para macOS y Windows, pero el CI
     solo probaba en Linux. Todos los fallos de empaquetado aparecieron en la
     máquina del usuario porque en Linux ni siquiera existen."""
-    sistemas = [i["os"] for i in _ci()["jobs"]["test-backend"]["strategy"]["matrix"]["include"]]
+    sistemas = _sistemas("test-backend")
     for s in ("ubuntu-latest", "macos-latest", "windows-latest"):
         assert s in sistemas, f"el CI no prueba en {s}"
 
 
 def test_ci_verifies_the_desktop_build():
-    jobs = _ci()["jobs"]
-    assert "build-desktop" in jobs, "el CI no verifica el empaquetado"
-    sistemas = [i["os"] for i in jobs["build-desktop"]["strategy"]["matrix"]["include"]]
+    sistemas = _sistemas("build-desktop")
     assert "macos-latest" in sistemas and "windows-latest" in sistemas
 
 
 def test_ci_checks_pyobjc_on_macos():
     """Sin pyobjc la app se genera pero no abre, y falla en silencio."""
-    ci = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    ci = (ROOT / ".github/workflows/ci-macos.yml").read_text(encoding="utf-8")
     assert "pyobjc" in ci
     assert "import objc" in ci
+
+
+def test_macos_se_comprueba_en_los_mismos_casos_y_sin_perdonar_fallos():
+    ci, mac = _ci(), _ci("ci-macos.yml")
+    assert mac[True] == ci[True]                                       # YAML lee `on` como True
+    assert "continue-on-error" not in (ROOT / ".github/workflows/ci-macos.yml").read_text(encoding="utf-8")
+    for f in ("README.md", "README.es.md"):
+        assert "workflows/ci-macos.yml" in (ROOT / f).read_text(encoding="utf-8"), f"{f} no dice que la insignia no cubre macOS"
 
 
 def test_ci_fails_when_desktop_build_fails():

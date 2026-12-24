@@ -11,6 +11,7 @@ LOCKS = BE / "locks"
 CI = yaml.safe_load((ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
 REL_TXT = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
 CI_TXT = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+MAC_TXT = (ROOT / ".github" / "workflows" / "ci-macos.yml").read_text(encoding="utf-8")
 
 
 def reqs(name):
@@ -46,7 +47,7 @@ def test_f63_el_lock_depende_de_la_plataforma():
 
 
 def test_f63_los_workflows_instalan_con_hashes():
-    for txt in (CI_TXT, REL_TXT):
+    for txt in (CI_TXT, MAC_TXT, REL_TXT):
         for ln in txt.splitlines():
             if re.search(r"pip install .*(-r\s+backend/(requirements|locks))", ln):
                 assert "--require-hashes" in ln or "requirements-dev.txt" in ln, ln
@@ -66,11 +67,11 @@ def test_f63_dockerfile_instala_del_lock():
 
 # ── F64 ─────────────────────────────────────────────────────────────────────
 def test_f64_sin_topes_antiguos_de_pytest_y_pyinstaller_fijado():
-    for txt in (CI_TXT, REL_TXT):
+    for txt in (CI_TXT, MAC_TXT, REL_TXT):
         assert "pytest>=8,<9" not in txt and "pytest-asyncio>=0.23,<0.25" not in txt
     lock = (LOCKS / "desktop-windows.txt").read_text(encoding="utf-8")
     assert re.search(r"^pyinstaller==\d", lock, re.M) and re.search(r"^pywebview==\d", lock, re.M)
-    for txt in (CI_TXT, REL_TXT):
+    for txt in (CI_TXT, MAC_TXT, REL_TXT):
         for ln in txt.splitlines():
             if "pip install" in ln:
                 assert not re.search(r"\bpyinstaller\b(?!.*locks)", ln) or "locks" in ln, ln

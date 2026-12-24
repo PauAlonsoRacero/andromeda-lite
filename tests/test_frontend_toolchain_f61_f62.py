@@ -61,7 +61,7 @@ def test_f62_nvmrc():
 
 
 def test_f62_ci_release_y_docker_usan_node_22_o_superior():
-    archivos = [ROOT / ".github/workflows/ci.yml", ROOT / ".github/workflows/release.yml"]
+    archivos = [ROOT / ".github/workflows/ci.yml", ROOT / ".github/workflows/ci-macos.yml", ROOT / ".github/workflows/release.yml"]
     for f in archivos:
         for v in re.findall(r'node-version:\s*"?(\d+)', f.read_text(encoding="utf-8")):
             assert int(v) >= 22, f"{f.name}: node {v}"
