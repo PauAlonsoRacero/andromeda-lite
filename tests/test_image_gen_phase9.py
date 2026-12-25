@@ -2,6 +2,7 @@
 import json
 import stat
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -94,12 +95,17 @@ def test_el_prompt_va_como_un_solo_argumento_sin_shell(be, tmp_path):
     assert j.status == "done" and not marca.exists()
 
 
-def test_la_cola_tiene_tope(be):
-    for _ in range(ig.MAX_QUEUE):
-        be.submit("lento")
-    with pytest.raises(ImageError) as e:
-        be.submit("uno más")
-    assert "cola" in str(e.value)
+def test_la_cola_tiene_tope(be, monkeypatch):
+    soltar = threading.Event()                                    # el trabajo en curso espera aquí: en Windows el ejecutable falso no arranca y la cola se vaciaba
+    monkeypatch.setattr(be, "_run", lambda j: soltar.wait(20))
+    try:
+        for _ in range(ig.MAX_QUEUE):
+            be.submit("lento")
+        with pytest.raises(ImageError) as e:
+            be.submit("uno más")
+        assert "cola" in str(e.value)
+    finally:
+        soltar.set()
 
 
 def test_mark_ai_png_no_toca_lo_que_no_es_png():
