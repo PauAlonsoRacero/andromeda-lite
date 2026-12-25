@@ -74,6 +74,8 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install --require-hashes -r backend/locks/${{ matrix.lock }}.txt
           pytest tests/ -q
+        env:
+          PYTHONUTF8: "1"           # como en ci.yml y ci-macos.yml: sin esto, Python en Windows lee y escribe en cp1252
 
       - name: Frontend (tests)
         working-directory: frontend

@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import re
 import threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
@@ -252,7 +252,7 @@ def test_servidor_local_y_nada_mas(tmp_path):
 
         def log_message(self, *a):
             pass
-    s = HTTPServer(("127.0.0.1", 0), H)
+    s = ThreadingHTTPServer(("127.0.0.1", 0), H)                              # Chrome abre conexiones de reserva: con un solo hilo, una vacía bloqueaba /api
     threading.Thread(target=s.serve_forever, daemon=True).start()
     try:
         r = pc.check(f"http://127.0.0.1:{s.server_port}/", browser=BROWSER)
