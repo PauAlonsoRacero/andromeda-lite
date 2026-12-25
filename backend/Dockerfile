@@ -1,6 +1,6 @@
 # S-07: etiqueta exacta (no flotante). TODO: fijar también por digest (python:3.13.9-slim@sha256:...) con `docker buildx imagetools inspect`; no se pudo resolver sin acceso al registro.
 # ── Build stage ────────────────────────────────────────────────────────────────
-FROM python:3.13.9-slim AS builder
+FROM python:3.15.2-slim AS builder
 
 WORKDIR /app
 
@@ -15,7 +15,7 @@ COPY locks/server-linux.txt locks/server-linux.txt
 RUN pip install --no-cache-dir --require-hashes -r locks/server-linux.txt
 
 # ── Runtime stage ──────────────────────────────────────────────────────────────
-FROM python:3.13.9-slim
+FROM python:3.15.2-slim
 
 WORKDIR /app
 
