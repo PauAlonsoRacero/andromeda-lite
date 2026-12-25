@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { summarizeTurn, projectNames } from '../src/services/activityHub.js'
-import { build } from 'vite'
+import { build, normalizePath } from 'vite'
 import solid from 'vite-plugin-solid'
 import { JSDOM } from 'jsdom'
 import { fileURLToPath } from 'node:url'
@@ -19,10 +19,10 @@ test('el resumen muestra un plan observado y prioriza las aprobaciones', () => {
 })
 
 test('dos chats, un proyecto, progreso, volver al origen y cierre por Escape', async () => {
-  const root = fileURLToPath(new URL('../', import.meta.url))
+  const root = normalizePath(fileURLToPath(new URL('../', import.meta.url)))
   const fixture = root + 'test/turns-fixture.jsx'
   const result = await build({ root, configFile: false, publicDir: false, logLevel: 'error',
-    plugins: [solid(), { name: 'turns-test', resolveId(id) { if (id === fixture) return id },
+    plugins: [solid(), { name: 'turns-test', resolveId(id) { if (normalizePath(id) === fixture) return fixture },
       load(id) { if (id === fixture) return `
         import { render } from 'solid-js/web'
         import Hub from '../src/components/ActivityHub.jsx'

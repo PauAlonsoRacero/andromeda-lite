@@ -28,6 +28,9 @@ jobs:
         run: |
           npm ci
           npm run build
+      - name: Pruebas de la interfaz en Windows
+        working-directory: frontend
+        run: npm test
       - name: Aplicación
         run: |
           python -m pip install --require-hashes -r backend/locks/desktop-windows.txt

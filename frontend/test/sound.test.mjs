@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { admit, effectiveVolume, playSound, configureSound, setManifest, resolveName, LEGACY, LEVELS, MIN_GAP_MS, MAX_PER_SECOND,
   silenceAll, _resetForTests, previewSound } from '../src/services/sound.js'
 import { SOUND_MAP, NEVER, shouldSoundDone } from '../src/services/soundmap.js'
@@ -98,10 +99,10 @@ function walk(dir, out = []) {
   return out
 }
 test('SND-04: tripwire: todo playSound del código es un evento del mapa, existe en el manifiesto y ninguno es «Nunca»', () => {
-  const src = new URL('../src/', import.meta.url).pathname
+  const src = fileURLToPath(new URL('../src/', import.meta.url))
   const usados = new Set()
   for (const f of walk(src)) {
-    if (f.endsWith('services/sound.js')) continue
+    if (basename(f) === 'sound.js') continue
     for (const m of readFileSync(f, 'utf8').matchAll(/(?<![\w.])(?:playSound|previewSound)\(\s*'([a-z_A-Z]+)'/g)) usados.add(m[1])
     for (const m of readFileSync(f, 'utf8').matchAll(/playSound\(\s*\w+\s*\?\s*'([a-z_]+)'\s*:\s*'([a-z_]+)'/g)) { usados.add(m[1]); usados.add(m[2]) }
   }
