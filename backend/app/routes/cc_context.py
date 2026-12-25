@@ -259,7 +259,12 @@ async def local_data_purge(request: Request) -> JSONResponse:
     from app.data import local_data as ld
     root, convs, kinds, b = await _ld_args(request)
     try:
-        return JSONResponse(ld.purge(_data_dir(), root, convs, str(b.get("confirm") or ""), kinds))
+        out = ld.purge(_data_dir(), root, convs, str(b.get("confirm") or ""), kinds)
+        if "turn_log" in out["purged"]:                       # lo apuntado de cada acción se va con los pasos guardados
+            from app.agent import effect_journal
+            for c in convs or []:
+                effect_journal.purge(_data_dir(), str(c))
+        return JSONResponse(out)
     except ld.LocalDataError as exc:
         raise HTTPException(409, str(exc)) from exc
 

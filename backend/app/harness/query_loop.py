@@ -18,6 +18,7 @@ from app.harness.engine import QUERY_ENGINE, QueryContext
 from app.agent import progress   # NOPROG (30-nov)
 from app.agent import result_check as _result_check   # TC-RES (1-dic)
 from app.agent.resume import replay_class
+from app.agent import effect_journal
 from app.data import turn_log
 from app.execution.tools import STEP_INFO, ToolArgError, ToolContext, ToolError, ToolRegistry
 from app.providers.tool_parse import _THINK_ANY_RE, _THINK_RE, MAX_CALLS_PER_ROUND, _cargar_tolerante, _como_llamada, _primer_objeto, parse_structured, parse_structured_rescatando, rescue_calls, sin_think, strip_fence, textos_no_del_modelo
@@ -146,7 +147,7 @@ class AgentLoop:
         self.mailbox = mailbox                                            # P76: redirecciones en puntos seguros
         self.effect_sink = effect_sink                                    # AND-103: anota (herramienta, huella) de cada efecto confirmado (None = no)
         self.effect_seed = list(effect_seed or [])                        # AND-103: repeticiones ya consumidas (checkpoint del run)
-        self.effect_ledger = bool(effect_ledger)                          # AND-103: ledger de efectos forzado (reanudación) aunque el env esté apagado
+        self.effect_ledger = bool(effect_ledger)                          # AND-103: diario de acciones forzado (reanudación) aunque el env lo apague
         self.handoff = handoff                                            # NEW-109: relevo capaz→eficiente opcional (None = nunca)
         self.phase_router = None                                          # 17-dic: orquestación por fases (routes/agent.py la cablea)
         self.promesa_max = max(1, min(int(promesa_max or 1), 2))          # HARNESS-EVIDENCIA: 2 solo con evidencia del perfil (tope duro 2)
@@ -479,6 +480,8 @@ class AgentLoop:
             return False, d.reason
         if d.action == "ask" and self.engine.session_covers(name, args):          # CODE-05: ya aprobada en esta sesión (mismo destino exacto)
             d = Decision("allow", "aprobada antes en esta sesión")
+        if duda := effect_journal.doubt(self, name, args):                       # se cortó a medias: decide la persona aunque hubiera permiso
+            d = Decision("ask", duda)
         if d.action == "allow" and (big := self.ctx.extra.get("plan_gate")) is not None and (new := big.pending(name, args, self.engine._dentro)):
             if not await self._approve_plan(big, new):
                 self.engine.record_shown(name, args, "ask")
@@ -1418,6 +1421,7 @@ class AgentLoop:
                 self._log("state_change", state="error", error=type(exc).__name__)
                 raise
 
+        await effect_journal.start(self, self._prompt_usuario)
         query = QueryContext(surface, self.eventlog, self.session_id, self.run_id, self.incognito)
         return await turn_log.saving(self, messages, QUERY_ENGINE.complete(query, execute))
 
@@ -2057,32 +2061,14 @@ class AgentLoop:
         return {**st, "phase": phase, "kind": "tool"}
 
     # ── AND-07 / AND-57 / AND-88: identidad de operación, reintentos de lecturas y plazo por herramienta ────────────────────
-    # Interruptores (defecto SEGURO = comportamiento anterior): ANDROMEDA_EFFECT_LEDGER=1 (ledger de efectos para herramientas
-    # que escriben; requiere run_id) y ANDROMEDA_TOOL_RETRY=1 (reintento acotado de LECTURAS). El plazo por herramienta
-    # (`Tool.timeout`) es opcional y sin valor usa `tool_timeout` como siempre.
+    # Lo que escribe se apunta antes de hacerse (agent/effect_journal.py; ANDROMEDA_EFFECT_LEDGER=0 lo apaga). ANDROMEDA_TOOL_RETRY=1
+    # activa el reintento acotado de LECTURAS. El plazo por herramienta (`Tool.timeout`) es opcional: sin valor usa `tool_timeout`.
     def _timeout_for(self, tool) -> float | None:
         t = getattr(tool, "timeout", None)
         return float(t) if isinstance(t, (int, float)) and t > 0 else self.tool_timeout
 
     def _fx_enabled(self, tool) -> bool:
-        return (tool is not None and not tool.read_only and bool(self.run_id)
-                and (self.effect_ledger or os.environ.get("ANDROMEDA_EFFECT_LEDGER", "").strip().lower() in ("1", "true", "yes", "on")))
-
-    def _fx_journal(self):
-        j = getattr(self, "_fx", None)
-        if j is None:
-            from app.agent.mas_tasks import TaskRepository, ToolEffectJournal
-            repo = getattr(self, "effect_repo", None)
-            if repo is None:
-                from app.platform_support.paths import data_dir
-                d = data_dir()
-                d.mkdir(parents=True, exist_ok=True)
-                repo = TaskRepository(d / "agent_effects.db", max_active=100000)
-            j = self._fx = ToolEffectJournal(repo, self.run_id, seed_replays=self.effect_seed)
-            if self.effect_sink is not None:
-                from app.agent.mas_tasks import REPLAY_SUFFIX
-                j.on_replay = lambda n, a: self.effect_sink(n + REPLAY_SUFFIX, a)       # persiste la repetición consumida
-        return j
+        return effect_journal.active(self, tool)
 
     def _retry_enabled(self, tool) -> bool:
         return (tool is not None and tool.read_only
@@ -2107,7 +2093,7 @@ class AgentLoop:
                 raise Cancelled()
             if remaining() == 0:
                 raise ToolError("Se agotó el tiempo de la tarea antes de iniciar la herramienta.")
-            res_ = self.registry.call(name, args, self.ctx, self.mode)
+            res_ = effect_journal.run_noted(j, h, lambda: self.registry.call(name, args, self.ctx, self.mode))
             if self.cancel.is_set() and self.effect_sink is not None and tool is not None and not tool.read_only:
                 try:                                      # el hilo no se puede matar: si terminó tras cancelar, el efecto SE APLICÓ;
                     self.effect_sink(name, args)          # se anota (no se cuenta su resultado) para que no se repita al reanudar
@@ -2122,19 +2108,11 @@ class AgentLoop:
             if left is not None and tool and tool.read_only:
                 limit = min(timeout, left) if timeout is not None else left
             return cancellable(asyncio.wait_for(asyncio.to_thread(_call), limit), self.cancel)
-        h = None
+        j = h = None
         if self._fx_enabled(tool):
-            from app.agent.mas_tasks import EffectUncertain
-            try:
-                action, h = self._fx_journal().begin(name, args)
-            except EffectUncertain:
-                raise ToolError(f"«{name}»: una ejecución previa de esta misma operación quedó con resultado INCIERTO (unknown). "
-                                "No se repite sola: comprueba en el recurso si se aplicó y concilia, o pide aprobación al usuario.") from None
-            if action == "skip":
-                # No es un resultado nuevo: NO se ha ejecutado ahora. Tras reanudar no se distingue «mismo paso» de «nueva intención»;
-                # la siguiente repetición idéntica sí se ejecutará (y pasará por permisos).
-                return (f"«{name}» NO se ha vuelto a ejecutar (no se repite): consta como aplicada antes de la pausa/reanudación (operation_key "
-                        f"{h['idem_key'][:12]}). Si de verdad necesitas repetirla, vuelve a pedirla una vez más con los mismos argumentos.")
+            j, h, hecha = await effect_journal.begin(self, name, args)
+            if hecha:
+                return hecha
         try:
             if self._retry_enabled(tool):
                 from app.core import retry_policy as rp
@@ -2153,20 +2131,16 @@ class AgentLoop:
                     raise ToolError(f"«{name}»: reintentos agotados ({exc})") from None
             else:
                 res = await once()
-        except (Cancelled, asyncio.TimeoutError, asyncio.CancelledError):
-            if h is not None:
-                self._fx_journal().unknown(h)             # pudo aplicarse: unknown, nunca reintento automático
-            raise
         except ToolError:
             if h is not None:
-                self._fx_journal().fail(h)
+                j.fail(h)
             raise
-        except Exception:
+        except BaseException:                             # plazo, cancelación o fallo inesperado: pudo aplicarse, así que queda «unknown»
             if h is not None:
-                self._fx_journal().unknown(h)
+                j.stopped(h)
             raise
         if h is not None:
-            self._fx_journal().confirm(h, res if isinstance(res, str) else "")
+            j.confirm(h, res if isinstance(res, str) else "")
         if self.effect_sink is not None and tool is not None and not tool.read_only:
             try:
                 self.effect_sink(name, args)                  # AND-103: lo ya aplicado, para no repetirlo al reanudar
@@ -2269,9 +2243,14 @@ class AgentLoop:
                 self._emit(type="tool", name=name, args=args, ok=False, result=f"alcance reclamado: {_msg}")
                 self._log("policy_denied", name=name, reason="scope_claimed")
                 return f"Error: otro agente está editando ese alcance ({_msg}). Espera, coordina o trabaja en otra parte."
+        hecha, duda = await effect_journal.before(self, name, args, tool)      # ¿consta de antes de un corte? Se comprueba, no se repite
+        if hecha:
+            self._emit_outputs()
+            self._emit(type="tool", name=name, args=args, ok=not hecha.startswith("Error"), result=hecha[:300], ms=0.0)
+            return hecha
         ok, motivo = await self._authorized(name, args)
-        if ok and _ho.action == "ask":
-            ok, motivo = await self._force_ask(name, args, _ho.reason)
+        if ok and (_ho.action == "ask" or (duda and self.engine is None)):
+            ok, motivo = await self._force_ask(name, args, duda or _ho.reason)
         if ok and self._limit_reached() == "time":
             if self.engine is not None:
                 self.engine.mark_not_run()

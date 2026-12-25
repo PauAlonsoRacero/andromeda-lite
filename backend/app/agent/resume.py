@@ -16,6 +16,13 @@ TERMINAL = frozenset({"done", "stopped", "error", "cancelled", "discarded", "res
 ASK_TOOLS = frozenset({"write_file", "edit_file", "apply_patch", "copy", "create_presentation", "create_document", "edit_document", "memory_write", "memory_edit", "memory_forget", "update_plan"})
 UNSAFE_TOOLS = frozenset({"delete", "move", "run_command", "send_email", "run_skill"})
 
+CHECKED = {
+    "not_started": "Quedó a medias {what}: comprobado, no llegó a cambiar nada. Hazla si sigue haciendo falta.",
+    "conflict": "Quedó a medias {what}: el archivo no está ni como antes ni como iba a quedar. Léelo y pregunta al usuario antes de tocarlo.",
+    "running": "Quedó a medias {what}: todavía puede estar en marcha. NO la repitas; díselo al usuario.",
+    "unknown": "Quedó a medias {what}: no se puede saber si terminó. NO la repitas sin preguntar; comprueba su efecto y díselo al usuario.",
+}
+
 
 def replay_class(name: str, read_only: bool = False, external: bool = False) -> str:
     if name in UNSAFE_TOOLS:
@@ -107,6 +114,10 @@ def resume_message(run: dict) -> str:
                      + ", ".join(f"{c['name']}" + (f" ({c['target']})" if c.get("target") else "") for c in ko[-12:]) + ".")
     for c in run.get("pending", []):
         tgt = f" ({c['target']})" if c.get("target") else ""
+        if c.get("checked"):                                  # comprobado en el diario de acciones y en el disco (effect_journal.review)
+            lines.append(CHECKED[c["checked"]].format(what=f"«{c['name']}»{tgt}")
+                         + (f" Archivos cambiados desde entonces: {', '.join(c['changed'])}." if c.get("changed") else ""))
+            continue
         if c["replay"] == "safe":
             lines.append(f"Quedó a medias «{c['name']}»{tgt}: es una lectura, puedes repetirla.")
         elif c["replay"] == "ask":

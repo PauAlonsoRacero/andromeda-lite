@@ -42,14 +42,15 @@ def _results(loop):
 
 
 # ── AND-07: ledger de efectos en el bucle ─────────────────────────────────────────────────────────────────────────
-def test_ledger_off_por_defecto_no_cambia_nada(tmp_path, monkeypatch):
-    monkeypatch.delenv("ANDROMEDA_EFFECT_LEDGER", raising=False)
+def test_ledger_apagado_a_mano_no_cambia_nada(tmp_path, monkeypatch):
+    """24-dic: el diario va encendido (tests/test_effect_journal_24dic.py); con 0 el bucle hace lo de antes."""
+    monkeypatch.setenv("ANDROMEDA_EFFECT_LEDGER", "0")
     n = []
     reg = ToolRegistry()
     reg.register(Tool("envia", "d", OBJ, lambda c, a: (n.append(1), "ok")[1]))
     lp = _loop(tmp_path, _script(call("envia", x="a"), call("envia", x="a"), ModelReply("fin")), reg, max_rounds=6)
     run(lp.run([{"role": "user", "content": "x"}]))
-    assert len(n) >= 1 and not hasattr(lp, "_fx")
+    assert len(n) >= 1 and "effect_journal" not in lp.ctx.extra
 
 
 def test_caida_tras_envio_no_repite_y_queda_unknown(tmp_path, monkeypatch):
@@ -64,7 +65,7 @@ def test_caida_tras_envio_no_repite_y_queda_unknown(tmp_path, monkeypatch):
     reg = ToolRegistry()
     reg.register(Tool("envia", "d", OBJ, envia))
     # proceso 1: simula la caída justo tras el envío (el efecto salió, el resultado no se registró)
-    from app.agent.mas_tasks import ToolEffectJournal
+    from app.agent.effect_journal import ToolEffectJournal
     j1 = ToolEffectJournal(repo, "run-1")
     act, _h = j1.begin("envia", {"x": "hola"})
     assert act == "execute"

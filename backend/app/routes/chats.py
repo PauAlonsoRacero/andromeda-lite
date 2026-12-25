@@ -130,6 +130,8 @@ def _purge_events(conv_id: str | None = None) -> None:
         log.purge(conv_id) if conv_id else log.purge_all()
         from app.data import turn_log
         turn_log.purge(_paths.data_dir(), conv_id)
+        from app.agent import effect_journal
+        effect_journal.purge(_paths.data_dir(), conv_id)
     except Exception:                                   # noqa: BLE001
         pass
 

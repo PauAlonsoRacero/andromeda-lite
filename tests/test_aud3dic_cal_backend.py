@@ -219,7 +219,7 @@ def test_loop_anota_efectos_y_la_reanudacion_los_lista_y_prohibe_repetirlos(tmp_
 
 
 def test_reanudacion_activa_ledger_aunque_el_env_este_apagado(tmp_path, monkeypatch):
-    monkeypatch.delenv("ANDROMEDA_EFFECT_LEDGER", raising=False)
+    monkeypatch.setenv("ANDROMEDA_EFFECT_LEDGER", "0")              # 24-dic: encendido por defecto; apagado a mano, reanudar lo enciende igual
     ws = Workspace(tmp_path)
     reg = _fx_reg([])
     tool = reg.get("fx_write")
