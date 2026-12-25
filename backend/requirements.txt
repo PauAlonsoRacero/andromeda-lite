@@ -15,7 +15,7 @@ pyyaml~=6.0
 psutil~=7.2
 colorlog~=6.12
 colorama~=0.4; sys_platform == "win32"   # colores de consola en Windows
-cryptography~=50.0            # copias cifradas, verificación de actualizaciones y firmas de skills (antes solo llegaba indirecta)
+cryptography~=51.0            # copias cifradas, verificación de actualizaciones y firmas de skills (antes solo llegaba indirecta)
 
 python-docx~=1.2
 openpyxl~=3.1
