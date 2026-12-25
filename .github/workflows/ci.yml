@@ -288,9 +288,12 @@ jobs:
 
       - name: Smoke test backend
         run: |
+          # La API solo acepta el propio equipo o la red de confianza: aquí, la de Docker (en docker-compose.yml es la suya).
+          RED=$(docker network inspect bridge -f '{{(index .IPAM.Config 0).Subnet}}')
           docker run -d --name andromeda-backend-test \
-            -p 8000:8000 \
+            -p 127.0.0.1:8000:8000 \
             -e ANDROMEDA_ENVIRONMENT=test \
+            -e ANDROMEDA_TRUSTED_CIDR="$RED" \
             andromeda-backend
           # REL-01: falla de verdad si el backend no contesta (antes el curl estaba silenciado y no fallaba nunca).
           # 503 «degradado» es válido: en el CI no hay Ollama, pero el backend arrancó y responde JSON.

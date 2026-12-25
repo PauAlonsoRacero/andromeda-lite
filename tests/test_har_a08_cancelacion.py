@@ -61,6 +61,7 @@ def test_cancelar_corta_una_herramienta_lenta_y_la_expone_en_ctx(ws):  # noqa: F
         if name == "list_dir":
             for _ in range(100):
                 if ctx.extra["cancel"].is_set():          # una herramienta cooperativa puede mirar la bandera
+                    time.sleep(0.5)                       # y tardar en salir: el bucle no la espera
                     return "cortada"
                 time.sleep(0.05)
         return orig(name, args, ctx, mode)
