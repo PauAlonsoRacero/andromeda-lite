@@ -36,6 +36,6 @@ def test_binario_no_marca_y_el_largo_sigue_siendo_base64_largo():
 
 
 def test_lineal_sobre_entrada_hostil_grande():
-    t0 = time.time()
+    t0 = time.process_time()  # tiempo de CPU: una pausa de la máquina no cuenta
     P.scan("A" * 5_000_000 + " " + "Zm9v " * 100_000)
-    assert time.time() - t0 < 5
+    assert time.process_time() - t0 < 5

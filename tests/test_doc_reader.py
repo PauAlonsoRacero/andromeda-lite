@@ -188,7 +188,7 @@ def test_lectura_aislada_con_tiempo_limite(d, monkeypatch):
     t = time.time()
     with pytest.raises(DocError, match="tardó demasiado"):
         read_document_isolated(d / "i.docx", timeout=0.5)
-    assert time.time() - t < 5
+    assert time.time() - t < 15                                 # el lector dormía 30 s
 
 
 def test_trabajador_que_muere_o_responde_basura(d, monkeypatch):

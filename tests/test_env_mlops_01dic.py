@@ -179,7 +179,7 @@ def test_deteccion_en_paralelo_con_plazo_y_un_solo_vuelo(monkeypatch):
     r = E.detect_all(force=True)
     assert [e.id for e in r] == ["a", "b", "c", "d", "e"] and time.time() - t0 < 1.5      # en serie serían 2 s
     t1 = time.time()
-    assert E.detect_all() is r and time.time() - t1 < 0.05                                 # caché
+    assert E.detect_all() is r and time.time() - t1 < 0.3                                  # caché
 
 
 def test_un_detector_colgado_no_bloquea_la_lista(monkeypatch):

@@ -21,13 +21,13 @@ def _lento(reg, nombre, espera):
 def test_tres_lecturas_tardan_como_una_y_conservan_el_orden(ws):  # noqa: F811  (fixture importada de _har_a_comun)
     for n in "abc":
         ws.write(f"{n}.txt", n * 3)
-    reg = _lento(default_registry(), "read_file", 0.3)
+    reg = _lento(default_registry(), "read_file", 1.0)
     chat = guion(ModelReply(tool_calls=[call("read_file", path=f"{n}.txt") for n in "abc"]), ModelReply(content="fin"))
     loop = AgentLoop(reg, chat, ToolContext(ws), max_rounds=4)
     t0 = time.monotonic()
     asyncio.run(loop.run([{"role": "user", "content": "lee"}]))
     dt = time.monotonic() - t0
-    assert dt < 0.75, f"serie habría tardado ≥0,9 s; tardó {dt:.2f}"     # medido: ~0,3 s en paralelo frente a 0,9 s en serie
+    assert dt < 2.5, f"serie habría tardado ≥3 s; tardó {dt:.2f}"        # ~1 s en paralelo frente a 3 s en serie
     res = [m for m in chat.vistos[1][0] if m.get("role") == "tool"]
     assert [r["content"].split("\t")[-1].strip() for r in res] == ["aaa", "bbb", "ccc"]
 

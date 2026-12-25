@@ -55,13 +55,13 @@ def run(loop, msgs=None):
 
 def test_lecturas_independientes_se_ejecutan_a_la_vez(ws):
     log = []
-    loop = AgentLoop(registro(log, 0.3), guion(ModelReply(tool_calls=[call("look", q="a"), call("look", q="b"), call("look", q="c")]),
+    loop = AgentLoop(registro(log, 1.0), guion(ModelReply(tool_calls=[call("look", q="a"), call("look", q="b"), call("look", q="c")]),
                                                ModelReply(content="listo")), ToolContext(workspace=ws))
     t = time.monotonic()
     r = run(loop)
     dt = time.monotonic() - t
     assert r.text == "listo"
-    assert dt < 0.75, f"secuencial habría tardado ≥0,9 s; tardó {dt:.2f}"
+    assert dt < 2.5, f"secuencial habría tardado ≥3 s; tardó {dt:.2f}"
     starts = [e for e in log if e[0] == "start"]
     assert len({e[2] for e in starts}) == 3                      # tres hilos distintos
     ends = [i for i, e in enumerate(log) if e[0] == "end"]

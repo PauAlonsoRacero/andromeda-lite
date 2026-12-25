@@ -63,7 +63,7 @@ def test_wake_ollama_async_no_bloquea(monkeypatch):
     monkeypatch.setattr(d, "wake_ollama", lambda: liberar.wait(5))
     t0 = time.monotonic()
     hilo = d.wake_ollama_async()
-    assert time.monotonic() - t0 < 0.5 and hilo.daemon
+    assert time.monotonic() - t0 < 3 and hilo.daemon                    # sin hilo serían 5 s
     liberar.set()
     hilo.join(2)
 

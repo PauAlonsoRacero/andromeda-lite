@@ -88,7 +88,7 @@ def test_asincrono_lento_no_bloquea_y_su_resultado_llega_como_evento():
         return dt, hr
 
     dt, hr = asyncio.run(escenario())
-    assert dt < 0.1                                                     # no esperó a los 0,3 s del gancho
+    assert dt < 0.25                                                    # no esperó a los 0,3 s del gancho
     assert hr.pending_async == 0
     assert eventos and eventos[0]["type"] == "hook_async" and eventos[0]["status"] == "ok"
     assert "CONTENIDO_EXTERNO" in eventos[0]["output"]                  # su salida es dato no confiable

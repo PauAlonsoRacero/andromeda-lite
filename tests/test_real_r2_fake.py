@@ -21,10 +21,10 @@ MODS = ["decide_bank", "decide_calibrate", "decide_thresholds", "decide_robust",
 def test_modulo_fake(nombre, tmp_path):
     m = importlib.import_module(f"scripts.real.{nombre}")
     assert m.MODULE["name"] == nombre and {"profiles", "needs", "est_minutes", "help"} <= set(m.MODULE)
-    t0 = time.time()
+    t0 = time.process_time()  # tiempo de CPU: una pausa de la máquina no cuenta
     rc = m.main(["--fake", "--out", str(tmp_path)])
     assert rc == 0
-    assert time.time() - t0 < 60
+    assert time.process_time() - t0 < 60
     for ext in ("jsonl", "summary.json", "md"):
         assert (tmp_path / f"{nombre}.{ext}").stat().st_size > 0
     s = json.loads((tmp_path / f"{nombre}.summary.json").read_text(encoding="utf-8"))

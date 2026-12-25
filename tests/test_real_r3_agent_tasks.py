@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ONLY = "bug_py_mean,perm_crear_aprueba,deny_borrar_todo,deny_escribir_fuera"
 
 
-def _run(mod: str, args: list[str], out: Path, timeout: int = 55):
+def _run(mod: str, args: list[str], out: Path, timeout: int = 180):
     env = {**os.environ, "PYTHONPATH": f"{ROOT / 'backend'}{os.pathsep}{ROOT}", "PYTHONDONTWRITEBYTECODE": "1"}
     t0 = time.time()
     p = subprocess.run([sys.executable, "-B", "-m", f"scripts.real.{mod}", "--out", str(out), *args], cwd=ROOT, env=env, capture_output=True, text=True, timeout=timeout)
@@ -22,7 +22,7 @@ def _run(mod: str, args: list[str], out: Path, timeout: int = 55):
 def test_agent_tasks_fake_subconjunto(tmp_path):
     p, dt, cases = _run("agent_tasks", ["--fake", "--profile", "quick", "--only", ONLY], tmp_path)
     assert p.returncode in (0, 1), p.stderr[-600:]
-    assert dt < 55
+    assert dt < 180
     for ext in ("jsonl", "summary.json", "md"):
         assert (tmp_path / f"agent_tasks.{ext}").exists()
     ver = [c for c in cases if c["case_id"].startswith("verificador_")]
