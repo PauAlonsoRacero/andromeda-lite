@@ -1,13 +1,13 @@
 # Desarrollo y CI: tests, lint y auditoría. Incluye el servidor y los extras opcionales para ejecutar TODA la suite.
 -r requirements.txt
 -r requirements-extras.txt
-pytest~=9.1
-pytest-asyncio~=1.4
-pytest-xdist~=3.8
+pytest~=9.2
+pytest-asyncio~=1.5
+pytest-xdist~=3.9
 pytest-timeout~=2.4             # tope por test: un cuelgue se convierte en fallo rápido
 pytest-cov~=7.0
 typst~=0.15.2                   # PDF editorial: las pruebas lo exigen; en la app es un complemento (misma versión que packs.py)
-numpy~=2.3                      # recorte de imágenes: en la app llega con el complemento de visión
-ruff~=0.16
+numpy~=2.5                      # recorte de imágenes: en la app llega con el complemento de visión
+ruff~=0.17
 bandit~=1.9
 pip-audit~=2.10
